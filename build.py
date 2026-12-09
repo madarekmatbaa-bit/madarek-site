@@ -1786,6 +1786,9 @@ def main():
     build_feeds()
     build_portal_feed()
     nimg = images.export(OUT, copy_media=not NO_MEDIA)
+    if not SHOW_PRICES:
+        import noprice
+        print('priced download files left out:', noprice.drop_files(OUT))
     print(f'pages {len(made_pages)} · listing pages {len(made_shop)} · products {len(made_products)} · '
           f'sitemaps {sm} · redirects {nred} · images {nimg} · languages {langs}')
 

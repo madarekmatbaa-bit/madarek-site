@@ -156,6 +156,67 @@ PHRASES = {
         (r'،? بأسعار واضحة وشحن', ' وشحن'),
         (r'أسعار واضحة لكل منتج، وعروض أسعار سريعة', 'عروض أسعار سريعة'),
         (r'\. أسعار واضحة وشحن إلى', '. شحن إلى'),
+        # الجولة التانية (عمار 9 ك1: «الاسعار لساتها على الموقع»): مبالغ مكتوبة بالحروف بالمقالات، وجمل بتوعد بسعر ظاهر.
+        (r'اختر المواصفات واعرف السعر', 'اختر المواصفات واطلب عرض سعر'),
+        (r'منتج بأسعار واضحة، وشحن', 'منتج، وشحن'),
+        (r'أسعار واضحة لكل منتج في ', 'كود لكل منتج في '),
+        (r'، وكود تطلب به', ' تطلب به'),
+        (r'نعرض لكل منتج سعراً(?: واضحاً)?(?: بالدولار)? وكوداً', 'نعرض لكل منتج كوداً'),
+        (r'تجد في المتجر سعراً وكوداً لكل منتج', 'تجد في المتجر كوداً لكل منتج'),
+        (r'لا، الأسعار في المتجر بالدولار ولا تشمل الشحن والضريبة\. لذلك نحسبها', 'نحسب الشحن والضريبة'),
+        (r'الأسعار في المتجر بالدولار ولا تشمل الشحن\. لذلك نحسب', 'نحسب'),
+        (r'الأسعار في المتجر لا تشمل الشحن، لذلك نحسبه ونوضحه', 'نحسب الشحن ونوضحه'),
+        (r'الأسعار في المتجر لا تشمل الشحن\. لذلك نحسب', 'نحسب'),
+        (r'ولكل منتج( فيها)? سعر وكود واضحان', r'ولكل منتج\1 كود واضح'),
+        (r'بأسعار واضحة وأكواد سهلة الطلب', 'بأكواد سهلة الطلب'),
+        (r' بأسعار واضحة', ''),
+        (r'الصور والأسعار المعروضة على الموقع للتوضيح', 'الصور المعروضة على الموقع للتوضيح'),
+        (r'المواصفات والأسعار ومتى تطلبها', 'المواصفات ومتى تطلبها'),
+        (r'المواصفات والأسعار \|', 'المواصفات |'),
+        (r'والتشطيب والسعر', 'والتشطيب'),
+        (r'والنوع والسعر', 'والنوع'),
+        (r'\(بوكسات\): الخامات والأسعار', '(بوكسات): الخامات والمقاسات'),
+        (r'الخامات والمقاسات والأسعار', 'الخامات والمقاسات'),
+        (r'وطرق الشعار والأسعار', 'وطرق الشعار'),
+        (r'الخامات والنصوص والأسعار', 'الخامات والنصوص'),
+        (r'السعات والأنواع والأسعار', 'السعات والأنواع'),
+        (r'وأنواع الورق والأسعار', 'وأنواع الورق'),
+        (r'بالشعار: الأسعار \|', 'بالشعار |'),
+        (r'أفكار وأسعار حسب الميزانية', 'أفكار حسب الميزانية'),
+        (r'أفكار وأسعار وتجهيز الجناح', 'أفكار وتجهيز الجناح'),
+        (r'، وسعر النسخة حسب الكمية\.', '.'),
+        (r'، والأسعار ومدة التنفيذ', '، ومدة التنفيذ'),
+        (r'، وسعر الألف كرت من مطبعة مدارك', ' من مطبعة مدارك'),
+        (r'، والأسعار، وما نحتاجه', '، وما نحتاجه'),
+        (r'، مع الأسعار ومتى تطلب', '، ومتى تطلب'),
+        (r'هدايا توزيع بأقل من دولار', 'هدايا توزيع اقتصادية'),
+        (r'مع المقاسات والأسعار', 'مع المقاسات'),
+        (r'، والأسعار من مطبعة مدارك', ' من مطبعة مدارك'),
+        (r'سعر النسخة = (?:سعر )?الغلاف \+ الإضافات (?:التي تختارها|المختارة)\. الأسعار بالدولار،? ولا تشمل الشحن ولا التصميم\.\s?', ''),
+        (r'سعر النسخة حسب الكمية', 'الغلاف والإضافات'),
+        (r'ويظهر سعر الطلبية كاملة', 'وتطلب عرض السعر'),
+        (r'ويظهر السعر مباشرة', 'وتطلب عرض السعر'),
+        (r'الأسعار للقطعة دون طباعة الشعار، ولا تشمل الضريبة والشحن\.\s?', ''),
+        (r'الأسعار للعلبة فارغة ودون طباعة الشعار، ولا تشمل الضريبة والشحن\.\s?', ''),
+        (r'الأسعار للقطعة دون طباعة الشعار\.\s?', ''),
+        (r'أسعار المطبوعات تشمل الطباعة حسب المواصفات، ولا تشمل التصميم والضريبة والشحن\.\s?', ''),
+        (r'، مع الأسعار المعروضة على صفحة', '، وكل الخيارات على صفحة'),
+        (r'، مع الأسعار المعروضة في موقعنا اليوم\. الأسعار بالدولار، وطباعة', '. طباعة'),
+        (r'يشرح القطع والأسعار وطريقة الطلب', 'يشرح القطع وطريقة الطلب'),
+        (r'القطع المتوفرة وأسعارها', 'القطع المتوفرة'),
+        (r'خامات العلب وأسعارها', 'خامات العلب'),
+        (r'السعر للقطعة دون الشعار، ويتغيّر حسب', 'السعر يتغيّر حسب'),
+        (r'أقل من دولارين للقطعة', 'هدايا التوزيع الاقتصادية'),
+        (r'من 4 إلى 12 دولاراً للطقم: باقات رأس السنة', 'باقات رأس السنة'),
+        (r'من 8 إلى 27 دولاراً: هدية يستعملها كل يوم', 'هدية يستعملها كل يوم'),
+        (r'السعر للطقم الواحد عند طلب 100 طقم وأكثر:', 'محتوى كل باقة:'),
+        (r'التفاصيل والأسعار في', 'التفاصيل في'),
+        (r'كل الأنواع مع أسعارها في قسم', 'كل الأنواع في قسم'),
+        (r'جدول الكميات والأسعار', 'جدول الكميات'),
+        (r'سعر الطقم الواحد للكمية 100 طقم وأكثر، دون طباعة الشعار والشحن\.', 'للكمية 100 طقم وأكثر.'),
+        (r'السعر للباقة كاملة شامل التصميم\.', 'الباقة تشمل التصميم.'),
+        (r'السعر للقطعة دون طباعة الشعار\. نسعّر', 'نسعّر'),
+        (r'لذلك جمعنا جدول الأسعار الكامل أعلى الصفحة بجانب السعر\. باختصار، تتوفر الكميات من 1 حتى 1 قطعة، بينما يتغير السعر حسب الخيار والكمية\.', 'يتغير السعر حسب الخيار والكمية، ويصلك في عرض السعر.'),
         (r'الخيارات والأسعار', 'الخيارات'),
     ],
     'en': [
@@ -174,6 +235,37 @@ PHRASES = {
         (r'Printed Promotional Products at Clear Prices', 'Printed Promotional Products with Your Logo'),
         (r'Clear prices; shipping', 'Shipping'),
         (r'Clear USD prices and a code for every item', 'A code for every item'),
+        (r'Clear prices, WhatsApp quotes', 'WhatsApp quotes'),
+        (r'USD prices, quotes on WhatsApp', 'Quotes on WhatsApp'),
+        (r'Clear USD prices and minimum quantities', 'Minimum quantities'),
+        (r'\s?Clear USD prices\.', ''),
+        (r'\s?USD prices\.', ''),
+        (r'\s?The price appears instantly\.', ''),
+        (r'Price per piece without logo printing\.\s?', ''),
+        (r'Price per set for 100 sets or more, excluding logo printing and shipping\.', 'For 100 sets or more.'),
+        (r'Price for the full bundle, including design\.', 'The bundle includes design.'),
+        (r'The full price table is at the top of the page\.\s?', ''),
+        (r'Quantities range from 1 to 1 pieces, and price varies with option and quantity\.', 'Price varies with option and quantity and comes in the quote.'),
+        (r'has a clear price and code', 'has a code'),
+        (r'Each has a clear price and an order code', 'Each has an order code'),
+        (r'Choose the specifications and see the price', 'Choose the specifications and request a quote'),
+        (r'Clear prices for every product in the', 'A code for every product in the'),
+        (r'Every product shows a (?:clear )?(?:USD )?price and a code', 'Every product has a code'),
+        (r'the shop shows a price and a code for every product', 'the shop shows a code for every product'),
+        (r'Store prices are in USD and do not include shipping or tax, so we calculate them and show them', 'We calculate shipping and tax and show them'),
+        (r'Shop prices are in USD and exclude shipping\.\s?', ''),
+        (r'Shop prices exclude shipping, so we calculate it and show it', 'We calculate shipping and show it'),
+        (r'Shop prices exclude shipping\.\s?', ''),
+        (r'with clear prices and order codes', 'with order codes'),
+        (r' at clear prices', ''),
+        (r'Images and prices on the website are for illustration', 'Images on the website are for illustration'),
+        (r'Listed prices start from the lowest quantity and vary', 'Prices vary'),
+        (r' for an instant price\.', ', then request a quote.'),
+        (r'See the quantity and price table on', 'See the quantity table on'),
+        (r'Prices are in USD and exclude shipping and design\.\s?', ''),
+        (r'See the options and prices table below', 'See the options table below'),
+        (r'Prices are for the whole quantity, including printing and cutting, excluding shipping\.\s?', ''),
+        (r'Prices in the table are[^.<]*\.\s?', ''),
         (r'Options and [Pp]rices', 'Options'),
     ],
     'tr': [
@@ -193,6 +285,34 @@ PHRASES = {
         (r'Net fiyatlar; ', ''),
         (r'Net fiyatlar, bölgeye sevkiyat', 'Bölgeye sevkiyat'),
         (r'Net fiyatlar, ', ''),
+        (r'dolar fiyatlar, WhatsApp üzerinden teklif', 'WhatsApp üzerinden teklif'),
+        (r'Adet fiyatı logo baskısız geçerlidir\.\s?', ''),
+        (r'seçenek ve fiyat tablosuna bakın', 'seçenek tablosuna bakın'),
+        (r'; fiyat anında görünür\.', '.'),
+        (r'100 set ve üzeri için set başına fiyat; logo baskısı ve kargo hariç\.', '100 set ve üzeri için.'),
+        (r'Paketin tamamı için fiyat; tasarım dahil\.', 'Pakete tasarım dahildir.'),
+        (r'Tam fiyat tablosu sayfanın üstünde, fiyatın yanındadır\.\s?', ''),
+        (r'1 ile 1 adet arası miktarlar mevcuttur; fiyat seçeneğe', 'Fiyat seçeneğe'),
+        (r'her ürünün net bir fiyatı ve kodu vardır', 'her ürünün bir kodu vardır'),
+        (r'Her ürünün net fiyatı ve sipariş kodu var', 'Her ürünün sipariş kodu var'),
+        (r'Özellikleri seçin, fiyatı öğrenin', 'Özellikleri seçin, teklif isteyin'),
+        (r'net fiyatlı, kodla sipariş edilen', 'kodla sipariş edilen'),
+        (r'Gösterilen fiyat sunulan en düşük adetten başlar; adede', 'Fiyat adede'),
+        (r'Her ürün için net fiyat ve ürün kodu', 'Her ürün için ürün kodu'),
+        (r'Sitedeki görseller ve fiyatlar bilgi amaçlıdır', 'Sitedeki görseller bilgi amaçlıdır'),
+        (r'Fiyatlar adedin tamamı içindir; baskı ve kesim dahil, kargo hariçtir\.\s?', ''),
+        (r'Tablodaki fiyatlar,[^.<]*\.\s?', ''),
+        (r'Adet ve fiyat tablosu', 'Adet tablosu'),
+        (r'; fiyat ve seçenek kodu anında görünür', '; seçenek kodu anında görünür'),
+        (r'Fiyatlar ABD doları cinsindendir; kargo ve tasarım dahil değildir\.\s?', ''),
+        (r'her ürün için net fiyat ve sipariş verebileceğiniz bir kod', 'her ürün için sipariş verebileceğiniz bir kod'),
+        (r'her ürünün (?:net )?dolar fiyatı ve kodu (görünür|var)', r'her ürünün kodu \1'),
+        (r'Hayır, mağaza fiyatları dolardır; kargo ve vergi hariçtir\.', 'Hayır.'),
+        (r'Mağaza fiyatları dolardır, kargo hariç\.\s?', ''),
+        (r'her ürünün bir fiyatı ve kodu vardır', 'her ürünün bir kodu vardır'),
+        (r'her ürünün fiyatı ve kodu var', 'her ürünün kodu var'),
+        (r'net fiyatla sunuyoruz', 'sunuyoruz'),
+        (r"Şam'da net fiyatlarla geniş", "Şam'da geniş"),
         (r'Seçenekler ve [fF]iyatlar', 'Seçenekler'),
     ],
 }
@@ -203,6 +323,23 @@ def reword(html, lang):
     for rx, to in PHRASES[lang]:
         html = rx.sub(to, html)
     return html
+
+# Download files that print prices (Ammar 9 Dec 2026: «الاسعار لساتها على الموقع»): the desk-sets catalogue and the agenda
+# brochure. Their links leave the pages and the files are not published until a version without prices is made.
+PRICED_FILES = ['Madarek-Desk-Sets-Catalog-2027-v2.pdf', 'Madarek-Agenda-2027-Brochure.pdf']
+PRICED_LINK = re.compile(r'<a\b[^<>]*href="[^"]*(?:' + '|'.join(re.escape(f) for f in PRICED_FILES) + r')"[^<>]*>.*?</a>', re.S)
+
+
+def drop_files(out):
+    """Remove the priced download files from the output. Returns how many were removed."""
+    n = 0
+    for base, _, files in os.walk(os.path.join(out, 'wp-content')):
+        for f in files:
+            if f in PRICED_FILES:
+                os.remove(os.path.join(base, f))
+                n += 1
+    return n
+
 
 def strip_dist(out):
     changed = left = 0
@@ -216,6 +353,8 @@ def strip_dist(out):
             s = open(p, encoding='utf-8').read()
             rel = os.path.relpath(p, out).split(os.sep)[0]
             n = strip_html(s)
+            if PRICED_LINK.search(n):
+                n = _tidy(PRICED_LINK.sub('', n))
             w = reword(n, rel if rel in ('en', 'tr') else 'ar')
             n = _tidy(w) if w != n else n
             if n != s:
