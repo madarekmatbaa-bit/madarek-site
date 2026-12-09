@@ -102,12 +102,19 @@ LINK_FIX = [('/product-category/offset-ar/notebooks/', '/product-category/notebo
             ('/product-category/offset-ar/stationery/', '/product-category/stationery/')]
 
 
+# Prices are off the public pages (Ammar 9 Dec 2026: «شيل الأسعار من الموقع», chose «الموقع كله»): the customer asks for a
+# quote and sales takes the price from the portal. The portal feed and the ad catalogue feeds keep their numbers.
+SHOW_PRICES = False
+
+
 def money(x):
     return ('<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">$</span>'
             f'{x:,.2f}</bdi></span>')
 
 
 def price_html(pr, variable):
+    if not SHOW_PRICES:
+        return ''
     if pr.get('price') is None and pr.get('min') is None:
         return ''
     if variable and pr.get('min') is not None and pr.get('max') is not None and pr['min'] != pr['max']:
@@ -126,6 +133,8 @@ def money_short(x):
 
 
 def price_short(p):
+    if not SHOW_PRICES:
+        return ''
     pr = p['price']
     if p['type'] == 'variable' and pr.get('min') is not None and pr.get('max') is not None and pr['min'] != pr['max']:
         return f'<span class="m-from">من</span> {money_short(pr["min"])}'
@@ -136,6 +145,8 @@ def price_short(p):
 
 
 def price_big(p):
+    if not SHOW_PRICES:
+        return ''
     pr = p['price']
     if p['type'] == 'variable' and pr.get('min') is not None and pr.get('max') is not None and pr['min'] != pr['max']:
         return f'<span class="m-from">يبدأ من</span> <b>{money_short(pr["min"])}</b>'
@@ -345,6 +356,8 @@ def thumb_of(src):
 
 
 def discount(p):
+    if not SHOW_PRICES:
+        return 0
     pr = p['price']
     best = 0
     if p['type'] == 'variable':
@@ -379,7 +392,7 @@ def search_index():
         cm = cards[p['id']]
         rows.append({
             'i': p['id'], 'n': p['name'], 'u': p['path'], 't': cm['thumb'], 't2': cm['thumb2'], 'a': cm['alt'],
-            'c': p['cats'], 'p': low_price(p), 'd': p.get('date') or '', 's': p.get('sku') or '',
+            'c': p['cats'], 'p': low_price(p) if SHOW_PRICES else None, 'd': p.get('date') or '', 's': p.get('sku') or '',
             'h': cm['price_short'], 'b': cm['badge'], 'cn': cm['catname'],
         })
     cl = {c['id']: [c['name'], c['path']] for c in catalog['categories']}
@@ -401,6 +414,7 @@ def ico(name, cls=''):
 
 
 env.globals['ico'] = ico
+env.globals['show_prices'] = SHOW_PRICES
 
 CONTACTS = [
     {'market': 'ليبيا والعراق والخليج', 'person': 'الآنسة هبة', 'phone': '+90 551 005 90 96', 'wa': '905510059096'},
@@ -1096,7 +1110,7 @@ def quote_lines(title, sel_rows, var):
         code = m.group(0) if m else (var.get('sku') or '')
         if code:
             lines.append('رقم الخيار: ' + code)
-        if var.get('price') is not None:
+        if SHOW_PRICES and var.get('price') is not None:
             lines.append('السعر المعروض: $' + fmt_num(var['price']))
     return lines
 
@@ -1171,6 +1185,9 @@ def product_model(p, idx):
                 if all(x == '' or x == d for x, d in zip(v['a'], defaults)):
                     sel = v
                     break
+        if not SHOW_PRICES:
+            for v in vs:
+                v['p'], v['pb'] = None, ''
         m['form'] = rows
         m['sel'] = sel
         m['pv_json'] = json.dumps({'rows': [r['label'] for r in rows], 'v': vs, 'title': p['name'], 'url': url,
@@ -1234,6 +1251,8 @@ def product_seo(p):
                 if page_desc:
                     n['description'] = page_desc
                 merchant_fields(n, p)
+                if not SHOW_PRICES:
+                    n.pop('offers', None)
         # a product on request has no price: Google counts a Product with no offers, review or rating as an error,
         # so its page goes without the Product block until it has a price
         if isinstance(graph, list):
@@ -1305,7 +1324,7 @@ def build_products():
     for i, p in enumerate(products):
         m = product_model(p, i)
         pc = primary_cat(p)
-        track = {'id': p['id'], 'name': p['name'], 'value': low_price(p) or 0, 'fb_id': fb_id(p),
+        track = {'id': p['id'], 'name': p['name'], 'value': (low_price(p) or 0) if SHOW_PRICES else 0, 'fb_id': fb_id(p),
                  'category': cats[pc]['name'] if pc else ''}
         render('product.html', file_for(p['path']), seo=product_seo(p), p=m, path=p['path'], active_menu='/shop/',
                body_class='single-product product-template-default woocommerce', track_product=track)
@@ -1757,6 +1776,9 @@ def main():
     write(os.path.join(OUT, 'data/catalog.json'), json.dumps(search_index(), ensure_ascii=False, separators=(',', ':')))
     sm = build_sitemaps(made_pages)
     langs = build_i18n(made_pages + made_shop + made_products + ['/search/'])
+    if not SHOW_PRICES:
+        import noprice
+        print('prices stripped (pages changed, pages still with a price):', noprice.strip_dist(OUT))
     build_robots()
     nred = build_redirects()
     build_headers()

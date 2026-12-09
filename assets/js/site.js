@@ -18,7 +18,7 @@
       'رقم الخيار': 'Option code', 'السعر المعروض': 'Listed price',
       'اطلب عرض سعر لهذا الخيار عبر واتساب': 'Request a quote for this option on WhatsApp',
       'اطلب عرض سعر عبر واتساب': 'Request a quote on WhatsApp',
-      'اختر المواصفات والكمية لتشاهد السعر، ثم أرسل الطلب.': 'Choose the specifications and quantity to see the price, then send your request.',
+      'اختر المواصفات والكمية، ثم أرسل الطلب ليصلك عرض السعر.': 'Choose the specifications and quantity, then send the request to receive a quote.',
       'إخفاء': 'Show less', 'اقرأ الوصف كاملاً': 'Read the full description', 'اقرأ المزيد': 'Read more',
       'عرض {s} من {c}': 'Showing {s} of {c}', 'التنقل السريع': 'Quick navigation',
       'جهازك على الوضع الليلي. هل تكمل التصفح بالوضع الليلي أم النهاري؟': 'Your device is in night mode. Browse the site in night or day mode?',
@@ -32,7 +32,7 @@
       'رقم الخيار': 'Seçenek kodu', 'السعر المعروض': 'Listelenen fiyat',
       'اطلب عرض سعر لهذا الخيار عبر واتساب': 'Bu seçenek için WhatsApp üzerinden teklif isteyin',
       'اطلب عرض سعر عبر واتساب': 'WhatsApp üzerinden teklif isteyin',
-      'اختر المواصفات والكمية لتشاهد السعر، ثم أرسل الطلب.': 'Fiyatı görmek için özellikleri ve adedi seçin, ardından talebinizi gönderin.',
+      'اختر المواصفات والكمية، ثم أرسل الطلب ليصلك عرض السعر.': 'Özellikleri ve adedi seçin, ardından fiyat teklifi almak için talebinizi gönderin.',
       'إخفاء': 'Daha az göster', 'اقرأ الوصف كاملاً': 'Açıklamanın tamamını okuyun', 'اقرأ المزيد': 'Devamını okuyun',
       'عرض {s} من {c}': '{c} içinden {s} gösteriliyor', 'التنقل السريع': 'Hızlı gezinme',
       'جهازك على الوضع الليلي. هل تكمل التصفح بالوضع الليلي أم النهاري؟': 'Cihazınız gece modunda. Siteyi gece modunda mı, gündüz modunda mı gezmek istersiniz?',
@@ -473,7 +473,7 @@
       quote.href = 'https://wa.me/' + (W.MDK_WA || pv.phone) + '?text=' + text;
       var alt = $('.m-quote-alt'); if (alt) alt.href = 'https://wa.me/963980243748?text=' + text;
       label.textContent = v ? T('اطلب عرض سعر لهذا الخيار عبر واتساب') : T('اطلب عرض سعر عبر واتساب');
-      note.textContent = v ? '' : T('اختر المواصفات والكمية لتشاهد السعر، ثم أرسل الطلب.');
+      note.textContent = v ? '' : T('اختر المواصفات والكمية، ثم أرسل الطلب ليصلك عرض السعر.');
     }
     rows.forEach(function (r, j) {
       on(r, 'click', function (e) {

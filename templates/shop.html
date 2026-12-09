@@ -24,7 +24,7 @@
     <p class="m-count" role="status" data-total="{{ total }}">{{ count_text|safe }}</p>
     <div class="m-tool-ctl">
       <form class="m-cat-search" action="/search/" method="get" role="search">{{ ico('magnifying-glass') }}<input type="search" name="s" placeholder="{% if cat_id %}ابحث في {{ h1 }}{% else %}ابحث في المنتجات{% endif %}" aria-label="بحث"{% if cat_id %}><input type="hidden" name="cat" value="{{ cat_id }}"{% endif %}></form>
-      <label class="m-sort">{{ ico('arrows-down-up') }}<span class="sr-only">ترتيب المنتجات</span><select name="orderby" aria-label="ترتيب المنتجات"><option value="menu_order" selected>الترتيب الافتراضي</option><option value="date">الأحدث</option><option value="price">السعر: من الأقل</option><option value="price-desc">السعر: من الأعلى</option></select></label>
+      <label class="m-sort">{{ ico('arrows-down-up') }}<span class="sr-only">ترتيب المنتجات</span><select name="orderby" aria-label="ترتيب المنتجات"><option value="menu_order" selected>الترتيب الافتراضي</option><option value="date">الأحدث</option>{% if show_prices %}<option value="price">السعر: من الأقل</option><option value="price-desc">السعر: من الأعلى</option>{% endif %}</select></label>
     </div>
   </div>
   {% if items %}
