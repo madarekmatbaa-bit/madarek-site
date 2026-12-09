@@ -1761,6 +1761,7 @@ def main():
             shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     os.makedirs(OUT, exist_ok=True)
     ASSETS = build_assets()
+    localpages.SHOW_PRICES = SHOW_PRICES
     localpages.setup(catalog, pages_raw, CONTACTS)
     pages_raw.extend(load_articles())
     pages_raw.extend(localpages.pages())

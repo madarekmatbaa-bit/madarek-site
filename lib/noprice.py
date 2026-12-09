@@ -14,33 +14,73 @@ HARD = '<>"\n'
 ENDS = '.؟!?'
 
 
+INLINE = re.compile(r'</?(?:bdi|strong|b|em|i|span|small|u)(?:\s[^<>]*)?>')
+OPENS = re.compile(r'<(/?)(bdi|strong|b|em|i|span|small|u)\b')
+
+
+def _span(html, m, pos, through):
+    """The sentence around one price: [a, b). With `through`, inline tags (<bdi>, <strong>...) do not end it."""
+    a, labeled = m.start(), False
+    while a > pos:
+        ch = html[a - 1]
+        if ch == '>' and through:
+            lt = html.rfind('<', pos, a)
+            if lt >= 0 and INLINE.fullmatch(html, lt, a):
+                a = lt
+                continue
+            break
+        if ch in HARD:
+            break
+        if ch == '·' and ':' in html[a:m.start()]:  # «رقم الخيار: X · سعر القطعة: $y»: only that part goes
+            a -= 1
+            while a > pos and html[a - 1] == ' ':
+                a -= 1
+            labeled = True
+            break
+        if ch in ENDS and not (ch == '.' and html[a:a + 1].isdigit()):
+            break
+        a -= 1
+    b, n = m.end(), len(html)
+    while b < n:
+        ch = html[b]
+        if ch == '<' and through:
+            t = INLINE.match(html, b)
+            if t:
+                b = t.end()
+                continue
+            break
+        if ch in HARD:
+            break
+        if ch == '·' and labeled:
+            if html[a] == ' ':
+                a += 1   # the separator that stays keeps its space
+            break
+        if ch in ENDS and not (ch == '.' and html[b + 1:b + 2].isdigit()):
+            b += 1
+            break
+        b += 1
+    return a, b
+
+
+def _balanced(cut):
+    depth = 0
+    for t in OPENS.finditer(cut):
+        depth += -1 if t.group(1) else 1
+        if depth < 0:
+            return False
+    return depth == 0
+
+
 def _sentences(html):
-    """Drop each sentence (inside one text run or one attribute value) that states a dollar amount."""
+    """Drop each sentence that states a dollar amount, inside one text run or one attribute value. A price set in its
+    own inline tag («يبدأ من <bdi>$5</bdi> للألف») takes its whole sentence with it, not only the figure."""
     out, pos = [], 0
     for m in PRICE.finditer(html):
         if m.start() < pos:
             continue
-        a = m.start()
-        while a > pos:
-            ch = html[a - 1]
-            if ch in HARD or ch == '·':
-                break
-            if ch in ENDS and not (ch == '.' and html[a:a + 1].isdigit()):
-                break
-            a -= 1
-        if a > pos and html[a - 1] == '·':  # «رقم الخيار: X · سعر القطعة: $y»: the separator goes with it
-            a -= 1
-            while a > pos and html[a - 1] == ' ':
-                a -= 1
-        b, n = m.end(), len(html)
-        while b < n:
-            ch = html[b]
-            if ch in HARD or ch == '·':
-                break
-            if ch in ENDS and not (ch == '.' and html[b + 1:b + 2].isdigit()):
-                b += 1
-                break
-            b += 1
+        a, b = _span(html, m, pos, True)
+        if not _balanced(html[a:b]):
+            a, b = _span(html, m, pos, False)
         out.append(html[pos:a])
         pos = b
     out.append(html[pos:])
@@ -59,7 +99,7 @@ def _table(m):
     for i in range(width):
         cells = [r.find_all(['td', 'th'])[i] for r in body if len(r.find_all(['td', 'th'])) > i]
         texts = [c.get_text(' ', strip=True) for c in cells]
-        if texts and all(CELL.match(x) for x in texts) and any(PRICE.search(x) or '$' in x for x in texts):
+        if texts and all(PRICE.search(x) or CELL.match(x) for x in texts) and any(PRICE.search(x) for x in texts):
             drop.append(i)
     if not drop:
         return src
@@ -74,12 +114,95 @@ def _table(m):
     return str(t)
 
 
+EMPTY = [(re.compile(r'<(bdi|strong|b|em|span|small)>\s*</\1>'), ''),
+         (re.compile(r'<(p|li)(?:\s[^<>]*)?>\s*</\1>'), ''),
+         (re.compile(r'<h3(?:\s[^<>]*)?>[^<]*</h3>\s*(?=<h[23][\s>])'), ''),   # a question whose whole answer was a price
+         (re.compile(r' +([.،,])'), r'\1')]
+
+
+def _tidy(html):
+    """What a removed sentence leaves behind: empty inline tags, empty paragraphs, a question left without its answer."""
+    for rx, to in EMPTY[:3]:
+        html = rx.sub(to, html)
+    return html
+
+
 def strip_html(html):
     if not PRICE.search(html):
         return html
     html = TABLE.sub(_table, html)
-    return _sentences(html)
+    return _tidy(_sentences(html))
 
+
+
+# Wording that promises a shown price (Ammar 9 Dec 2026: no prices on the site). Applied to the built pages by language,
+# so the translation keys stay as they are. Order matters: the longer phrase first. An empty replacement drops the sentence.
+PHRASES = {
+    'ar': [
+        (r'الأسعار بالدولار للمنتج دون طباعة الشعار، ولا تشمل الضريبة والشحن\.\s?', ''),
+        (r'الأسعار بالدولار(?: للقطعة،)? وتشمل الطباعة حسب المواصفات، ولا تشمل التصميم والضريبة والشحن\.\s?', ''),
+        (r'اختر الخيار من القائمة لمعرفة سعره\.\s?', ''),
+        (r'(?:كذلك|علاوة على ذلك،) يظهر السعر مباشرة عند اختيار [^.<]*\.\s?', ''),
+        (r'السعر للكمية كاملة، دون الشحن\.\s?', ''),
+        (r'الأرقام بالجدول هي سعر الكمية كاملة[^.<]*\.\s?', ''),
+        (r'في الواقع، يظهر لكل منتج سعر يبدأ من أقل كمية متاحة\. بينما تتغير', 'تتغير'),
+        (r' وجدول الأسعار الكامل', ''),
+        (r'الأكواد والكميات والأسعار لكل خيار', 'الأكواد والكميات لكل خيار'),
+        (r'كود كل خيار وسعره', 'كود كل خيار'),
+        (r'لا، السعر المعروض للقطعة دون الشعار\. لذلك نسعّر', 'نسعّر'),
+        (r'بأسعار واضحة وكود لكل منتج', 'وكود لكل منتج'),
+        (r'ولكل منتج سعر واضح وكود', 'ولكل منتج كود'),
+        (r'منتجات دعائية مطبوعة بأسعار واضحة', 'منتجات دعائية مطبوعة بشعارك'),
+        (r'،? بأسعار واضحة وشحن', ' وشحن'),
+        (r'أسعار واضحة لكل منتج، وعروض أسعار سريعة', 'عروض أسعار سريعة'),
+        (r'\. أسعار واضحة وشحن إلى', '. شحن إلى'),
+        (r'الخيارات والأسعار', 'الخيارات'),
+    ],
+    'en': [
+        (r'(?:Prices are in USD|USD prices) per product without logo printing, excluding tax and shipping\.\s?', ''),
+        (r'USD prices include printing as specified, excluding design, tax and shipping\.\s?', ''),
+        (r'Prices are in USD per piece[^.<]*\.\s?', ''),
+        (r'Select an option to see its price\.\s?', ''),
+        (r'Choose (?:the size|specifications and quantity) at the top for an instant price\.\s?', ''),
+        (r'Prices are for the full quantity, excluding shipping\.\s?', ''),
+        (r'Table figures are USD prices[^.<]*\.\s?', ''),
+        (r'Option codes and the full price table are in the Options and Prices tab', 'Option codes are in the Options tab'),
+        (r'the codes, quantities and prices for each option', 'the codes and quantities for each option'),
+        (r'the code and price of each option', 'the code of each option'),
+        (r' at clear prices, with a code for each product', ', with a code for each product'),
+        (r', each with a clear price and a code', ', each with a code'),
+        (r'Printed Promotional Products at Clear Prices', 'Printed Promotional Products with Your Logo'),
+        (r'Clear prices; shipping', 'Shipping'),
+        (r'Clear USD prices and a code for every item', 'A code for every item'),
+        (r'Options and [Pp]rices', 'Options'),
+    ],
+    'tr': [
+        (r'Fiyatlar logo baskısız, ürün başına (?:dolar cinsindendir|dolardır); vergi ve kargo hariç\.\s?', ''),
+        (r'Fiyatlar dolar cinsindendir, özelliklere göre baskıyı kapsar; tasarım, vergi ve kargo hariç\.\s?', ''),
+        (r'Fiyatlar adet başına dolar cinsindendir;[^.<]*\.\s?', ''),
+        (r'Fiyat için listeden seçeneği seçin\.\s?', ''),
+        (r'Üstte (?:boyutu|özellikleri ve adedi) seçince fiyat anında görünür\.\s?', ''),
+        (r'Fiyat tüm adet içindir, kargo hariç\.\s?', ''),
+        (r'Tablodaki rakamlar,[^.<]*\.\s?', ''),
+        (r'Seçenek kodları ve tam fiyat tablosu sayfa altındaki «Seçenekler ve fiyatlar» sekmesindedir', 'Seçenek kodları sayfa altındaki «Seçenekler» sekmesindedir'),
+        (r'her seçenek için kod, adet ve fiyat var', 'her seçenek için kod ve adet var'),
+        (r'her seçeneğin kodunu ve fiyatını gösteriyoruz', 'her seçeneğin kodunu gösteriyoruz'),
+        (r'; net fiyatlar ve her ürün için bir kod', '; her ürün için bir kod'),
+        (r'her biri net fiyat ve koda sahiptir', 'her biri bir koda sahiptir'),
+        (r'Net Fiyatlı Baskılı Promosyon Ürünleri', 'Logonuzla Baskılı Promosyon Ürünleri'),
+        (r'Net fiyatlar; ', ''),
+        (r'Net fiyatlar, bölgeye sevkiyat', 'Bölgeye sevkiyat'),
+        (r'Net fiyatlar, ', ''),
+        (r'Seçenekler ve [fF]iyatlar', 'Seçenekler'),
+    ],
+}
+PHRASES = {k: [(re.compile(a), b) for a, b in v] for k, v in PHRASES.items()}
+
+
+def reword(html, lang):
+    for rx, to in PHRASES[lang]:
+        html = rx.sub(to, html)
+    return html
 
 def strip_dist(out):
     changed = left = 0
@@ -91,7 +214,10 @@ def strip_dist(out):
                 continue
             p = os.path.join(base, f)
             s = open(p, encoding='utf-8').read()
+            rel = os.path.relpath(p, out).split(os.sep)[0]
             n = strip_html(s)
+            w = reword(n, rel if rel in ('en', 'tr') else 'ar')
+            n = _tidy(w) if w != n else n
             if n != s:
                 open(p, 'w', encoding='utf-8').write(n)
                 changed += 1

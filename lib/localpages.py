@@ -25,25 +25,28 @@ MARKETS = {
                time='من اعتماد التصميم إلى التسليم في {city}: من 8 إلى 13 يوماً. التنفيذ يأخذ من 7 إلى 10 أيام، والتوصيل من يوم إلى 3 أيام.',
                time_short='التسليم خلال 8 إلى 13 يوماً من اعتماد التصميم، والتوصيل مجاني',
                ship_line='<b>التوصيل داخل سوريا:</b> من يوم إلى 3 أيام، وهو مجاني.',
-               price_note='التوصيل داخل سوريا مجاني.',
+               price_note='التوصيل داخل سوريا مجاني.', price_note_np='التوصيل داخل سوريا مجاني.',
                last_step='نسلّمك الطلبية في {city}، وتدفع الباقي عند التجهيز.'),
     'ly': dict(name='ليبيا', hub='/markets/مطبعة-في-ليبيا/', contact='ليبيا',
                time='التنفيذ يأخذ من 7 إلى 10 أيام بعد اعتماد التصميم. بعده يأخذ الشحن البحري من أسبوعين إلى ثلاثة من الباب إلى الباب.',
                time_short='التنفيذ من 7 إلى 10 أيام، ثم الشحن بحراً إلى مصراتة',
                ship_line='<b>الشحن إلى ليبيا:</b> من أسبوعين إلى ثلاثة بحراً، من الباب إلى الباب.',
                price_note='الأسعار لا تشمل الشحن إلى {city}. نحسبه ونوضحه في عرض السعر.',
+               price_note_np='كلفة الشحن إلى {city} نحسبها ونوضحها في عرض السعر.',
                last_step='تدفع الباقي عند تجهيز البضاعة، ثم نشحنها إلى مصراتة.'),
     'iq': dict(name='العراق', hub='/markets/مطبعة-في-العراق/', contact='العراق',
                time='التنفيذ يأخذ من 7 إلى 10 أيام بعد اعتماد التصميم، ثم نحو 10 أيام للشحن إلى {city}.',
                time_short='التنفيذ من 7 إلى 10 أيام، ثم نحو 10 أيام للشحن',
                ship_line='<b>الشحن إلى {city}:</b> نحو 10 أيام.',
                price_note='الأسعار لا تشمل الشحن إلى {city}. نحسبه ونوضحه في عرض السعر.',
+               price_note_np='كلفة الشحن إلى {city} نحسبها ونوضحها في عرض السعر.',
                last_step='تدفع الباقي عند تجهيز البضاعة، ثم نشحنها إلى {city}.'),
     'gulf': dict(name='الخليج', hub='/markets/مطبعة-في-الخليج/', contact='الخليج',
                  time='التنفيذ يأخذ من 7 إلى 10 أيام بعد اعتماد التصميم، ثم نحو 25 يوماً للشحن إلى {city}. الطلبيات العاجلة نرسلها جواً.',
                  time_short='التنفيذ من 7 إلى 10 أيام، ثم الشحن جواً أو بحراً',
                  ship_line='<b>الشحن إلى {city}:</b> نحو 25 يوماً، والعاجل جواً.',
                  price_note='الأسعار لا تشمل الشحن إلى {city} ولا الضريبة. نحسبهما ونوضحهما في عرض السعر.',
+                 price_note_np='كلفة الشحن إلى {city} والضريبة نحسبهما ونوضحهما في عرض السعر.',
                  last_step='تدفع الباقي عند تجهيز البضاعة، ثم نشحنها جواً أو بحراً.'),
 }
 
@@ -190,6 +193,7 @@ SERVICES = [
          lead='نطبع شعارك على أكثر من {count} منتج دعائي: أقلام وميداليات وترامس وإلكترونيات وأطقم هدايا. الأسعار تبدأ من {lo} للقطعة.',
          count=PROMO, from_label='{lo} للقطعة', desc_price='أكثر من {count} منتج بأسعار تبدأ من {lo} للقطعة',
          h2='هدايا دعائية تحمل شعارك',
+         intro_np='لكل منتج في الموقع كود. تختار المنتجات، وترسل لنا الأكواد والكميات، ونقترح طريقة الطباعة المناسبة لكل خامة.',
          intro='لكل منتج في الموقع سعر وكود. تختار المنتجات، وترسل لنا الأكواد والكميات، ونقترح طريقة الطباعة المناسبة لكل خامة.',
          opts=['<b>للتوزيع الواسع:</b> أقلام وميداليات.', '<b>للعملاء والموظفين:</b> ترامس ودفاتر وباوربانك.',
                '<b>لكبار العملاء:</b> أطقم هدايا في علبة.'],
@@ -209,6 +213,7 @@ SERVICES = [
          base='path:' + PROMO + 'pens/', base_label='تصفّح الأقلام وأسعارها', img='MD-TR-1-0438', img_alt='أقلام دعائية معدنية بألوان متعددة',
          prices=dict(lo='cat:' + PROMO + 'pens/klp/', metal='cat:' + PROMO + 'pens/metal-kalem/'),
          lead='نطبع شعارك على الأقلام البلاستيكية والمعدنية، بطباعة UV أو بالحفر بالليزر. في الموقع أكثر من {count} قلم، وسعر القلم يبدأ من {lo}.',
+         lead_np='نطبع شعارك على الأقلام البلاستيكية والمعدنية، بطباعة UV أو بالحفر بالليزر. في الموقع أكثر من {count} قلم.',
          count=PROMO + 'pens/', from_label='{lo} للقلم', desc_price='أكثر من {count} قلم، والسعر يبدأ من {lo} للقلم',
          h2='أقلام بشعار شركتك',
          intro='القلم أكثر هدية دعائية تُستعمل بعد توزيعها. البلاستيكي يناسب المعارض والكميات الكبيرة، والمعدني يناسب العملاء والموظفين.',
@@ -286,7 +291,8 @@ SERVICES = [
          q_price='كم سعر طباعة 1000 ستيكر في {city}؟',
          a_price='يبدأ سعر الألف من {lo} بمقاس 8×5 سم وقص مستقيم.',
          faq=('ما الفرق بين القص المستقيم والقص الخاص؟',
-              'المستقيم يقص الستيكر مستطيلاً. الخاص يقصه على شكل التصميم، لذلك سعره أعلى: {cut} للألف بمقاس 8×5 سم، مقابل {lo} للمستقيم.')),
+              'المستقيم يقص الستيكر مستطيلاً. الخاص يقصه على شكل التصميم، لذلك سعره أعلى: {cut} للألف بمقاس 8×5 سم، مقابل {lo} للمستقيم.'),
+         faq_np=('ما الفرق بين القص المستقيم والقص الخاص؟', 'المستقيم يقص الستيكر مستطيلاً. الخاص يقصه على شكل التصميم، لذلك كلفته أعلى.')),
     dict(key='flags', slug='طباعة-أعلام-ورول-أب', name='طباعة أعلام ورول أب', the='الأعلام والرول أب', kind='flags', weight='',
          base='path:/product-category/flag-ar/', base_label='تصفّح الأعلام والرول أب وأسعارها', img='MD-FL-27', img_alt='رول أب مطبوع للمعارض',
          prices=dict(lo='var:MD-FL-27-03', set='var:MD-FL-27-01', desk='var:MD-FL-01-01'),
@@ -359,6 +365,28 @@ _S = {}   # filled by setup()
 def qpath(ar):
     """/markets/مطبعة-دمشق/ -> the percent-encoded lower-case form the rest of the site uses."""
     return '/'.join(up.quote(x, safe='').lower() for x in ar.split('/'))
+
+
+# Ammar 9 Dec 2026: «شيل الأسعار من الموقع», «الموقع كله». build.py sets this before setup(); with it off the pages
+# keep their options, delivery and questions, and every price line becomes «in the quote».
+SHOW_PRICES = True
+NP_ANSWER = 'السعر حسب الكمية والمواصفات. أرسل طلبك عبر واتساب ونرد عليك بعرض السعر.'
+NP_LEAD = 'السعر حسب الكمية والمواصفات، ويصلك في عرض السعر.'
+
+
+def unpriced(text):
+    """The text without the sentences that state a price ({lo}, {hi}...); {count} and {city} are not prices."""
+    keep = [x for x in re.split(r'(?<=[.؟!])\s+', text) if not re.search(r'\{(?!count\}|city\})', x)]
+    return ' '.join(keep)
+
+
+def np(svc, key):
+    """A service text for the page: as written, or its no-price form (`<key>_np` when the plain cut would lose meaning)."""
+    if SHOW_PRICES:
+        return svc[key]
+    if key + '_np' in svc:
+        return svc[key + '_np']
+    return unpriced(svc[key]) if isinstance(svc[key], str) else tuple(unpriced(x) for x in svc[key])
 
 
 def usd(x):
@@ -456,6 +484,31 @@ def page_path(city, svc):
 
 def table_html(svc):
     t = svc['table']
+    if not SHOW_PRICES:
+        # the options without their figures: one row each, linked where the row is a product or a section
+        if t[0] == 'pivot':
+            _, sku, row_attr, col_attr, cols, fixed, unit = t
+            order = []
+            for v in _S['by_sku'][sku]['variations']:
+                a = v.get('attrs') or v.get('attributes') or {}
+                if all(a.get(k) == val for k, val in fixed.items()) and a.get(col_attr) in cols and a[row_attr] not in order:
+                    order.append(a[row_attr])
+            if not order:
+                raise SystemExit(f'localpages: the options of {sku} changed, so its table cannot be built')
+            qty = '، '.join(cols) + ' ' + unit
+            rows = ''.join(f'<tr><td>{H.escape(r)}</td><td>{qty}</td></tr>' for r in order)
+            return f'<table class="md-table loc-t"><thead><tr><th>{row_attr}</th><th>{col_attr}</th></tr></thead><tbody>{rows}</tbody></table>'
+        kind, heads, rows = t
+        out = ''
+        for r in rows:
+            k, code = r[0].split(':', 1)
+            if kind == 'cats':
+                out += f'<tr><td><a href="{code}">{r[1]}</a></td><td class="n">{len(_S["cat_products"](code))}</td></tr>'
+            else:
+                out += '<tr><td>' + (f'<a href="{_S["by_sku"][code]["path"]}">{r[1]}</a>' if k == 'sku' else r[1]) + '</td></tr>'
+        heads = heads[:2] if kind == 'cats' else heads[:1]
+        return (f'<table class="md-table loc-t"><thead><tr>{"".join(f"<th>{h}</th>" for h in heads)}</tr></thead>'
+                f'<tbody>{out}</tbody></table>')
     if t[0] == 'pivot':
         _, sku, row_attr, col_attr, cols, fixed, unit = t
         p = _S['by_sku'][sku]
@@ -508,33 +561,37 @@ def render(city, svc):
     others = [s for s in SERVICES if s is not svc]
     cities = [c for c in CITIES if c is not city]
     art = svc['article']
+    price_h2 = svc['price_h2'] if SHOW_PRICES else f'خيارات {svc["name"]}'
+    price_note = m['price_note' if SHOW_PRICES else 'price_note_np'].format(city=cn)
+    base_label = svc['base_label'] if SHOW_PRICES else svc['base_label'].replace(' وأسعارها', '')
+    lead, intro, extra = np(svc, 'lead'), np(svc, 'intro'), np(svc, 'faq')
     cards = (f'<a class="g-card" href="{city["path"]}"><span class="g-card-t">مطبعة مدارك في {cn}</span><p>كل ما نطبعه ونوصله إلى {cn}.</p><span class="g-go">تصفّح ←</span></a>'
-             f'<a class="g-card" href="{svc["base_path"]}"><span class="g-card-t">{svc["price_h2"]}</span><p>كل الخيارات والأسعار في الموقع.</p><span class="g-go">تصفّح ←</span></a>'
+             f'<a class="g-card" href="{svc["base_path"]}"><span class="g-card-t">{price_h2}</span><p>{"كل الخيارات والأسعار في الموقع." if SHOW_PRICES else "كل الخيارات في الموقع."}</p><span class="g-go">تصفّح ←</span></a>'
              + (f'<a class="g-card" href="{TIPS}{art[0]}/"><span class="g-card-t">{art[1]}</span><p>ما تحتاج أن تعرفه قبل الطلب.</p><span class="g-go">اقرأ ←</span></a>' if art else
                 f'<a class="g-card" href="{TIPS}"><span class="g-card-t">نصائح الطباعة</span><p>جهّز ملفاتك قبل الطباعة.</p><span class="g-go">اقرأ ←</span></a>')
              + '<a class="g-card" href="/shipping/"><span class="g-card-t">الشحن</span><p>الشحن الجزئي والكلي، وكيف تصلك الطلبية.</p><span class="g-go">تصفّح ←</span></a>')
-    faq = [(svc['q_price'].format(city=cn), svc['a_price'].format(**v) + ' ' + m['price_note'].format(city=cn)),
+    faq = [(svc['q_price'].format(city=cn), (svc['a_price'].format(**v) if SHOW_PRICES else NP_ANSWER) + ' ' + price_note),
            (f'كم تستغرق الطلبية حتى تصل إلى {cn}؟', m['time'].format(city=cn) + ' الطلبيات الكبيرة تحتاج من 20 إلى 25 يوماً للتنفيذ.'),
-           (svc['faq'][0], svc['faq'][1].format(**v)),
+           (extra[0], extra[1].format(**v)),
            (f'كيف أطلب من {cn}؟', city['order'])]
     body = (
         '<div class="mdk-g loc-page"><section class="mdk mdk-page-hero">' + _S['waves'] + '<div class="mdk-wrap">'
-        f'<h1>{h1}</h1><p>{svc["lead"].format(**v)} {city["reach"]}</p>'
+        f'<h1>{h1}</h1><p>{lead.format(**v)} {city["reach"]}</p>'
         f'<div class="mdk-cta"><a class="mdk-btn mdk-btn-primary" href="{wa}" rel="noopener" target="_blank">اطلب عرض سعر عبر واتساب</a>'
-        f'<a class="mdk-btn mdk-btn-outline" href="{svc["base_path"]}">{svc["base_label"]}</a></div>'
+        f'<a class="mdk-btn mdk-btn-outline" href="{svc["base_path"]}">{base_label}</a></div>'
         f'<div class="g-crumbs"><a href="{city["path"]}">{city["page_title"]}</a><a href="{m["hub_path"]}">{m["hub_title"]}</a><a href="/shipping/">الشحن</a></div>'
         '</div></section>'
         # what it is
         '<section class="mdk g-sec"><div class="mdk-wrap"><div class="g-split"><div>'
-        f'<h2 class="mdk-h2">{svc["h2"]}</h2><p class="g-lead">{svc["intro"]}</p><ul class="g-list">{lis(svc["opts"])}</ul></div>'
+        f'<h2 class="mdk-h2">{svc["h2"]}</h2><p class="g-lead">{intro}</p><ul class="g-list">{lis(svc["opts"])}</ul></div>'
         f'<figure class="g-figure"><img alt="{svc["img_alt"]}" decoding="async" height="520" loading="lazy" src="{svc["img_src"]}" width="520"/></figure>'
         '</div></div></section>'
         # prices
         '<section class="mdk g-sec g-alt"><div class="mdk-wrap">'
-        f'<div class="g-head"><h2 class="mdk-h2">{svc["price_h2"]}</h2><p class="mdk-lead">الأسعار بالدولار، وهي نفسها المعروضة في المتجر.</p></div>'
+        f'<div class="g-head"><h2 class="mdk-h2">{price_h2}</h2><p class="mdk-lead">{"الأسعار بالدولار، وهي نفسها المعروضة في المتجر." if SHOW_PRICES else NP_LEAD}</p></div>'
         f'<div class="g-tablewrap loc-tw">{table_html(svc)}</div>'
-        f'<p class="g-note">{svc["note"]} {m["price_note"].format(city=cn)}</p>'
-        f'<div class="mdk-cta loc-cta"><a class="mdk-btn mdk-btn-outline" href="{svc["base_path"]}">{svc["base_label"]}</a></div>'
+        f'<p class="g-note">{svc["note"] + " " if SHOW_PRICES else ""}{price_note}</p>'
+        f'<div class="mdk-cta loc-cta"><a class="mdk-btn mdk-btn-outline" href="{svc["base_path"]}">{base_label}</a></div>'
         '</div></section>'
         # how it reaches the city
         '<section class="mdk g-sec"><div class="mdk-wrap"><div class="g-split" style="align-items:start"><div>'
@@ -563,12 +620,14 @@ def render(city, svc):
         f'<div class="mdk-contacts"><a class="mdk-contact" href="{wa}" rel="noopener" target="_blank"><div><small>{m["name"]} — {m["person"]}</small>'
         f'<b>{m["phone"]}</b></div><i>واتساب</i></a><a class="mdk-contact" href="mailto:sales@madarekmatbaa.com"><div><small>البريد الإلكتروني</small>'
         '<b>sales@madarekmatbaa.com</b></div><i>راسلنا</i></a></div></div></div></section></div>')
-    desc = f'{svc["name"]} في {tn} من مطبعة مدارك: {svc["desc_price"].format(**v)}. {m["time_short"]}.'
+    desc = (f'{svc["name"]} في {tn} من مطبعة مدارك: {svc["desc_price"].format(**v)}. {m["time_short"]}.' if SHOW_PRICES else
+            f'{svc["name"]} في {tn} من مطبعة مدارك، بتصميمك وشعارك. {m["time_short"]}.')
     if len(desc) <= 136:
         desc += ' اطلب عرض سعر عبر واتساب.'
-    title = f'{h1}: الأسعار ومدة التسليم | مدارك'
+    word = 'الأسعار' if SHOW_PRICES else 'الخيارات'
+    title = f'{h1}: {word} ومدة التسليم | مدارك'
     if len(title) > 62:
-        title = f'{h1}: الأسعار والتسليم | مدارك'
+        title = f'{h1}: {word} والتسليم | مدارك'
     org = {'@id': SITE + '/#organization'}
     crumbs = [('الرئيسية', SITE + '/'), ('الأسواق', SITE + '/markets/'), (m['hub_title'], SITE + m['hub_path']),
               (city['page_title'], SITE + city['path']), (svc['name'], None)]
@@ -604,12 +663,13 @@ def city_section(path, html):
     at = html.rfind('<section', 0, at) if at > 0 else -1
     if at < 0:
         raise SystemExit(f'localpages: the questions section moved on {city["page"]}')
-    rows = ''.join(f'<tr><td><a href="{page_path(city, s)}">{s["name"]} في {city["name"]}</a></td><td class="n">{s["from_label"].format(**s["vals"])}</td></tr>'
+    rows = ''.join(f'<tr><td><a href="{page_path(city, s)}">{s["name"]} في {city["name"]}</a></td>'
+                   + (f'<td class="n">{s["from_label"].format(**s["vals"])}</td>' if SHOW_PRICES else '') + '</tr>'
                    for s in SERVICES)
     sec = ('<section class="mdk g-sec loc-svc"><div class="mdk-wrap">'
            f'<div class="g-head"><h2 class="mdk-h2">خدمات الطباعة في {city["name"]}</h2>'
-           '<p class="mdk-lead">لكل خدمة صفحة فيها الأسعار ومدة التسليم.</p></div>'
-           '<div class="g-tablewrap loc-tw"><table class="md-table loc-t"><thead><tr><th>الخدمة</th><th>يبدأ من</th></tr></thead>'
+           f'<p class="mdk-lead">لكل خدمة صفحة فيها {"الأسعار" if SHOW_PRICES else "الخيارات"} ومدة التسليم.</p></div>'
+           '<div class="g-tablewrap loc-tw"><table class="md-table loc-t"><thead><tr><th>الخدمة</th>' + ('<th>يبدأ من</th>' if SHOW_PRICES else '') + '</tr></thead>'
            f'<tbody>{bdi(rows)}</tbody></table></div></div></section>')
     return html[:at] + sec + html[at:]
 
