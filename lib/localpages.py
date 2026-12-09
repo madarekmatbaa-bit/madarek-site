@@ -99,6 +99,34 @@ CITIES = [
          order='أرسل المنتج أو كوده والكمية وموعد المعرض عبر واتساب إلى الآنسة هبة.'),
 ]
 
+# One page per service for the whole country (Ammar 9 Dec 2026: «بس حدا يبحث عن الاشياء يلي منقدمها بالاسواق تبعنا نطلع فوق»).
+# Search Console and Google showed «هدايا دعائية ليبيا», «دروع تكريم ليبيا», «هدايا دعائية العراق» with no page of ours on the first
+# page, while the city pages already rank. What is said here is only what the market and city pages already say.
+COUNTRIES = [
+    dict(key='syria', name='سوريا', tname='سوريا', market='sy', page='/markets/مطبعة-في-سوريا/', en='Syria', country_en=['Syria'], country=True,
+         reach='مكتبنا في دمشق ومركز الإنتاج في ريف دمشق، ونوصل إلى كل المدن السورية.',
+         deliver='مكتبنا في دمشق في البحصة، ومركز الإنتاج في ريف دمشق، لذلك نسلّم الطلبيات داخل دمشق مباشرة بعد التنفيذ. وإلى حلب وباقي '
+                 'المدن نوصلها براً: شحناً جزئياً للكميات الصغيرة، أو بشاحنة كاملة للطلبيات الكبيرة. المنتجات التي تأتي من إسطنبول تصل براً، '
+                 'ونؤكد موعدها في عرض السعر.',
+         order='تواصل مع عمار رجب، مسؤول المبيعات في سوريا، عبر واتساب، أو زر المكتب في البحصة بدمشق.'),
+    dict(key='libya', name='ليبيا', tname='ليبيا', market='ly', page='/markets/مطبعة-في-ليبيا/', en='Libya', country_en=['Libya'], country=True,
+         reach='مكتبنا في مصراتة، وإلى مينائها تصل شحناتنا، ثم نسلّم في طرابلس وبنغازي وباقي المدن.',
+         deliver='في مصراتة مكتب مبيعات مدارك منذ 2024، وإلى مينائها تصل شحناتنا البحرية من إسطنبول بعد 5 إلى 7 أيام إبحار. بعد وصول الشحنة '
+                 'نسلّمها في مصراتة، أو نرتّب نقلها إلى طرابلس وبنغازي وباقي المدن. العينات والطلبيات العاجلة نرسلها جواً.',
+         order='أرسل المنتج أو كوده والكمية ومدينة التسليم عبر واتساب، ويتابع فريقنا في مصراتة طلبك حتى التسليم.'),
+    dict(key='iraq', name='العراق', tname='العراق', market='iq', page='/markets/مطبعة-في-العراق/', en='Iraq', country_en=['Iraq'], country=True,
+         reach='نشحن من تركيا إلى بغداد وأربيل وباقي المدن براً، والعاجل جواً.',
+         deliver='نشحن إلى العراق من تركيا براً: شحناً جزئياً للكميات الصغيرة، أو بشاحنة كاملة للطلبيات الكبيرة، إلى بغداد وأربيل وباقي المدن. '
+                 'العينات والطلبيات العاجلة نرسلها جواً. إذا كانت الطلبية لمعرض أو مناسبة فأخبرنا بالموعد عند الطلب، لنختار الطريقة التي توصلها قبله.',
+         order='أرسل المنتج أو كوده والكمية ومدينة التسليم عبر واتساب إلى الآنسة هبة.'),
+    dict(key='gulf', name='الخليج', tname='الخليج', market='gulf', page='/markets/مطبعة-في-الخليج/', en='Gulf',
+         country_en=['Saudi Arabia', 'United Arab Emirates', 'Qatar'], country=True,
+         reach='نشحن إلى السعودية والإمارات وقطر جواً للعاجل، وبحراً للكميات الكبيرة.',
+         deliver='نشحن إلى السعودية والإمارات وقطر جواً للطلبيات العاجلة والعينات، وبحراً للكميات الكبيرة والهدايا الموسمية. نؤكد الموعد وكلفة '
+                 'الشحن في عرض السعر قبل بدء التنفيذ.',
+         order='أرسل المنتج أو كوده والكمية ومدينة التسليم عبر واتساب إلى الآنسة هبة.'),
+]
+
 # where each kind of work is made, per market (from the market pages)
 MADE = {
     'sy': {
@@ -108,6 +136,7 @@ MADE = {
         'flags': 'نطبع الأعلام والأقمشة في مركز الإنتاج بريف دمشق. الساريات والقواعد الفاخرة قد تأتي من إسطنبول.',
         'apparel': 'نطبع الشعار على الملابس بطباعة DTF في مركز الإنتاج بريف دمشق، أو نطرّزه.',
         'boxes': 'نختار مركز التنفيذ الأنسب لكل طلب: ريف دمشق للطباعة السريعة، وإسطنبول للتشكيلة الأوسع.',
+        'awards': 'نحفر الاسم ونص التكريم بالليزر، أو نطبع الشعار بألوانه بطباعة UV، في مركز الإنتاج بريف دمشق.',
     },
     'ly': {'paper': 'ننفّذ المطبوعات في إسطنبول.',
            'china': 'ننفّذ الطلبية في إسطنبول، أو في الصين للكميات الكبيرة حين يكون السعر هو الأهم.',
@@ -347,11 +376,33 @@ SERVICES = [
          q_price='كم سعر علبة الهدايا بالشعار في {city}؟',
          a_price='العلبة الكرتون المغلّف تبدأ من {lo}، وعلبة الجلد الحراري 26×21×4 سم بسعر {thermo}. السعر للعلبة فارغة ودون طباعة الشعار.',
          faq=('هل تنفّذون علبة بمقاس خاص؟', 'نعم. صناديق كبار الضيوف ننفّذها بالمقاس واللون اللذين تختارهما، ونرسل لك نموذجاً قبل التنفيذ.')),
+    dict(key='awards', slug='طباعة-دروع-تكريم', name='طباعة دروع تكريم', the='الدروع', kind='awards', weight='',
+         base='path:/product-category/kristal/', base_label='تصفّح الدروع وأسعارها', img='MD-TR-1-0198', img_alt='درع تكريم خشب بلوحة محفورة',
+         prices=dict(lo='sku:MD-TR-1-0204', wood='sku:MD-TR-1-0198', plate='sku:MD-TR-1-0210'),
+         lead='نحفر أو نطبع شعارك واسم المكرَّم ونص التكريم على دروع من الخشب والبورسلان، وعلى لوحات معدنية. الدرع يبدأ من {lo}.',
+         from_label='{lo} للدرع', desc_price='الدرع يبدأ من {lo}، واللوحة المعدنية من {plate}',
+         h2='دروع تكريم وتقدير بشعار جهتك',
+         intro='الدرع التقديري يبقى على مكتب صاحبه سنوات، ويحمل اسم الجهة التي كرّمته. تختار الخامة، وترسل الأسماء ونص التكريم، '
+               'ونجهّز كل درع باسمه لتكريم الموظفين والضيوف والشركاء وحفلات التخرج.',
+         opts=['<b>الخشب:</b> مظهر رسمي، وتُثبَّت عليه لوحة محفورة أو يُحفر عليه مباشرة.',
+               '<b>البورسلان:</b> سطح أبيض لامع يظهر عليه الشعار بألوانه.',
+               '<b>اللوحة المعدنية:</b> يُحفر عليها النص بالليزر، وتُثبَّت على درع أو علبة أو قاعدة.'],
+         price_h2='أسعار دروع التكريم', table=('price', ['الدرع', 'السعر'], [
+             ('sku:MD-TR-1-0204', 'درع تكريمي بورسلان'), ('sku:MD-TR-1-0198', 'درع تكريمي خشب'), ('sku:MD-TR-1-0210', 'لوحة معدنية محفورة')]),
+         note='الأسعار للقطعة دون طباعة الشعار.',
+         send='عدد الدروع والأسماء ونص التكريم',
+         tips=['الشعار بصيغة مفتوحة (AI أو PDF).', 'الأسماء ونص التكريم لكل درع في ملف واحد، بعد مراجعة تهجئتها مع أصحابها.',
+               'موعد الحفل، لنحسب التنفيذ والشحن قبله.'],
+         article=('award-plaques', 'دليل دروع التكريم'),
+         q_price='كم سعر درع التكريم في {city}؟',
+         a_price='درع البورسلان {lo}، ودرع الخشب {wood}، واللوحة المعدنية المحفورة {plate}. الأسعار للقطعة دون طباعة الشعار.',
+         faq=('هل تكتبون اسماً مختلفاً على كل درع؟',
+              'نعم. ترسل قائمة الأسماء ونص التكريم، ونجهّز كل درع باسمه، ونرسل لك نموذجاً للموافقة قبل الحفر أو الطباعة.')),
 ]
 # guide articles that end with «… في مدينتك»
 ARTICLE_SERVICE = {'business-cards-printing': 'cards', 'flag-printing-guide': 'flags', 'corporate-apparel-printing': 'apparel',
                    'gift-boxes-printing': 'boxes', 'agenda-2027': 'notebooks', 'exhibition-giveaways': 'gifts',
-                   'corporate-gifts-new-year-2027': 'gifts', 'logo-printing-methods': 'pens'}
+                   'corporate-gifts-new-year-2027': 'gifts', 'logo-printing-methods': 'pens', 'award-plaques': 'awards'}
 
 _S = {}   # filled by setup()
 
@@ -427,6 +478,9 @@ def setup(catalog, pages_raw, contacts):
         m['hub_title'] = paths[m['hub']]['title']
         who = next((x for x in contacts if x['market'] == m['contact']), contacts[0])   # Syria has its own line; the rest go to export sales
         m.update(person=who['person'], phone=who['phone'], wa=who['wa'])
+    for c in COUNTRIES:
+        m = MARKETS[c['market']]
+        c['path'], c['page_title'] = m['hub_path'], m['hub_title']
     style = re.search(r'<style>.*?</style>', paths[CITIES[0]['page']]['parts'][0][1], flags=re.S)
     if not style:
         raise SystemExit('localpages: the guide style block is missing from the Damascus page')
@@ -506,7 +560,11 @@ def render(city, svc):
     ship = SHIP_NOTE.get(svc['weight'], {}).get(city['market'], '').format(the=svc['the'])
     lis = lambda items: ''.join(f'<li>{x}</li>' for x in items)   # noqa: E731
     others = [s for s in SERVICES if s is not svc]
-    cities = [c for c in CITIES if c is not city]
+    country = city.get('country')
+    # a country page links to its own cities first; a city page links to its country page first
+    home = next(c for c in COUNTRIES if c['market'] == city['market'])
+    cities = ([c for c in CITIES if c['market'] == city['market']] if country else [home] + [c for c in CITIES if c is not city])
+    places = [c for c in COUNTRIES if c is not city] if country else []
     art = svc['article']
     cards = (f'<a class="g-card" href="{city["path"]}"><span class="g-card-t">مطبعة مدارك في {cn}</span><p>كل ما نطبعه ونوصله إلى {cn}.</p><span class="g-go">تصفّح ←</span></a>'
              f'<a class="g-card" href="{svc["base_path"]}"><span class="g-card-t">{svc["price_h2"]}</span><p>كل الخيارات والأسعار في الموقع.</p><span class="g-go">تصفّح ←</span></a>'
@@ -522,7 +580,9 @@ def render(city, svc):
         f'<h1>{h1}</h1><p>{svc["lead"].format(**v)} {city["reach"]}</p>'
         f'<div class="mdk-cta"><a class="mdk-btn mdk-btn-primary" href="{wa}" rel="noopener" target="_blank">اطلب عرض سعر عبر واتساب</a>'
         f'<a class="mdk-btn mdk-btn-outline" href="{svc["base_path"]}">{svc["base_label"]}</a></div>'
-        f'<div class="g-crumbs"><a href="{city["path"]}">{city["page_title"]}</a><a href="{m["hub_path"]}">{m["hub_title"]}</a><a href="/shipping/">الشحن</a></div>'
+        + ('<div class="g-crumbs">' + (f'<a href="{m["hub_path"]}">{m["hub_title"]}</a>' if country else
+                                       f'<a href="{city["path"]}">{city["page_title"]}</a><a href="{m["hub_path"]}">{m["hub_title"]}</a>')
+           + '<a href="/shipping/">الشحن</a></div>') +
         '</div></section>'
         # what it is
         '<section class="mdk g-sec"><div class="mdk-wrap"><div class="g-split"><div>'
@@ -554,8 +614,10 @@ def render(city, svc):
         # links
         f'<section class="mdk g-sec g-alt"><div class="mdk-wrap"><div class="g-head"><h2 class="mdk-h2">خدمات طباعة أخرى في {cn}</h2></div>'
         '<div class="g-crumbs loc-links">' + ''.join(f'<a href="{page_path(city, s)}">{s["name"]}</a>' for s in others) + '</div>'
-        f'<h2 class="mdk-h2 loc-h">{svc["name"]} في مدن أخرى</h2>'
-        '<div class="g-crumbs loc-links">' + ''.join(f'<a href="{page_path(c, svc)}">{c["name"]}</a>' for c in cities) + '</div>'
+        + (f'<h2 class="mdk-h2 loc-h">{svc["name"]} في مدن {cn}</h2>' if country else f'<h2 class="mdk-h2 loc-h">{svc["name"]} في مدن أخرى</h2>')
+        + '<div class="g-crumbs loc-links">' + ''.join(f'<a href="{page_path(c, svc)}">{c["name"]}</a>' for c in cities) + '</div>'
+        + (f'<h2 class="mdk-h2 loc-h">{svc["name"]} في أسواقنا الأخرى</h2><div class="g-crumbs loc-links">'
+           + ''.join(f'<a href="{page_path(c, svc)}">{c["name"]}</a>' for c in places) + '</div>' if places else '') +
         f'<div class="g-grid g4 loc-cards">{cards}</div></div></section>'
         # contact
         '<section class="mdk loc-end"><div class="mdk-wrap"><div class="mdk-cta-band"><div>'
@@ -570,11 +632,13 @@ def render(city, svc):
     if len(title) > 62:
         title = f'{h1}: الأسعار والتسليم | مدارك'
     org = {'@id': SITE + '/#organization'}
-    crumbs = [('الرئيسية', SITE + '/'), ('الأسواق', SITE + '/markets/'), (m['hub_title'], SITE + m['hub_path']),
-              (city['page_title'], SITE + city['path']), (svc['name'], None)]
+    crumbs = ([('الرئيسية', SITE + '/'), ('الأسواق', SITE + '/markets/'), (m['hub_title'], SITE + m['hub_path'])]
+              + ([] if country else [(city['page_title'], SITE + city['path'])]) + [(svc['name'], None)])
+    served = ([{'@type': 'Country', 'name': n} for n in city['country_en']] if country else
+              [{'@type': 'City', 'name': city['en']}, {'@type': 'Country', 'name': city['country_en']}])
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'Service', '@id': url + '#service', 'name': h1, 'serviceType': svc['name'], 'description': desc, 'url': url, 'provider': org,
-         'areaServed': [{'@type': 'City', 'name': city['en']}, {'@type': 'Country', 'name': city['country_en']}],
+         'areaServed': served,
          'availableChannel': {'@type': 'ServiceChannel', 'serviceUrl': wa}},
         {'@type': 'BreadcrumbList', '@id': url + '#breadcrumb', 'itemListElement': [
             dict({'@type': 'ListItem', 'position': i + 1, 'name': n}, **({'item': u} if u else {})) for i, (n, u) in enumerate(crumbs)]},
@@ -592,12 +656,12 @@ def render(city, svc):
 
 
 def pages():
-    return [render(c, s) for c in CITIES for s in SERVICES]
+    return [render(c, s) for c in CITIES + COUNTRIES for s in SERVICES]
 
 
 def city_section(path, html):
     """The city's own page lists its services, with a price each, above its questions."""
-    city = next((c for c in CITIES if c['path'] == path), None)
+    city = next((c for c in CITIES + COUNTRIES if c['path'] == path), None)
     if not city:
         return html
     at = html.find('<h2 class="mdk-h2">أسئلة شائعة')
