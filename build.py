@@ -106,6 +106,10 @@ LINK_FIX = [('/product-category/offset-ar/notebooks/', '/product-category/notebo
 # quote and sales takes the price from the portal. The portal feed and the ad catalogue feeds keep their numbers.
 SHOW_PRICES = False
 
+# Libya catalogue 2027 is off the site for now (Ammar 12 Dec 2026: hidden until he has looked at it, then it is
+# published again). True brings back the section, the download button, the PDF and the photos. See lib/hidden.py.
+SHOW_LIBYA_CATALOGUE = False
+
 
 def money(x):
     return ('<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">$</span>'
@@ -1780,12 +1784,17 @@ def main():
     if not SHOW_PRICES:
         import noprice
         print('prices stripped (pages changed, pages still with a price):', noprice.strip_dist(OUT))
+    if not SHOW_LIBYA_CATALOGUE:
+        import hidden
+        print('Libya catalogue hidden (pages changed, pages still showing it):', hidden.hide_libya_pages(OUT))
     build_robots()
     nred = build_redirects()
     build_headers()
     build_feeds()
     build_portal_feed()
     nimg = images.export(OUT, copy_media=not NO_MEDIA)
+    if not SHOW_LIBYA_CATALOGUE:
+        print('Libya catalogue files left out:', hidden.drop_libya_files(OUT))
     print(f'pages {len(made_pages)} · listing pages {len(made_shop)} · products {len(made_products)} · '
           f'sitemaps {sm} · redirects {nred} · images {nimg} · languages {langs}')
 
