@@ -469,7 +469,7 @@ ORG_FACTS = {
     'foundingDate': '2020',
     'telephone': '+905516498048',
     'address': [
-        {'@type': 'PostalAddress', 'streetAddress': 'البحصة، شارع يوسف العظمة، برج الفندق الذهبي، الطابق السادس، مكتب 3', 'addressLocality': 'دمشق', 'addressCountry': 'SY'},
+        {'@type': 'PostalAddress', 'streetAddress': 'المنطقة الحرة، كفرسوسة', 'addressLocality': 'دمشق', 'addressCountry': 'SY'},
         {'@type': 'PostalAddress', 'streetAddress': 'Davutpaşa Cad. Kazım Dinçol San. Sit. No: 81/73', 'addressLocality': 'Zeytinburnu', 'addressRegion': 'İstanbul',
          'addressCountry': 'TR'},
     ],
