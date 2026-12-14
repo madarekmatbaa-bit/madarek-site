@@ -681,3 +681,10 @@ html[dir=ltr] .mdk-link:after{content:" →"}
 .m-ck-btn{min-width:92px;min-height:40px;padding:8px 16px;border-radius:10px;border:1px solid #fff;background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .m-ck-btn:hover,.m-ck-btn:focus-visible{background:#fff;color:#0D244C}
 @media (max-width:1024px){.m-ck{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+
+/* هوية 2027 (عمار 14 ك1: «اعتمد الهوية يلي اشتغلها سديد بالموقع واعتمد الهاشتاغ ودخلل عليها اللون الاصفر تبعنا»): الذهبي #D1B22B خط تحت الراس وبالتذييل، والهاشتاغين بالتذييل */
+html:not(.over-hero) .m-hdr{border-bottom:2px solid #D1B22B}
+.m-ftr-bottom{border-top-color:rgba(209,178,43,.55)}
+.m-ftr-tags{color:#D1B22B;font-weight:700;font-size:15px;unicode-bidi:isolate}
+.m-ftr-tags::after{content:"#أدرك_الفرق · #مدارك_2027"}
+.m-ftr-h{color:#D1B22B}
