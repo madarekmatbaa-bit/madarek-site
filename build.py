@@ -37,6 +37,7 @@ import i18n  # noqa: E402
 import ranking  # noqa: E402
 import localpages  # noqa: E402
 import homepage  # noqa: E402
+import globalpage  # noqa: E402
 
 images.setup(MEDIA, CACHE)
 
@@ -1787,6 +1788,8 @@ def main():
     if not SHOW_LIBYA_CATALOGUE:
         import hidden
         print('Libya catalogue hidden (pages changed, pages still showing it):', hidden.hide_libya_pages(OUT))
+    # the US company's own English page (Ammar, 17 Dec 2026): written last so nothing above rewrites it
+    globalpage.build(OUT, SITE)
     build_robots()
     nred = build_redirects()
     build_headers()
