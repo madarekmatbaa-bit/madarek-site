@@ -2,7 +2,8 @@
 
 Ammar, 17 Dec 2026: he approved the text (markets, the paragraph about the printing house in Syria, the email
 and the phone). The page goes into the «website» field of the company's bank application, so it stands alone:
-English, left to right, Madarek identity, and none of the printing house's header, menu, tracking or footer.
+English, left to right, Madarek identity (the logo here without the «printing house» line, Ammar's choice on
+the card, so the bank does not mix the LLC with the printing house in Syria), and none of the printing house's header, menu, tracking or footer.
 It is not translated, not in the menu and not in the sitemaps. The text changes only with Ammar's word.
 """
 import os
@@ -29,7 +30,7 @@ a:hover{color:var(--blue)}
 .g-wrap{max-width:980px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
 .g-top{border-bottom:2px solid var(--gold)}
 .g-top .g-wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
-.g-top img{display:block;height:58px;width:auto}
+.g-top img{display:block;height:44px;width:auto}
 .g-top span{font-size:13px;font-weight:500;color:var(--text-2);text-align:right}
 .g-hero{background:var(--paper);border-bottom:1px solid var(--line)}
 .g-hero .g-wrap{padding-block:clamp(44px,8vw,88px)}
@@ -57,7 +58,7 @@ a:hover{color:var(--blue)}
 @media (max-width:720px){
   .g-row{grid-template-columns:1fr}
   .g-facts div{grid-template-columns:1fr;gap:0;padding:8px 0}
-  .g-top img{height:48px}
+  .g-top img{height:36px}
   .g-top span{display:none}
 }
 """
@@ -70,7 +71,7 @@ WAVE = ('<svg class="g-wave" viewBox="0 0 2100 60" preserveAspectRatio="none" ar
 
 BODY = f"""
 <header class="g-top"><div class="g-wrap">
-  <img src="/assets/brand/madarek-logo-en-navy.svg" width="140" height="58" alt="Madarek">
+  <img src="/assets/brand/madarek-logo-en-navy-plain.svg" width="364" height="48" alt="Madarek">
   <span>Delaware, USA · Istanbul, Türkiye</span>
 </div></header>
 <main>
