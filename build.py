@@ -38,6 +38,7 @@ import ranking  # noqa: E402
 import localpages  # noqa: E402
 import homepage  # noqa: E402
 import globalpage  # noqa: E402
+import answers  # noqa: E402
 
 images.setup(MEDIA, CACHE)
 
@@ -1790,6 +1791,9 @@ def main():
         print('Libya catalogue hidden (pages changed, pages still showing it):', hidden.hide_libya_pages(OUT))
     # the US company's own English page (Ammar, 17 Dec 2026): written last so nothing above rewrites it
     globalpage.build(OUT, SITE)
+    # أجوبة جاهزة لـ Google ولأدوات الذكاء (عمار 19 ك1 2026، SEO وAEO وGEO): بعد شيل الأسعار والترجمة، فالجواب نفس يلي على الصفحة
+    nfaq = answers.add_faq_dist(OUT)
+    nllms = answers.build_llms(OUT, SITE)
     build_robots()
     nred = build_redirects()
     build_headers()
@@ -1799,7 +1803,7 @@ def main():
     if not SHOW_LIBYA_CATALOGUE:
         print('Libya catalogue files left out:', hidden.drop_libya_files(OUT))
     print(f'pages {len(made_pages)} · listing pages {len(made_shop)} · products {len(made_products)} · '
-          f'sitemaps {sm} · redirects {nred} · images {nimg} · languages {langs}')
+          f'sitemaps {sm} · redirects {nred} · images {nimg} · languages {langs} · faq (pages, questions) {nfaq} · llms.txt links {nllms}')
 
 
 ASSETS = {}
