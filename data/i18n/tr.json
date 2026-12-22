@@ -1783,6 +1783,10 @@
 "كيف تطلب ميدالية مفاتيح خشب؟",
 "Ahşap anahtarlık nasıl sipariş edilir?"
 ],
+"11fdef2dc5f87b98": [
+"الكل",
+"Tümü"
+],
 "11fe2821e0e4f940": [
 "طقم أقلام، حامل أقلام، حامل جوال، مكعب ملاحظات، حامل ورق، حامل كروت · بعلبة جلد",
 "Kalem Seti, Kalemlik, Telefon Tutucu, Not Küpü, Kağıt Tutucu, Kartvizitlik · Deri Kutulu"
@@ -2622,6 +2626,10 @@
 "1afb924ca3369857": [
 "تصفّح المنتجات",
 "Ürünlere göz atın"
+],
+"1b07879e763cc652": [
+"⟦1⟧جديد ⟨0⟩⟦/1⟧⟦2⟧مطبعة مدارك، منذ ⟨1⟩⟦/2⟧",
+"⟦1⟧Yeni ⟨0⟩⟦/1⟧⟦2⟧Madarek Matbaa, ⟨1⟩’den beri⟦/2⟧"
 ],
 "1b0803ad9ad81f5e": [
 "علم مكتبي فاخر ⟨0⟩ | مطبعة مدارك",
@@ -24130,9 +24138,5 @@
 "fffe65317de212fe": [
 "طباعة فولدرات: ملفات بجيب ⟨0⟩ جرام | مطبعة مدارك",
 "Dosya Baskısı: Cepli Dosya, ⟨0⟩ gr | Madarek Matbaa"
-],
-"1b07879e763cc652": [
-"⟦1⟧جديد ⟨0⟩⟦/1⟧⟦2⟧مطبعة مدارك، منذ ⟨1⟩⟦/2⟧",
-"⟦1⟧Yeni ⟨0⟩⟦/1⟧⟦2⟧Madarek Matbaa, ⟨1⟩’den beri⟦/2⟧"
 ]
 }

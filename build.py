@@ -509,11 +509,14 @@ def home_products_tabs(raw, head=''):
     if cat_products.get(OFFERS_CAT):
         tabs.insert(0, {'name': 'العروض', 'cat': cats[OFFERS_CAT], 'order': 'menu_order',
                         'items': [cards[p['id']] for p in cat_products[OFFERS_CAT][:8]]})
-    # the luxury gift boxes lead the home page (Ammar, 7 Nov: «خليها من المنتجات يلي بتطلع على الموقع فوق»)
+    # the gift boxes stay near the top of the home page (Ammar, 7 Nov: «خليها من المنتجات يلي بتطلع على الموقع
+    # فوق»), after a first tab that shows one product of each kind (Ammar, 22 Dec)
     boxes = next((t for t in tabs if t['cat']['id'] == GIFT_BOXES_CAT), None)
     if boxes:
         tabs.remove(boxes)
         tabs.insert(0, boxes)
+    tabs.insert(0, {'name': 'الكل', 'cat': {'id': 0, 'path': '/shop/'}, 'order': 'menu_order', 'all': 'كل المنتجات',
+                    'items': [cards[p['id']] for p in products[:8]]})
     return env.get_template('partials/ptabs.html').render(tabs=tabs, head=head)
 
 
