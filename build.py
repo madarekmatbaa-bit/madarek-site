@@ -599,35 +599,34 @@ def services():
     return _services
 
 
-# The eight sections as books on a shelf (Ammar 22 Dec 2026, about the 3D pieces that stood here and on /shop/: «ما حبيت، الاقيلي فكرة تانية»).
-# Each section is a spine in navy cloth with its name stamped in gold foil, the way the bindery finishes a hardcover; the open one shows
-# a photo of a real product of that section. The same shelf stands on the home page and at the top of /shop/ (templates/partials/books.html).
-BOOKS = [('/product-category/notebooks/', 'notebooks', 'أجندات · دفاتر ملاحظات · تقويمات مكتبية'),
-         ('/product-category/promotional-ar/', 'gifts', 'أقلام · إلكترونيات · أكواب وترامس · ساعات'),
-         ('/product-category/offset-ar/', 'paper', 'كروت شخصية · بروشورات · ظروف · أكياس وكاسات ورقية'),
-         ('/product-category/packaging/', 'packaging', 'علب هدايا فاخرة · أكياس وتغليف مطبوع'),
-         ('/product-category/kristal/', 'awards', 'دروع خشبية وكريستال ولوحات تكريم'),
-         ('/product-category/flag-ar/', 'flags', 'أعلام شراعية ومكتبية · ساريات وقواعد'),
-         ('/product-category/tekstil-ar/', 'textiles', 'قمصان · قبعات · سترات عمل'),
-         ('/product-category/stationery/', 'stationery', 'أطقم تلوين · مساطر وممحايات · أطقم قرطاسية')]
+# The eight sections as plain photo tiles: a real product, the name and the count. Ammar 22 Dec 2026 turned down the 3D pieces and then the
+# shelf of books («هن ما لازم يكونوا كتب… اذا بتبسطهم اكتر احسن»). The same tiles stand on the home page and at the top of /shop/.
+SECTIONS = [('/product-category/notebooks/', 'notebooks'),
+            ('/product-category/promotional-ar/', 'gifts'),
+            ('/product-category/offset-ar/', 'paper'),
+            ('/product-category/packaging/', 'packaging'),
+            ('/product-category/kristal/', 'awards'),
+            ('/product-category/flag-ar/', 'flags'),
+            ('/product-category/tekstil-ar/', 'textiles'),
+            ('/product-category/stationery/', 'stationery')]
 
 
-def books_html(head=''):
+def sections_html(head=''):
     rows = []
-    for path, pic, line in BOOKS:
+    for path, pic in SECTIONS:
         c = cat_by_path[path]
         src = f'/media/2026/12/section-{pic}.jpg'
         if not os.path.exists(images._file(src)):
             raise SystemExit(f'the photo of the section {path} is missing: {src}')
-        rows.append({'name': c['name'], 'path': path, 'line': line, 'count': ar_count(cat_count.get(c['id'], 0)),
+        rows.append({'name': c['name'], 'path': path, 'count': ar_count(cat_count.get(c['id'], 0)),
                      'big': images.fit(src, 1000), 'small': images.fit(src, 620)})
-    return env.get_template('partials/books.html').render(books=rows, head=head)
+    return env.get_template('partials/sections.html').render(rows=rows, head=head)
 
 
 def home_cats(html):
-    """The heading of the old category cards stays; the cards give their place to the shelf of books."""
+    """The heading of the old category cards stays; the cards give their place to the photo tiles."""
     s = BeautifulSoup(html, 'html.parser')
-    return books_html(str(s.select_one('.mdk-head')))
+    return sections_html(str(s.select_one('.mdk-head')))
 
 
 # The home page as one premium piece (Ammar 14 Nov 2026: «طورها كلها بشكل تصير احترافية حتى فكرة العلبة اذا بدك غيره اعمل
@@ -787,7 +786,7 @@ def home_redesign(parts):
     found['seo'] = found['seo'].replace(' style="padding-top:0;background:#fff"', '', 1)
     # less writing on screen, every word still in the page (lib/homepage.py)
     found['why'], found['process'], found['seo'] = homepage.fold_why(found['why']), homepage.fold_steps(found['process']), homepage.fold_seo(found['seo'])
-    for k, mark in (('cats', 'class="bk'), ('cta', 'class="mdk mdk-cta"')):
+    for k, mark in (('cats', 'class="sc'), ('cta', 'class="mdk mdk-cta"')):
         if mark not in found[k]:
             raise SystemExit(f'home: the {k} section changed its opening tag')
     links = ''.join(f'<a href="{x["path"]}">{x["label"]}</a>' for x in services())
@@ -1005,7 +1004,7 @@ def build_listing(base_path, h1, seo, crumbs, plist, current=None, about=''):
                count_text=count_text(total, page), topcats=top_cats(current), subrows=sub_rows(current),
                search_cats=SEARCH_CATS, cat_id=current['id'] if current else None,
                about=about if page == 1 else '', body_class='page-list' + (' is-shop' if not current else ''),
-               books=books_html() if not current and page == 1 else '')
+               sections=sections_html() if not current and page == 1 else '')
         made.append(url)
     return made
 

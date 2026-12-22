@@ -1,100 +1,50 @@
 /* 2027 look (Ammar 22 Dec 2026: «تضيف اللون الذهبي الجديد، وتضيف انه تحديث جديد 2027، وتضيف حركات موشن اكتر»).
-   Gold is foil here: thin lines, stamped names and figures. It never fills a button or a band.
+   Gold is one quiet colour here, with no light running through it (Ammar: «نخففه شوي مشان يصير انيق اكتر»): thin lines and figures. It never fills a button or a band.
    Everything moves on transform, translate, opacity and clip-path, and stands still for people who ask for less motion. */
-:root{--gold:#D1B22B;--gold-hi:#F3E3A0;--gold-lo:#A98B1C;--gold-ink:#8A6F10;--foil:linear-gradient(100deg,#B4951F 0%,#D1B22B 22%,#F3E3A0 38%,#D1B22B 54%,#A98B1C 78%,#D1B22B 100%)}
+:root{--gold:#D1B22B;--gold-soft:#E6D48A;--gold-ink:#8A6F10}
 html[data-theme=dark]{--gold-ink:#E5CB55}
 
-/* ---------- the shelf: a closed book shows its spine, the open one its page ---------- */
-.bk{--s:clamp(66px,6.6vw,86px);--h:clamp(460px,44vw,560px)}
-.bk-shelf{position:relative;container-type:inline-size;height:var(--h);--w:calc(100cqw - (var(--n) - 1)*var(--s));--d:-1;overflow:clip;border-radius:6px}
-html[dir=ltr] .bk-shelf{--d:1}
-.bk-shelf::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:3px;background:var(--foil);border-radius:3px;z-index:20}
-.bk-b{position:absolute;top:0;bottom:0;inset-inline-start:0;width:calc(100cqw - (var(--n) - 1)*var(--s));display:grid;grid-template:minmax(0,1fr)/var(--s) minmax(0,1fr);z-index:var(--i);background:#0D244C;box-shadow:-10px 0 22px -12px rgba(4,12,30,.55),10px 0 22px -12px rgba(4,12,30,.55);
-  translate:calc(var(--d)*(var(--i)*var(--s) + min(1,max(0,var(--i) - var(--o)))*(100cqw - var(--n)*var(--s)))) 0;transition:translate .62s cubic-bezier(.32,.72,0,1)}
-.bk-spine{position:relative;height:100%;width:100%;padding:0;border:0;border-radius:0;cursor:pointer;color:#fff;overflow:hidden;
-  background:linear-gradient(90deg,rgba(0,0,0,.42),rgba(255,255,255,.1) 20%,rgba(255,255,255,.03) 46%,rgba(0,0,0,.08) 72%,rgba(0,0,0,.46)),repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px),var(--cloth,#0D244C)}
-.bk-b:nth-child(2n){--cloth:#13316A}
-.bk-b:nth-child(3n){--cloth:#0A1C3D}
-.bk-b:nth-child(4n){--cloth:#1B4088}
-/* the two gold rules a binder stamps at the head and the tail of a spine */
-.bk-spine::before,.bk-spine::after{content:"";position:absolute;inset-inline:0;height:9px;border-block:2px solid var(--gold);opacity:.92}
-.bk-spine::before{top:34px}
-.bk-spine::after{bottom:34px}
-.bk-foil{position:absolute;inset:60px 0;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-weight:700;font-size:clamp(17px,1.65vw,22px);line-height:1.2;white-space:nowrap;color:var(--gold);
-  background:var(--foil);background-size:100% 260%;background-position:0 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;transition:background-position .9s var(--ease-out)}
-.bk-b.is-open .bk-foil,.bk-spine:focus-visible .bk-foil{background-position:0 100%}
-.bk-spine:focus-visible{outline:2px solid var(--gold-hi);outline-offset:-4px}
-.bk-page{min-width:0;height:100%;background:var(--surface);visibility:hidden;transition:visibility 0s .62s}
-.bk-b.is-open .bk-page{visibility:visible;transition-delay:0s}
-.bk-in{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto}
-.bk-pic{position:relative;overflow:hidden;background:#E9E5DE}
-.bk-pic img{width:100%;height:100%;object-fit:cover;display:block;scale:1.07;transition:scale .9s var(--ease-out)}
-.bk-b.is-open .bk-pic img{scale:1}
-.bk-txt{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:center;padding:22px 28px 26px;border-top:2px solid var(--gold)}
-.bk-txt h3{margin:0;font-size:clamp(22px,2.1vw,30px);line-height:1.35}
-.bk-txt h3 a{color:var(--heading)}
-.bk-txt p{grid-column:1;margin:4px 0 0;font-size:15.5px;line-height:1.7;color:var(--text-2)}
-.bk-go{grid-column:2;grid-row:1/3;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;background:var(--btn-navy);color:#fff!important;font-size:15px;font-weight:600;white-space:nowrap;transition:transform .16s var(--ease-out),background-color .2s ease}
-.bk-go b{color:var(--gold-hi);font-weight:600}
-.bk-go svg{width:18px;height:18px;transition:transform .25s var(--ease-out)}
-html[dir=ltr] .bk-go svg{scale:-1 1}
-.bk-go:active{transform:scale(.97)}
-@media (hover:hover) and (pointer:fine){
-  .bk-go:hover{background:var(--btn-navy-h)}
-  .bk-go:hover svg{transform:translateX(-4px)}
-}
-.bk-page .bk-txt>*{transition:opacity .3s ease,translate .5s var(--ease-out)}
-.bk-b:not(.is-open) .bk-txt>*{opacity:0;translate:0 10px}
-.bk-b.is-open .bk-txt>*{transition-delay:.18s}
-.m-cat>.bk{--h:clamp(400px,36vw,490px);margin:6px 0 30px}
-@media (min-width:901px){
-  .m-cat>.bk .bk-foil{font-size:clamp(15px,1.35vw,19px)}
-  .m-cat>.bk .bk-txt{padding-block:16px 18px}
-  .m-cat>.bk .bk-txt h3{font-size:22px}
-  .m-cat>.bk .bk-txt p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-}
-.home .bk.mdk-sec{background:var(--bg)}
-
-/* phones and upright tablets: the books lie on their side in a pile, and the open one lets its page out below it */
+/* ---------- the sections: a photo, a name, a count ---------- */
+.sc-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px}
+.sc-t{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:12px;color:var(--heading)}
+.sc-pic{grid-column:1/-1;display:block;aspect-ratio:4/3;overflow:hidden;border-radius:14px;background:#E9E5DE;margin-bottom:14px}
+.sc-pic img{width:100%;height:100%;object-fit:cover;display:block;transition:scale .6s var(--ease-out)}
+.sc-n{margin:0;font-weight:600;font-size:19px;line-height:1.45;color:var(--heading)}
+.sc-c{margin:0;font-size:14.5px;line-height:1.5;color:var(--text-2);white-space:nowrap}
+.sc-t:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:14px}
+.sc-t:active .sc-pic{transform:scale(.985)}
+.sc-pic{transition:transform .16s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.sc-t:hover .sc-pic img{scale:1.035}}
+.m-cat>.sc{margin:6px 0 36px}
+.home .sc.mdk-sec{background:var(--bg)}
 @media (max-width:900px){
-  .bk-shelf{height:auto;container-type:normal;overflow:visible;border-radius:0}
-  .bk-shelf::after{bottom:-3px}
-  .bk-b{position:relative;width:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:62px 0fr;translate:none;transition:grid-template-rows .42s cubic-bezier(.32,.72,0,1);box-shadow:0 -6px 14px -10px rgba(4,12,30,.6)}
-  .bk-b.is-open{grid-template-rows:62px 1fr}
-  .bk-spine{height:62px;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 40%,rgba(0,0,0,.34)),repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px),var(--cloth,#0D244C)}
-  .bk-spine::before,.bk-spine::after{inset-block:0;inset-inline:auto;width:8px;height:auto;border-block:0;border-inline:2px solid var(--gold)}
-  .bk-spine::before{inset-inline-start:16px}
-  .bk-spine::after{inset-inline-end:16px;bottom:0}
-  .bk-foil{inset:0 44px;writing-mode:horizontal-tb;justify-content:flex-start;font-size:18px;background-size:260% 100%}
-  .bk-b.is-open .bk-foil{background-position:100% 0}
-  .bk-page{min-height:0;height:auto;overflow:hidden}
-  .bk-in{height:auto;grid-template-rows:auto auto}
-  .bk-pic{aspect-ratio:3/2}
-  .bk-txt{padding:18px 18px 22px;grid-template-columns:minmax(0,1fr);row-gap:14px}
-  .bk-txt h3{display:none}
-  .bk-txt p{margin:0;font-size:15px}
-  .bk-go{grid-column:1;grid-row:auto;justify-content:center}
+  .sc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+  .sc-t{grid-template-columns:minmax(0,1fr)}
+  .sc-pic{margin-bottom:10px;border-radius:12px}
+  .sc-n{margin:0;font-size:16.5px}
+  .sc-c{font-size:14px}
 }
 
 /* ---------- the 2027 mark on the opening screen ---------- */
-.home .mdk-story .ms-kick .y27{display:inline-flex;align-items:center;height:30px;margin-inline-end:12px;padding:0 14px;border:1px solid var(--gold);border-radius:999px;font-weight:600;font-size:14px;line-height:1;color:#F3E3A0;white-space:nowrap}
+.home .mdk-story .ms-kick .y27{display:inline-flex;align-items:center;height:30px;margin-inline-end:12px;padding:0 14px;border:1px solid var(--gold);border-radius:999px;font-weight:600;font-size:14px;line-height:1;color:var(--gold-soft);white-space:nowrap}
 .home .mdk-story .ms-ch-hero .ms-kick{display:flex;flex-wrap:wrap;align-items:center;row-gap:8px}
-.home .mdk-story .ms-stats b{color:#F3E3A0}
+.home .mdk-story .ms-stats b{color:var(--gold-soft)}
 .home .mdk-story .ms-btn-p:hover,.home .mdk-story .ms-btn-t:hover{box-shadow:0 0 0 2px var(--gold)}
 
 /* ---------- gold thread down the page: how far you have read, under the header ---------- */
+html:not(.over-hero) .m-hdr{border-bottom:1px solid rgba(209,178,43,.38)}
 @supports (animation-timeline:scroll()){
   @media (prefers-reduced-motion:no-preference){
-    .m-hdr::after{content:"";position:absolute;inset-inline:0;bottom:-2px;height:3px;background:var(--foil);transform-origin:right center;scale:0 1;animation:goldRead linear both;animation-timeline:scroll(root block);pointer-events:none}
+    .m-hdr::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:2px;background:var(--gold);transform-origin:right center;scale:0 1;animation:goldRead linear both;animation-timeline:scroll(root block);pointer-events:none}
     html[dir=ltr] .m-hdr::after{transform-origin:left center}
     @keyframes goldRead{to{scale:1 1}}
   }
 }
 
-/* ---------- headings: a short foil rule, drawn as the heading comes in ---------- */
-.home .mdk-head .mdk-h2::after,.home .mdk-markets .mdk-h2::after,.home .mdk-why2-hd .mdk-h2::after{content:"";display:block;width:64px;height:3px;margin:20px auto 0;border-radius:3px;background:var(--foil)}
+/* ---------- headings: a short gold rule, drawn as the heading comes in ---------- */
+.home .mdk-head .mdk-h2::after,.home .mdk-markets .mdk-h2::after,.home .mdk-why2-hd .mdk-h2::after{content:"";display:block;width:64px;height:2px;margin:20px auto 0;border-radius:3px;background:var(--gold)}
 .home .mdk-works .mdk-h2::after,.home .mdk-seo .mdk-h2::after,.home .mdk-why2-hd .mdk-h2::after{margin-inline:0}
-.m-cat-title h1::after,.page-doc h1::after{content:"";display:block;width:56px;height:3px;margin-top:14px;border-radius:3px;background:var(--foil)}
+.m-cat-title h1::after,.page-doc h1::after{content:"";display:block;width:56px;height:2px;margin-top:14px;border-radius:3px;background:var(--gold)}
 @media (max-width:860px){.home .mdk-why2-hd .mdk-h2::after{margin-inline:auto}}
 @media (prefers-reduced-motion:no-preference){
   .mdk-h2::after{transition:scale .9s var(--ease-out) .25s}
@@ -117,14 +67,10 @@ html[dir=ltr] .bk-go svg{scale:-1 1}
 /* ---------- tabs, counts and steps ---------- */
 .home .ptabs-nav button[aria-selected=true]{box-shadow:inset 0 0 0 1.5px var(--gold)}
 .m-hs-list a.is-on,.m-hs-list a.is-on small{text-decoration-color:var(--gold)}
-.home .mdk-figs .mdk-fig b{background:linear-gradient(100deg,var(--gold-ink) 0%,#B4951F 30%,#D1B22B 52%,#A98B1C 78%,var(--gold-ink) 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--gold-ink)}
-.home .mdk-process .mdk-step .n{background:var(--b-navy);color:#F3E3A0;outline:1.5px solid var(--gold);outline-offset:-5px}
-@media (prefers-reduced-motion:no-preference){
-  .home .mdk-figs .mdk-fig b{animation:goldPass 7s ease-in-out infinite alternate}
-  @keyframes goldPass{to{background-position:100% 0}}
-}
+.home .mdk-figs .mdk-fig b{color:var(--gold-ink)}
+.home .mdk-process .mdk-step .n{background:var(--b-navy);color:var(--gold-soft);outline:1.5px solid var(--gold);outline-offset:-5px}
 
-/* ---------- where we deliver: two of the brand waves are foil ---------- */
+/* ---------- where we deliver: two of the brand waves are gold ---------- */
 .mdk-waves path:nth-of-type(3n+1){stroke:#D1B22B;stroke-opacity:.5}
 
 /* ---------- the closing call: navy with the brand waves instead of the flat blue panel ---------- */
@@ -132,7 +78,7 @@ html[dir=ltr] .bk-go svg{scale:-1 1}
 .home .mdk-contacts{border-top-color:rgba(209,178,43,.5)}
 .home .mdk-contact{border-bottom-color:rgba(255,255,255,.18)}
 .home .mdk-contact i{color:#0D244C}
-@media (hover:hover) and (pointer:fine){.home .mdk-contact:hover i{background:#F3E3A0}}
+@media (hover:hover) and (pointer:fine){.home .mdk-contact:hover i{background:var(--gold-soft)}}
 
 /* ---------- buttons: a gold edge on the way in ---------- */
 @media (hover:hover) and (pointer:fine){.m-btn-primary:hover{box-shadow:0 0 0 2px var(--gold)}}
