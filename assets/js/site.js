@@ -1,4 +1,4 @@
-/* Madarek site — page behaviour in one small file (no jQuery, no WordPress). */
+/* Madarek site — page behaviour in one small file. */
 (function () {
   'use strict';
   var d = document, de = d.documentElement, W = window;
@@ -571,7 +571,7 @@
     }
     function run(){
       var mob=window.innerWidth<768;
-      fold(document.querySelector('#tab-description .m-prose'),mob?520:560,T('اقرأ الوصف كاملاً'));
+      fold(document.querySelector('#about-item .m-prose'),mob?520:560,T('اقرأ الوصف كاملاً'));
       fold(document.querySelector('.m-about-body'),mob?320:360,T('اقرأ المزيد'));
       [].forEach.call(document.querySelectorAll('.g-faq,.mdk-split>div'),faq);
     }
@@ -658,7 +658,7 @@
      the market waves draw themselves, the agenda pictures settle. Only what starts below the fold; nothing with reduced motion. ---------- */
   (function () {
     if (reduce || !('IntersectionObserver' in W)) return;
-    var GROUPS = ['.mdk-works-list', '.mdk-figs', '.mdk-dlv-grid', '.mdk-cats', '.mdk-steps', '.mdk-hubs', '.mdk-chips', '.mdk-people', '.mdk-why2-list', '.mdk-seo-grid', '.mdk-dl-btns',
+    var GROUPS = ['.mdk-works-list', '.mdk-figs', '.mdk-dlv-grid', '.sc-grid', '.mdk-steps', '.mdk-hubs', '.mdk-chips', '.mdk-people', '.mdk-why2-list', '.mdk-seo-grid', '.mdk-dl-btns',
       '.mdk-contacts', '.m-grid', '.m-subcats ul', '.m-assure', '.mdk-cards', '.mdk-faq'];
     var SINGLE = ['.mdk-head', '.mdk-sec > .mdk-wrap > .mdk-h2', '.mdk-sec > .mdk-wrap > .mdk-lead', '.mdk-why2-grid > div:first-child',
       '.agb', '.mdk-dl-in', '.mdk-cta-band > div:first-child', '.m-pdp-secs .m-sec', '.m-prose > h2'];

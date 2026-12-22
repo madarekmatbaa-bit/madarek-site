@@ -3,7 +3,7 @@
 «الفواحات والألبسة اعمل لهم منتجات جديدة وانشرهم … وعمل مكان للعروض … 3 أشياء مع بعض ولا مجموعة مطبوعات».
 
 Writes the products into content/catalog.json (replacing earlier copies by SKU), the offers category, the menu
-entries, and the pictures under media/wp-content/uploads/2026/10/. Run it again after editing the lists below.
+entries, and the pictures under media/2026/10/. Run it again after editing the lists below.
 
 Prices:
 - car fragrances: $90 per 1,000 (Ammar; portal quotes 0.09 each), sizes 7×7 and 8×7 cm, one scent per 1,000.
@@ -23,7 +23,7 @@ from scipy import ndimage
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://www.madarekmatbaa.com'
-UP = '/wp-content/uploads/2026/10/'
+UP = '/media/2026/10/'
 MEDIA = os.path.join(ROOT, 'media') + UP
 SRC = os.path.join(ROOT, 'data/new-products-src')     # portal pictures fetched for these products
 DATE = '2026-10-31T00:30:00'

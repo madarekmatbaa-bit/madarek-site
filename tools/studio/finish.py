@@ -3,7 +3,7 @@
     python3 tools/studio/finish.py <raw.png> <name> [max_px]
 
 The floor shadow is faded out towards the edges of the frame so the picture has no visible border on a tile, the empty margin is
-cropped, and the file is written to media/wp-content/uploads/2026/11/mdk-studio-<name>.png. The build makes the WebP sizes from it.
+cropped, and the file is written to media/2026/11/mdk-studio-<name>.png. The build makes the WebP sizes from it.
 """
 import os
 import sys
@@ -38,7 +38,7 @@ def finish(raw, name, max_px=None):
     if max_px and max(im.size) > max_px:
         k = max_px / max(im.size)
         im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
-    out = os.path.join(ROOT, 'media/wp-content/uploads/2026/11', f'mdk-studio-{name}.png')
+    out = os.path.join(ROOT, 'media/2026/11', f'mdk-studio-{name}.png')
     im.save(out, 'PNG', optimize=True)
     print(out, im.size, os.path.getsize(out) // 1024, 'KB')
     return out

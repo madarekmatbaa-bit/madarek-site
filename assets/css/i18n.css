@@ -36,17 +36,13 @@ html[dir=ltr] body{direction:ltr}
 html[dir=ltr] .m-logo img{height:34px;width:auto}
 html[dir=ltr] .mnav-top img{height:28px;width:auto}
 html[dir=ltr] .mdk-subnav,html[dir=ltr] .mdk-lbar,html[dir=ltr] .mdk-dl-btn small{direction:ltr}
-html[dir=ltr] .mdks-root,html[dir=ltr] .mdks-focus{direction:ltr;text-align:left;font-family:var(--font)}
-html[dir=ltr] .md-table th,html[dir=ltr] .md-ptable th,html[dir=ltr] .mdk-step .n,
-html[dir=ltr] .variations_form table.variations th.label,html[dir=ltr] .variations_form table.variations td.value,
-html[dir=ltr] .woocommerce-product-attributes th,html[dir=ltr] .woocommerce-product-attributes td,
-html[dir=ltr] .mdk-mnav-foot .mail{text-align:left}
+
+html[dir=ltr] .md-table th,html[dir=ltr] .md-ptable th,html[dir=ltr] .mdk-step .n{text-align:left}
 html[dir=ltr] .mdk-tl b{text-align:left}
 html[dir=ltr] .md-prod .md-specs li strong{margin-left:0;margin-right:6px}
 /* arrows point the reading way */
-html[dir=ltr] .ico-dir,html[dir=ltr] .m-mega-cap svg,html[dir=ltr] .m-g-nav svg,html[dir=ltr] .ptabs-arrows svg,
-html[dir=ltr] .mdks-btn .arw{transform:scaleX(-1)}
-html[dir=ltr] .mdks-focus .mdk-tag{transform-origin:14px 50%}
+html[dir=ltr] .m-mega-cap svg,html[dir=ltr] .m-g-nav svg,html[dir=ltr] .ptabs-arrows svg{transform:scaleX(-1)}
+
 /* Arabic left untranslated for a moment (new text waiting for its translation) */
 html[dir=ltr] [lang=ar]{direction:rtl;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
 /* header: longer English/Turkish menu words + the language switch */

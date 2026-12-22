@@ -1,0 +1,6 @@
+{# the eight sections as plain photo tiles: see SECTIONS in build.py. The whole tile is the link. Name and count are blocks, so each is translated by itself. #}
+<section class="sc{% if head %} mdk mdk-sec{% endif %}" aria-label="أقسام المنتجات">{% if head %}<div class="mdk-wrap">{{ head|safe }}{% endif %}
+<ul class="sc-grid">
+{% for b in rows %}<li><a class="sc-t" href="{{ b.path }}"><div class="sc-pic"><img src="{{ b.small.url }}" srcset="{{ b.small.url }} {{ b.small.w }}w, {{ b.big.url }} {{ b.big.w }}w" sizes="(max-width: 900px) 46vw, 300px" width="{{ b.big.w }}" height="{{ b.big.h }}" alt="" loading="lazy" decoding="async"></div><h3 class="sc-n">{{ b.name }}</h3><p class="sc-c">{{ b.count }}</p></a></li>
+{% endfor %}</ul>
+{% if head %}</div>{% endif %}</section>

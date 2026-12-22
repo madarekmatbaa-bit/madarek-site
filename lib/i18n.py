@@ -566,7 +566,7 @@ class Translator:
     def trim_product(self, soup):
         """Product description: intro, picture, the options table and the price note. The sections after it
         (printing, uses, how to order, shipping, why us, FAQ) repeat what the buy box already says."""
-        pr = soup.select_one('#tab-description .m-prose')
+        pr = soup.select_one('#about-item .m-prose')
         if not pr:
             return
         kids = [k for k in pr.children if isinstance(k, Tag)]
@@ -710,7 +710,7 @@ class Translator:
             self.apply_override(soup, ov)
 
         for m in head.find_all('meta', attrs={'name': re.compile(r'^twitter:(label|data)\d$')}):
-            m.decompose()  # Yoast «estimated reading time» labels
+            m.decompose()  # «estimated reading time» labels
         if ar_path.startswith('/product/'):
             self.trim_product(soup)
         elif ar_path.startswith('/product-category/') or ar_path.startswith('/shop/'):

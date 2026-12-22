@@ -131,9 +131,9 @@ def html(site):
 <meta property="og:description" content="{DESC}">
 <meta property="og:url" content="{url}">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="/wp-content/uploads/2026/06/cropped-icon-01-scaled-1-32x32.png" sizes="32x32">
-<link rel="icon" href="/wp-content/uploads/2026/06/cropped-icon-01-scaled-1-192x192.png" sizes="192x192">
-<link rel="apple-touch-icon" href="/wp-content/uploads/2026/06/cropped-icon-01-scaled-1-180x180.png">
+<link rel="icon" href="/media/2026/06/cropped-icon-01-scaled-1-32x32.png" sizes="32x32">
+<link rel="icon" href="/media/2026/06/cropped-icon-01-scaled-1-192x192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/media/2026/06/cropped-icon-01-scaled-1-180x180.png">
 <style>{CSS.strip()}</style>
 </head>
 <body>{BODY.strip()}

@@ -1,8 +1,8 @@
 """Image variants for the static site.
 
-Originals stay at their WordPress paths (/wp-content/uploads/...), so old image URLs keep working.
+Originals live in media/<year>/<month>/ and are served from /media/. The addresses they had before are 301'd in _redirects.
 Variants are WebP files written next to them:  name-430x430.webp (cropped), name-700w.webp (fit width).
-Sized JPEG/PNG names that old page content links to (name-768x768.jpg ...) are recreated the WordPress way.
+Sized JPEG/PNG names that old page content links to (name-768x768.jpg ...) are recreated on the fly.
 Generated files are cached in cache/img and reused between builds.
 """
 import os
@@ -46,7 +46,7 @@ def _stem(url):
 
 
 def variant(src, w, h):
-    """Cropped square-ish thumbnail (WooCommerce thumbnail style)."""
+    """Cropped square-ish thumbnail (product cards)."""
     url = local_url(src)
     f = _file(url)
     if not os.path.exists(f):
@@ -83,7 +83,7 @@ def _make(job):
         im = ImageOps.exif_transpose(im)
         has_alpha = im.mode in ('RGBA', 'LA', 'P') and 'transparency' in im.info or im.mode in ('RGBA', 'LA')
         im = im.convert('RGBA' if has_alpha else 'RGB')
-        if kind == 'crop' or kind == 'wpcrop':
+        if kind == 'crop' or kind == 'sized':
             im = ImageOps.fit(im, (w, h), Image.LANCZOS, centering=(0.5, 0.5))
         else:
             im = im.resize((w, h), Image.LANCZOS) if (w, h) != im.size else im
@@ -99,14 +99,14 @@ def _make(job):
     return out_url
 
 
-SIZED = re.compile(r'(/wp-content/uploads/[^"\'\s)<>,]+?)-(\d+)x(\d+)(\.(?:jpe?g|png|webp|gif))', re.I)
+SIZED = re.compile(r'(/media/[^"\'\s)<>,]+?)-(\d+)x(\d+)(\.(?:jpe?g|png|webp|gif))', re.I)
 
 
 def scan_sized(out_dir):
-    """Find WordPress-sized image names linked from the built HTML that don't exist yet."""
+    """Find sized image names linked from the built HTML that don't exist yet."""
     found = 0
     for root, _, files in os.walk(out_dir):
-        if os.path.join(out_dir, 'wp-content') in root:
+        if os.path.join(out_dir, 'media') in root:
             continue
         for fn in files:
             if not fn.endswith(('.html', '.css', '.js')):
@@ -119,12 +119,12 @@ def scan_sized(out_dir):
                 orig = m.group(1) + m.group(4)
                 f = _file(orig)
                 if not os.path.exists(f):
-                    # WordPress "-scaled" originals
+                    # very large originals are kept with a "-scaled" name
                     alt = _file(m.group(1) + '-scaled' + m.group(4))
                     if not os.path.exists(alt):
                         continue
                     f = alt
-                _jobs[url] = ('wpcrop', f, int(m.group(2)), int(m.group(3)))
+                _jobs[url] = ('sized', f, int(m.group(2)), int(m.group(3)))
                 found += 1
     return found
 
@@ -135,10 +135,10 @@ def export(out_dir, copy_media=True):
     with ProcessPoolExecutor() as ex:
         list(ex.map(_make, jobs, chunksize=16))
     if copy_media:
-        src = os.path.join(MEDIA, 'wp-content')
+        src = os.path.join(MEDIA, 'media')
         if os.path.isdir(src):
-            shutil.copytree(src, os.path.join(out_dir, 'wp-content'), dirs_exist_ok=True)
-    gen = os.path.join(CACHE, 'wp-content')
+            shutil.copytree(src, os.path.join(out_dir, 'media'), dirs_exist_ok=True)
+    gen = os.path.join(CACHE, 'media')
     if os.path.isdir(gen):
-        shutil.copytree(gen, os.path.join(out_dir, 'wp-content'), dirs_exist_ok=True)
+        shutil.copytree(gen, os.path.join(out_dir, 'media'), dirs_exist_ok=True)
     return len(jobs)

@@ -213,21 +213,29 @@ def order(products, categories, data=None):
         for i, p in enumerate(card):
             keyed.append((1, (i + off) / w, -w, k, i, p))
     keyed.sort(key=lambda t: t[:5])
-    return pin([t[5] for t in keyed], data.get('pinned', []))
+    ordered = [t[5] for t in keyed]
+    # data/sales_rank.json "later": good products whose picture is poor go behind every product with a photo
+    later = set(data.get('later', []))
+    ordered = [p for p in ordered if p.get('sku') not in later] + [p for p in ordered if p.get('sku') in later]
+    return pin(ordered, data.get('pinned', []), data.get('front', []))
 
 
-def pin(ordered, skus):
-    """data/sales_rank.json "pinned": products the team always leads with (the luxury gift boxes, Ammar 7 Nov
-    2026: «خليها من المنتجات يلي بتطلع على الموقع فوق»). They take every other place at the top of every
-    listing they are in, in the order given, so the kinds stay mixed."""
-    if not skus:
-        return ordered
-    rank = {s: i for i, s in enumerate(skus)}
-    top = sorted((p for p in ordered if p.get('sku') in rank), key=lambda p: rank[p['sku']])
-    rest = [p for p in ordered if p.get('sku') not in rank]
-    for j, p in enumerate(top):
-        rest.insert(min(2 * j, len(rest)), p)
-    return rest
+PIN_EVERY = 6          # one pinned product in every six, so a page of twelve shows two of them
+
+
+def pin(ordered, skus, front=()):
+    """data/sales_rank.json "front": the first page of the shop, one product of each kind (Ammar, 22 Dec 2026:
+    «نظبط قصة ترتيب المنتجات»). "pinned": products the team always keeps near the top (the luxury gift boxes,
+    Ammar 7 Nov 2026: «خليها من المنتجات يلي بتطلع على الموقع فوق»): after the front page they come one in every
+    PIN_EVERY, so they stay in view without filling the page."""
+    by_sku = {p.get('sku'): p for p in ordered if p.get('sku')}
+    head = [by_sku[s] for s in front if s in by_sku]
+    boxes = [by_sku[s] for s in skus if s in by_sku and s not in front]
+    used = set(p['id'] for p in head + boxes)
+    out = head + [p for p in ordered if p['id'] not in used]
+    for j, p in enumerate(boxes):
+        out.insert(min(len(head) + PIN_EVERY * j + 3, len(out)), p)
+    return out
 
 
 def pin_block(ordered, skus=None):

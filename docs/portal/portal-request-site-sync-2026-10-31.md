@@ -27,7 +27,7 @@
       "name": { "ar": "فواحات سيارة مطبوعة بشعاركم", "en": "…", "tr": "…" },
       "url": "https://www.madarekmatbaa.com/product/…/",
       "category": ["هدايا دعائية", "إكسسوارات سيارات"],
-      "images": ["https://www.madarekmatbaa.com/wp-content/uploads/2026/10/md-tr-1-0966-mockup.jpg", "…"],
+      "images": ["https://www.madarekmatbaa.com/media/2026/10/md-tr-1-0966-mockup.jpg", "…"],
       "summary": "نص قصير بلا HTML",
       "price_owner": "site",
       "on_request": false,

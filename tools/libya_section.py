@@ -3,7 +3,7 @@
 
     python3 tools/libya_section.py <folder with ربط-الصور-بكودنا.csv and صور/>
 
-Copies each model photo to media/wp-content/uploads/2026/12/ly/<code>.jpg (430px) and rewrites the section between the
+Copies each model photo to media/2026/12/ly/<code>.jpg (430px) and rewrites the section between the
 LY-CATALOG markers in content/pages-raw.json. Re-running replaces the section. Only our code and name are shown:
 nothing from the supplier (name, code, logo).
 """
@@ -12,8 +12,8 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE_ID = 41076
-UP = 'wp-content/uploads/2026/12/ly'
-PDF = '/wp-content/uploads/2026/12/Madarek-Libya-Catalog-2027.pdf'
+UP = 'media/2026/12/ly'
+PDF = '/media/2026/12/Madarek-Libya-Catalog-2027.pdf'
 START, END = '<!--LY-CATALOG-->', '<!--/LY-CATALOG-->'
 WA = 'https://wa.me/905510059096?text='
 

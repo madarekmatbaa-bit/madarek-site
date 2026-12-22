@@ -1,0 +1,95 @@
+/* 2027 look (Ammar 22 Dec 2026: «تضيف اللون الذهبي الجديد، وتضيف انه تحديث جديد 2027، وتضيف حركات موشن اكتر»).
+   Gold is one quiet colour here, with no light running through it (Ammar: «نخففه شوي مشان يصير انيق اكتر»): thin lines and figures. It never fills a button or a band.
+   Everything moves on transform, translate, opacity and clip-path, and stands still for people who ask for less motion. */
+:root{--gold:#D1B22B;--gold-soft:#E6D48A;--gold-ink:#8A6F10}
+html[data-theme=dark]{--gold-ink:#E5CB55}
+
+/* ---------- the sections: a photo, a name, a count ---------- */
+.sc-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px}
+.sc-t{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:12px;color:var(--heading)}
+.sc-pic{grid-column:1/-1;display:block;aspect-ratio:4/3;overflow:hidden;border-radius:14px;background:#E9E5DE;margin-bottom:14px}
+.sc-pic img{width:100%;height:100%;object-fit:cover;display:block;transition:scale .6s var(--ease-out)}
+.sc-n{margin:0;font-weight:600;font-size:19px;line-height:1.45;color:var(--heading)}
+.sc-c{margin:0;font-size:14.5px;line-height:1.5;color:var(--text-2);white-space:nowrap}
+.sc-t:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:14px}
+.sc-t:active .sc-pic{transform:scale(.985)}
+.sc-pic{transition:transform .16s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.sc-t:hover .sc-pic img{scale:1.035}}
+.m-cat>.sc{margin:6px 0 36px}
+.home .sc.mdk-sec{background:var(--bg)}
+@media (max-width:900px){
+  .sc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+  .sc-t{grid-template-columns:minmax(0,1fr)}
+  .sc-pic{margin-bottom:10px;border-radius:12px}
+  .sc-n{margin:0;font-size:16.5px}
+  .sc-c{font-size:14px}
+}
+
+/* ---------- the 2027 mark on the opening screen ---------- */
+.home .mdk-story .ms-kick .y27{display:inline-flex;align-items:center;height:30px;margin-inline-end:12px;padding:0 14px;border:1px solid var(--gold);border-radius:999px;font-weight:600;font-size:14px;line-height:1;color:var(--gold-soft);white-space:nowrap}
+.home .mdk-story .ms-ch-hero .ms-kick{display:flex;flex-wrap:wrap;align-items:center;row-gap:8px}
+.home .mdk-story .ms-stats b{color:var(--gold-soft)}
+.home .mdk-story .ms-btn-p:hover,.home .mdk-story .ms-btn-t:hover{box-shadow:0 0 0 2px var(--gold)}
+
+/* ---------- gold thread down the page: how far you have read, under the header ---------- */
+html:not(.over-hero) .m-hdr{border-bottom:1px solid rgba(209,178,43,.38)}
+@supports (animation-timeline:scroll()){
+  @media (prefers-reduced-motion:no-preference){
+    .m-hdr::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:2px;background:var(--gold);transform-origin:right center;scale:0 1;animation:goldRead linear both;animation-timeline:scroll(root block);pointer-events:none}
+    html[dir=ltr] .m-hdr::after{transform-origin:left center}
+    @keyframes goldRead{to{scale:1 1}}
+  }
+}
+
+/* ---------- headings: a short gold rule, drawn as the heading comes in ---------- */
+.home .mdk-head .mdk-h2::after,.home .mdk-markets .mdk-h2::after,.home .mdk-why2-hd .mdk-h2::after{content:"";display:block;width:64px;height:2px;margin:20px auto 0;border-radius:3px;background:var(--gold)}
+.home .mdk-works .mdk-h2::after,.home .mdk-seo .mdk-h2::after,.home .mdk-why2-hd .mdk-h2::after{margin-inline:0}
+.m-cat-title h1::after,.page-doc h1::after{content:"";display:block;width:56px;height:2px;margin-top:14px;border-radius:3px;background:var(--gold)}
+@media (max-width:860px){.home .mdk-why2-hd .mdk-h2::after{margin-inline:auto}}
+@media (prefers-reduced-motion:no-preference){
+  .mdk-h2::after{transition:scale .9s var(--ease-out) .25s}
+  .rv-on .rv .mdk-h2::after,.rv-on .mdk-h2.rv::after{scale:0 1}
+  .rv-on .rv.rv-in .mdk-h2::after,.rv-on .mdk-h2.rv.rv-in::after{scale:1 1}
+  .m-cat-title h1::after,.page-doc h1::after{animation:goldDraw .9s var(--ease-out) .15s backwards;transform-origin:right center}
+  html[dir=ltr] .m-cat-title h1::after,html[dir=ltr] .page-doc h1::after{transform-origin:left center}
+  @keyframes goldDraw{from{scale:0 1}}
+}
+
+/* ---------- product cards: a gold hairline closes around the picture, and the picture comes a little nearer ---------- */
+.m-card-media::before{content:"";position:absolute;inset:0;z-index:2;border:2px solid var(--gold);border-radius:inherit;pointer-events:none;clip-path:inset(0 0 100% 0);transition:clip-path .45s var(--ease-out)}
+.m-card-media img{transition:scale .7s var(--ease-out),opacity .35s ease}
+@media (hover:hover) and (pointer:fine){
+  .m-card:hover .m-card-media::before{clip-path:inset(0)}
+  .m-card:hover .m-card-media img{scale:1.045}
+}
+.m-card:focus-within .m-card-media::before{clip-path:inset(0)}
+
+/* ---------- tabs, counts and steps ---------- */
+.home .ptabs-nav button[aria-selected=true]{box-shadow:inset 0 0 0 1.5px var(--gold)}
+.m-hs-list a.is-on,.m-hs-list a.is-on small{text-decoration-color:var(--gold)}
+.home .mdk-figs .mdk-fig b{color:var(--gold-ink)}
+.home .mdk-process .mdk-step .n{background:var(--b-navy);color:var(--gold-soft);outline:1.5px solid var(--gold);outline-offset:-5px}
+
+/* ---------- where we deliver: two of the brand waves are gold ---------- */
+.mdk-waves path:nth-of-type(3n+1){stroke:#D1B22B;stroke-opacity:.5}
+
+/* ---------- the closing call: navy with the brand waves instead of the flat blue panel ---------- */
+.home .mdk-cta-band{background:#0D244C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 420' preserveAspectRatio='xMidYMid slice' fill='none' stroke-width='1.4'%3E%3Cg stroke='%233263DB' stroke-opacity='.55'%3E%3Cpath d='M-20 330C220 240 430 420 700 330S1080 190 1220 250'/%3E%3Cpath d='M-20 306C220 216 430 396 700 306S1080 166 1220 226'/%3E%3Cpath d='M-20 282C220 192 430 372 700 282S1080 142 1220 202'/%3E%3Cpath d='M-20 258C220 168 430 348 700 258S1080 118 1220 178'/%3E%3C/g%3E%3Cpath stroke='%23D1B22B' stroke-opacity='.85' d='M-20 354C220 264 430 444 700 354S1080 214 1220 274'/%3E%3C/svg%3E") center/cover no-repeat;box-shadow:inset 0 0 0 1px rgba(209,178,43,.45)}
+.home .mdk-contacts{border-top-color:rgba(209,178,43,.5)}
+.home .mdk-contact{border-bottom-color:rgba(255,255,255,.18)}
+.home .mdk-contact i{color:#0D244C}
+@media (hover:hover) and (pointer:fine){.home .mdk-contact:hover i{background:var(--gold-soft)}}
+
+/* ---------- buttons: a gold edge on the way in ---------- */
+@media (hover:hover) and (pointer:fine){.m-btn-primary:hover{box-shadow:0 0 0 2px var(--gold)}}
+
+/* ---------- going from page to page: the old page fades as the new one comes, in browsers that can ---------- */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root){animation:pgOut .16s ease both}
+  ::view-transition-new(root){animation:pgIn .28s var(--ease-out) both}
+  .m-hdr{view-transition-name:hdr}
+  @keyframes pgOut{to{opacity:0}}
+  @keyframes pgIn{from{opacity:0}}
+}
+@media print{.m-hdr::after{display:none}}

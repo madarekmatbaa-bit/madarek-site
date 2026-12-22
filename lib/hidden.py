@@ -9,8 +9,8 @@ import os, re, shutil
 LY_BLOCK = re.compile(r'<!--LY-CATALOG-->.*?<!--/LY-CATALOG-->', re.S)
 LY_CSS = re.compile(r'/\*ly\*/.*?/\*/ly\*/', re.S)
 LY_BTN = re.compile(r'<a\b[^>]*href="[^"]*Madarek-Libya-Catalog-2027\.pdf"[^>]*>.*?</a>', re.S)
-LY_FILES = ['wp-content/uploads/2026/12/Madarek-Libya-Catalog-2027.pdf', 'wp-content/uploads/2026/12/ly',
-            'wp-content/uploads/2026/12/ly-posts']
+LY_FILES = ['media/2026/12/Madarek-Libya-Catalog-2027.pdf', 'media/2026/12/ly',
+            'media/2026/12/ly-posts']
 LY_MARKS = ('Madarek-Libya-Catalog-2027', 'uploads/2026/12/ly/', 'uploads/2026/12/ly-posts/', 'ly-catalog')
 
 

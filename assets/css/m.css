@@ -343,9 +343,7 @@ html[dir=ltr] .m-hs-next .ico{transform:scaleX(-1)}
 .m-prose table,.m-prose .md-ptable{width:100%;max-width:760px;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px;margin:0 0 16px}
 .m-prose th{background:var(--surface);color:var(--heading);font-weight:600;padding:10px 14px;text-align:start}
 .m-prose td{padding:10px 14px;border-top:1px solid var(--line-2)}
-.m-prose .woocommerce-product-attributes th{width:32%;background:none;border-top:1px solid var(--line-2)}
-.m-prose .woocommerce-product-attributes tr:first-child th,.m-prose .woocommerce-product-attributes tr:first-child td{border-top:0}
-.m-prose .woocommerce-product-attributes td p{margin:0}
+
 .m-specs{margin:0;max-width:760px;border-top:1px solid var(--line-2)}
 .m-specs>div{display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line-2)}
 .m-specs dt{font-weight:600;color:var(--heading);font-size:14.5px}
@@ -445,7 +443,7 @@ body .mdk-markets .mdk-eyebrow,body .mdk-cta-band .mdk-eyebrow{color:var(--md-te
 .mdk-btn{border-radius:999px}
 .mdk-btn:hover{transform:none;box-shadow:none}
 .mdk-btn-primary:hover{background:var(--action)}
-.mdk-cat:hover,.mdk-dl-btn:hover{transform:none}
+.mdk-dl-btn:hover{transform:none}
 
 /* room for the night-mode button beside the search on mid-size screens */
 @media (max-width:1400px){
@@ -556,13 +554,12 @@ body .mdk-markets .mdk-eyebrow,body .mdk-cta-band .mdk-eyebrow{color:var(--md-te
 .mdk-markets .mdk-waves{animation:mdk-drift 22s ease-in-out infinite alternate}
 @keyframes mdk-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-28px,10px,0)}}
 .mdk-step,.mdk-hub,.mdk-person{transition:transform .2s var(--ease-out),box-shadow .2s ease,border-color .2s ease}
-.mdk-cat .mdk-arrow{transition:background .2s,color .2s,transform .25s var(--ease-out)}
+
 @media (hover:hover){
 .mdk-step:hover{transform:translateY(-3px);box-shadow:0 16px 34px -20px rgba(13,36,76,.35)}
 .mdk-hub:hover{transform:translateY(-3px);border-color:rgba(80,196,200,.45)}
 .mdk-person:hover{transform:translateY(-3px)}
-.mdk-cat:hover .mdk-arrow{transform:translateX(-3px)}
-html[dir=ltr] .mdk-cat:hover .mdk-arrow{transform:translateX(3px) scaleX(-1)}
+
 }
 }
 /* الرئيسية بعد مراجعة 7 ت2 (عمار: «عدل يلي اقترحته»): صور شغلنا، الأرقام، شبكة الأقسام بأحجام مختلفة، الخطوات كخط زمني، ومدد التسليم */
@@ -628,7 +625,7 @@ html[dir=ltr] .mdk-cat:hover .mdk-arrow{transform:translateX(3px) scaleX(-1)}
   .mdk-team .mdk-people{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 }
 /* بالإنكليزي والتركي: الأسهم باتجاه القراءة */
-html[dir=ltr] .mdk-cat .mdk-arrow{transform:scaleX(-1)}
+
 html[dir=ltr] .mdk-link:after{content:" →"}
 /* مقالات ودلائل تحت /print-tips/ (عمار 10 ت2) */
 .art-meta{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:13.5px;color:var(--text-3);margin:0 0 26px}
