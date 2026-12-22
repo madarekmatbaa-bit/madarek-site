@@ -10,7 +10,7 @@ wide screens, so a browser without scripts shows all the text.
 import re
 
 # the studio shot of the product family (tools/studio); the build turns it into WebP sizes with a srcset
-FAMILY = ('/wp-content/uploads/2026/11/mdk-studio-family.png', 'منتجات مطبوعة بشعار مدارك: ملف، دفتر، ترمس، علبة هدايا، علم مكتبي، قبعة، مقلمة ودرع تكريم')
+FAMILY = ('/media/2026/11/mdk-studio-family.png', 'منتجات مطبوعة بشعار مدارك: ملف، دفتر، ترمس، علبة هدايا، علم مكتبي، قبعة، مقلمة ودرع تكريم')
 
 
 def _must(n, what):

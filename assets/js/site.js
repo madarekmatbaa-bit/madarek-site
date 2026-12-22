@@ -1,4 +1,4 @@
-/* Madarek site — page behaviour in one small file (no jQuery, no WordPress). */
+/* Madarek site — page behaviour in one small file. */
 (function () {
   'use strict';
   var d = document, de = d.documentElement, W = window;
@@ -571,7 +571,7 @@
     }
     function run(){
       var mob=window.innerWidth<768;
-      fold(document.querySelector('#tab-description .m-prose'),mob?520:560,T('اقرأ الوصف كاملاً'));
+      fold(document.querySelector('#about-item .m-prose'),mob?520:560,T('اقرأ الوصف كاملاً'));
       fold(document.querySelector('.m-about-body'),mob?320:360,T('اقرأ المزيد'));
       [].forEach.call(document.querySelectorAll('.g-faq,.mdk-split>div'),faq);
     }
@@ -658,7 +658,7 @@
      the market waves draw themselves, the agenda pictures settle. Only what starts below the fold; nothing with reduced motion. ---------- */
   (function () {
     if (reduce || !('IntersectionObserver' in W)) return;
-    var GROUPS = ['.mdk-works-list', '.mdk-figs', '.mdk-dlv-grid', '.mdk-cats', '.mdk-steps', '.mdk-hubs', '.mdk-chips', '.mdk-people', '.mdk-why2-list', '.mdk-seo-grid', '.mdk-dl-btns',
+    var GROUPS = ['.mdk-works-list', '.mdk-figs', '.mdk-dlv-grid', '.bk-shelf', '.mdk-steps', '.mdk-hubs', '.mdk-chips', '.mdk-people', '.mdk-why2-list', '.mdk-seo-grid', '.mdk-dl-btns',
       '.mdk-contacts', '.m-grid', '.m-subcats ul', '.m-assure', '.mdk-cards', '.mdk-faq'];
     var SINGLE = ['.mdk-head', '.mdk-sec > .mdk-wrap > .mdk-h2', '.mdk-sec > .mdk-wrap > .mdk-lead', '.mdk-why2-grid > div:first-child',
       '.agb', '.mdk-dl-in', '.mdk-cta-band > div:first-child', '.m-pdp-secs .m-sec', '.m-prose > h2'];
@@ -699,6 +699,32 @@
     on(W, 'pagehide', function () { items.forEach(done); });
     setTimeout(function () { items.forEach(function (el) { if (el.classList.contains('rv') && !el.classList.contains('rv-in')) { var r = el.getBoundingClientRect(); if (r.bottom < 0) { el.classList.add('rv-in'); done(el); } } }); }, 4000);
   })();
+
+  /* ---------- the sections as books (Ammar 22 Dec): one book is open; hovering or pressing a spine opens it ---------- */
+  $$('[data-books]').forEach(function (shelf) {
+    var books = $$('.bk-b', shelf), cur = 0, wait = 0;
+    var pile = W.matchMedia('(max-width:900px)'), mouse = W.matchMedia('(hover:hover) and (pointer:fine)');
+    function open(i) {
+      clearTimeout(wait);
+      if (i === cur) return;
+      cur = i;
+      if (i >= 0) shelf.style.setProperty('--o', i);
+      books.forEach(function (b, k) { b.classList.toggle('is-open', k === i); $('.bk-spine', b).setAttribute('aria-expanded', k === i ? 'true' : 'false'); });
+    }
+    books.forEach(function (b, i) {
+      var sp = $('.bk-spine', b);
+      on(sp, 'click', function () {
+        var was = i === cur;
+        /* in the pile, pressing the open book closes it; on the shelf one book is always open */
+        open(was && pile.matches ? -1 : i);
+        if (!was && pile.matches) setTimeout(function () { var r = b.getBoundingClientRect(); if (r.top < 70) W.scrollTo({ top: W.scrollY + r.top - 84, behavior: reduce ? 'auto' : 'smooth' }); }, 430);
+      });
+      /* a short wait, so crossing the shelf with the mouse does not open every book on the way */
+      on(sp, 'mouseenter', function () { if (mouse.matches && !pile.matches) { clearTimeout(wait); wait = setTimeout(function () { open(i); }, 90); } });
+      on(sp, 'mouseleave', function () { clearTimeout(wait); });
+    });
+    on(pile, 'change', function () { if (cur < 0) open(0); });
+  });
 
   /* ---------- home figures count up once they show (Ammar 7 Nov) ---------- */
   (function () {

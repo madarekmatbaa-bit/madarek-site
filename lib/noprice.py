@@ -157,6 +157,18 @@ PHRASES = {
         (r'أسعار واضحة لكل منتج، وعروض أسعار سريعة', 'عروض أسعار سريعة'),
         (r'\. أسعار واضحة وشحن إلى', '. شحن إلى'),
         (r'الخيارات والأسعار', 'الخيارات'),
+        # what was still promising a price on the home, shop and city pages (22 Dec 2026)
+        (r'(?<=منتج) بأسعار واضحة، وشحن', '، وشحن'),
+        (r' بأسعار واضحة وأكواد سهلة الطلب', ' بأكواد سهلة الطلب'),
+        (r' بأسعار واضحة(?=[.،])', ''),
+        (r'أسعار واضحة لكل منتج في', 'كود لكل منتج في'),
+        (r'، وكود تطلب به\.', '، تطلب به.'),
+        (r'سعراً (?:واضحاً )?(?:بالدولار )?وكوداً', 'كوداً'),
+        (r'ولكل منتج فيها سعر وكود واضحان', 'ولكل منتج فيها كود'),
+        (r'ولكل منتج سعر وكود واضحان', 'ولكل منتج كود'),
+        (r'لكل منتج في الموقع سعر وكود', 'لكل منتج في الموقع كود'),
+        (r'لا، الأسعار في المتجر بالدولار ولا تشمل الشحن والضريبة\. لذلك نحسبها ونوضحها', 'نوضح الشحن والضريبة'),
+        (r'الأسعار في المتجر (?:بالدولار )?(?:و)?لا تشمل الشحن[،.] لذلك نحسب(?:ه ونوضحه| الشحن إلى مصراتة ونوضحه| تكلفة الشحن إلى مدينتك ونوضحها)', 'نحسب الشحن إلى مدينتك ونوضحه'),
     ],
     'en': [
         (r'(?:Prices are in USD|USD prices) per product without logo printing, excluding tax and shipping\.\s?', ''),
@@ -175,6 +187,19 @@ PHRASES = {
         (r'Clear prices; shipping', 'Shipping'),
         (r'Clear USD prices and a code for every item', 'A code for every item'),
         (r'Options and [Pp]rices', 'Options'),
+        (r'Each has a clear price and an order code', 'Each has an order code'),
+        (r'Clear prices, WhatsApp quotes', 'WhatsApp quotes'),
+        (r'Clear USD prices and minimum quantities', 'Minimum quantities'),
+        (r'USD prices, quotes on WhatsApp', 'Quotes on WhatsApp'),
+        (r' (?:Clear )?USD prices\.(?=["<])', ''),
+        (r'Clear prices for every product in', 'A code for every product in'),
+        (r', plus a code to quote when you order\.', ', to quote when you order.'),
+        (r'(shows|has) a (?:clear )?(?:USD )?price and (a )?code', r'\1 a code'),
+        (r'with clear prices and order codes', 'with order codes'),
+        (r'(?:,| and) giving a wide range at clear prices', ', giving a wide range'),
+        (r' at clear prices(?=[.,])', ''),
+        (r'No\. Store prices are in USD and do not include shipping or tax, so we calculate them and show them', 'We calculate shipping and tax and show them'),
+        (r'Shop prices (?:are in USD and )?exclude shipping(?:\. We|, so we) calculate', 'We calculate'),
     ],
     'tr': [
         (r'Fiyatlar logo baskısız, ürün başına (?:dolar cinsindendir|dolardır); vergi ve kargo hariç\.\s?', ''),
@@ -194,6 +219,16 @@ PHRASES = {
         (r'Net fiyatlar, bölgeye sevkiyat', 'Bölgeye sevkiyat'),
         (r'Net fiyatlar, ', ''),
         (r'Seçenekler ve [fF]iyatlar', 'Seçenekler'),
+        (r'Her ürünün net fiyatı ve sipariş kodu var', 'Her ürünün sipariş kodu var'),
+        (r'Her ürün için net fiyat ve ürün kodu', 'Her ürün için ürün kodu'),
+        (r'net fiyatlı, kodla sipariş edilen', 'kodla sipariş edilen'),
+        (r'her ürün için net fiyat ve sipariş verebileceğiniz bir kod', 'her ürün için sipariş verebileceğiniz bir kod'),
+        (r'(ürünün) (?:net )?(?:dolar |bir )?fiyatı ve kodu', r'\1 kodu'),
+        (r'(ürünün) net bir fiyatı ve kodu', r'\1 kodu'),
+        (r' net fiyatla(?= sunuyoruz)', ''),
+        (r'net fiyatlarla geniş', 'geniş'),
+        (r'Hayır, mağaza fiyatları dolardır; kargo ve vergi hariç[^.<]*\.\s?', ''),
+        (r'Mağaza fiyatları dolardır, kargo hariç\.\s?', ''),
     ],
 }
 PHRASES = {k: [(re.compile(a), b) for a, b in v] for k, v in PHRASES.items()}
@@ -207,7 +242,7 @@ def reword(html, lang):
 def strip_dist(out):
     changed = left = 0
     for base, _, files in os.walk(out):
-        if os.sep + 'wp-content' in base:
+        if os.sep + 'media' in base:
             continue
         for f in files:
             if not f.endswith('.html'):

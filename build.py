@@ -2,11 +2,11 @@
 """Build the static madarekmatbaa.com into dist/.
 
     python3 build.py            # full build
-    python3 build.py --no-media # skip copying /wp-content/uploads (faster while editing)
+    python3 build.py --no-media # skip copying /media (faster while editing)
 
 Inputs: content/catalog.json, content/pages-raw.json, content/nav.json (from tools/snapshot.py),
-data/order_menu.json (default product order), data/ref/*.xml (live sitemaps, for lastmod).
-Same URLs as the WordPress site, same SEO heads (copied from the live pages).
+data/order_menu.json (default product order), data/base/*.xml (dates of the last change, for the sitemaps).
+Same addresses and SEO heads the site has had from the start.
 """
 import hashlib
 import html as H
@@ -25,7 +25,7 @@ from markupsafe import Markup
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, 'dist')
 CACHE = os.path.join(ROOT, 'cache')
-MEDIA = os.path.join(ROOT, 'media')  # holds wp-content/uploads/...
+MEDIA = ROOT  # the picture addresses start with /media/, and so do the files here
 SITE = 'https://www.madarekmatbaa.com'
 PER_PAGE = 12
 WA_SALES = '905510059096'
@@ -52,7 +52,7 @@ SOURCE_FIX = [
     ('<div class="mdk-person"><div class="who"><b>سامر بويضاني</b><span>مسؤول التصدير</span></div></div>', ''),
     ('wa.me/905074886377', 'wa.me/905071146377'), ('+90 507 488 63 77', '+90 507 114 63 77'),
     ('الأستاذ سامر', 'الأستاذ علي'),
-    # the return policy page still had the WordPress placeholder and a mail without a link (seen 31 Oct 2026);
+    # the return policy page still had a placeholder text and a mail without a link (seen 31 Oct 2026);
     # main number and mail from the brand kit
     ('<li>📱 أو عبر واتساب: [رقمك هنا]</li>',
      '<li>📱 أو عبر واتساب: <a href="https://wa.me/905516498048" dir="ltr">+90 551 649 80 48</a></li>'),
@@ -113,7 +113,7 @@ SHOW_LIBYA_CATALOGUE = False
 
 
 def money(x):
-    return ('<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">$</span>'
+    return ('<span class="amount"><bdi><span class="cur">$</span>'
             f'{x:,.2f}</bdi></span>')
 
 
@@ -210,7 +210,7 @@ def count_text(total, page, per=PER_PAGE):
 
 
 def seo_paged(seo, base_path, page, pages):
-    """Yoast heads for /page/N/: same title/description, canonical to itself, prev/next."""
+    """Heads for /page/N/: same title/description, canonical to itself, prev/next."""
     tags = []
     for t in seo['tags']:
         if re.search(r'rel="(canonical|prev|next)"', t):
@@ -240,16 +240,11 @@ def strip_js_notes(js):
 
 
 def build_assets():
-    css_order = ['base.css', 'legacy-theme.css', 'legacy-tidy.css', 'legacy-block.css', 'legacy-shop.css', 'm.css', 'home.css', 'i18n.css', 'dark.css']
+    css_order = ['base.css', 'content.css', 'm.css', 'home.css', 'i18n.css', 'dark.css', 'y2027.css']
     css = '\n'.join(open(os.path.join(ROOT, 'assets/css', f), encoding='utf-8').read() for f in css_order)
-    # the shop shelf and its CSS anchored on Elementor ids; point them at our sections
-    css = css.replace('.elementor-element-49de9f4', '.sh-nav').replace('.elementor-element-195c2fd1', '.sh-hero')
     css = minify_css(css)
     js = open(os.path.join(ROOT, 'assets/js/site.js'), encoding='utf-8').read()
-    shelf = open(os.path.join(ROOT, 'assets/js/legacy-shop.js'), encoding='utf-8').read()
-    shelf = shelf.replace('.elementor-element-49de9f4', '.sh-nav').replace('.elementor-element-195c2fd1', '.sh-hero')
-    shelf = shelf.replace('"https://www.madarekmatbaa.com/wp-content/', '"/wp-content/')
-    js = strip_js_notes(js) + '\n;/*@shelf*/' + strip_js_notes(shelf)
+    js = strip_js_notes(js)
     names = {}
     for name, body in (('site.css', css), ('site.js', js)):
         h = hashlib.sha1(body.encode()).hexdigest()[:10]
@@ -259,47 +254,7 @@ def build_assets():
         names[name] = '/assets/' + out
     shutil.copytree(os.path.join(ROOT, 'assets/fonts'), os.path.join(OUT, 'assets/fonts'), dirs_exist_ok=True)
     shutil.copytree(os.path.join(ROOT, 'assets/brand'), os.path.join(OUT, 'assets/brand'), dirs_exist_ok=True)
-    if REEL:
-        shutil.copytree(os.path.join(ROOT, 'assets', REEL_DIR), os.path.join(OUT, 'assets', REEL_DIR),
-                        dirs_exist_ok=True, ignore=shutil.ignore_patterns('*.mp4', '*.png'))
     return names
-
-
-# ---------------------------------------------------------------- home hero film (realistic box, see tools/reel_frames.py)
-REEL_DIR = 'reel-v3'
-_reel_manifest = os.path.join(ROOT, 'assets', REEL_DIR, 'manifest.json')
-# off: Ammar 29 Oct «رجع القديم» — the home page keeps the original drawn box story.
-# Set REEL_ON = True to bring the realistic film back (frames stay in assets/reel-v3).
-REEL_ON = False
-REEL = json.load(open(_reel_manifest)) if REEL_ON and os.path.exists(_reel_manifest) else None
-# one continuous film (Ammar 28 Oct: the pieces only come out and spread, no return and no bag).
-# Clips (frame folders c0..c1): 0 lid lifts · 1 the pieces come out printed and lie around the box
-# segments [from, to, kind, a, b]: h = hold clip a (b: 0 first / 1 last frame), p = play clip a,
-# r = play clip a backwards, w = "print" clip a's last frame over to clip b's first frame (r, w not used now)
-REEL_TIMELINE = [[0, .07, 'h', 0, 0], [.07, .25, 'p', 0], [.25, .5, 'p', 1], [.5, 1.01, 'h', 1, 1]]
-# words: hero, 01 box, 02 printing, 03 details, 04 delivery: [in-start, in-end, out-start, out-end]
-REEL_CHAPTERS = [[-1, -1, .05, .09], [.08, .12, .21, .25], [.26, .30, .45, .50], [.50, .54, .70, .74],
-                 [.76, .80, 2, 2]]
-REEL_LABEL_WINDOW = [.51, .72]
-# label anchors on the last frame of clip 1 (pieces lying printed around the box), fractions of the 16:9 frame
-REEL_LABELS = [
-    {'name': 'ملف بجيب', 'note': '300 غ', 'x': .163, 'y': .38},
-    {'name': 'ورق رسمي', 'note': '80 غ', 'x': .214, 'y': .605},
-    {'name': 'كاسة ورقية', 'note': 'مطبوعة', 'x': .467, 'y': .305},
-    {'name': 'دفتر سلك', 'note': '', 'x': .536, 'y': .45},
-    {'name': 'كرت شخصي', 'note': '350 غ', 'x': .44, 'y': .535},
-    {'name': 'ظرف DL', 'note': '110 غ', 'x': .488, 'y': .64},
-]
-
-
-def reel_html(story_html):
-    """Replace the illustrated CSS box story with the realistic film, keeping the same words and links."""
-    s = BeautifulSoup(story_html, 'html.parser')
-    copy = s.select_one('.ms-copy')
-    model = {'base': f'/assets/{REEL_DIR}/', 'clips': [c['n'] for c in REEL['clips']], 'd': REEL['d'], 'm': REEL['m'], 'mcrop': REEL.get('mcrop', [0, 0, 1, 1]),
-             'labels': REEL_LABELS, 'words': Markup(str(copy)), 'timeline': REEL_TIMELINE,
-             'chapters': REEL_CHAPTERS, 'label_window': REEL_LABEL_WINDOW}
-    return env.get_template('partials/reel.html').render(reel=model)
 
 
 def minify_css(css):
@@ -530,39 +485,10 @@ def active_menu_for(path):
     return ''
 
 
-# ---------------------------------------------------------------- footer partial (verbatim markup from the old site)
-def build_footer():
-    s = BeautifulSoup(open(os.path.join(ROOT, 'data/ref/footer.html'), encoding='utf-8').read(), 'lxml')
-    f = s.select_one('footer.mdk-footer')
-    seen = set()
-    for a in f.select('.mdk-social a'):
-        names = [c[7:] for c in (a.get('class') or []) if c.startswith('social-')]
-        key = {'twitter': 'x'}.get(names[0], names[0]) if names else ''
-        if key in seen or key not in icons:
-            a.decompose()
-            continue
-        seen.add(key)
-        a['class'] = ['wd-social-icon', f'social-{key}']
-        a.clear()
-        a.append(BeautifulSoup(f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{icons[key]}"/></svg>', 'html.parser'))
-        a['aria-label'] = next(x['label'] for x in SOCIAL if x['icon'] == key)
-    for w in f.select('.mdk-social .wd-social-icons'):
-        w.unwrap()
-    html = relink(str(f))
-    write(os.path.join(ROOT, 'templates/partials/footer.html'),
-          '<footer class="wd-footer footer-container"><div class="mdk-fwrap">' + html + '</div></footer>\n')
-
-
 # ---------------------------------------------------------------- pages
-DROP_PAGES = {'/cart/', '/checkout/', '/my-account/', '/wishlist/'}
-
-
 def widget_to_html(kind, html):
     s = BeautifulSoup(html, 'html.parser')
-    box = s.select_one('.elementor-widget-container') or s
-    for el in box.select('.wd-social-icons'):
-        el.decompose()
-    return str(box.decode_contents()) if hasattr(box, 'decode_contents') else str(box)
+    return str(s)
 
 
 OFFERS_CAT = 380
@@ -570,16 +496,14 @@ GIFT_BOXES_CAT = 302
 
 
 def home_products_tabs(raw, head=''):
-    s = BeautifulSoup(raw, 'html.parser')
     tabs = []
-    for li in s.select('.products-tabs-title li'):
-        atts = json.loads(li['data-atts'])
-        cid = int(atts['taxonomies'][0])
+    for t in raw:
+        cid = t['cat']
         plist = cat_products.get(cid, [])
-        by_date = atts.get('orderby') == 'date'
+        by_date = t['order'] == 'date'
         if by_date:
             plist = sorted(plist, key=lambda p: (p.get('date') or '', p['id']), reverse=True)
-        tabs.append({'name': li.get_text(strip=True), 'cat': cats[cid], 'order': 'date' if by_date else 'menu_order',
+        tabs.append({'name': t['name'], 'cat': cats[cid], 'order': t['order'],
                      'items': [cards[p['id']] for p in plist[:8]]})
     # offers first on the home page (Ammar, 31 Oct: «نشر لها أماكن على الموقع»)
     if cat_products.get(OFFERS_CAT):
@@ -602,7 +526,7 @@ def optimize_imgs(html, first_eager=False):
 
     def sub(m):
         tag = m.group(0)
-        sm = re.search(r'\ssrc="(/wp-content/uploads/[^"]+\.(?:png|jpe?g))"', tag, re.I)
+        sm = re.search(r'\ssrc="(/media/[^"]+\.(?:png|jpe?g))"', tag, re.I)
         if not sm:
             return tag
         src = sm.group(1)
@@ -641,7 +565,7 @@ DELIVERY = [('سوريا', 'من 8 إلى 13 يوماً', 'تنفيذ محلي �
 
 def home_works_html():
     cards = ''.join(
-        f'<figure class="mdk-work"><img alt="{who}: {what}" data-sizes="(max-width: 860px) 78vw, 360px" decoding="async" loading="lazy" src="/wp-content/uploads/2026/11/{f}.jpg"/>'
+        f'<figure class="mdk-work"><img alt="{who}: {what}" data-sizes="(max-width: 860px) 78vw, 360px" decoding="async" loading="lazy" src="/media/2026/11/{f}.jpg"/>'
         f'<figcaption><b><bdi>{who}</bdi></b><span>{what}</span></figcaption></figure>' for f, who, what in WORKS)
     stats = ''.join(f'<div class="mdk-fig"><b>{"<span data-count=%s>%s</span>" % (n, n) if label != "نعمل منذ" else n}{plus}</b><span>{label}</span></div>'
                     for n, plus, label in HOME_STATS)
@@ -675,28 +599,35 @@ def services():
     return _services
 
 
-# The category cards, 14 Nov 2026. Ammar had no studio photos («ماعنا دبر حالك»), so the eight cards show studio shots rendered from
-# the brand's own 3D pieces (tools/studio): one piece for each category, with the floor shadow of the scene, and the two leading
-# cards show the piece in the three brand colours. Before this, four cards had line drawings and four had loose renders.
-# Texts, headings, links and alt texts stay as they were.
-CAT_ART = {'/product-category/promotional-ar/': 'thermos-trio', '/product-category/offset-ar/': 'folder-trio',
-           '/product-category/notebooks/': 'notebook', '/product-category/stationery/': 'pencilcup',
-           '/product-category/packaging/': 'giftbox', '/product-category/flag-ar/': 'deskflag',
-           '/product-category/tekstil-ar/': 'cap', '/product-category/kristal/': 'award'}
+# The eight sections as books on a shelf (Ammar 22 Dec 2026, about the 3D pieces that stood here and on /shop/: «ما حبيت، الاقيلي فكرة تانية»).
+# Each section is a spine in navy cloth with its name stamped in gold foil, the way the bindery finishes a hardcover; the open one shows
+# a photo of a real product of that section. The same shelf stands on the home page and at the top of /shop/ (templates/partials/books.html).
+BOOKS = [('/product-category/notebooks/', 'notebooks', 'أجندات · دفاتر ملاحظات · تقويمات مكتبية'),
+         ('/product-category/promotional-ar/', 'gifts', 'أقلام · إلكترونيات · أكواب وترامس · ساعات'),
+         ('/product-category/offset-ar/', 'paper', 'كروت شخصية · بروشورات · ظروف · أكياس وكاسات ورقية'),
+         ('/product-category/packaging/', 'packaging', 'علب هدايا فاخرة · أكياس وتغليف مطبوع'),
+         ('/product-category/kristal/', 'awards', 'دروع خشبية وكريستال ولوحات تكريم'),
+         ('/product-category/flag-ar/', 'flags', 'أعلام شراعية ومكتبية · ساريات وقواعد'),
+         ('/product-category/tekstil-ar/', 'textiles', 'قمصان · قبعات · سترات عمل'),
+         ('/product-category/stationery/', 'stationery', 'أطقم تلوين · مساطر وممحايات · أطقم قرطاسية')]
+
+
+def books_html(head=''):
+    rows = []
+    for path, pic, line in BOOKS:
+        c = cat_by_path[path]
+        src = f'/media/2026/12/section-{pic}.jpg'
+        if not os.path.exists(images._file(src)):
+            raise SystemExit(f'the photo of the section {path} is missing: {src}')
+        rows.append({'name': c['name'], 'path': path, 'line': line, 'count': ar_count(cat_count.get(c['id'], 0)),
+                     'big': images.fit(src, 1000), 'small': images.fit(src, 620)})
+    return env.get_template('partials/books.html').render(books=rows, head=head)
 
 
 def home_cats(html):
-    for k, (href, art) in enumerate(CAT_ART.items()):
-        src = f'/wp-content/uploads/2026/11/mdk-studio-{art}.png'
-        if not os.path.exists(images._file(src)):
-            raise SystemExit(f'home: the studio shot for {href} is missing: {src}')
-        shown = '(max-width: 640px) 44vw, (max-width: 1024px) 44vw, 440px' if k < 2 else '(max-width: 640px) 44vw, (max-width: 1024px) 30vw, 300px'
-        html, n = re.subn(r'<a class="mdk-cat" href="' + re.escape(href) + r'"><div class="mdk-cat-img"><img alt="([^"]*)"[^>]*/>',
-                          lambda m: (f'<a class="mdk-cat" href="{href}"><div class="mdk-cat-img">'
-                                     f'<img alt="{m.group(1)}" data-sizes="{shown}" decoding="async" loading="lazy" src="{src}"/>'), html, count=1)
-        if not n:
-            raise SystemExit(f'home: no category card for {href}')
-    return html
+    """The heading of the old category cards stays; the cards give their place to the shelf of books."""
+    s = BeautifulSoup(html, 'html.parser')
+    return books_html(str(s.select_one('.mdk-head')))
 
 
 # The home page as one premium piece (Ammar 14 Nov 2026: «طورها كلها بشكل تصير احترافية حتى فكرة العلبة اذا بدك غيره اعمل
@@ -826,6 +757,11 @@ def home_story(html):
     html, n = re.subn(r'(<script>)(.*?)(</script>)', lambda m: m.group(1) + strip_js_notes(m.group(2)) + m.group(3), html, count=1, flags=re.S)
     if not n:
         raise SystemExit('home: the opening film has no script')
+    # the 2027 edition says so on its first screen (Ammar 22 Dec: «تضيف انه تحديث جديد 2027»)
+    kick = '<span class="ms-kick">مطبعة مدارك، منذ 2020</span>'
+    if kick not in html:
+        raise SystemExit('home: the line over the opening title moved, so the 2027 mark has no place')
+    html = html.replace(kick, '<span class="ms-kick"><b class="y27">جديد 2027</b><span>مطبعة مدارك، منذ 2020</span></span>', 1)
     # «350 غ» stays on one line (the translation memory reads any white space as one space, so the key is the same)
     return re.sub(r'(?<=\d) (?=غ[ ،.])', '\u00a0', html)
 
@@ -846,13 +782,12 @@ def home_redesign(parts):
     found['markets'] = re.sub(r'<div class="mdk-chips">.*?</div>',
                               f'<div class="mdk-delivery"><p class="mdk-dlv-h">مدة التسليم بعد اعتماد التصميم</p><div class="mdk-dlv-grid">{rows}</div></div>',
                               found['markets'], count=1, flags=re.S)
-    found['cats'] = home_cats(found['cats'].replace('<div class="mdk-cats">', '<div class="mdk-cats mdk-bento">', 1)
-                              .replace('<section class="mdk mdk-sec" style="padding-bottom:40px">', '<section class="mdk mdk-sec mdk-catsec">', 1))
+    found['cats'] = home_cats(found['cats'])
     found['cta'] = found['cta'].replace('<section class="mdk" style="padding:0 0 96px;background:#fff">', '<section class="mdk mdk-cta">', 1)
     found['seo'] = found['seo'].replace(' style="padding-top:0;background:#fff"', '', 1)
     # less writing on screen, every word still in the page (lib/homepage.py)
     found['why'], found['process'], found['seo'] = homepage.fold_why(found['why']), homepage.fold_steps(found['process']), homepage.fold_seo(found['seo'])
-    for k, mark in (('cats', 'mdk-catsec'), ('cta', 'class="mdk mdk-cta"')):
+    for k, mark in (('cats', 'class="bk'), ('cta', 'class="mdk mdk-cta"')):
         if mark not in found[k]:
             raise SystemExit(f'home: the {k} section changed its opening tag')
     links = ''.join(f'<a href="{x["path"]}">{x["label"]}</a>' for x in services())
@@ -867,7 +802,7 @@ def home_redesign(parts):
 ARTICLES_BASE = '/print-tips/'
 AR_MONTHS = ['كانون الثاني (يناير)', 'شباط (فبراير)', 'آذار (مارس)', 'نيسان (أبريل)', 'أيار (مايو)', 'حزيران (يونيو)', 'تموز (يوليو)', 'آب (أغسطس)',
              'أيلول (سبتمبر)', 'تشرين الأول (أكتوبر)', 'تشرين الثاني (نوفمبر)', 'كانون الأول (ديسمبر)']
-SHARE_IMG = 'https://www.madarekmatbaa.com/wp-content/uploads/2026/10/madarek-share-2026.jpg'
+SHARE_IMG = 'https://www.madarekmatbaa.com/media/2026/10/madarek-share-2026.jpg'
 
 
 def load_articles():
@@ -931,26 +866,23 @@ def build_pages():
     out = []
     for pg in pages_raw:
         path = pg['path']
-        if path in DROP_PAGES or path == '/shop/':
+        if path == '/shop/':
             continue
         parts = []
         designed = False
         for x in pg['parts']:
-            if x[0] == 'html' and path == '/' and REEL and 'class="mdk-story"' in x[1]:
-                parts.append(reel_html(x[1]))
-                designed = True
-            elif x[0] == 'html':
+            if x[0] == 'html':
                 parts.append(localpages.city_section(path, x[1]))
                 designed = designed or 'mdk' in x[1]
             elif x[0] == 'content':
                 parts.append(x[1])
             elif x[0] == 'widget':
-                if x[1] == 'wd_products_tabs.default':
+                if x[1] == 'product-tabs':
                     head = parts.pop() if parts and 'mdk-head' in parts[-1] and len(parts[-1]) < 600 else ''
                     parts.append(home_products_tabs(x[2], head))
-                elif x[1] == 'wd_title.default':
+                elif x[1] == 'title':
                     continue  # becomes the page h1 below
-                elif x[1] == 'image.default':
+                elif x[1] == 'image':
                     s = BeautifulSoup(x[2], 'html.parser')
                     img = s.find('img')
                     if img:
@@ -1009,12 +941,7 @@ def top_cats(current):
         c = cat_by_path.get(it['path'])
         if not c or cat_count.get(c['id'], 0) == 0:
             continue
-        cls = []
-        if current and c['id'] == current['id']:
-            cls += ['current-cat', 'wd-active']
-        elif current and c['id'] in chain:
-            cls += ['current-cat-parent', 'current-cat-ancestor', 'wd-active']
-        out.append({'name': c['name'], 'path': c['path'], 'count': cat_count[c['id']], 'cls': ' '.join(cls),
+        out.append({'name': c['name'], 'path': c['path'], 'count': cat_count[c['id']],
                     'current': bool(current and c['id'] == current['id']),
                     'ancestor': bool(current and c['id'] in chain and c['id'] != current['id'])})
     return out
@@ -1077,7 +1004,8 @@ def build_listing(base_path, h1, seo, crumbs, plist, current=None, about=''):
                per_page=PER_PAGE, page_url=lambda n: base_path + (f'page/{n}/' if n > 1 else ''),
                count_text=count_text(total, page), topcats=top_cats(current), subrows=sub_rows(current),
                search_cats=SEARCH_CATS, cat_id=current['id'] if current else None,
-               about=about if page == 1 else '', body_class='archive woocommerce-shop' + (' is-shop' if not current else ''))
+               about=about if page == 1 else '', body_class='page-list' + (' is-shop' if not current else ''),
+               books=books_html() if not current and page == 1 else '')
         made.append(url)
     return made
 
@@ -1089,7 +1017,7 @@ def build_shop():
     shop = next(p for p in pages_raw if p['path'] == '/shop/')
     about = ''
     for x in shop['parts']:
-        if x[0] == 'widget' and x[1] == 'wd_shop_archive_archive_description.default':
+        if x[0] == 'widget' and x[1] == 'about':
             about = relink(widget_to_html(x[1], x[2]))
     made += build_listing('/shop/', 'كل المنتجات', shop['seo'], [('الرئيسية', '/'), ('كل المنتجات', '/shop/')],
                           products, None, about)
@@ -1155,7 +1083,7 @@ def product_model(p, idx):
         'prev': {'name': prev['name'], 'path': prev['path']} if prev else None,
         'next': {'name': nxt['name'], 'path': nxt['path']} if nxt else None,
         'back': cats[pc]['path'] if pc else '/shop/',
-        'tabs': [dict(t, html=clean_specs(t['html']) if t['id'] == 'tab-additional_information' else relink(t['html']),
+        'tabs': [dict(t, html=clean_specs(t['html']) if t['id'] == 'specs' else relink(t['html']),
                       title={'معلومات إضافية': 'المواصفات'}.get(t['title'], t['title'])) for t in p['tabs']],
         'form': None, 'sel': None,
     }
@@ -1212,14 +1140,14 @@ def product_model(p, idx):
 
 
 def clean_specs(html):
-    """WooCommerce attribute table -> label + value chips."""
+    """Attribute table -> label + value chips."""
     s = BeautifulSoup(html, 'html.parser')
     rows = []
     for tr in s.select('tr'):
         th, td = tr.find('th'), tr.find('td')
         if not th or not td:
             continue
-        vals = [x.get_text(' ', strip=True) for x in td.select('.wd-attr-term')] or [v.strip() for v in td.get_text(' ', strip=True).split(',') if v.strip()]
+        vals = [x.get_text(' ', strip=True) for x in td.select('.term')] or [v.strip() for v in td.get_text(' ', strip=True).split(',') if v.strip()]
         rows.append((th.get_text(' ', strip=True), vals))
     if not rows:
         return html
@@ -1235,7 +1163,7 @@ def fb_id(p):
 
 
 def product_seo(p):
-    """The WooCommerce Product schema carried the whole short description glued together (buttons included);
+    """The Product schema carried the whole short description glued together (buttons included);
     use the page's meta description instead."""
     lds = []
     page_desc = None
@@ -1305,7 +1233,7 @@ for _c in SHIP_TO:
 
 def merchant_fields(n, p):
     """brand and mpn (our code: printed-to-order products have no GTIN), return policy, shipping, condition, and the
-    old price as a strikethrough price. The WooCommerce UnitPriceSpecification only repeated the price with an end
+    old price as a strikethrough price. The first UnitPriceSpecification only repeated the price with an end
     date and no start date (the validFrom warning), so it goes."""
     n.setdefault('brand', {'@type': 'Brand', 'name': 'Madarek'})
     if p.get('sku'):
@@ -1332,7 +1260,7 @@ def build_products():
         track = {'id': p['id'], 'name': p['name'], 'value': (low_price(p) or 0) if SHOW_PRICES else 0, 'fb_id': fb_id(p),
                  'category': cats[pc]['name'] if pc else ''}
         render('product.html', file_for(p['path']), seo=product_seo(p), p=m, path=p['path'], active_menu='/shop/',
-               body_class='single-product product-template-default woocommerce', track_product=track)
+               body_class='page-product', track_product=track)
         made.append(p['path'])
     return made
 
@@ -1340,8 +1268,8 @@ def build_products():
 # ---------------------------------------------------------------- sitemaps, robots, redirects, feeds
 def live_lastmods():
     lm = {}
-    for f in ('page-sitemap.xml', 'product-sitemap.xml', 'product_cat-sitemap.xml'):
-        p = os.path.join(ROOT, 'data/ref', f)
+    for f in ('lastmod-pages.xml', 'lastmod-products.xml', 'lastmod-categories.xml'):
+        p = os.path.join(ROOT, 'data/base', f)
         if os.path.exists(p):
             t = open(p, encoding='utf-8').read()
             for loc, mod in re.findall(r'<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>', t):
@@ -1369,7 +1297,7 @@ def build_sitemaps(page_paths):
         return x + '\t</url>\n'
 
     files = {}
-    # pages (home first, as Yoast does)
+    # pages (home first)
     pg = {p['path']: p for p in pages_raw}
     body = ''
     order_pages = ['/'] + [p for p in page_paths if p != '/'] + ['/shop/']
@@ -1379,7 +1307,7 @@ def build_sitemaps(page_paths):
             continue
         loc = SITE + path
         body += url_xml(loc, lm.get(loc, now))
-    files['page-sitemap.xml'] = head + body + '</urlset>\n'
+    files['sitemap-pages.xml'] = head + body + '</urlset>\n'
     body = ''
     for p in products:
         if not indexable(p['seo']):
@@ -1387,47 +1315,50 @@ def build_sitemaps(page_paths):
         loc = SITE + p['path']
         imgs = [SITE + images.local_url(i['src']) for i in p['images']]
         body += url_xml(loc, lm.get(loc, now), imgs)
-    files['product-sitemap.xml'] = head + body + '</urlset>\n'
+    files['sitemap-products.xml'] = head + body + '</urlset>\n'
     body = ''
     for c in catalog['categories']:
         if cat_count.get(c['id'], 0) == 0 or not indexable(c['seo']):
             continue
         loc = SITE + c['path']
         body += url_xml(loc, lm.get(loc, now))
-    files['product_cat-sitemap.xml'] = head + body + '</urlset>\n'
+    files['sitemap-categories.xml'] = head + body + '</urlset>\n'
     idx = '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     for name, xml in files.items():
         mods = re.findall(r'<lastmod>([^<]+)</lastmod>', xml)
         idx += f'\t<sitemap>\n\t\t<loc>{SITE}/{name}</loc>\n\t\t<lastmod>{max(mods) if mods else now}</lastmod>\n\t</sitemap>\n'
         write(os.path.join(OUT, name), xml)
-    write(os.path.join(OUT, 'sitemap_index.xml'), idx + '</sitemapindex>\n')
+    write(os.path.join(OUT, 'sitemap.xml'), idx + '</sitemapindex>\n')
     return {k: v.count('<url>') for k, v in files.items()}
 
 
 def build_robots():
     # «?add-to-cart=» انشال من هون (12 ت2 2026): functions/_middleware.js صار يحوّل هالعناوين 301، ولازم Google يقدر يشوف التحويل
     write(os.path.join(OUT, 'robots.txt'),
-          'User-agent: *\nDisallow: /search/\nDisallow: /en/search/\nDisallow: /tr/arama/\n\nSitemap: ' + SITE + '/sitemap_index.xml\n')
+          'User-agent: *\nDisallow: /search/\nDisallow: /en/search/\nDisallow: /tr/arama/\n\nSitemap: ' + SITE + '/sitemap.xml\n')
 
 
 def build_redirects():
     lines = []
     seen = set()
-    for src, dst in J('data/redirects_wp.json') + J('data/redirects_gsc.json'):
+    for src, dst in J('data/redirects_old.json') + J('data/redirects_gsc.json'):
         # match both the raw UTF-8 path and the percent-encoded form browsers send
         for s in (src, up.quote(up.unquote(src), safe='/').lower(), up.quote(up.unquote(src), safe='/')):
             if s in seen or ' ' in s:
                 continue
             seen.add(s)
             lines.append(f'{s} {dst} 301')
-    # WordPress-only pages that no longer exist
+    # addresses of the site before Oct 2026 that no longer exist: search engines and old links still ask for them
     for src, dst in [('/cart/', '/shop/'), ('/checkout/', '/shop/'), ('/my-account/', '/'), ('/my-account/*', '/'),
                      ('/wishlist/', '/shop/'), ('/woodmart_slider/*', '/'), ('/wp-admin/*', '/'), ('/wp-login.php', '/'),
-                     ('/feed/', '/'), ('/comments/feed/', '/'), ('/sitemap.xml', '/sitemap_index.xml'),
-                     ('/wp-sitemap.xml', '/sitemap_index.xml'), ('/product_tag/*', '/shop/'), ('/category/*', '/'),
-                     ('/mailpoet_page-sitemap.xml', '/sitemap_index.xml'), ('/woodmart_slider-sitemap.xml', '/sitemap_index.xml'),
+                     ('/feed/', '/'), ('/comments/feed/', '/'), 
+                     ('/sitemap_index.xml', '/sitemap.xml'), ('/page-sitemap.xml', '/sitemap-pages.xml'), ('/product-sitemap.xml', '/sitemap-products.xml'),
+                     ('/product_cat-sitemap.xml', '/sitemap-categories.xml'), ('/en-sitemap.xml', '/sitemap-en.xml'), ('/tr-sitemap.xml', '/sitemap-tr.xml'),
+                     ('/wp-content/uploads/*', '/media/:splat'),
+                     ('/wp-sitemap.xml', '/sitemap.xml'), ('/product_tag/*', '/shop/'), ('/category/*', '/'),
+                     ('/mailpoet_page-sitemap.xml', '/sitemap.xml'), ('/woodmart_slider-sitemap.xml', '/sitemap.xml'),
                      ('/shop/page/1/', '/shop/'),
-                     # old WordPress addresses Search Console still reports as 404 (9 Nov 2026)
+                     # old addresses Search Console still reports as 404 (9 Nov 2026)
                      ('/product-category/promotional-ar/def/*', '/product-category/notebooks/'), ('/product-tag/*', '/shop/'),
                      ('/tag/*', '/'), ('/product/:slug/feed/', '/product/:slug/'), ('/product-category/:a/feed/', '/product-category/:a/'),
                      ('/product-category/:a/:b/feed/', '/product-category/:a/:b/')]:
@@ -1460,7 +1391,7 @@ def build_headers():
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
-/wp-content/uploads/*
+/media/*
   Cache-Control: public, max-age=2592000
 
 /data/*
@@ -1545,7 +1476,7 @@ def build_portal_feed():
             'summary': _plain(p['short'])[:600], 'price_owner': _price_owner(model), 'on_request': all(not it['tiers'] for it in items),
             'items': items,
         }
-        # old WooCommerce products (KART-N, BRO…) have no MD code: the portal has its own items for them
+        # the first products (KART-N, BRO…) have no MD code: the portal has its own items for them
         # (MD-TR-6-*), so they are listed for reference and the portal leaves them alone
         row['sync'] = model.startswith('MD-')
         if not row['sync'] and model in PORTAL_SYNC.get('legacy_hint', {}):
@@ -1566,7 +1497,7 @@ def build_portal_feed():
         out.append(row)
     feed = {'site': SITE, 'generated_at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
             'commit': os.environ.get('CF_PAGES_COMMIT_SHA', '')[:12], 'currency': 'USD',
-            'rules': PORTAL_SYNC['rules'], 'count': len(out), 'products': out}
+            'count': len(out), 'products': out}
     write(os.path.join(OUT, 'data/portal-feed.json'), json.dumps(feed, ensure_ascii=False, separators=(',', ':')))
     return len(out)
 
@@ -1617,7 +1548,7 @@ def i18n_items():
     page_paths = {p['path'] for p in pages_raw}
     for pg in sorted(pages_raw, key=lambda p: p['path'].count('/')):
         path = pg['path']
-        if pg.get('ar_only') or path in DROP_PAGES or path in ('/', '/shop/'):
+        if pg.get('ar_only') or path in ('/', '/shop/'):
             continue
         parts = path.strip('/').split('/')
         parent = '/' + '/'.join(parts[:-1]) + '/' if len(parts) > 1 else None
@@ -1671,43 +1602,12 @@ def build_i18n(ar_paths):
             done[l].append((ar, alts[l]))
     for l in langs:
         tr = trs[l]
-        js_l = build_i18n_js(l, tr)
-        for ar, lp in done[l]:
-            fp = file_for(lp)
-            h = open(fp, encoding='utf-8').read()
-            write(fp, h.replace(ASSETS['site.js'], js_l))
         html404 = open(os.path.join(OUT, '404.html'), encoding='utf-8').read()
         write(os.path.join(OUT, l, '404.html'), tr.page(html404, '/404', {}))
-        h404 = os.path.join(OUT, l, '404.html')
-        write(h404, open(h404, encoding='utf-8').read().replace(ASSETS['site.js'], js_l))
         build_i18n_index(l, tr, pm)
         build_i18n_sitemap(l, pm, done[l])
         stats[l] = {'pages': len(done[l]), 'missing': mems[l].save_missing(ROOT), 'bad_marks': len(mems[l].bad)}
     return stats
-
-
-def build_i18n_js(lang, tr):
-    """The shop shelf script carries its own Arabic words, category links and WhatsApp number."""
-    src = os.path.join(OUT, ASSETS['site.js'].lstrip('/'))
-    js = open(src, encoding='utf-8').read()
-    head, sep, shelf = js.partition('/*@shelf*/')
-    rep = i18n.LANGS[lang]['contact']['wa']
-    shelf = i18n.js_translate(shelf, tr, lang)
-    shelf = shelf.replace('G="905510059096"', f'G="{rep}"')
-    shop_seg = i18n.LANGS[lang]['seg']['shop']
-    shelf = shelf.replace('/\\/shop\\/?$/', '/\\/' + shop_seg + '\\/?$/')  # the shelf shows on the shop page
-    body = head + sep + shelf
-    h = hashlib.sha1(body.encode()).hexdigest()[:10]
-    out = f'/assets/site.{lang}.{h}.js'
-    write(os.path.join(OUT, out.lstrip('/')), body)
-    if shutil.which('node'):  # a broken script would break the whole page: keep the Arabic one instead
-        import subprocess
-        r = subprocess.run(['node', '--check', os.path.join(OUT, out.lstrip('/'))], capture_output=True, text=True)
-        if r.returncode:
-            print(f'WARNING: {out} does not parse, using the Arabic script on /{lang}/:', r.stderr[:300])
-            os.remove(os.path.join(OUT, out.lstrip('/')))
-            return ASSETS['site.js']
-    return out
 
 
 def build_i18n_index(lang, tr, pm):
@@ -1748,10 +1648,10 @@ def build_i18n_sitemap(lang, pm, done):
         body += '\t</url>\n'
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
            'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + body + '</urlset>\n')
-    write(os.path.join(OUT, f'{lang}-sitemap.xml'), xml)
-    idx_path = os.path.join(OUT, 'sitemap_index.xml')
+    write(os.path.join(OUT, f'sitemap-{lang}.xml'), xml)
+    idx_path = os.path.join(OUT, 'sitemap.xml')
     idx = open(idx_path, encoding='utf-8').read()
-    idx = idx.replace('</sitemapindex>', f'\t<sitemap>\n\t\t<loc>{SITE}/{lang}-sitemap.xml</loc>\n\t\t<lastmod>{now}</lastmod>\n\t</sitemap>\n</sitemapindex>')
+    idx = idx.replace('</sitemapindex>', f'\t<sitemap>\n\t\t<loc>{SITE}/sitemap-{lang}.xml</loc>\n\t\t<lastmod>{now}</lastmod>\n\t</sitemap>\n</sitemapindex>')
     write(idx_path, idx)
 
 
@@ -1760,7 +1660,7 @@ def main():
     global ASSETS
     if os.path.isdir(OUT):
         for name in os.listdir(OUT):
-            if name == 'wp-content' and NO_MEDIA:
+            if name == 'media' and NO_MEDIA:
                 continue
             p = os.path.join(OUT, name)
             shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)

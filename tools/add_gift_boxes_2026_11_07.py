@@ -26,7 +26,7 @@ import add_products_2026_10_31 as ap  # noqa: E402  helpers: frame, label, seo_f
 
 ROOT = ap.ROOT
 SITE = ap.SITE
-UP = '/wp-content/uploads/2026/11/'
+UP = '/media/2026/11/'
 MEDIA = os.path.join(ROOT, 'media') + UP
 RENDERS = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/mod-box/r3d/out'
 GIFT_SETS = '/product-category/promotional-ar/gift-sets/'

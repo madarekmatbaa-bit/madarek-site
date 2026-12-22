@@ -24,7 +24,7 @@ import add_products_2026_10_31 as ap  # noqa: E402  seo_for, base_entry, ORDER_S
 
 ROOT = ap.ROOT
 SITE = ap.SITE
-UP = '/wp-content/uploads/2026/12/'
+UP = '/media/2026/12/'
 MEDIA = os.path.join(ROOT, 'media') + UP
 PACK = sys.argv[1] if len(sys.argv) > 1 else '/mnt/project-files/vip-catalog/v3/web'
 HOLD = {'MDV-P01'}

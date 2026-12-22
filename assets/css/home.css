@@ -151,40 +151,8 @@ html[dir=ltr] .home .mdk-story .ms-ch p{font-size:clamp(15px,1.2vw,18px)}
 html[dir=ltr] .home .mdk-h2,html[dir=ltr] .home .mdk-agb h2,html[dir=ltr] .home .mdk-cta-band h2{line-height:1.14}
 
 /* ---------- الأقسام: بطاقات منتج، الاسم فوق والقطعة تحت ---------- */
-.home .mdk-catsec{background:var(--bg)}
-.home .mdk-cats.mdk-bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
-.home .mdk-cat{grid-column:span 2;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:392px;padding:42px 28px 0;background:var(--surface);border-radius:var(--hx-r);overflow:hidden;transition:background-color .25s ease}
-.home .mdk-cat:nth-child(-n+2){grid-column:span 3;min-height:520px;padding-top:56px}
-.home .mdk-cat:hover{box-shadow:none;transform:none}
-.home .mdk-cat-body{order:-1;flex:none;padding:0}
-.home .mdk-cat h3{font-size:24px;line-height:1.35;margin:0 0 8px}
-.home .mdk-cat:nth-child(-n+2) h3{font-size:clamp(28px,2.8vw,38px);margin-bottom:10px}
-.home .mdk-cat p{font-size:15px;line-height:1.7;color:var(--text-2);padding:0;margin:0 auto;max-width:30ch}
-.home .mdk-cat:nth-child(-n+2) p{font-size:17px;max-width:38ch}
-.home .mdk-cat-img{flex:1;display:flex;align-items:flex-end;justify-content:center;width:100%;padding:22px 0 30px}
+
 /* صور استوديو من قطع الهوية الثلاثية الأبعاد (tools/studio)، وظلّها جوّا الصورة. أول بطاقتين فيهم القطعة بألوانها الثلاثة */
-.home .mdk-cat-img img{width:auto;height:212px;max-width:min(78%,290px);max-height:none;margin:0;object-fit:contain;object-position:center bottom;mix-blend-mode:normal}
-.home .mdk-cat:nth-child(-n+2) .mdk-cat-img img{height:336px;max-width:86%}
-.home .mdk-cat .mdk-arrow{left:auto;inset-inline-end:20px;bottom:20px;width:40px;height:40px;background:var(--la-08);color:var(--heading);transition:background-color .2s ease,color .2s ease,transform .25s var(--ease-out)}
-.home .mdk-cat:hover .mdk-arrow{background:var(--btn-navy);color:#fff}
-.home .mdk-cat:focus-visible{outline:2px solid var(--focus,#3263DB);outline-offset:3px}
-@media (hover:hover){.home .mdk-cat:hover{background:var(--surface-2)}}
-@media (max-width:1024px){
-  .home .mdk-cats.mdk-bento{gap:14px}
-  .home .mdk-cat{min-height:320px;padding:32px 18px 0}
-  .home .mdk-cat:nth-child(-n+2){min-height:420px;padding-top:40px}
-  .home .mdk-cat h3{font-size:20px}
-  .home .mdk-cat p{font-size:14px}
-  .home .mdk-cat-img img{height:158px}
-  .home .mdk-cat:nth-child(-n+2) .mdk-cat-img img{height:250px}
-}
-@media (max-width:640px){
-  .home .mdk-cats.mdk-bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .home .mdk-cat,.home .mdk-cat:nth-child(-n+2){grid-column:auto;min-height:0;padding:22px 12px 0;border-radius:22px}
-  .home .mdk-cat h3,.home .mdk-cat:nth-child(-n+2) h3{font-size:16px;margin:0}
-  .home .mdk-cat-img{padding:14px 0 20px}
-  .home .mdk-cat-img img,.home .mdk-cat:nth-child(-n+2) .mdk-cat-img img{height:118px;max-width:86%}
-}
 
 /* ---------- أجندة 2027: بطاقة كحلية كبيرة ---------- */
 .home .mdk-agb{padding:0 0 var(--hx-pad)}
@@ -379,9 +347,5 @@ html[dir=ltr] .home .mdk-h2,html[dir=ltr] .home .mdk-agb h2,html[dir=ltr] .home 
 }
 
 /* ---------- الوضع الليلي: بطاقات الأقسام بتضل فاتحة لأن رسوماتها مقصوصة لخلفية فاتحة ---------- */
-html[data-theme=dark] .home .mdk-cat,html[data-theme=dark] .home .mdk-cat:hover,html[data-theme=dark] .home .mdk-why2-shot{background:#E9E6E0}
-html[data-theme=dark] .home .mdk-cat-img{background:none}
-html[data-theme=dark] .home .mdk-cat h3{color:#0D244C}
-html[data-theme=dark] .home .mdk-cat p{color:#4A5568}
-html[data-theme=dark] .home .mdk-cat .mdk-arrow{background:rgba(13,36,76,.08);color:#0D244C}
-html[data-theme=dark] .home .mdk-cat:hover .mdk-arrow{background:#0D244C;color:#fff}
+html[data-theme=dark] .home .mdk-why2-shot{background:#E9E6E0}
+

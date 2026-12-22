@@ -1,0 +1,10 @@
+{# the sections as books on a shelf: see BOOKS in build.py. Only the open book's page can be reached; site.js turns the pages. #}
+<section class="bk{% if head %} mdk mdk-sec{% endif %}" aria-label="أقسام المنتجات">{% if head %}<div class="mdk-wrap">{{ head|safe }}{% endif %}
+<div class="bk-shelf" data-books style="--n:{{ books|length }};--o:0">
+{% for b in books %}<div class="bk-b{% if loop.first %} is-open{% endif %}" style="--i:{{ loop.index0 }}">
+<button type="button" class="bk-spine" id="bks{{ loop.index }}" aria-expanded="{{ 'true' if loop.first else 'false' }}" aria-controls="bkp{{ loop.index }}"><span class="bk-foil">{{ b.name }}</span></button>
+<div class="bk-page" id="bkp{{ loop.index }}" role="group" aria-labelledby="bks{{ loop.index }}"><div class="bk-in"><a class="bk-pic" href="{{ b.path }}" tabindex="-1" aria-hidden="true"><img src="{{ b.small.url }}" srcset="{{ b.small.url }} {{ b.small.w }}w, {{ b.big.url }} {{ b.big.w }}w" sizes="(max-width: 900px) 92vw, 600px" width="{{ b.big.w }}" height="{{ b.big.h }}" alt="" loading="lazy" decoding="async"></a>
+<div class="bk-txt"><h3><a href="{{ b.path }}">{{ b.name }}</a></h3><p>{{ b.line }}</p><a class="bk-go" href="{{ b.path }}"><span>{{ b.count }}</span>{{ ico('arrow-left') }}</a></div></div></div>
+</div>
+{% endfor %}</div>
+{% if head %}</div>{% endif %}</section>

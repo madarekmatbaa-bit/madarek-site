@@ -59,5 +59,5 @@
 
 ## الصور
 
-كل الصور على الموقع (بعد النشر) تحت `https://www.madarekmatbaa.com/wp-content/uploads/2026/10/`:
+كل الصور على الموقع (بعد النشر) تحت `https://www.madarekmatbaa.com/media/2026/10/`:
 md-tr-1-0966-mockup.jpg، md-tr-1-0966-fawaha.jpg، md-tr-1-1001.jpg، md-tr-1-1002.jpg، md-tr-1-1003.jpg، md-tr-1-1004.jpg، md-tr-1-1005.jpg، md-tr-1-1007.jpg، md-tr-1-1008.jpg، md-of-0001.jpg … md-of-0006.jpg.
