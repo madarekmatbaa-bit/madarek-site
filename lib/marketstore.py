@@ -1,0 +1,98 @@
+"""متجر الأسواق بصفحة «المنتجات» (عمار 23 ك1 2026).
+
+كل سوق بيشوف منتجات المراكز يلي بتخدمه: سوريا والعراق دمشق وإسطنبول، ليبيا مركز ليبيا وإسطنبول،
+تركيا إسطنبول، والدولي كل المراكز. أول زيارة السوق من بلد الزائر (/cc)، والاختيار بينحفظ بالمتصفح.
+على كل منتج كوده الجديد بالمركز (tools/codes_2027.py) وعلامة المركز ومدته، والأسعار مو شاملة الشحن.
+
+بيكتب data/store.json (المتصفح بيرسم منه)، وبيرجّع قسم الـ HTML يلي بينحط فوق قائمة المنتجات.
+المنتجات يلي ما إلها صفحة بالموقع (مركز ليبيا ومخزن الشام) من data/market_extra.json، وزرها واتساب.
+"""
+import json, os, re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+SECS = [('offers', 'عروض', 'باقات وأطقم جاهزة'),
+        ('gifts', 'هدايا دعائية', 'أقلام ودفاتر وإلكترونيات وأطقم VIP بشعاركم'),
+        ('flags', 'أعلام ومراسم', 'أعلام مكتبية ومقام وسواري تشريفات وقواعدها'),
+        ('signs', 'لوحات وطباعة ديجيتال', 'فلكس، فينيل، فلكس عاكس، كانفاس، طباعة UV'),
+        ('paper', 'مطبوعات ورقية', 'كروت وبروشورات وترويسات ودفاتر نماذج'),
+        ('textile', 'منسوجات دعائية', 'تيشرتات وفيستات وقبعات مطرّزة ومطبوعة'),
+        ('awards', 'دروع وتكريم', 'دروع خشب وكريستال ومعدن وميداليات تكريم'),
+        ('food', 'مطاعم ومقاهي', 'منيو ومفارش وأكياس وأكواب ومحارم بشعاركم')]
+SUBS = [('vip', 'علب وأطقم VIP'), ('penm', 'أقلام معدن'), ('penp', 'أقلام بلاستيك'), ('penset', 'أقلام فاخرة وأطقم'),
+        ('note', 'دفاتر وأجندات'), ('elec', 'إلكترونيات'), ('key', 'ميداليات'), ('mug', 'أكواب وترامس'), ('watch', 'ساعات'),
+        ('bag', 'حقائب'), ('office', 'مستلزمات مكتب'), ('misc', 'منوّعات')]
+# خدمات بتنعمل بدمشق وما إلها منتج بالموقع لسا (صورها لسا ما وصلت). الأكواب والمحارم من تركيا (عمار 23 ك1).
+SERVICES = [('signs', 'فلكس مطبوع لكل المقاسات', 'SY'), ('signs', 'فينيل لاصق للواجهات والسيارات', 'SY'), ('signs', 'فلكس عاكس', 'SY'),
+            ('signs', 'كانفاس مشدود على إطار', 'SY'), ('signs', 'طباعة UV على الخشب والأكريليك والمعدن', 'SY'),
+            ('signs', 'لوحات محلات وواجهات', 'SY'), ('signs', 'ستاندات عرض وبانرات', 'SY'),
+            ('food', 'منيو مطاعم ومقاهي', 'SY'), ('food', 'قواعد أكواب ورقية مطبوعة', 'SY'), ('food', 'أكواب ورقية مطبوعة', 'TR'),
+            ('food', 'محارم ناشفة بشعاركم', 'TR'), ('food', 'محارم مبللة بشعاركم', 'TR'),
+            ('textile', 'فيست عاكس بشعاركم', 'SY'), ('textile', 'بترية مطرّزة', 'SY')]
+
+
+def _key(sku, codes):
+    if sku in codes:
+        return sku, 1
+    vs = sorted(k for k in codes if k.startswith(sku + '-V'))
+    return (vs[0], len(vs)) if vs else (None, 0)
+
+
+def _cols(model, codes):
+    """حروف ألوان الموديل (lib/colours.py): SY-1023/R."""
+    return [codes[k]['col'] for k in sorted(codes) if k.startswith(model + '-V') and codes[k].get('col')]
+
+
+def store_rows(products, thumb_of):
+    codes = json.load(open(os.path.join(ROOT, 'data/codes_2027.json')))
+    extra = json.load(open(os.path.join(ROOT, 'data/market_extra.json')))
+    rows, seen = [], set()
+    for p in products:
+        k, n = _key(p.get('sku') or '', codes)
+        if not k:
+            continue
+        o = codes[k]
+        if o['n'] in seen:
+            continue
+        seen.add(o['n'])
+        img = p['images'][0]['src'] if p['images'] else ''
+        rows.append(dict(k=o['n'], y=o.get('sy'), c=','.join(o['c']), s=o['s'], u=o['u'] or '', n=p['name'], t=thumb_of(img) if img else '',
+                         h=p['path'], o=p['sku'], v=n, st=o.get('st', 0), cl=_cols(p['sku'], codes)))
+    for x in extra:
+        o = codes[x['key']]
+        if o['n'] in seen:
+            continue
+        seen.add(o['n'])
+        rows.append(dict(k=o['n'], y=o.get('sy'), c=','.join(o['c']), s=o['s'], u=o['u'] or '', n=o['name'], t=x['img'], h='',
+                         o=x['old'], v=x['colours'], st=o.get('st', 0), cl=_cols(x['old'], codes)))
+    for s, name, c in SERVICES:
+        rows.append(dict(k='', y=None, c=c, s=s, u='', n=name, t='', h='', o='', v=0, st=0, sv=1))
+    for r in rows:
+        r['n'] = re.sub(r'\s*\b(MD|MDV|MDST)-?[A-Z0-9-]+\s*$', '', r['n']).strip()
+    return rows
+
+
+def write_store(out_dir, products, thumb_of):
+    rows = store_rows(products, thumb_of)
+    data = dict(p=rows, s=SECS, u=SUBS)
+    os.makedirs(os.path.join(out_dir, 'data'), exist_ok=True)
+    with open(os.path.join(out_dir, 'data/store.json'), 'w', encoding='utf-8') as f:
+        json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
+    return len(rows)
+
+
+def section_html():
+    """الهيكل بس: store.js بيعبّيه. بلا JS بتضل قائمة المنتجات العادية تحته."""
+    return ('<section class="ms" id="mstore" data-only="ar" aria-label="المتجر حسب السوق" hidden>'
+            '<div class="ms-top"><div class="ms-where"><b id="ms-h"></b><span id="ms-lead"></span></div>'
+            '<button type="button" class="ms-mk" data-market-open><span class="ms-mk-l">السوق</span><span class="ms-mk-v" data-market-label></span></button></div>'
+            '<p class="ms-ship" id="ms-ship"></p>'
+            '<nav class="ms-secs" id="ms-secs" aria-label="الأقسام" data-hs></nav>'
+            '<div class="ms-subs" id="ms-subs" hidden></div>'
+            '<div class="ms-tools"><label class="ms-q"><span class="sr-only">بحث بالرقم أو الاسم</span>'
+            '<input id="ms-q" type="search" placeholder="دوّر بالرقم أو الاسم: 1023، قلم، علم…" autocomplete="off"></label>'
+            '<div class="ms-org" id="ms-org" role="group" aria-label="المركز"></div></div>'
+            '<p class="ms-count" id="ms-count" role="status"></p>'
+            '<div class="ms-grid" id="ms-grid"></div>'
+            '<div class="ms-more"><button type="button" class="m-btn m-btn-line" id="ms-more" hidden></button></div>'
+            '</section>')

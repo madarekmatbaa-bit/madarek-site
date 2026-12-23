@@ -36,6 +36,7 @@ import images  # noqa: E402
 import i18n  # noqa: E402
 import ranking  # noqa: E402
 import localpages  # noqa: E402
+import marketstore  # noqa: E402
 import homepage  # noqa: E402
 import globalpage  # noqa: E402
 
@@ -240,10 +241,10 @@ def strip_js_notes(js):
 
 
 def build_assets():
-    css_order = ['base.css', 'content.css', 'm.css', 'home.css', 'i18n.css', 'dark.css', 'y2027.css']
+    css_order = ['base.css', 'content.css', 'm.css', 'home.css', 'i18n.css', 'dark.css', 'y2027.css', 'store.css']
     css = '\n'.join(open(os.path.join(ROOT, 'assets/css', f), encoding='utf-8').read() for f in css_order)
     css = minify_css(css)
-    js = open(os.path.join(ROOT, 'assets/js/site.js'), encoding='utf-8').read()
+    js = '\n'.join(open(os.path.join(ROOT, 'assets/js', f), encoding='utf-8').read() for f in ('site.js', 'store.js'))
     js = strip_js_notes(js)
     names = {}
     for name, body in (('site.css', css), ('site.js', js)):
@@ -1007,7 +1008,8 @@ def build_listing(base_path, h1, seo, crumbs, plist, current=None, about=''):
                count_text=count_text(total, page), topcats=top_cats(current), subrows=sub_rows(current),
                search_cats=SEARCH_CATS, cat_id=current['id'] if current else None,
                about=about if page == 1 else '', body_class='page-list' + (' is-shop' if not current else ''),
-               sections=sections_html() if not current and page == 1 else '')
+               sections=sections_html() if not current and page == 1 else '',
+               store=marketstore.section_html() if not current and page == 1 else '')
         made.append(url)
     return made
 
@@ -1682,6 +1684,7 @@ def main():
            seo={'title': 'الصفحة غير موجودة | مطبعة مدارك', 'tags': ['<meta name="robots" content="noindex, follow">'], 'ld': []},
            path='/404', body_class='error404')
     write(os.path.join(OUT, 'data/catalog.json'), json.dumps(search_index(), ensure_ascii=False, separators=(',', ':')))
+    print('market store:', marketstore.write_store(OUT, products, thumb_of), 'items')
     sm = build_sitemaps(made_pages)
     langs = build_i18n(made_pages + made_shop + made_products + ['/search/'])
     if not SHOW_PRICES:
