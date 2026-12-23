@@ -267,6 +267,9 @@ def build_assets():
     css = '\n'.join(open(os.path.join(ROOT, 'assets/css', f), encoding='utf-8').read() for f in css_order)
     css = minify_css(css)
     js = '\n'.join(open(os.path.join(ROOT, 'assets/js', f), encoding='utf-8').read() for f in ('site.js', 'store.js'))
+    if marketstore.LIBYA_STOCK_SOON:
+        assert '/*LY_SOON*/false' in js
+        js = js.replace('/*LY_SOON*/false', 'true')
     js = strip_js_notes(js)
     names = {}
     for name, body in (('site.css', css), ('site.js', js)):
@@ -1775,6 +1778,8 @@ def main():
     nimg = images.export(OUT, copy_media=not NO_MEDIA)
     if not SHOW_LIBYA_CATALOGUE:
         print('Libya catalogue files left out:', hidden.drop_libya_files(OUT))
+    if marketstore.LIBYA_STOCK_SOON:
+        print('Libya centre photos left out:', hidden.drop_libya_stock(OUT))
     print(f'pages {len(made_pages)} · listing pages {len(made_shop)} · products {len(made_products)} · '
           f'sitemaps {sm} · redirects {nred} · images {nimg} · languages {langs}')
 

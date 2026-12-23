@@ -52,6 +52,12 @@ def _olds(model, codes):
     return ' '.join(k for k, o in sorted(codes.items()) if o.get('grp') == g) if g else model
 
 
+# بضاعة مركز ليبيا محجوبة لحد ما ياخد عمار موافقة صاحبها (عمار 23 ك1 2026: «بس خلّيها منشورة بس اعمل عليها حجب وحُط قريبًا»).
+# هالسطر وحده بيرجّعها: False وبناء جديد. بالحجب أصنافها ما بتنكتب بـ store.json، وصورها ما بتطلع مع الموقع (lib/hidden.py)،
+# والمتجر بيكتب «قريباً» مكانها بسوق ليبيا والدولي.
+LIBYA_STOCK_SOON = True
+
+
 def store_rows(products, thumb_of):
     codes = json.load(open(os.path.join(ROOT, 'data/codes_2027.json')))
     extra = json.load(open(os.path.join(ROOT, 'data/market_extra.json')))
@@ -69,6 +75,8 @@ def store_rows(products, thumb_of):
                          h=p['path'], o=p['sku'], v=n, st=o.get('st', 0), cl=_cols(p['sku'], codes)))
     for x in extra:
         o = codes[x['key']]
+        if LIBYA_STOCK_SOON and o['c'] == ['LY']:
+            continue
         if o['n'] in seen:
             continue
         seen.add(o['n'])
