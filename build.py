@@ -393,6 +393,7 @@ def search_index():
             'i': p['id'], 'n': p['name'], 'u': p['path'], 't': cm['thumb'], 't2': cm['thumb2'], 'a': cm['alt'],
             'c': p['cats'], 'p': low_price(p) if SHOW_PRICES else None, 'd': p.get('date') or '', 's': p.get('sku') or '',
             'h': cm['price_short'], 'b': cm['badge'], 'cn': cm['catname'],
+            'k': ' '.join(marketstore.product_codes(p.get('sku')) and marketstore.product_codes(p.get('sku'))['codes'] or []),
         })
     cl = {c['id']: [c['name'], c['path']] for c in catalog['categories']}
     tree = {c['id']: sorted(descendants(c['id'])) for c in catalog['categories']}
@@ -1119,7 +1120,7 @@ def product_model(p, idx):
     nxt = siblings[pos + 1] if pos is not None and pos + 1 < len(siblings) else None
     related = [cards[by_path[r]['id']] for r in p['related'] if r in by_path and by_path[r]['id'] != p['id']][:8]
     m = {
-        'id': p['id'], 'name': p['name'], 'path': p['path'], 'sku': p['sku'], 'crumbs': p['breadcrumbs'],
+        'id': p['id'], 'name': p['name'], 'path': p['path'], 'sku': p['sku'], 'crumbs': p['breadcrumbs'], 'code27': marketstore.product_codes(p['sku']),
         'price_html': price_html(p['price'], p['type'] == 'variable'), 'short': relink(p['short']),
         'price_big': price_big(p),
         'catlinks': catlinks(p), 'gallery': gallery_of(p), 'related': related,

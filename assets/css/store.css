@@ -1,5 +1,5 @@
 /* زر السوق بالراس ونافذته، ومتجر الأسواق بصفحة «المنتجات» (lib/marketstore.py، assets/js/store.js) */
-.mk-btn{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--heading);font-size:14px;font-weight:600;white-space:nowrap}
+.mk-btn{flex:none;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--heading);font-size:14px;font-weight:600;white-space:nowrap}
 .mk-btn:hover{border-color:var(--gold)}
 .mk-btn .mk-l{color:var(--text-3);font-weight:500}
 .mk-flag{display:inline-flex;width:22px;height:15px;flex:none;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px var(--la-12);color:var(--heading)}
@@ -14,7 +14,7 @@
 .mk-list button:hover{border-color:var(--t-blue)}
 .mk-list button[aria-pressed=true]{border-color:var(--heading);box-shadow:inset 0 0 0 1px var(--heading)}
 .mk-list .mk-flag{width:30px;height:20px}
-.has-store .is-shop .m-rail,.has-store .is-shop .m-toolbar,.has-store .is-shop #grid,.has-store .is-shop .m-more,.has-store .is-shop .m-pager,.has-store .is-shop .sc{display:none}
+.has-store .is-shop .m-rail:not(.ms-secs),.has-store .is-shop .m-toolbar,.has-store .is-shop #grid,.has-store .is-shop .m-more,.has-store .is-shop .m-pager,.has-store .is-shop .sc{display:none}
 .ms[hidden]{display:none}
 .ms{margin:8px 0 40px}
 .ms-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px}
@@ -56,3 +56,6 @@
 .ms-more [hidden]{display:none}
 @media (max-width:1000px){.ms-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:640px){.ms-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ms-name{font-size:14px}.ms-body{padding:10px}.ms-org{flex-wrap:nowrap;overflow-x:auto}.mk-btn .mk-l{display:none}}
+.mk-v{display:inline-flex;align-items:center;gap:7px}
+@media (max-width:1440px) and (min-width:1025px){.mk-btn .mk-l,.mk-btn .mk-v span{display:none}.mk-btn{flex:none;width:44px;height:44px;padding:0;justify-content:center}}
+[data-only=intl][hidden]{display:none!important}

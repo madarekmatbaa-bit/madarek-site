@@ -86,13 +86,29 @@ def section_html():
     return ('<section class="ms" id="mstore" data-only="ar" aria-label="المتجر حسب السوق" hidden>'
             '<div class="ms-top"><div class="ms-where"><b id="ms-h"></b><span id="ms-lead"></span></div>'
             '<button type="button" class="ms-mk" data-market-open><span class="ms-mk-l">السوق</span><span class="ms-mk-v" data-market-label></span></button></div>'
-            '<p class="ms-ship" id="ms-ship"></p>'
-            '<nav class="ms-secs" id="ms-secs" aria-label="الأقسام" data-hs></nav>'
+            '<div class="ms-ship" id="ms-ship"></div>'
+            '<nav class="m-rail ms-secs" id="ms-secs" aria-label="الأقسام" data-hs></nav>'
             '<div class="ms-subs" id="ms-subs" hidden></div>'
             '<div class="ms-tools"><label class="ms-q"><span class="sr-only">بحث بالرقم أو الاسم</span>'
             '<input id="ms-q" type="search" placeholder="دوّر بالرقم أو الاسم: 1023، قلم، علم…" autocomplete="off"></label>'
             '<div class="ms-org" id="ms-org" role="group" aria-label="المركز"></div></div>'
-            '<p class="ms-count" id="ms-count" role="status"></p>'
+            '<div class="ms-count" id="ms-count" role="status"></div>'
             '<div class="ms-grid" id="ms-grid"></div>'
             '<div class="ms-more"><button type="button" class="m-btn m-btn-line" id="ms-more" hidden></button></div>'
             '</section>')
+
+
+_CODES = None
+
+
+def product_codes(sku):
+    """الكود الجديد للمنتج بكل مركز بينفّذه، متل «SY-1023 · TR-1023»، وحروف ألوانه."""
+    global _CODES
+    if _CODES is None:
+        _CODES = json.load(open(os.path.join(ROOT, 'data/codes_2027.json')))
+    k, _ = _key(sku or '', _CODES)
+    if not k:
+        return None
+    o = _CODES[k]
+    codes = [f'{c}-{o["sy"] if c == "SY" and o.get("sy") else o["n"]}' for c in o['c']]
+    return dict(codes=codes, cols=_cols(sku, _CODES))

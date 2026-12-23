@@ -108,7 +108,7 @@
     data.p.forEach(function (p, i) {
       if (set && !p.c.some(function (c) { return set[c]; })) return;
       if (!p._n) {
-        p._n = norm(p.n); p._s = norm(p.s);
+        p._n = norm(p.n); p._s = norm(p.s + ' ' + (p.k || ''));
         p._c = norm(p.c.map(function (c) { return data.c[c] ? data.c[c][0] : ''; }).join(' '));
       }
       var hay = p._n + ' ' + p._s + ' ' + p._c, score = 0;

@@ -27,7 +27,8 @@
       {% endif %}
       {% if p.show_quote %}<div class="m-quote"><p class="m-quote-note">{{ '' if p.quote_ready else ('اختر المواصفات والكمية لتشاهد السعر، ثم أرسل الطلب.' if show_prices else 'اختر المواصفات والكمية، ثم أرسل الطلب ليصلك عرض السعر.') }}</p><a class="m-btn m-btn-primary" id="quote" href="{{ p.quote_href }}" target="_blank" rel="noopener">{{ ico('whatsapp-logo') }}<span>{{ p.quote_label }}</span></a><a class="m-quote-alt" data-only="ar" href="{{ p.quote_sy }}" target="_blank" rel="noopener">أو تواصل مع مبيعات سوريا</a></div>{% endif %}
       <ul class="m-assure">
-        {% if p.sku %}<li>{{ ico('stamp') }}<span>رمز المنتج: <b><bdi>{{ p.sku }}</bdi></b>. أرسله مع الكمية ليصلك عرض السعر.</span></li>{% endif %}
+        {% if p.code27 %}<li data-only="ar">{{ ico('stamp') }}<span>كود المنتج: <b><bdi>{{ p.code27.codes|join(' · ') }}</bdi></b>{% if p.code27.cols %}، والألوان <bdi>{% for l in p.code27.cols %}/{{ l }}{% if not loop.last %} {% endif %}{% endfor %}</bdi>{% endif %}. أرسله مع الكمية ليصلك عرض السعر. الأسعار مو شاملة الشحن.</span></li>{% if p.sku %}<li data-only="ar">{{ ico('package') }}<span>كود المورد: <bdi>{{ p.sku }}</bdi></span></li>{% endif %}
+        {% endif %}{% if p.sku %}<li{% if p.code27 %} data-only="intl" hidden{% endif %}>{{ ico('stamp') }}<span>رمز المنتج: <b><bdi>{{ p.sku }}</bdi></b>. أرسله مع الكمية ليصلك عرض السعر.</span></li>{% endif %}
         <li>{{ ico('seal-check') }}<span>نرسل بروفة التصميم للاعتماد قبل الطباعة.</span></li>
         <li>{{ ico('clock') }}<span>التنفيذ من 7 إلى 10 أيام بعد اعتماد التصميم، والدفع 50% للبدء و50% عند التجهيز.</span></li>
         <li>{{ ico('truck') }}<span>الشحن إلى سوريا وليبيا والعراق والخليج، والتوصيل مجاني داخل سوريا.</span></li>
