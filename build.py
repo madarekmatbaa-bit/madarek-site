@@ -421,6 +421,10 @@ def name_nav(items):
 
 
 name_nav(nav['cat_nav'])
+for _it in nav['cat_nav']:
+    _it.update(mkts=marketstore.SEC_MARKETS.get(_it.get('sec')), soon=_it.get('sec') == 'food')
+    for _c in _it.get('children', []):   # مطبوعات المطاعم صارت بقسمها «قريباً»، فما بتطلع تحت الورقيات بالقائمة الجانبية
+        _c['off_menu'] = _c['path'].endswith('/paper-restaurant/')
 if [i.get('sec') for i in nav['cat_nav']] != [k for k, _, _ in marketstore.SECS]:
     raise SystemExit('nav.json: الأقسام التمانية مو بترتيب marketstore.SECS')
 

@@ -1,5 +1,5 @@
 {%- macro mlist(items, depth=0) -%}
-{%- for m in items %}<li{% if m.path == path %} class="on"{% endif %}{% if m.ar_only %} data-only="ar"{% endif %}><a href="{{ m.path }}"{% if m.sec %} data-sec="{{ m.sec }}{% if m.sub %}/{{ m.sub }}{% endif %}"{% endif %}{% if m.path == path %} aria-current="page"{% endif %}>{{ m.name }}</a>{% if m.children %}<button class="mnav-op" type="button" aria-label="أقسام {{ m.name }}" aria-expanded="false">{{ ico('caret-down') }}</button><ul>{{ mlist(m.children, depth+1) }}</ul>{% endif %}</li>{% endfor -%}
+{%- for m in items if not m.off_menu %}<li{% if m.path == path %} class="on"{% endif %}{% if m.ar_only %} data-only="ar"{% endif %}{% if m.mkts %} data-mkts="{{ m.mkts }}"{% endif %}><a href="{{ m.path }}"{% if m.sec %} data-sec="{{ m.sec }}{% if m.sub %}/{{ m.sub }}{% endif %}"{% endif %}{% if m.path == path %} aria-current="page"{% endif %}>{{ m.name }}{% if m.soon %}<small class="mnav-soon">قريباً</small>{% endif %}</a>{% if m.children and not depth %}<button class="mnav-op" type="button" aria-label="أقسام {{ m.name }}" aria-expanded="false">{{ ico('caret-down') }}</button><ul>{{ mlist(m.children, depth+1) }}</ul>{% endif %}</li>{% endfor -%}
 {%- endmacro -%}
 <div class="mnav-shade" data-close></div>
 <aside class="mnav" id="mnav" aria-label="القائمة" aria-hidden="true">
