@@ -36,5 +36,19 @@ export async function onRequest(context) {
   } catch (e) {
     // ما منوقّف الموقع كرمال تنضيف عناوين
   }
-  return context.next();
+  const res = await context.next();
+  // منتج انشال من الموقع (إيلبن، عمار 23 ك1 2026): رابطه القديم بيروح لقسمه. القائمة بتنقرا بس لما الصفحة مو موجودة.
+  if (res.status === 404) {
+    try {
+      const url = new URL(context.request.url);
+      let path = decodeURIComponent(url.pathname);
+      if (!path.endsWith('/')) path += '/';
+      const list = await context.env.ASSETS.fetch(new URL('/data/moved.json', url.origin));
+      const to = list.ok ? (await list.json())[path] : null;
+      if (to) return Response.redirect(new URL(to, url.origin).toString(), 301);
+    } catch (e) {
+      // بتضل صفحة «غير موجودة» متل ما هي
+    }
+  }
+  return res;
 }
