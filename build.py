@@ -55,6 +55,19 @@ off_products = [p for p in catalog['products'] if p.get('sku') in OFF_CODES]
 catalog['products'] = [p for p in catalog['products'] if p.get('sku') not in OFF_CODES]
 if len(off_products) != len(OFF_CODES):
     raise SystemExit(f'products_off.json: {len(OFF_CODES)} codes, {len(off_products)} found in the catalogue')
+_off_pics = {os.path.basename(i['src']) for p in off_products for i in p['images']}
+for _c in catalog['categories']:
+    # a category whose cover (or share picture) was a product taken off shows one of its products that stay
+    _seen = set(re.findall(r'[^/\\"\s]+\.(?:jpg|png|webp)', json.dumps([_c.get('image'), _c.get('seo')]))) & _off_pics
+    _p = next((p for p in catalog['products'] if _seen and _c['id'] in p['cats'] and p['images']), None)
+    if _p:
+        _new = _p['images'][0]
+        if os.path.basename(_c.get('image') or '') in _seen:
+            _c['image'], _c['image_alt'] = _new['src'], _new['alt']
+        _seo = json.dumps(_c['seo'])
+        for _f in _seen:
+            _seo = _seo.replace(_f, os.path.basename(_new['src']))
+        _c['seo'] = json.loads(_seo)
 # Samer left (19 Oct 2026); Ali takes the Istanbul line (Ammar, 30 Oct: «حط علي محله حاليا»)
 SOURCE_FIX = [
     ('<div class="mdk-person"><div class="who"><b>سامر بويضاني</b><span>مسؤول التصدير</span></div></div>', ''),
