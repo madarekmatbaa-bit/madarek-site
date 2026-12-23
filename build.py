@@ -53,6 +53,7 @@ import background  # noqa: E402
 import desksets  # noqa: E402
 import hidden  # noqa: E402
 import newcodes  # noqa: E402
+import pdpcopy  # noqa: E402
 
 images.setup(MEDIA, CACHE)
 background.setup(ROOT)
@@ -62,7 +63,12 @@ def J(path):
     return json.load(open(os.path.join(ROOT, path), encoding='utf-8'))
 
 
-catalog = json.loads(background.apply(one_number(open(os.path.join(ROOT, 'content/catalog.json'), encoding='utf-8').read())))
+def names_fixed(t):
+    """أغلاط بأسماء المنتجات: كلمة مكررة، وقياس دفتر مكتوب سم وهو مم."""
+    return t.replace('شاحن لاسلكي شحن لاسلكي', 'شاحن لاسلكي').replace('144×212 سم', '144×212 مم').replace('142×210 سم', '142×210 مم')
+
+
+catalog = json.loads(names_fixed(background.apply(one_number(open(os.path.join(ROOT, 'content/catalog.json'), encoding='utf-8').read()))))
 # Ilpen models taken off (Ammar, 23 Dec 2026: he marked the photo list, «هدول بس يلي بدي ياهن من ايلبان», then «وقهم من الموقع»).
 # The products stay in content/catalog.json: a code removed from data/products_off.json is back on the site.
 OFF_CODES = set(J('data/products_off.json')['codes'])
@@ -326,6 +332,7 @@ products = ranking.order(sorted(catalog['products'], key=lambda p: order.get(p['
 newcodes.setup(catalog['products'] + off_products)
 for _p in catalog['products']:
     _p.update(newcodes.product(_p))
+    pdpcopy.apply(_p, marketstore.bare)
 for _c in catalog['categories']:
     _c.update(newcodes.category(_c))
 pages_raw = newcodes.swap(pages_raw)

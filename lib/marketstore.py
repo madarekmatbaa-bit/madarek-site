@@ -60,6 +60,12 @@ def _olds(model, codes):
 LIBYA_STOCK_SOON = True
 
 
+# نفس الصورة ونفس الاسم والمقاس تماماً: بيطلع واحد منهن بالمتجر، وصفحات الباقي بتضل شغالة (خطة عمار 24 ك1 2026)
+TWINS = {'5310', '5311', '5312', '5313', '5314', '3028', '8079'}
+# صورتهن اسم مكتوب، ناطرين صور حقيقية من عمار
+NO_PHOTO = {'7129', '7130', '6198', '6201', '4079', '4081', '5210'}
+
+
 def store_rows(products, thumb_of):
     codes = json.load(open(os.path.join(ROOT, 'data/codes_2027.json')))
     extra = json.load(open(os.path.join(ROOT, 'data/market_extra.json')))
@@ -90,7 +96,10 @@ def store_rows(products, thumb_of):
     for s, name, c in SERVICES:
         rows.append(dict(k='', y=None, c=c, s=s, u='', n=name, t='', h=pages.get(name, ''), o='', v=0, st=0, sv=1))
     for r in rows:
-        r['n'] = re.sub(r'\s*\b(?:(?:MD|MDV|MDST)-?[A-Z0-9-]+|(?:SY|TR|LY|CN)-\d{4})\s*$', '', r['n']).strip()
+        r['n'] = bare(r['n'])
+    rows = [r for r in rows if r['k'] not in TWINS]
+    # يلي صورته كتابة بس بيطلع بآخر قسمه لحد ما تجي صورته
+    rows.sort(key=lambda r: r['k'] in NO_PHOTO)
     return rows
 
 
@@ -123,7 +132,7 @@ CODE_END = re.compile(r'\s*\b(?:(?:MD|MDV|MDST)-?[A-Z0-9-]+|(?:SY|TR|LY|CN)-\d{4
 
 def bare(name):
     """اسم المنتج بلا كوده: الكود إلو مكان واحد بالصفحة."""
-    return CODE_END.sub('', name).strip() or name
+    return re.sub(r'\s*—$', '', CODE_END.sub('', name).strip()) or name
 
 
 _CODES = None

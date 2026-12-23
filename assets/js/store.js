@@ -48,7 +48,7 @@
     });
   }
   function pickCode(codes) {
-    var cs = String(codes || '').split(',').filter(Boolean), m = cur || 'intl', want = { sy: ['SY', 'TR'], iq: ['TR', 'SY'], ly: ['LY', 'TR'], tr: ['TR'], intl: [] }[m];
+    var cs = String(codes || '').split(',').filter(Boolean), m = cur || 'intl', want = { sy: ['SY', 'TR'], iq: ['TR', 'SY'], ly: ['LY', 'TR'], tr: ['TR'], intl: /^SY-[89]/.test(cs[0] || '') ? ['TR'] : [] }[m];
     for (var i = 0; i < want.length; i++) for (var j = 0; j < cs.length; j++) if (cs[j].indexOf(want[i] + '-') === 0) return cs[j];
     return cs[0] || '';
   }
@@ -158,13 +158,14 @@
     var m = cur || 'intl', cs = (pdp.getAttribute('data-c') || '').split(',').filter(Boolean), x = { c: cs.join(','), s: pdp.getAttribute('data-s'), st: +pdp.getAttribute('data-st') };
     var btn = pdp.querySelector('[data-cart-add]'), code = $('pcode'), sw = pdp.querySelector('.m-sws [aria-checked=true]'), av = $('pavail');
     if (code && btn) code.textContent = pickCode(btn.getAttribute('data-codes')) + (sw && sw.getAttribute('data-l') ? '/' + sw.getAttribute('data-l') : '');
-    if (!av || !cs.length || m === 'intl') return;   // الدولي بيضل على سطر الصفحة: كل المراكز ومددها
+    if (!av || !cs.length || (m === 'intl' && allowed(x).length !== 1)) return;   // الدولي بيضل على سطر الصفحة: كل المراكز ومددها
     var a = allowed(x), b, s = 'تُحسب المدة من يوم اعتماد التصميم.';
     if (!a.length) { b = 'اسأل عن توفره في ' + MK[m].name; s = 'نؤكد لك التنفيذ والمدة في عرض السعر.'; }
     else if (a[0] === 'SY' && m === 'iq') { b = x.st ? 'جاهز في مخزن دمشق' : 'من دمشق: من أسبوعين إلى 3 أسابيع'; if (x.st) s = 'يصل إلى العراق من أسبوعين إلى 3 أسابيع بعد اعتماد التصميم.'; }
     else if (a[0] === 'SY') { b = x.st ? 'جاهز في مخزن دمشق' : 'التنفيذ في دمشق: من أسبوع إلى 10 أيام'; if (x.st) s = 'الطباعة والتجهيز من أسبوع إلى 10 أيام بعد اعتماد التصميم.'; }
     else if (a[0] === 'LY') { b = 'جاهز في مركز ليبيا'; s = 'نطبع شعارك بعد اعتماد التصميم.'; }
     else if (m === 'iq') b = 'من إسطنبول: خلال أسبوعين';
+    else if (m === 'intl') b = 'من إسطنبول: من أسبوعين إلى 3 أسابيع';
     else if (m === 'tr') { b = 'من مركز إسطنبول'; s = 'نؤكد لك المدة في عرض السعر.'; }
     else { b = 'من إسطنبول: من أسبوعين إلى 3 أسابيع'; if (m === 'ly') s = 'يتوفر شحن جوي عند الطلب.'; else if (m === 'sy') s = 'مستعجل؟ يتوفر شحن أسرع خلال 10 أيام بكلفة إضافية.'; }
     av.querySelector('b').textContent = b; av.querySelector('small').textContent = s;
@@ -227,6 +228,8 @@
   function allowed(x) {
     var m = cur || 'intl', s = MK[m].show, cs = centres(x);
     if (SOON.indexOf(x.s) >= 0) return [];
+    // الورقيات والملابس وباقات المطبوعات لغير سوريا من إسطنبول، والدولي معهن (عمار 24 ك1)
+    if (m === 'intl' && cs.indexOf('TR') >= 0 && (x.s === 'paper' || x.s === 'textile' || x.s === 'offers')) return ['TR'];
     if (m !== 'intl') {
       if (x.s === 'signs' && m !== 'sy') return [];
       // الملابس (عمار 23 ك1): بسوريا مركز دمشق بس، وبالأسواق يلي بتخدمها إسطنبول إسطنبول بس
