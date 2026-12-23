@@ -8,10 +8,10 @@
         <div class="m-social">{% for s in social %}<a href="{{ s.url }}" target="_blank" rel="noopener noreferrer nofollow" aria-label="{{ s.label }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ icons[s.icon] }}"/></svg></a>{% endfor %}</div>
       </div>
       <div class="m-ftr-contact">
-        <h2 class="m-ftr-h">تواصل حسب السوق</h2>
+        <h2 class="m-ftr-h">تواصل معنا</h2>
         <ul>
-          {% for c in contacts %}<li data-only="ar"><a href="https://wa.me/{{ c.wa }}" target="_blank" rel="noopener"><span class="m-ftr-mk">{{ c.market }}<small>{{ c.person }}</small></span><bdi>{{ c.phone }}</bdi></a></li>
-          {% endfor %}<li data-only="intl" hidden><a data-contact-line href="https://wa.me/905510059096" rel="noopener" target="_blank"><span class="m-ftr-mk">المبيعات<small>الآنسة هبة</small></span><bdi>+90 551 005 90 96</bdi></a></li>
+          {% for c in contacts %}<li data-only="ar"><a href="https://wa.me/{{ c.wa }}" target="_blank" rel="noopener"><span class="m-ftr-mk">{{ c.market }}<small>واتساب واتصال</small></span><bdi>{{ c.phone }}</bdi></a></li>
+          {% endfor %}<li data-only="intl" hidden><a data-contact-line href="https://wa.me/905074886377" rel="noopener" target="_blank"><span class="m-ftr-mk">المبيعات<small>واتساب واتصال</small></span><bdi>+90 507 488 63 77</bdi></a></li>
           <li><a href="mailto:sales@madarekmatbaa.com"><span class="m-ftr-mk">البريد<small>للعروض والطلبات</small></span><bdi>sales@madarekmatbaa.com</bdi></a></li>
         </ul>
       </div>
@@ -19,7 +19,7 @@
     <div class="m-ftr-links">
       <div>
         <h2 class="m-ftr-h">الأقسام</h2>
-        <ul>{% for c in mega %}<li><a href="{{ c.path }}">{{ c.name }}</a></li>{% endfor %}</ul>
+        <ul>{% for c in mega %}<li{% if c.ar_only %} data-only="ar"{% endif %}><a href="{{ c.path }}"{% if c.sec %} data-sec="{{ c.sec }}{% if c.sub %}/{{ c.sub }}{% endif %}"{% endif %}>{{ c.name }}</a></li>{% endfor %}</ul>
       </div>
       <div>
         <h2 class="m-ftr-h">خدمات الطباعة</h2>
@@ -31,9 +31,9 @@
       </div>
       <div>
         <h2 class="m-ftr-h">ملفات للتحميل</h2>
-        <ul><li><a href="/media/2026/10/Madarek-Catalog-2026.pdf" target="_blank" rel="noopener">{{ ico('file-pdf') }}كتالوج المنتجات 2026</a></li><li><a href="/media/2026/10/Madarek-Company-Profile-2026.pdf" target="_blank" rel="noopener">{{ ico('file-pdf') }}الملف التعريفي</a></li></ul>
+        <ul><li><a href="{{ desk_catalogue }}" target="_blank" rel="noopener">{{ ico('file-pdf') }}كتالوج أطقم المكاتب</a></li></ul>
         <h2 class="m-ftr-h m-ftr-h2">مكاتبنا</h2>
-        <p class="m-ftr-cities">إسطنبول، دمشق، مصراتة</p>
+        <p class="m-ftr-cities">إسطنبول، ريف دمشق، مصراتة</p>
       </div>
     </div>
     <div class="m-ftr-bottom">

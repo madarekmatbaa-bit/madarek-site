@@ -49,6 +49,21 @@ def drop_libya_files(out):
     return n
 
 
+OLD_PDFS = ['media/2026/10/Madarek-Catalog-2026.pdf', 'media/2026/10/Madarek-Company-Profile-2026.pdf',
+            'media/2026/10/Madarek-Agenda-2027-Brochure.pdf', 'media/2026/12/Madarek-Libya-Catalog-2027.pdf']
+
+
+def drop_old_pdfs(out):
+    """الكتالوجات القديمة بتضل بالمستودع وما بتطلع مع الموقع (عمار 23 ك1 2026). روابطها بتتحوّل للمنتجات (build_redirects)."""
+    n = 0
+    for rel in OLD_PDFS:
+        p = os.path.join(out, rel)
+        if os.path.exists(p):
+            os.remove(p)
+            n += 1
+    return n
+
+
 def drop_libya_stock(out):
     """Photos of the Libya centre goods while they are held back (marketstore.LIBYA_STOCK_SOON). Returns how many files went."""
     files = [f for p in LY_STOCK for f in glob.glob(os.path.join(out, p))]

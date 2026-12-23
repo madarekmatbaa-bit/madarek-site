@@ -1,8 +1,7 @@
 /* 2027 look (Ammar 22 Dec 2026: «تضيف اللون الذهبي الجديد، وتضيف انه تحديث جديد 2027، وتضيف حركات موشن اكتر»).
    Gold is one quiet colour here, with no light running through it (Ammar: «نخففه شوي مشان يصير انيق اكتر»): thin lines and figures. It never fills a button or a band.
    Everything moves on transform, translate, opacity and clip-path, and stands still for people who ask for less motion. */
-:root{--gold:#D1B22B;--gold-soft:#E6D48A;--gold-ink:#8A6F10}
-html[data-theme=dark]{--gold-ink:#E5CB55}
+:root{--gold:#D1B22B}
 
 /* ---------- the sections: a photo, a name, a count ---------- */
 .sc-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px}
@@ -26,13 +25,13 @@ html[data-theme=dark]{--gold-ink:#E5CB55}
 }
 
 /* ---------- the 2027 mark on the opening screen ---------- */
-.home .mdk-story .ms-kick .y27{display:inline-flex;align-items:center;height:30px;margin-inline-end:12px;padding:0 14px;border:1px solid var(--gold);border-radius:999px;font-weight:600;font-size:14px;line-height:1;color:var(--gold-soft);white-space:nowrap}
+.home .mdk-story .ms-kick .y27{display:inline-flex;align-items:center;height:30px;margin-inline-end:12px;padding:0 14px;border:1px solid var(--gold);border-radius:999px;font-weight:600;font-size:14px;line-height:1;color:var(--gold);white-space:nowrap}
 .home .mdk-story .ms-ch-hero .ms-kick{display:flex;flex-wrap:wrap;align-items:center;row-gap:8px}
-.home .mdk-story .ms-stats b{color:var(--gold-soft)}
+.home .mdk-story .ms-stats b{color:var(--gold)}
 .home .mdk-story .ms-btn-p:hover,.home .mdk-story .ms-btn-t:hover{box-shadow:0 0 0 2px var(--gold)}
 
 /* ---------- gold thread down the page: how far you have read, under the header ---------- */
-html:not(.over-hero) .m-hdr{border-bottom:1px solid rgba(209,178,43,.38)}
+html:not(.over-hero) .m-hdr{border-bottom:1px solid var(--line)}
 @supports (animation-timeline:scroll()){
   @media (prefers-reduced-motion:no-preference){
     .m-hdr::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:2px;background:var(--gold);transform-origin:right center;scale:0 1;animation:goldRead linear both;animation-timeline:scroll(root block);pointer-events:none}
@@ -67,18 +66,18 @@ html:not(.over-hero) .m-hdr{border-bottom:1px solid rgba(209,178,43,.38)}
 /* ---------- tabs, counts and steps ---------- */
 .home .ptabs-nav button[aria-selected=true]{box-shadow:inset 0 0 0 1.5px var(--gold)}
 .m-hs-list a.is-on,.m-hs-list a.is-on small{text-decoration-color:var(--gold)}
-.home .mdk-figs .mdk-fig b{color:var(--gold-ink)}
-.home .mdk-process .mdk-step .n{background:var(--b-navy);color:var(--gold-soft);outline:1.5px solid var(--gold);outline-offset:-5px}
+.home .mdk-figs .mdk-fig b{color:var(--heading)}
+.home .mdk-process .mdk-step .n{background:var(--b-navy);color:var(--gold);outline:1.5px solid var(--gold);outline-offset:-5px}
 
 /* ---------- where we deliver: two of the brand waves are gold ---------- */
-.mdk-waves path:nth-of-type(3n+1){stroke:#D1B22B;stroke-opacity:.5}
+.mdk-waves path:last-of-type{stroke:#D1B22B;stroke-opacity:1}
 
 /* ---------- the closing call: navy with the brand waves instead of the flat blue panel ---------- */
-.home .mdk-cta-band{background:#0D244C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 420' preserveAspectRatio='xMidYMid slice' fill='none' stroke-width='1.4'%3E%3Cg stroke='%233263DB' stroke-opacity='.55'%3E%3Cpath d='M-20 330C220 240 430 420 700 330S1080 190 1220 250'/%3E%3Cpath d='M-20 306C220 216 430 396 700 306S1080 166 1220 226'/%3E%3Cpath d='M-20 282C220 192 430 372 700 282S1080 142 1220 202'/%3E%3Cpath d='M-20 258C220 168 430 348 700 258S1080 118 1220 178'/%3E%3C/g%3E%3Cpath stroke='%23D1B22B' stroke-opacity='.85' d='M-20 354C220 264 430 444 700 354S1080 214 1220 274'/%3E%3C/svg%3E") center/cover no-repeat;box-shadow:inset 0 0 0 1px rgba(209,178,43,.45)}
-.home .mdk-contacts{border-top-color:rgba(209,178,43,.5)}
+.home .mdk-cta-band{background:#0D244C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 420' preserveAspectRatio='xMidYMid slice' fill='none' stroke-width='1.4'%3E%3Cg stroke='%233263DB' stroke-opacity='.55'%3E%3Cpath d='M-20 330C220 240 430 420 700 330S1080 190 1220 250'/%3E%3Cpath d='M-20 306C220 216 430 396 700 306S1080 166 1220 226'/%3E%3Cpath d='M-20 282C220 192 430 372 700 282S1080 142 1220 202'/%3E%3Cpath d='M-20 258C220 168 430 348 700 258S1080 118 1220 178'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat;box-shadow:inset 0 0 0 1px #D1B22B}
+.home .mdk-contacts{border-top-color:#D1B22B}
 .home .mdk-contact{border-bottom-color:rgba(255,255,255,.18)}
 .home .mdk-contact i{color:#0D244C}
-@media (hover:hover) and (pointer:fine){.home .mdk-contact:hover i{background:var(--gold-soft)}}
+@media (hover:hover) and (pointer:fine){.home .mdk-contact:hover i{background:var(--gold)}}
 
 /* ---------- buttons: a gold edge on the way in ---------- */
 @media (hover:hover) and (pointer:fine){.m-btn-primary:hover{box-shadow:0 0 0 2px var(--gold)}}

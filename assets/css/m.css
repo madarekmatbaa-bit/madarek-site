@@ -21,6 +21,12 @@
 .m-icon-btn:active{transform:scale(.94)}
 .m-icon-btn .ico{width:22px;height:22px}
 
+/* أدوات الراس كلها بروح وحدة (عمار 23 ك1 2026: «خلي الأحجام نفس بعضهم كلهم… وخليهم هيك بروح واحدة»): دائرة 40 بنفس الخط الرفيع، والأيقونة 20،
+   واللغة حرفين والسوق علم بنفس القياس */
+.m-tools .m-icon-btn,.mnav-top .m-icon-btn{position:relative;width:40px;height:40px;min-width:0;padding:0;border:1px solid var(--line);background:var(--bg)}
+.m-tools .m-icon-btn:hover,.mnav-top .m-icon-btn:hover{background:var(--surface);border-color:var(--l-navy)}
+.m-tools .m-icon-btn .ico,.mnav-top .m-icon-btn .ico{width:20px;height:20px}
+
 /* ---------- header ---------- */
 .m-hdr{position:sticky;top:0;z-index:300;background:var(--bg);border-bottom:1px solid var(--line-2);transition:transform .32s var(--ease-drawer),box-shadow .2s ease}
 .m-hdr.is-stuck{box-shadow:0 10px 30px -22px rgba(13,36,76,.45)}
@@ -44,7 +50,7 @@
 .m-search input::placeholder{color:var(--tx-7a8395)}
 .m-search input::-webkit-search-cancel-button{-webkit-appearance:none}
 .m-search-btn,.m-burger{display:none}
-.m-hdr-cta{min-height:44px;padding:0 20px;font-size:14.5px}
+.m-hdr-cta{min-height:40px;padding:0 20px;font-size:14.5px}
 
 /* mega menu */
 .m-mega{position:absolute;inset-inline:0;top:100%;background:var(--bg);border-top:1px solid var(--line-2);box-shadow:0 30px 60px -36px rgba(13,36,76,.45);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s var(--ease-out),transform .22s var(--ease-out),visibility .18s;z-index:5}
@@ -280,8 +286,6 @@ html[dir=ltr] .m-hs-next .ico{transform:scaleX(-1)}
 .m-buy .md-btn:hover{transform:none;box-shadow:none}
 .m-buy .md-btn-wa{background:var(--action)}
 .m-buy .md-btn-wa:hover{background:var(--btn-navy)}
-.m-buy .md-btn-sy{border:1px solid var(--lx-cfd5e2)!important}
-.m-buy .md-btn-sy:hover{border-color:var(--l-navy)!important}
 .m-buy .md-hint{font-size:13px;color:var(--text-3);margin:8px 0 0}
 
 /* options */
@@ -308,8 +312,6 @@ html[dir=ltr] .m-hs-next .ico{transform:scaleX(-1)}
 .m-quote .m-btn span{white-space:normal}
 .m-quote-note{margin:0 0 10px;font-size:13.5px;color:var(--text-3)}
 .m-quote-note:empty{display:none}
-.m-quote-alt{display:block;margin-top:10px;text-align:center;font-size:14px;font-weight:600;color:var(--text-2)}
-.m-quote-alt:hover{color:var(--t-blue)}
 .m-assure{list-style:none;margin:26px 0 0;padding:20px 0 0;border-top:1px solid var(--line-2);display:grid;gap:12px}
 .m-assure li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--text-2);line-height:1.6}
 .m-assure .ico{width:20px;height:20px;color:var(--t-blue);margin-top:1px}
@@ -425,7 +427,7 @@ html[dir=ltr] .m-hs-next .ico{transform:scaleX(-1)}
 .m-ftr-links{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:40px;padding:44px 0}
 .m-ftr-links ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .m-ftr-links a{font-size:14.5px;display:inline-flex;align-items:center;gap:8px}
-.m-ftr-links .ico{width:18px;height:18px;color:var(--md-teal)}
+.m-ftr-links .ico{width:18px;height:18px;color:var(--md-gold)}
 .m-ftr-links div:first-child ul{grid-template-columns:1fr 1fr;column-gap:24px}
 .m-ftr-cities{margin:0;font-size:14.5px;color:#DCE3F0}
 .m-ftr-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);font-size:13.5px;color:#97A4BE}
@@ -439,7 +441,7 @@ html[dir=ltr] .m-hs-next .ico{transform:scaleX(-1)}
 body .mdk-wrap{max-width:var(--wrap);padding-inline:var(--gut)}
 body .mdk-eyebrow{font-size:13.5px;font-weight:600;letter-spacing:0;color:var(--t-blue);gap:0}
 body .mdk-eyebrow:before{content:none}
-body .mdk-markets .mdk-eyebrow,body .mdk-cta-band .mdk-eyebrow{color:var(--md-teal)}
+body .mdk-markets .mdk-eyebrow,body .mdk-cta-band .mdk-eyebrow{color:var(--md-gold)}
 .mdk-btn{border-radius:999px}
 .mdk-btn:hover{transform:none;box-shadow:none}
 .mdk-btn-primary:hover{background:var(--action)}
@@ -463,7 +465,7 @@ body .mdk-markets .mdk-eyebrow,body .mdk-cta-band .mdk-eyebrow{color:var(--md-te
   .m-search-btn,.m-burger{display:inline-flex}
   .m-logo{order:0;margin-inline-end:auto;padding-inline-start:4px}
   .m-logo img{height:42px}
-  .m-tools{gap:2px;margin-inline-start:0}
+  .m-tools{gap:8px;margin-inline-start:0}
   .m-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 20px}
   .m-pdp-grid{grid-template-columns:1fr}
   .m-gallery{position:static}
@@ -557,7 +559,7 @@ body .mdk-markets .mdk-eyebrow,body .mdk-cta-band .mdk-eyebrow{color:var(--md-te
 
 @media (hover:hover){
 .mdk-step:hover{transform:translateY(-3px);box-shadow:0 16px 34px -20px rgba(13,36,76,.35)}
-.mdk-hub:hover{transform:translateY(-3px);border-color:rgba(80,196,200,.45)}
+.mdk-hub:hover{transform:translateY(-3px);border-color:var(--md-gold)}
 .mdk-person:hover{transform:translateY(-3px)}
 
 }
@@ -602,7 +604,7 @@ body .mdk-markets .mdk-eyebrow,body .mdk-cta-band .mdk-eyebrow{color:var(--md-te
 @media (hover:hover){.mdk-process .mdk-step:hover{transform:none;box-shadow:none}.mdk-work:hover{transform:translateY(-3px);box-shadow:0 18px 36px -20px rgba(13,36,76,.45)}}
 /* مدد التسليم بشريط الأسواق */
 .mdk-delivery{margin-top:36px;border-top:1px solid rgba(255,255,255,.14);padding-top:28px}
-.mdk-dlv-h{margin:0 0 16px;font-size:14px;font-weight:600;color:var(--md-teal)}
+.mdk-dlv-h{margin:0 0 16px;font-size:14px;font-weight:600;color:var(--md-gold)}
 .mdk-dlv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 24px}
 .mdk-dlv b{display:block;color:#fff;font-size:17px;font-weight:700;margin-bottom:4px}
 .mdk-dlv span{display:block;color:#fff;font-size:15px;font-variant-numeric:tabular-nums}
@@ -681,7 +683,7 @@ html[dir=ltr] .mdk-link:after{content:" →"}
 
 /* هوية 2027 (عمار 14 ك1: «اعتمد الهوية يلي اشتغلها سديد بالموقع واعتمد الهاشتاغ ودخلل عليها اللون الاصفر تبعنا»): الذهبي #D1B22B خط تحت الراس وبالتذييل، والهاشتاغين بالتذييل */
 html:not(.over-hero) .m-hdr{border-bottom:2px solid #D1B22B}
-.m-ftr-bottom{border-top-color:rgba(209,178,43,.55)}
+.m-ftr-bottom{border-top-color:#D1B22B}
 .m-ftr-tags{color:#D1B22B;font-weight:700;font-size:15px;unicode-bidi:isolate}
 .m-ftr-tags::after{content:"#أدرك_الفرق · #مدارك_2027"}
 .m-ftr-h{color:#D1B22B}

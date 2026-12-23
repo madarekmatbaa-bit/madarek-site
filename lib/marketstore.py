@@ -9,6 +9,8 @@
 """
 import json, os, re
 
+import desksets
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 SECS = [('offers', 'عروض', 'باقات وأطقم جاهزة'),
@@ -19,7 +21,7 @@ SECS = [('offers', 'عروض', 'باقات وأطقم جاهزة'),
         ('textile', 'منسوجات دعائية', 'تيشرتات وفيستات وقبعات مطرّزة ومطبوعة'),
         ('awards', 'دروع وتكريم', 'دروع خشب وكريستال ومعدن وميداليات تكريم'),
         ('food', 'مطاعم ومقاهي', 'منيو ومفارش وأكياس وأكواب ومحارم بشعاركم')]
-SUBS = [('vip', 'علب وأطقم VIP'), ('penm', 'أقلام معدن'), ('penp', 'أقلام بلاستيك'), ('penset', 'أقلام فاخرة وأطقم'),
+SUBS = [('vip', 'علب وأطقم VIP'), ('desk', 'أطقم مكاتب'), ('penm', 'أقلام معدن'), ('penp', 'أقلام بلاستيك'), ('penset', 'أقلام فاخرة وأطقم'),
         ('note', 'دفاتر وأجندات'), ('elec', 'إلكترونيات'), ('key', 'ميداليات'), ('mug', 'أكواب وترامس'), ('watch', 'ساعات'),
         ('bag', 'حقائب'), ('office', 'مستلزمات مكتب'), ('misc', 'منوّعات')]
 # خدمات بتنعمل بدمشق وما إلها منتج بالموقع لسا (صورها لسا ما وصلت). الأكواب والمحارم من تركيا (عمار 23 ك1).
@@ -71,7 +73,7 @@ def store_rows(products, thumb_of):
             continue
         seen.add(o['n'])
         img = p['images'][0]['src'] if p['images'] else ''
-        rows.append(dict(k=o['n'], y=o.get('sy'), c=','.join(o['c']), s=o['s'], u=o['u'] or '', n=p['name'], t=thumb_of(img) if img else '',
+        rows.append(dict(k=o['n'], y=o.get('sy'), c=','.join(o['c']), s=o['s'], u='desk' if p['sku'].startswith('MD-DS') else o['u'] or '', n=p['name'], t=thumb_of(img) if img else '',
                          h=p['path'], o=p['sku'], v=n, st=o.get('st', 0), cl=_cols(p['sku'], codes)))
     for x in extra:
         o = codes[x['key']]
@@ -107,6 +109,7 @@ def section_html():
             '<input id="ms-q" type="search" placeholder="ابحث بالرقم أو الاسم: 1021، قلم، علم…" autocomplete="off"></label>'
             '<div class="ms-org" id="ms-org" role="group" aria-label="المركز"></div></div>'
             '<div class="ms-count" id="ms-count" role="status"></div>'
+            f'<a class="ms-cat" id="ms-cat" href="{desksets.CATALOGUE}" target="_blank" rel="noopener" hidden>كتالوج أطقم المكاتب (PDF)</a>'
             '<div class="ms-grid" id="ms-grid"></div>'
             '<div class="ms-more"><button type="button" class="m-btn m-btn-line" id="ms-more" hidden></button></div>'
             '</section>')

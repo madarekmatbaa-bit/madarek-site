@@ -1,5 +1,5 @@
 /* Madarek site 2026 — tokens, fonts, reset.
-   Brand: navy #0D244C, blue #3263DB, teal (touches), cream #EDEAE5; IBM Plex Sans Arabic + Poppins for Latin and digits. */
+   Brand: navy #0D244C, blue #3263DB, gold #D1B22B (one solid gold, no tints: Ammar 23 Dec 2026), cream #EDEAE5; IBM Plex Sans Arabic + Poppins for Latin and digits. */
 @font-face{font-family:"MdkLatin";font-weight:400;font-style:normal;font-display:swap;src:url(/assets/fonts/poppins-regular.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00D7,U+2066-2069;size-adjust:94%}
 @font-face{font-family:"MdkLatin";font-weight:500;font-style:normal;font-display:swap;src:url(/assets/fonts/poppins-medium.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00D7,U+2066-2069;size-adjust:94%}
 @font-face{font-family:"MdkLatin";font-weight:600;font-style:normal;font-display:swap;src:url(/assets/fonts/poppins-semibold.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00D7,U+2066-2069;size-adjust:94%}
@@ -11,7 +11,7 @@
 
 :root{
   /* brand */
-  --md-navy:#0D244C;--md-blue:#3263DB;--md-teal:#50C4C8;--md-gold:#D1B22B;--md-cream:#EDEAE5;
+  --md-navy:#0D244C;--md-blue:#3263DB;--md-gold:#D1B22B;--md-cream:#EDEAE5;
   --md-ink:#3F4A5E;--md-line:#DCD8D1;--md-mute:#6B7487;--md-radius:20px;
   /* roles */
   --bg:#fff;--surface:#F5F4F1;--surface-2:#EDEAE5;--text:#1F2A3D;--text-2:#4A5568;--text-3:#6B7487;

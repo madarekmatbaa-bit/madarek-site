@@ -30,21 +30,21 @@ LANGS = {
     'en': {
         'name': 'English', 'short': 'EN', 'locale': 'en_US', 'dir': 'ltr', 'root': '/en/',
         'seg': {'product': 'product', 'category': 'category', 'shop': 'shop', 'search': 'search', 'page': 'page'},
-        'contact': {'wa': '905510059096', 'tel': '+905510059096', 'phone': '+90 551 005 90 96',
-                    'person': 'Ms Heba', 'label': 'Sales', 'note': 'WhatsApp · Gulf, Iraq, Libya & worldwide'},
+        'contact': {'wa': '905074886377', 'tel': '+905074886377', 'phone': '+90 507 488 63 77',
+                    'person': 'Customer service', 'label': 'Sales', 'note': 'WhatsApp · worldwide'},
         'logo': '/assets/brand/madarek-logo-en-navy.svg', 'logo_white': '/assets/brand/madarek-logo-en-white.svg',
         'brand': 'Madarek Matbaa', 'and': 'and',
     },
     'tr': {
         'name': 'Türkçe', 'short': 'TR', 'locale': 'tr_TR', 'dir': 'ltr', 'root': '/tr/',
         'seg': {'product': 'urun', 'category': 'kategori', 'shop': 'urunler', 'search': 'arama', 'page': 'sayfa'},
-        'contact': {'wa': '905071146377', 'tel': '+905071146377', 'phone': '+90 507 114 63 77',
-                    'person': 'Ali Bey', 'label': 'Satış', 'note': 'WhatsApp · İstanbul'},
+        'contact': {'wa': '905074886377', 'tel': '+905074886377', 'phone': '+90 507 488 63 77',
+                    'person': 'Müşteri hizmetleri', 'label': 'Satış', 'note': 'WhatsApp · İstanbul'},
         'logo': '/assets/brand/madarek-logo-en-navy.svg', 'logo_white': '/assets/brand/madarek-logo-en-white.svg',
         'brand': 'Madarek Matbaa', 'and': 've',
     },
 }
-AR_LANG = {'name': 'العربية', 'short': 'ع', 'locale': 'ar_AR', 'root': '/'}
+AR_LANG = {'name': 'العربية', 'short': 'AR', 'locale': 'ar_AR', 'root': '/'}
 
 # every company number that can appear in the Arabic pages
 COMPANY_NUMBERS = ['905510059096', '963980243748', '905074886377', '905071146377', '905516498048',
@@ -600,7 +600,7 @@ class Translator:
                     k.decompose()
 
     # ---- contacts: one sales rep per language
-    PRIMARY = '905510059096'  # the general quote number on the Arabic site (Ms. Heba)
+    PRIMARY = '905074886377'  # رقم واحد بالأماكن العامة (عمار 23 ك1 2026)
     CARD = ('mdk-box', 'mdk-contact')
 
     def contacts(self, soup):
@@ -771,7 +771,7 @@ def add_alternates(html, alternates):
     html = html.replace('</head>', links + '</head>', 1)
     m = re.search(r'<html[^>]*\blang="([a-z]+)"', html)
     cur = m.group(1) if m else 'ar'
-    names = {'ar': ('العربية', 'ع'), 'en': ('English', 'EN'), 'tr': ('Türkçe', 'TR')}
+    names = {'ar': ('العربية', 'AR'), 'en': ('English', 'EN'), 'tr': ('Türkçe', 'TR')}
     items = []
     for l in ('ar', 'en', 'tr'):
         if l not in alternates:
