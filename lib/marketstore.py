@@ -96,7 +96,7 @@ def section_html():
             '<nav class="m-rail ms-secs" id="ms-secs" aria-label="الأقسام" data-hs></nav>'
             '<div class="ms-subs" id="ms-subs" hidden></div>'
             '<div class="ms-tools"><label class="ms-q"><span class="sr-only">بحث بالرقم أو الاسم</span>'
-            '<input id="ms-q" type="search" placeholder="ابحث بالرقم أو الاسم: 1023، قلم، علم…" autocomplete="off"></label>'
+            '<input id="ms-q" type="search" placeholder="ابحث بالرقم أو الاسم: 1021، قلم، علم…" autocomplete="off"></label>'
             '<div class="ms-org" id="ms-org" role="group" aria-label="المركز"></div></div>'
             '<div class="ms-count" id="ms-count" role="status"></div>'
             '<div class="ms-grid" id="ms-grid"></div>'

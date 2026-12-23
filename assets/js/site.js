@@ -512,6 +512,7 @@
         var a = d.createElement('a'), k = o.getAttribute('data-k'), s = d.createElement('span');
         a.href = o.getAttribute('href') || '#';
         if (o.getAttribute('target')) { a.target = o.getAttribute('target'); a.rel = 'noopener'; }
+        if (o.hasAttribute('data-cart-open')) a.setAttribute('data-cart-open', '');
         if (isOn(k)) { a.className = 'on'; a.setAttribute('aria-current', 'page'); }
         s.textContent = o.textContent.trim(); a.appendChild(icon(k)); a.appendChild(s); bar.appendChild(a);
       });

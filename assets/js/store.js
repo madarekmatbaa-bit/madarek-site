@@ -30,7 +30,7 @@
 
   /* السلة (عمار 23 ك1: «بالموقع سلة… يحط انه ارسالها لمندوب المبيعات حسب السوق تبعه»، و«فوق مكان اطلب عرض سعر خليها تكون السلة»):
      الزبون بيضيف المنتجات بكمياتها، والطلب بيروح واتساب لرقم سوقه، ورقم المبيعات بيحوّله للمندوب حسب البلد (البوابة) */
-  var CKEY = 'mdk-cart', BASKET = '<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M3 9h18l-1.6 9.2a2 2 0 0 1-2 1.8H6.6a2 2 0 0 1-2-1.8L3 9Z M8 9l2.5-5M16 9l-2.5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var CKEY = 'mdk-cart', BASKET = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M3 9h18l-1.6 9.2a2 2 0 0 1-2 1.8H6.6a2 2 0 0 1-2-1.8L3 9Z M8 9l2.5-5M16 9l-2.5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var cart = [];
   try { cart = JSON.parse(localStorage.getItem(CKEY) || '[]') || []; } catch (e) { cart = []; }
   function keep() { try { localStorage.setItem(CKEY, JSON.stringify(cart)); } catch (e) {} badge(); }
@@ -88,7 +88,7 @@
         if (e.target === cdlg || e.target.closest('.ct-close')) { cdlg.close(); return; }
         var x = e.target.closest('[data-x]'); if (x) { cart.splice(+x.getAttribute('data-x'), 1); keep(); drawCart(); return; }
         if (e.target.closest('[data-clear]')) { cart = []; keep(); drawCart(); return; }
-        var sd = e.target.closest('.ct-send'); if (sd) { sd.href = sendHref(); setTimeout(function () { cart = []; keep(); cdlg.close(); }, 300); }
+        var sd = e.target.closest('.ct-send'); if (sd) sd.href = sendHref();
       });
       cdlg.addEventListener('input', function (e) {
         var q = e.target.getAttribute && e.target.getAttribute('data-q');
@@ -200,7 +200,7 @@
   function card(x) {
     var w = where(x), c = main(x), k = code(x, c);
     var media = x.t ? '<span class="ms-ph"><img src="' + esc(x.t) + '" alt="" width="430" height="430" loading="lazy" decoding="async"></span>'
-      : '<span class="ms-ph ms-svc"><b>' + (x.sv ? 'خدمة في دمشق' : 'مدارك') + '</b><small>صورة الشغل بتنحط هون</small></span>';
+      : '<span class="ms-ph ms-svc"><b>' + (x.sv ? 'خدمة في دمشق' : 'مدارك') + '</b><small>تُضاف صورة العمل قريباً</small></span>';
     var href = x.h || wa(x), ext = x.h ? '' : ' target="_blank" rel="noopener"';
     return '<div class="ms-cell"><a class="ms-card" href="' + esc(href) + '"' + ext + '>' + media + '<span class="ms-body">'
       + (k ? '<bdi class="ms-code">' + esc(k) + '</bdi>' : '') + '<b class="ms-name">' + esc(x.n) + '</b>'
@@ -228,10 +228,10 @@
     $('ms-count').textContent = q ? a.length + ' نتيجة لـ «' + q + '»' : a.length + ' منتج';
     var soon = !q && SOON.indexOf(st.sec) >= 0;
     if (soon) $('ms-count').textContent = '';
-    $('ms-grid').innerHTML = soon ? '<p class="ms-empty ms-soon">قريباً</p>' : a.length ? a.slice(0, st.shown).map(card).join('') : '<p class="ms-empty">ما في نتائج. جرّب رقم أو كلمة تانية.</p>';
+    $('ms-grid').innerHTML = soon ? '<p class="ms-empty ms-soon">قريباً</p>' : a.length ? a.slice(0, st.shown).map(card).join('') : '<p class="ms-empty">لا توجد نتائج. جرّب رقماً أو كلمة أخرى.</p>';
     var more = $('ms-more');
     more.hidden = a.length <= st.shown;
-    more.textContent = 'اعرض كمان (' + Math.max(0, a.length - st.shown) + ')';
+    more.textContent = 'عرض المزيد (' + Math.max(0, a.length - st.shown) + ')';
   }
   function wire() {
     $('ms-secs').addEventListener('click', function (e) { var b = e.target.closest('[data-s]'); if (!b) return; e.preventDefault(); st.sec = b.getAttribute('data-s'); st.sub = 'all'; st.q = ''; $('ms-q').value = ''; st.shown = 48; render(); });
@@ -242,7 +242,13 @@
   }
   function start() {
     label(); badge();
-    [].forEach.call(d.querySelectorAll('[data-cart-open] .ico, [data-cart-open] svg'), function (ic) { ic.outerHTML = BASKET; });
+    // زر الراس وزر الشريط تحت بالموبايل صاروا «السلة»
+    [].forEach.call(d.querySelectorAll('.m-hdr-cta[data-cart-open], .mdk-lbar [data-cart-open]'), function (el) {
+      var ic = el.querySelector('svg'), t = el.querySelector('span');
+      if (ic) ic.outerHTML = BASKET;
+      if (t) t.textContent = 'السلة';
+      el.setAttribute('aria-label', 'السلة وطلب عرض السعر'); el.removeAttribute('target');
+    });
     if (box) {
       fetch('/data/store.json').then(function (r) { return r.json(); }).then(function (j) {
         j.p.forEach(function (x) { x._n = norm(x.n); });
