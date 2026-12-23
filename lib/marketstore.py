@@ -24,6 +24,8 @@ SECS = [('offers', 'عروض', 'باقات وأطقم جاهزة'),
 SUBS = [('vip', 'علب وأطقم VIP'), ('desk', 'أطقم مكاتب'), ('penm', 'أقلام معدن'), ('penp', 'أقلام بلاستيك'), ('penset', 'أقلام فاخرة وأطقم'),
         ('note', 'دفاتر وأجندات'), ('elec', 'إلكترونيات'), ('key', 'ميداليات'), ('mug', 'أكواب وترامس'), ('watch', 'ساعات'),
         ('bag', 'حقائب'), ('office', 'مستلزمات مكتب'), ('misc', 'منوّعات')]
+# قسم إلو أسواق معيّنة بس (store.js allowed): بالقائمة الجانبية ما بيطلع بغيرها
+SEC_MARKETS = {'signs': 'sy intl'}
 # خدمات بتنعمل بدمشق وما إلها منتج بالموقع لسا (صورها لسا ما وصلت). الأكواب والمحارم من تركيا (عمار 23 ك1).
 SERVICES = [('signs', 'فلكس مطبوع لكل المقاسات', 'SY'), ('signs', 'فينيل لاصق للواجهات والسيارات', 'SY'), ('signs', 'فلكس عاكس', 'SY'),
             ('signs', 'كانفاس مشدود على إطار', 'SY'), ('signs', 'طباعة UV على الخشب والأكريليك والمعدن', 'SY'),
@@ -31,6 +33,9 @@ SERVICES = [('signs', 'فلكس مطبوع لكل المقاسات', 'SY'), ('si
             ('food', 'منيو مطاعم ومقاهي', 'SY'), ('food', 'قواعد أكواب ورقية مطبوعة', 'SY'), ('food', 'أكواب ورقية مطبوعة', 'TR'),
             ('food', 'محارم ناشفة بشعاركم', 'TR'), ('food', 'محارم مبللة بشعاركم', 'TR'),
             ('textile', 'فيست عاكس بشعاركم', 'SY'), ('textile', 'بترية مطرّزة', 'SY')]
+# مطبوعات منعملها بإسطنبول (أكوادها بالبوابة) وما إلها صفحة منتج بالموقع: بتطلع بكل الأسواق يلي ورقياتها من إسطنبول (عمار 24 ك1).
+PAPER_IST = [('8027', 'فلاير إعلاني', 'flyer'), ('8031', 'بطاقات دعوة', 'invitation'), ('8033', 'بوستر', 'poster'), ('8063', 'مغناطيس دعائي', 'magnet'),
+             ('8034', 'تقويم حائط', 'wall-calendar'), ('8035', 'تقويم مكتبي', 'desk-calendar')]
 
 
 def _key(sku, codes):
@@ -92,9 +97,12 @@ def store_rows(products, thumb_of):
         seen.add(o['n'])
         rows.append(dict(k=o['n'], y=o.get('sy'), c=','.join(o['c']), s=o['s'], u=o['u'] or '', n=o['name'], t=x['img'], h='',
                          o=_olds(x['old'], codes), v=x['colours'], st=o.get('st', 0), cl=_cols(x['old'], codes)))
-    pages = {p['name']: p['path'] for p in products if p.get('service')}
+    pages = {p['name']: p['path'] for p in products if p.get('service') or p.get('ist')}
     for s, name, c in SERVICES:
         rows.append(dict(k='', y=None, c=c, s=s, u='', n=name, t='', h=pages.get(name, ''), o='', v=0, st=0, sv=1))
+    for n, name, img in PAPER_IST:
+        f = f'/media/2027/01/paper-{img}.jpg'
+        rows.append(dict(k=n, y=None, c='TR', s='paper', u='', n=name, t=thumb_of(f) if os.path.exists(ROOT + f) else '', h=pages.get(name, ''), o='', v=0, st=0))
     for r in rows:
         r['n'] = bare(r['n'])
     rows = [r for r in rows if r['k'] not in TWINS]
@@ -145,7 +153,8 @@ def product_codes(sku):
         _CODES = json.load(open(os.path.join(ROOT, 'data/codes_2027.json')))
     k, _ = _key(sku or '', _CODES)
     if not k:
-        return None
+        n = (sku or '')[3:]   # مطبوعات إسطنبول ما إلها كود قديم
+        return dict(codes=[sku], cols=[], centres=['TR'], sec='paper', stock=0) if (sku or '')[:3] == 'TR-' and any(x[0] == n for x in PAPER_IST) else None
     o = _CODES[k]
     codes = [f'{c}-{o["sy"] if c == "SY" and o.get("sy") else o["n"]}' for c in o['c']]
     return dict(codes=codes, cols=_cols(sku, _CODES), centres=o['c'], sec=o['s'], stock=1 if o.get('st') else 0)

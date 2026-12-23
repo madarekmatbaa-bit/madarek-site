@@ -104,7 +104,9 @@
 /* ---------- mobile drawer ---------- */
 .mnav-shade{position:fixed;inset:0;z-index:600;background:rgba(13,36,76,.36);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s}
 html.mnav-open .mnav-shade{opacity:1;visibility:visible}
-.mnav{position:fixed;top:0;bottom:0;right:0;z-index:610;width:min(88vw,380px);background:var(--bg);display:flex;flex-direction:column;transform:translate3d(100%,0,0);transition:transform .38s var(--ease-drawer);overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+.mnav{position:fixed;top:0;bottom:0;inset-inline-end:0;z-index:610;width:min(88vw,380px);background:var(--bg);display:flex;flex-direction:column;transform:translate3d(100%,0,0);transition:transform .38s var(--ease-drawer);overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+/* القائمة بتطلع من طرف زرّها (عمار 24 ك1): يسار بالعربي، ويمين بالإنكليزي والتركي */
+html[dir=rtl] .mnav{transform:translate3d(-100%,0,0)}
 html.mnav-open .mnav{transform:none}
 html.mnav-open,html.sheet-open{overflow:hidden}
 .mnav-top{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 6px 20px}
@@ -118,12 +120,13 @@ html.mnav-open,html.sheet-open{overflow:hidden}
 .mnav-list li{position:relative}
 .mnav-list a{display:block;padding:14px 0;padding-inline-end:44px;font-size:16px;font-weight:500;color:var(--heading);line-height:1.45}
 .mnav-list li.on>a{color:var(--t-blue)}
-.mnav-list ul{list-style:none;margin:0 0 10px;padding:0;display:none}
-.mnav-list li.open>ul{display:block}
-.mnav-list ul a{padding:8px 0;padding-inline-start:14px;font-size:14.5px;font-weight:400;color:var(--text-2)}
-.mnav-list ul ul a{padding-inline-start:28px;font-size:14px}
+.mnav-list>li[hidden]{display:none}
+.mnav-soon{margin-inline-start:10px;font-size:12.5px;font-weight:600;color:var(--text-3)}
+.mnav-list ul{list-style:none;margin:0 0 14px;padding:0;display:none}
+.mnav-list li.open>ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mnav-list ul a{display:flex;align-items:center;min-height:44px;height:100%;padding:8px 12px;border-radius:10px;background:var(--surface);font-size:14px;font-weight:500;line-height:1.4;color:var(--heading)}
+.mnav-list ul a:active{background:var(--line-2)}
 .mnav-op{position:absolute;inset-inline-end:-6px;top:6px;width:40px;height:40px;border:0;background:none;color:var(--text-3);display:flex;align-items:center;justify-content:center;border-radius:50%}
-.mnav-list ul .mnav-op{top:0}
 .mnav-op .ico{width:16px;height:16px;transition:transform .2s var(--ease-out)}
 .mnav-list li.open>.mnav-op .ico{transform:rotate(180deg)}
 .mnav-foot{margin-top:auto;padding:24px 20px 0;display:flex;flex-direction:column;gap:8px}
