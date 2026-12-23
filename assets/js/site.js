@@ -235,7 +235,10 @@
   (function () {
     var nav = $('#mnav'), burger = $('.m-burger'); if (!nav || !burger) return;
     var lastFocus = null;
+    // قسم مو لسوق الزبون (اللوحات بسوريا والدولي بس) ما بيطلع بالقائمة: السوق من اختيار store.js المحفوظ
+    function market() { try { return localStorage.getItem('mdk-market') || 'intl'; } catch (e) { return 'intl'; } }
     function set(open) {
+      if (open) $$('[data-mkts]', nav).forEach(function (li) { li.hidden = (' ' + li.getAttribute('data-mkts') + ' ').indexOf(' ' + market() + ' ') < 0; });
       de.classList.toggle('mnav-open', open);
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
       nav.setAttribute('aria-hidden', open ? 'false' : 'true');

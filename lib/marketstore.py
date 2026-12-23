@@ -24,6 +24,8 @@ SECS = [('offers', 'عروض', 'باقات وأطقم جاهزة'),
 SUBS = [('vip', 'علب وأطقم VIP'), ('desk', 'أطقم مكاتب'), ('penm', 'أقلام معدن'), ('penp', 'أقلام بلاستيك'), ('penset', 'أقلام فاخرة وأطقم'),
         ('note', 'دفاتر وأجندات'), ('elec', 'إلكترونيات'), ('key', 'ميداليات'), ('mug', 'أكواب وترامس'), ('watch', 'ساعات'),
         ('bag', 'حقائب'), ('office', 'مستلزمات مكتب'), ('misc', 'منوّعات')]
+# قسم إلو أسواق معيّنة بس (store.js allowed): بالقائمة الجانبية ما بيطلع بغيرها
+SEC_MARKETS = {'signs': 'sy intl'}
 # خدمات بتنعمل بدمشق وما إلها منتج بالموقع لسا (صورها لسا ما وصلت). الأكواب والمحارم من تركيا (عمار 23 ك1).
 SERVICES = [('signs', 'فلكس مطبوع لكل المقاسات', 'SY'), ('signs', 'فينيل لاصق للواجهات والسيارات', 'SY'), ('signs', 'فلكس عاكس', 'SY'),
             ('signs', 'كانفاس مشدود على إطار', 'SY'), ('signs', 'طباعة UV على الخشب والأكريليك والمعدن', 'SY'),
@@ -31,6 +33,9 @@ SERVICES = [('signs', 'فلكس مطبوع لكل المقاسات', 'SY'), ('si
             ('food', 'منيو مطاعم ومقاهي', 'SY'), ('food', 'قواعد أكواب ورقية مطبوعة', 'SY'), ('food', 'أكواب ورقية مطبوعة', 'TR'),
             ('food', 'محارم ناشفة بشعاركم', 'TR'), ('food', 'محارم مبللة بشعاركم', 'TR'),
             ('textile', 'فيست عاكس بشعاركم', 'SY'), ('textile', 'بترية مطرّزة', 'SY')]
+# مطبوعات منعملها بإسطنبول (أكوادها بالبوابة) وما إلها صفحة منتج بالموقع: بتطلع بكل الأسواق يلي ورقياتها من إسطنبول (عمار 24 ك1).
+PAPER_IST = [('8027', 'فلاير إعلاني', 'flyer'), ('8031', 'بطاقات دعوة', 'invitation'), ('8033', 'بوستر', 'poster'), ('8063', 'مغناطيس دعائي', 'magnet'),
+             ('8034', 'تقويم حائط', 'wall-calendar'), ('8035', 'تقويم مكتبي', 'desk-calendar')]
 
 
 def _key(sku, codes):
@@ -86,8 +91,11 @@ def store_rows(products, thumb_of):
                          o=_olds(x['old'], codes), v=x['colours'], st=o.get('st', 0), cl=_cols(x['old'], codes)))
     for s, name, c in SERVICES:
         rows.append(dict(k='', y=None, c=c, s=s, u='', n=name, t='', h='', o='', v=0, st=0, sv=1))
+    for n, name, img in PAPER_IST:
+        f = f'/media/2027/01/paper-{img}.jpg'
+        rows.append(dict(k=n, y=None, c='TR', s='paper', u='', n=name, t=thumb_of(f) if os.path.exists(ROOT + f) else '', h='', o='', v=0, st=0))
     for r in rows:
-        r['n'] = re.sub(r'\s*\b(MD|MDV|MDST)-?[A-Z0-9-]+\s*$', '', r['n']).strip()
+        r['n'] = re.sub(r'\s*\b(MD|MDV|MDST|SY-|TR-|LY-|CN-)-?[A-Z0-9-]+\s*$', '', r['n']).strip()
     return rows
 
 

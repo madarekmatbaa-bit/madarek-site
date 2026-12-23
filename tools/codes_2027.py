@@ -33,6 +33,22 @@ MDST_GROUPS = [
 ]
 
 
+# المطبوعات الورقية بالمركزين (عمار 24 ك1: «المطبوعات الورقية هي اللي بليبيا، حط المنتجات التركية كمان خليها تظهر»): صفحة المطبوعة
+# بالموقع ورقمها بإسطنبول من نفس الشغلة بالبوابة (MD-TR-2 وMD-TR-6)، ورقم دمشق بيضل متل ما هو. لسوريا من دمشق ولباقي الأسواق
+# من إسطنبول (store.js). الأكياس وفرشة السيارة مطبوعات ورقية بصفحاتهم، مو «مطاعم ومقاهي».
+PAPER_TR = {'KART-N': '8061', 'BRO': '8029', 'ETK': '8051', 'ANT': '8068', 'DOSYA': '8064', 'ZARF': '8055', 'DFB': '8043', 'DFB-T': '8046',
+            'BP-01': '9023', 'KCN': '9017', 'MD-PR-0001': '8039', 'MD-PR-0002': '8040', 'MD-PR-0004': '8041', 'MD-PR-0005': '8069',
+            'MD-PR-0006': '8067', 'MD-PR-0007': '8070', 'MD-PR-0008': '8032', 'MD-PR-0009': '8066', 'MD-PR-0011': '8060',
+            'MD-PR-0012': '8047', 'MD-PR-0013': '9021', 'MD-PR-0014': '8056', 'MD-PR-0015': '9018'}
+
+
+def paper_centres(out):
+    for k, n in PAPER_TR.items():
+        o = out[k]
+        if o['c'] == ['SY']:
+            o.update(n=n, sy=o['n'], c=['SY', 'TR'], s='paper')
+
+
 def group_of(s, u):
     return SEC_GROUP.get(s) or GROUP.get(u, 5)
 
@@ -118,6 +134,7 @@ def main(codes_path, items_path, stop_path):
     for k in ('MD-OF-0005', 'MD-OF-0006'):
         if k in out:
             out[k]['c'] = ['SY', 'TR']
+    paper_centres(out)
     for k, st in MDV.items():
         if st in out:
             out[k] = dict(out[st], same=st)
