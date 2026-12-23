@@ -57,5 +57,5 @@
 @media (max-width:1000px){.ms-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:640px){.ms-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ms-name{font-size:14px}.ms-body{padding:10px}.ms-org{flex-wrap:nowrap;overflow-x:auto}.mk-btn .mk-l{display:none}}
 .mk-v{display:inline-flex;align-items:center;gap:7px}
-@media (max-width:1440px) and (min-width:1025px){.mk-btn .mk-l,.mk-btn .mk-v span{display:none}.mk-btn{flex:none;width:44px;height:44px;padding:0;justify-content:center}}
+@media (max-width:1440px) and (min-width:1025px){.mk-btn .mk-l,.mk-btn .mk-v span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.mk-btn{flex:none;width:44px;height:44px;padding:0;justify-content:center}}
 [data-only=intl][hidden]{display:none!important}

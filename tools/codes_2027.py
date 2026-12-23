@@ -96,10 +96,13 @@ def main(codes_path, items_path, stop_path):
         if k.startswith('MDST') or (items.get(k) or {}).get('dm') == 'ST':
             o['st'] = 1
     for name, members in MDST_GROUPS:
-        head = out[members[0][0]]
+        here = [m for m in members if m[0] in out]
+        if not here:
+            continue
+        head = out[here[0][0]]
         for k, l in members:
             if k in out:
-                out[k].update(n=head['n'], sy=head['sy'], name=name, col=l, grp=members[0][0])
+                out[k].update(n=head['n'], sy=head['sy'], name=name, col=l, grp=here[0][0])
     for k, st in MDV.items():
         if st in out:
             out[k] = dict(out[st], same=st)

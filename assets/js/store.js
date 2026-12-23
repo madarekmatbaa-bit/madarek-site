@@ -22,8 +22,9 @@
   };
   var ORDER = ['sy', 'iq', 'ly', 'tr', 'intl'];
   var CC = { SY: 'sy', IQ: 'iq', LY: 'ly', TR: 'tr' };
-  function saved() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
-  function save(m) { try { localStorage.setItem(KEY, m); } catch (e) {} }
+  // إذا التخزين مسكّر منحفظ بكوكي للجلسة، حتى ما ترجع النافذة بكل صفحة
+  function saved() { try { var v = localStorage.getItem(KEY); if (v) return v; } catch (e) {} var c = d.cookie.match(/(?:^|; )mdk-market=(\w+)/); return c ? c[1] : null; }
+  function save(m) { try { localStorage.setItem(KEY, m); } catch (e) { d.cookie = 'mdk-market=' + m + '; path=/; SameSite=Lax'; } }
   var cur = MK[saved()] ? saved() : null;
 
   /* الزر بالراس والنافذة */
@@ -77,9 +78,10 @@
   }
   var DOT = { sy: '<i class="ms-dot"></i>', ly: '<i class="ms-dot is-ly"></i>', tr: '<i class="ms-flag">' + FLAG.tr + '</i>' };
   function local(x) { var c = main(x); return c === 'SY' || c === 'LY'; }
+  function qOf() { return norm(st.q).replace(/^(sy|tr|ly|cn)-/, '').replace(/\/.*$/, ''); }
   function norm(s) { return String(s || '').toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ').trim(); }
   function list() {
-    var q = norm(st.q).replace(/^(sy|tr|ly|cn)-/, '').replace(/\/.*$/, '');
+    var q = qOf();
     var a = data.p.filter(seen);
     if (q) a = a.filter(function (x) { return x._n.indexOf(q) >= 0 || (x.k && (x.k.indexOf(q) === 0 || (x.y && x.y.indexOf(q) === 0))) || (x.o && x.o.toLowerCase().indexOf(q) >= 0); });
     else {
@@ -108,7 +110,7 @@
   function render(reset) {
     if (!box || !data) return;
     if (reset) { st.org = 'all'; st.shown = 48; }
-    var m = MK[cur || 'intl'], q = st.q.trim(), inMk = data.p.filter(seen);
+    var m = MK[cur || 'intl'], q = qOf(), inMk = data.p.filter(seen);
     $('ms-h').textContent = m.h;
     $('ms-lead').textContent = m.lead;
     $('ms-ship').textContent = 'عرض السعر لا يشمل الشحن، وتُضاف كلفته على الفاتورة.' + ((cur || 'intl') === 'sy' ? ' ومن إسطنبول يتوفر شحن مستعجل خلال 10 أيام بكلفة أعلى.' : '');
@@ -150,6 +152,8 @@
     fetch('/cc', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (j) {
       var m = CC[(j && j.cc) || ''];
       if (m) { cur = m; save(m); label(); render(true); }
+      // البلد معروف بس ما إلو سوق (الخليج وأوروبا…): الدولي بلا نافذة. النافذة بس إذا ما عرفنا البلد
+      else if (j && j.cc) { cur = 'intl'; save('intl'); label(); render(true); }
       else { label(); choose('intl', true); }
     });
   }
