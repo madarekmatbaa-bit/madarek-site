@@ -1,8 +1,6 @@
 /* زر السوق بالراس ونافذته، ومتجر الأسواق بصفحة «المنتجات» (lib/marketstore.py، assets/js/store.js) */
-.mk-btn{flex:none;position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--bg);transition:border-color .2s ease,transform .2s ease}
-.mk-btn:hover{border-color:var(--gold);transform:scale(1.06)}
-.mk-btn::after,.ms-mk::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1px solid var(--gold);opacity:.55;pointer-events:none}
-.mk-flag{display:inline-flex;width:28px;height:28px;flex:none;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px var(--la-12);color:var(--heading)}
+.mk-flag{display:inline-flex;width:22px;height:22px;flex:none;border-radius:50%;overflow:hidden;color:var(--heading)}
+.mk-btn .mk-v{display:inline-flex}
 .mk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mk-flag svg{width:100%;height:100%;display:block}
 .mk-dlg{border:0;border-radius:20px;padding:26px;max-width:420px;width:calc(100% - 32px);background:var(--bg);color:var(--text);box-shadow:var(--shadow-2)}
@@ -21,10 +19,6 @@
 .ms-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px}
 .ms-where b{display:block;font-size:22px;color:var(--heading)}
 .ms-where span{color:var(--text-2);font-size:15px}
-.ms-mk{position:relative;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--bg);flex:none;transition:transform .2s ease}
-.ms-mk:hover{transform:scale(1.06)}
-.ms-mk .mk-flag{width:34px;height:34px}
-.ms-mk-v{display:inline-flex;align-items:center;gap:8px}
 .ms-secs{position:relative;margin-bottom:10px}
 .ms-subs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px}
 .ms-subs[hidden],.ms-tools .ms-org[hidden]{display:none}
@@ -52,7 +46,7 @@
 .ms-v{font-size:12px;color:var(--text-3)}
 .ms-org{font-size:13px}
 .ms-body .ms-org{display:flex;align-items:center;gap:7px;margin-top:auto;padding-top:6px;color:var(--text-2)}
-.ms-dot{width:9px;height:9px;border-radius:50%;background:var(--md-teal);flex:none}
+.ms-dot{width:9px;height:9px;border-radius:50%;background:var(--t-blue);flex:none}
 .ms-dot.is-ly{background:#1f9d55}
 .ms-flag{display:inline-flex;width:18px;height:12px;flex:none;border-radius:2px;overflow:hidden}
 .ms-flag svg{width:100%;height:100%}
@@ -123,3 +117,19 @@ html.has-store .m-cat-head .m-lead,html.has-store .m-cat-head .m-cat-cta,html.ha
 html.has-store .m-cat-head{margin:0;padding:0;min-height:0;border:0}
 html.has-store .m-cat-head h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 html.has-store .m-cat-head::after,html.has-store .m-cat-head h1::after{display:none}
+
+/* مربع «مطاعم ومقاهي» بالأقسام: نفس ورقة «قريباً» بلا حركة */
+.sc-t.is-soon .sc-pic{position:relative;display:grid;place-items:center;background:var(--surface);border-radius:4px}
+.sc-t.is-soon .sc-pic b{font-weight:700;font-size:clamp(38px,5vw,62px);line-height:1.5;color:var(--heading)}
+.ms-cat{display:inline-flex;align-items:center;min-height:40px;margin:0 0 12px;font-size:15px;font-weight:600;color:var(--heading);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:6px}
+.ms-cat[hidden]{display:none}
+
+/* نص القسم تحت المنتجات: كل عنوان بيفتح نصه */
+.m-fold{border-top:1px solid var(--line)}
+.m-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;cursor:pointer;list-style:none}
+.m-fold>summary::-webkit-details-marker{display:none}
+.m-fold>summary h2{margin:0;font-size:17px}
+.m-fold>summary::after{content:"";flex:none;width:14px;height:14px;color:var(--text-3);background:linear-gradient(currentColor,currentColor) center/14px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 14px no-repeat;transition:transform .2s var(--ease-out)}
+.m-fold[open]>summary::after{transform:rotate(45deg)}
+.m-fold>summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:6px}
+.m-fold>p{padding-bottom:14px}

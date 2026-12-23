@@ -109,6 +109,15 @@ def main(codes_path, items_path, stop_path):
         if (o['n'].startswith('6') or o['s'] == 'gifts') and not o.get('st') and o['c'] != ['LY']:
             o['c'] = ['TR']
             o['sy'] = None
+    # العروض: الباقة من المركز يلي فيه قطعها (عمار 24 ك1: «العروض اللي المنتجات موجودة بتركيا هي بتركيا»). كل باقات الهدايا الحالية
+    # قطعها من إسطنبول، وباقتين المطبوعات متل الورقيات: لسوريا من دمشق ولباقي الأسواق من إسطنبول. عرض من سوريا بس إذا كل قطعه
+    # من مخزن الشام، وبعد موافقة عمار عليه.
+    for k in ('MD-OF-0001', 'MD-OF-0002', 'MD-OF-0003', 'MD-OF-0004'):
+        if k in out:
+            out[k]['c'] = ['TR']
+    for k in ('MD-OF-0005', 'MD-OF-0006'):
+        if k in out:
+            out[k]['c'] = ['SY', 'TR']
     for k, st in MDV.items():
         if st in out:
             out[k] = dict(out[st], same=st)

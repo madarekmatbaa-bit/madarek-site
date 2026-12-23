@@ -8,15 +8,15 @@
           <div class="m-mega" id="mega">
             <div class="m-mega-in">
               <ul class="m-mega-cats" role="list">
-                {% for c in mega %}<li><a href="{{ c.path }}" data-i="{{ loop.index0 }}"{% if loop.first %} class="is-on"{% endif %}><span>{{ c.name }}</span><small>{{ c.count }}</small></a></li>
+                {% for c in mega %}<li{% if c.ar_only %} data-only="ar"{% endif %}><a href="{{ c.path }}"{% if c.sec %} data-sec="{{ c.sec }}{% if c.sub %}/{{ c.sub }}{% endif %}"{% endif %} data-i="{{ loop.index0 }}"{% if loop.first %} class="is-on"{% endif %}><span>{{ c.name }}</span>{% if c.count %}<small>{{ c.count }}</small>{% endif %}</a></li>
                 {% endfor %}<li class="m-mega-all"><a href="/shop/"><span>كل المنتجات</span><small>{{ total_products }}</small></a></li>
               </ul>
-              {% for c in mega %}<div class="m-mega-panel" data-i="{{ loop.index0 }}"{% if not loop.first %} hidden{% endif %}>
+              {% for c in mega %}<div class="m-mega-panel"{% if c.ar_only %} data-only="ar"{% endif %} data-i="{{ loop.index0 }}"{% if not loop.first %} hidden{% endif %}>
                 <div class="m-mega-groups{% if c.children|length > 6 %} is-wide{% endif %}">
-                  {% for s in c.children %}<div class="m-mega-group"><a class="m-mega-h" href="{{ s.path }}">{{ s.name }}</a>{% if s.children %}<ul>{% for g in s.children %}<li><a href="{{ g.path }}">{{ g.name }}</a></li>{% endfor %}</ul>{% endif %}</div>
+                  {% for s in c.children %}<div class="m-mega-group"><a class="m-mega-h" href="{{ s.path }}"{% if s.sec %} data-sec="{{ s.sec }}{% if s.sub %}/{{ s.sub }}{% endif %}"{% endif %}>{{ s.name }}</a>{% if s.children %}<ul>{% for g in s.children %}<li><a href="{{ g.path }}">{{ g.name }}</a></li>{% endfor %}</ul>{% endif %}</div>
                   {% endfor %}{% if not c.children %}<p class="m-mega-note">{{ c.blurb }}</p>{% endif %}
                 </div>
-                <a class="m-mega-feature" href="{{ c.path }}" tabindex="-1">{% if c.img %}<span class="m-mega-img"><img src="{{ c.img }}" alt="" width="430" height="430" loading="lazy" decoding="async"></span>{% endif %}<span class="m-mega-cap"><b>{{ c.name }}</b><span>تصفّح القسم {{ ico('arrow-left') }}</span></span></a>
+                <a class="m-mega-feature" href="{{ c.path }}"{% if c.sec %} data-sec="{{ c.sec }}{% if c.sub %}/{{ c.sub }}{% endif %}"{% endif %} tabindex="-1">{% if c.img %}<span class="m-mega-img"><img src="{{ c.img }}" alt="" width="430" height="430" loading="lazy" decoding="async"></span>{% endif %}<span class="m-mega-cap"><b>{{ c.name }}</b><span>تصفّح القسم {{ ico('arrow-left') }}</span></span></a>
               </div>
               {% endfor %}
             </div>
@@ -32,11 +32,11 @@
         <div class="m-search-pop m-results" hidden></div>
       </form>
       <button class="m-icon-btn m-search-btn" type="button" aria-label="بحث" aria-controls="so">{{ ico('magnifying-glass') }}</button>
-      <a class="m-btn m-btn-primary m-hdr-cta" data-cart-open aria-label="اطلب عرض سعر" href="https://wa.me/905510059096?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D8%AF%D8%A7%D8%B1%D9%83%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1" target="_blank" rel="noopener">{{ ico('whatsapp-logo') }}<span>اطلب عرض سعر</span></a>
+      <a class="m-btn m-btn-primary m-hdr-cta" data-cart-open aria-label="اطلب عرض سعر" href="https://wa.me/905074886377?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D8%AF%D8%A7%D8%B1%D9%83%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1" target="_blank" rel="noopener">{{ ico('whatsapp-logo') }}<span>اطلب عرض سعر</span></a>
       <button class="m-icon-btn m-theme-btn" type="button" aria-label="الوضع الليلي" aria-pressed="false" data-theme-toggle>{{ ico('moon', 'i-moon') }}{{ ico('sun', 'i-sun') }}</button>
-      <button class="mk-btn" type="button" data-market-open data-only="ar"><span class="mk-v" data-market-label></span></button>
+      <button class="m-icon-btn mk-btn" type="button" data-market-open data-only="ar"><span class="mk-v" data-market-label></span></button>
       <div class="m-lang" data-lang>
-        <button class="m-icon-btn m-lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langpop" aria-label="اللغة">{{ ico('globe') }}<span class="m-lang-cur" translate="no">ع</span></button>
+        <button class="m-icon-btn m-lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langpop" aria-label="اللغة"><span class="m-lang-cur" translate="no">AR</span></button>
         <nav class="m-lang-pop" id="langpop" aria-label="اللغة" hidden></nav>
       </div>
       <button class="m-icon-btn m-burger" type="button" aria-label="القائمة" aria-controls="mnav" aria-expanded="false">{{ ico('list') }}</button>

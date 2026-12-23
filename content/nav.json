@@ -241,230 +241,357 @@
  ],
  "cat_nav": [
   {
+   "path": "/product-category/offers/",
    "name": "العروض والباقات",
-   "path": "/product-category/offers/"
+   "label": "عروض",
+   "sec": "offers",
+   "children": []
   },
   {
-   "name": "الهدايا الدعائية",
    "path": "/product-category/promotional-ar/",
+   "name": "الهدايا الدعائية",
+   "label": "هدايا دعائية",
+   "sec": "gifts",
    "children": [
     {
-     "name": "الأقلام",
-     "path": "/product-category/promotional-ar/pens/",
-     "children": [
-      {
-       "name": "أقلام معدنية",
-       "path": "/product-category/promotional-ar/pens/metal-kalem/"
-      },
-      {
-       "name": "أقلام بلاستيكية",
-       "path": "/product-category/promotional-ar/pens/klp/"
-      },
-      {
-       "name": "أقلام صديقة للبيئة",
-       "path": "/product-category/promotional-ar/pens/eco-pens/"
-      },
-      {
-       "name": "أطقم أقلام",
-       "path": "/product-category/promotional-ar/pens/pen-sets/"
-      },
-      {
-       "name": "أقلام رصاص وتمييز",
-       "path": "/product-category/promotional-ar/pens/pencils-highlighters/"
-      }
-     ]
-    },
-    {
-     "name": "إلكترونيات دعائية",
-     "path": "/product-category/promotional-ar/electronics/",
-     "children": [
-      {
-       "name": "باوربانك",
-       "path": "/product-category/promotional-ar/electronics/power-banks/"
-      },
-      {
-       "name": "ذاكرة USB",
-       "path": "/product-category/promotional-ar/electronics/fla/"
-      },
-      {
-       "name": "شواحن وكابلات",
-       "path": "/product-category/promotional-ar/electronics/chargers-cables/"
-      },
-      {
-       "name": "سماعات ومكبرات صوت",
-       "path": "/product-category/promotional-ar/electronics/speakers-headphones/"
-      }
-     ]
-    },
-    {
-     "name": "أكواب وترامس",
-     "path": "/product-category/promotional-ar/drinkware/",
-     "children": [
-      {
-       "name": "ترامس",
-       "path": "/product-category/promotional-ar/drinkware/thermoses/"
-      },
-      {
-       "name": "أكواب وفناجين",
-       "path": "/product-category/promotional-ar/drinkware/mugs-cups/"
-      },
-      {
-       "name": "زجاجات مياه",
-       "path": "/product-category/promotional-ar/drinkware/water-bottles/"
-      }
-     ]
-    },
-    {
-     "name": "الساعات",
-     "path": "/product-category/promotional-ar/clocks/",
-     "children": [
-      {
-       "name": "ساعات حائط",
-       "path": "/product-category/promotional-ar/clocks/wall-clocks/"
-      },
-      {
-       "name": "ساعات مكتبية",
-       "path": "/product-category/promotional-ar/clocks/desk-clocks/"
-      }
-     ]
-    },
-    {
-     "name": "مستلزمات مكتبية",
-     "path": "/product-category/promotional-ar/desk-accessories/",
-     "children": [
-      {
-       "name": "حوامل أقلام",
-       "path": "/product-category/promotional-ar/desk-accessories/pen-holders/"
-      },
-      {
-       "name": "قواعد ماوس وأكواب",
-       "path": "/product-category/promotional-ar/desk-accessories/mouse-pads-coasters/"
-      },
-      {
-       "name": "حافظات بطاقات",
-       "path": "/product-category/promotional-ar/desk-accessories/card-holders/"
-      },
-      {
-       "name": "آلات حاسبة",
-       "path": "/product-category/promotional-ar/desk-accessories/calculators/"
-      },
-      {
-       "name": "منظمات وأطقم مكتب",
-       "path": "/product-category/promotional-ar/desk-accessories/desk-organizers/"
-      }
-     ]
-    },
-    {
-     "name": "ميداليات",
-     "path": "/product-category/promotional-ar/anh/"
-    },
-    {
+     "path": "/product-category/promotional-ar/gift-sets/",
      "name": "أطقم الهدايا",
-     "path": "/product-category/promotional-ar/gift-sets/"
+     "label": "علب وأطقم VIP",
+     "sec": "gifts",
+     "sub": "vip",
+     "children": [
+      {
+       "path": "/product-category/packaging/gift-boxes/",
+       "name": "علب الهدايا",
+       "children": []
+      }
+     ]
     },
     {
+     "path": "/product-category/promotional-ar/desk-accessories/desk-organizers/",
+     "name": "منظمات وأطقم مكتب",
+     "label": "أطقم مكاتب",
+     "sec": "gifts",
+     "sub": "desk",
+     "children": []
+    },
+    {
+     "path": "/product-category/promotional-ar/pens/metal-kalem/",
+     "name": "أقلام معدنية",
+     "label": "أقلام معدن",
+     "sec": "gifts",
+     "sub": "penm",
+     "children": []
+    },
+    {
+     "path": "/product-category/promotional-ar/pens/klp/",
+     "name": "أقلام بلاستيكية",
+     "label": "أقلام بلاستيك",
+     "sec": "gifts",
+     "sub": "penp",
+     "children": [
+      {
+       "path": "/product-category/promotional-ar/pens/eco-pens/",
+       "name": "أقلام صديقة للبيئة",
+       "children": []
+      },
+      {
+       "path": "/product-category/promotional-ar/pens/pencils-highlighters/",
+       "name": "أقلام رصاص وتمييز",
+       "children": []
+      }
+     ]
+    },
+    {
+     "path": "/product-category/promotional-ar/pens/pen-sets/",
+     "name": "أطقم أقلام",
+     "label": "أقلام فاخرة وأطقم",
+     "sec": "gifts",
+     "sub": "penset",
+     "children": []
+    },
+    {
+     "path": "/product-category/notebooks/",
+     "name": "دفاتر وأجندات",
+     "label": "دفاتر وأجندات",
+     "sec": "gifts",
+     "sub": "note",
+     "children": []
+    },
+    {
+     "path": "/product-category/promotional-ar/electronics/",
+     "name": "إلكترونيات دعائية",
+     "label": "إلكترونيات",
+     "sec": "gifts",
+     "sub": "elec",
+     "children": [
+      {
+       "path": "/product-category/promotional-ar/electronics/power-banks/",
+       "name": "باوربانك",
+       "children": []
+      },
+      {
+       "path": "/product-category/promotional-ar/electronics/fla/",
+       "name": "ذاكرة USB",
+       "children": []
+      },
+      {
+       "path": "/product-category/promotional-ar/electronics/chargers-cables/",
+       "name": "شواحن وكابلات",
+       "children": []
+      },
+      {
+       "path": "/product-category/promotional-ar/electronics/speakers-headphones/",
+       "name": "سماعات ومكبرات صوت",
+       "children": []
+      },
+      {
+       "path": "/product-category/promotional-ar/phone-accessories/",
+       "name": "إكسسوارات الهواتف",
+       "children": []
+      }
+     ]
+    },
+    {
+     "path": "/product-category/promotional-ar/anh/",
+     "name": "ميداليات",
+     "label": "ميداليات",
+     "sec": "gifts",
+     "sub": "key",
+     "children": []
+    },
+    {
+     "path": "/product-category/promotional-ar/drinkware/",
+     "name": "أكواب وترامس",
+     "label": "أكواب وترامس",
+     "sec": "gifts",
+     "sub": "mug",
+     "children": [
+      {
+       "path": "/product-category/promotional-ar/drinkware/thermoses/",
+       "name": "ترامس",
+       "children": []
+      },
+      {
+       "path": "/product-category/promotional-ar/drinkware/mugs-cups/",
+       "name": "أكواب وفناجين",
+       "children": []
+      },
+      {
+       "path": "/product-category/promotional-ar/drinkware/water-bottles/",
+       "name": "زجاجات مياه",
+       "children": []
+      }
+     ]
+    },
+    {
+     "path": "/product-category/promotional-ar/clocks/",
+     "name": "الساعات",
+     "label": "ساعات",
+     "sec": "gifts",
+     "sub": "watch",
+     "children": [
+      {
+       "path": "/product-category/promotional-ar/clocks/wall-clocks/",
+       "name": "ساعات حائط",
+       "children": []
+      },
+      {
+       "path": "/product-category/promotional-ar/clocks/desk-clocks/",
+       "name": "ساعات مكتبية",
+       "children": []
+      }
+     ]
+    },
+    {
+     "path": "/product-category/promotional-ar/bags/",
      "name": "الحقائب",
-     "path": "/product-category/promotional-ar/bags/"
+     "label": "حقائب",
+     "sec": "gifts",
+     "sub": "bag",
+     "children": []
     },
     {
+     "path": "/product-category/promotional-ar/desk-accessories/",
+     "name": "مستلزمات مكتبية",
+     "label": "مستلزمات مكتب",
+     "sec": "gifts",
+     "sub": "office",
+     "children": [
+      {
+       "path": "/product-category/promotional-ar/desk-accessories/pen-holders/",
+       "name": "حوامل أقلام",
+       "children": []
+      },
+      {
+       "path": "/product-category/promotional-ar/desk-accessories/mouse-pads-coasters/",
+       "name": "قواعد ماوس وأكواب",
+       "children": []
+      },
+      {
+       "path": "/product-category/promotional-ar/desk-accessories/card-holders/",
+       "name": "حافظات بطاقات",
+       "children": []
+      },
+      {
+       "path": "/product-category/promotional-ar/desk-accessories/calculators/",
+       "name": "آلات حاسبة",
+       "children": []
+      },
+      {
+       "path": "/product-category/stationery/",
+       "name": "قرطاسية وتلوين",
+       "children": []
+      }
+     ]
+    },
+    {
+     "path": "/product-category/promotional-ar/tools/",
      "name": "أدوات وإكسسوارات",
-     "path": "/product-category/promotional-ar/tools/"
-    },
-    {
-     "name": "إكسسوارات الهواتف",
-     "path": "/product-category/promotional-ar/phone-accessories/"
-    },
-    {
-     "name": "إكسسوارات السيارات",
-     "path": "/product-category/promotional-ar/car-accessories/"
-    },
-    {
-     "name": "عناية شخصية",
-     "path": "/product-category/promotional-ar/personal-care/"
-    },
-    {
-     "name": "ولاعات",
-     "path": "/product-category/promotional-ar/lighters/"
-    },
-    {
-     "name": "هدايا منزلية",
-     "path": "/product-category/promotional-ar/home-gifts/"
-    },
-    {
-     "name": "المظلات",
-     "path": "/product-category/promotional-ar/umbrellas/"
+     "label": "منوّعات",
+     "sec": "gifts",
+     "sub": "misc",
+     "children": [
+      {
+       "path": "/product-category/promotional-ar/car-accessories/",
+       "name": "إكسسوارات السيارات",
+       "children": []
+      },
+      {
+       "path": "/product-category/promotional-ar/personal-care/",
+       "name": "عناية شخصية",
+       "children": []
+      },
+      {
+       "path": "/product-category/promotional-ar/lighters/",
+       "name": "ولاعات",
+       "children": []
+      },
+      {
+       "path": "/product-category/promotional-ar/home-gifts/",
+       "name": "هدايا منزلية",
+       "children": []
+      },
+      {
+       "path": "/product-category/promotional-ar/umbrellas/",
+       "name": "المظلات",
+       "children": []
+      }
+     ]
     }
    ]
   },
   {
-   "name": "المطبوعات الورقية",
-   "path": "/product-category/offset-ar/",
-   "children": [
-    {
-     "name": "أكياس ورقية مطبوعة",
-     "path": "/product-category/offset-ar/paper-bags/"
-    },
-    {
-     "name": "دفاتر محاسبية ونماذج",
-     "path": "/product-category/offset-ar/paper-carbon-forms/"
-    },
-    {
-     "name": "دفاتر وملاحظات مطبوعة",
-     "path": "/product-category/offset-ar/paper-printed-notepads/"
-    },
-    {
-     "name": "مطبوعات المطاعم والخدمات",
-     "path": "/product-category/offset-ar/paper-restaurant/"
-    },
-    {
-     "name": "ملفات وبطاقات",
-     "path": "/product-category/offset-ar/paper-folders-cards/"
-    },
-    {
-     "name": "ورق رسمي وأظرف",
-     "path": "/product-category/offset-ar/paper-letterhead-envelopes/"
-    }
-   ]
-  },
-  {
-   "name": "دفاتر وأجندات",
-   "path": "/product-category/notebooks/"
-  },
-  {
-   "name": "قرطاسية وتلوين",
-   "path": "/product-category/stationery/"
-  },
-  {
-   "name": "التغليف والتعبئة",
-   "path": "/product-category/packaging/",
-   "children": [
-    {
-     "name": "علب الهدايا",
-     "path": "/product-category/packaging/gift-boxes/"
-    }
-   ]
-  },
-  {
-   "name": "الأعلام والعرض الإعلاني",
    "path": "/product-category/flag-ar/",
+   "name": "الأعلام والعرض الإعلاني",
+   "label": "أعلام ومراسم",
+   "sec": "flags",
    "children": [
     {
+     "path": "/product-category/flag-ar/desk-flags/",
      "name": "أعلام مكتبية",
-     "path": "/product-category/flag-ar/desk-flags/"
+     "children": []
     },
     {
+     "path": "/product-category/flag-ar/flags-poles/",
      "name": "الأعلام والساريات",
-     "path": "/product-category/flag-ar/flags-poles/"
+     "children": []
     }
    ]
   },
   {
-   "name": "الألبسة والمنسوجات",
-   "path": "/product-category/tekstil-ar/"
+   "path": "/shop/?sec=signs",
+   "label": "لوحات وطباعة ديجيتال",
+   "sec": "signs",
+   "ar_only": true,
+   "children": []
   },
   {
+   "path": "/product-category/offset-ar/",
+   "name": "المطبوعات الورقية",
+   "label": "مطبوعات ورقية",
+   "sec": "paper",
+   "children": [
+    {
+     "path": "/product-category/offset-ar/paper-letterhead-envelopes/",
+     "name": "ورق رسمي وأظرف",
+     "children": []
+    },
+    {
+     "path": "/product-category/offset-ar/paper-folders-cards/",
+     "name": "ملفات وبطاقات",
+     "children": []
+    },
+    {
+     "path": "/product-category/offset-ar/paper-carbon-forms/",
+     "name": "دفاتر محاسبية ونماذج",
+     "children": []
+    },
+    {
+     "path": "/product-category/offset-ar/paper-printed-notepads/",
+     "name": "دفاتر وملاحظات مطبوعة",
+     "children": []
+    },
+    {
+     "path": "/product-category/offset-ar/paper-bags/",
+     "name": "أكياس ورقية مطبوعة",
+     "children": []
+    },
+    {
+     "path": "/product-category/offset-ar/paper-restaurant/",
+     "name": "مطبوعات المطاعم والخدمات",
+     "children": []
+    },
+    {
+     "path": "/product-category/packaging/",
+     "name": "التغليف والتعبئة",
+     "children": []
+    }
+   ]
+  },
+  {
+   "path": "/product-category/tekstil-ar/",
+   "name": "الألبسة والمنسوجات",
+   "label": "منسوجات دعائية",
+   "sec": "textile",
+   "children": []
+  },
+  {
+   "path": "/product-category/kristal/",
    "name": "الدروع والتكريم",
-   "path": "/product-category/kristal/"
+   "label": "دروع وتكريم",
+   "sec": "awards",
+   "children": []
+  },
+  {
+   "path": "/shop/?sec=food",
+   "label": "مطاعم ومقاهي",
+   "sec": "food",
+   "ar_only": true,
+   "children": []
+  }
+ ],
+ "cat_extra": [
+  {
+   "name": "الأقلام",
+   "path": "/product-category/promotional-ar/pens/",
+   "children": [
+    {
+     "path": "/product-category/promotional-ar/pens/metal-kalem/"
+    },
+    {
+     "path": "/product-category/promotional-ar/pens/klp/"
+    },
+    {
+     "path": "/product-category/promotional-ar/pens/pen-sets/"
+    },
+    {
+     "path": "/product-category/promotional-ar/pens/eco-pens/"
+    },
+    {
+     "path": "/product-category/promotional-ar/pens/pencils-highlighters/"
+    }
+   ]
   }
  ]
 }

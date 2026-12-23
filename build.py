@@ -28,7 +28,16 @@ CACHE = os.path.join(ROOT, 'cache')
 MEDIA = ROOT  # the picture addresses start with /media/, and so do the files here
 SITE = 'https://www.madarekmatbaa.com'
 PER_PAGE = 12
-WA_SALES = '905510059096'
+# رقم واحد بالأماكن العامة: المبيعات وخدمة العملاء (عمار 23 ك1 2026: «الأماكن عامة خلاص احفظ بس رقم البوكيمون، رقم المبيعات»).
+# السلة لسا على رقم كل سوق (store.js) لحد ما يقرر عمار إذا الرقم الواحد لكل الموقع.
+WA_SALES, PHONE_SALES = '905074886377', '+90 507 488 63 77'
+OLD_NUMBERS = [('905510059096', '+90 551 005 90 96'), ('963980243748', '+963 980 243 748'), ('905071146377', '+90 507 114 63 77'), ('905516498048', '+90 551 649 80 48')]
+
+
+def one_number(raw):
+    for _wa, _ph in OLD_NUMBERS:
+        raw = raw.replace('wa.me/' + _wa, 'wa.me/' + WA_SALES).replace('phone=' + _wa, 'phone=' + WA_SALES).replace(_ph, PHONE_SALES).replace('+' + _wa, '+' + WA_SALES)
+    return raw
 NO_MEDIA = '--no-media' in sys.argv
 
 sys.path.insert(0, os.path.join(ROOT, 'lib'))
@@ -39,15 +48,20 @@ import localpages  # noqa: E402
 import marketstore  # noqa: E402
 import homepage  # noqa: E402
 import globalpage  # noqa: E402
+import background  # noqa: E402
+import desksets  # noqa: E402
+import hidden  # noqa: E402
+import newcodes  # noqa: E402
 
 images.setup(MEDIA, CACHE)
+background.setup(ROOT)
 
 
 def J(path):
     return json.load(open(os.path.join(ROOT, path), encoding='utf-8'))
 
 
-catalog = J('content/catalog.json')
+catalog = json.loads(background.apply(one_number(open(os.path.join(ROOT, 'content/catalog.json'), encoding='utf-8').read())))
 # Ilpen models taken off (Ammar, 23 Dec 2026: he marked the photo list, «هدول بس يلي بدي ياهن من ايلبان», then «وقهم من الموقع»).
 # The products stay in content/catalog.json: a code removed from data/products_off.json is back on the site.
 OFF_CODES = set(J('data/products_off.json')['codes'])
@@ -68,21 +82,17 @@ for _c in catalog['categories']:
         for _f in _seen:
             _seo = _seo.replace(_f, os.path.basename(_new['src']))
         _c['seo'] = json.loads(_seo)
-# Samer left (19 Oct 2026); Ali takes the Istanbul line (Ammar, 30 Oct: «حط علي محله حاليا»)
 SOURCE_FIX = [
-    ('<div class="mdk-person"><div class="who"><b>سامر بويضاني</b><span>مسؤول التصدير</span></div></div>', ''),
-    ('wa.me/905074886377', 'wa.me/905071146377'), ('+90 507 488 63 77', '+90 507 114 63 77'),
-    ('الأستاذ سامر', 'الأستاذ علي'),
     # the return policy page still had a placeholder text and a mail without a link (seen 31 Oct 2026);
     # main number and mail from the brand kit
     ('<li>📱 أو عبر واتساب: [رقمك هنا]</li>',
-     '<li>📱 أو عبر واتساب: <a href="https://wa.me/905516498048" dir="ltr">+90 551 649 80 48</a></li>'),
+     '<li>📱 أو عبر واتساب: <a href="https://wa.me/905074886377" dir="ltr">+90 507 488 63 77</a></li>'),
     ('<a>support@madarekmatbaa.com</a>', '<a href="mailto:info@madarekmatbaa.com" dir="ltr">info@madarekmatbaa.com</a>'),
 ]
 _raw = open(os.path.join(ROOT, 'content/pages-raw.json'), encoding='utf-8').read()
 for _a, _b in SOURCE_FIX:
     _raw = _raw.replace(json.dumps(_a, ensure_ascii=False)[1:-1], json.dumps(_b, ensure_ascii=False)[1:-1])
-pages_raw = json.loads(_raw)
+pages_raw = json.loads(background.apply(one_number(_raw)))
 nav = J('content/nav.json')
 order = {pid: i for i, pid in enumerate(J('data/order_menu.json'))}
 icons = J('assets/icons.json')
@@ -94,7 +104,7 @@ SOCIAL = [
     {'icon': 'youtube', 'label': 'يوتيوب', 'url': 'https://www.youtube.com/@madarekmatbaa'},
     {'icon': 'pinterest', 'label': 'بنترست', 'url': 'https://tr.pinterest.com/madarekmatbaa/'},
     {'icon': 'linkedin', 'label': 'لينكدإن', 'url': 'https://www.linkedin.com/in/madarekmatbaa/'},
-    {'icon': 'whatsapp', 'label': 'واتساب', 'url': 'https://wa.me/905516498048'},
+    {'icon': 'whatsapp', 'label': 'واتساب', 'url': 'https://wa.me/' + WA_SALES},
     {'icon': 'tiktok', 'label': 'تيك توك', 'url': 'https://www.tiktok.com/@madarek.matbaa'},
 ]
 
@@ -292,6 +302,7 @@ def minify_css(css):
 
 
 # ---------------------------------------------------------------- catalog model
+desksets.apply(catalog)
 cats = {c['id']: c for c in catalog['categories']}
 kids = {}
 for c in catalog['categories']:
@@ -308,6 +319,13 @@ def descendants(cid):
 # listings show what is most likely to sell first, kinds mixed (Ammar, 30 Oct 2026; lib/ranking.py,
 # data/sales_rank.json); data/order_menu.json only breaks ties inside a kind
 products = ranking.order(sorted(catalog['products'], key=lambda p: order.get(p['id'], 10 ** 6)), catalog['categories'])
+# الأكواد القديمة بالأسماء والأوصاف وSEO بتصير أكواد 2027 (lib/newcodes.py). ملف البوابة بيضل على القديم
+newcodes.setup(catalog['products'] + off_products)
+for _p in catalog['products']:
+    _p.update(newcodes.product(_p))
+for _c in catalog['categories']:
+    _c.update(newcodes.category(_c))
+pages_raw = newcodes.swap(pages_raw)
 by_path = {p['path']: p for p in products}
 cat_by_path = {c['path']: c for c in catalog['categories']}
 cat_products = {}
@@ -364,6 +382,47 @@ def drop_off_nav(items):
 
 
 nav['cat_nav'] = drop_off_nav(nav['cat_nav'])
+
+
+# الأقسام التمانية المتفق عليها (عمار 23 ك1 2026: «ترتب أصنافها على الأصناف اللي نحنا اتفقناها») بكل مكان برّا المتجر: القائمة، الموبايل، التذييل،
+# مربعات الرئيسية، وشريط صفحات الأقسام. الأسماء والترتيب من marketstore.SECS وSUBS. كل بند رابطه صفحة القسم (SEO)، والكبسة بالموقع العربي
+# بتفتح المتجر على هالقسم (store.js، data-sec). «لوحات» و«مطاعم» ما إلهم صفحة قسم: بالعربي بس (ar_only).
+SEC_NOTE = {k: d for k, _, d in marketstore.SECS}
+
+
+def nav_label(it):
+    return it.get('label') or cat_by_path[it['path']]['name']
+
+
+def nav_products(it):
+    ids = set()
+    c = cat_by_path.get(it['path'])
+    if c:
+        ids |= {p['id'] for p in cat_products.get(c['id'], [])}
+    for k in it.get('children', []):
+        ids |= nav_products(k)
+    return ids
+
+
+for _it in nav['cat_nav']:
+    # صفحة القسم فيها كل يلي بأقسامه الفرعية (الدفاتر وأطقم المكاتب وعلب الهدايا أبوهم بالكتالوج غير الهدايا الدعائية)،
+    # حتى عدد «الكل» يطابق عدد القسم بالشريط فوقه
+    _c, _ids = cat_by_path.get(_it['path']), nav_products(_it)
+    if _c and len(_ids) > cat_count.get(_c['id'], 0):
+        cat_products[_c['id']] = ranking.pin_block([p for p in products if p['id'] in _ids])
+        cat_count[_c['id']] = len(_ids)
+
+
+def name_nav(items):
+    # القوائم بالقالب بتقرا الاسم من هون
+    for it in items:
+        it['name'] = nav_label(it)
+        name_nav(it.get('children', []))
+
+
+name_nav(nav['cat_nav'])
+if [i.get('sec') for i in nav['cat_nav']] != [k for k, _, _ in marketstore.SECS]:
+    raise SystemExit('nav.json: الأقسام التمانية مو بترتيب marketstore.SECS')
 
 
 def thumb_of(src):
@@ -431,36 +490,36 @@ def ico(name, cls=''):
 
 env.globals['ico'] = ico
 env.globals['show_prices'] = SHOW_PRICES
+env.globals['desk_catalogue'] = desksets.CATALOGUE
 
-CONTACTS = [
-    {'market': 'ليبيا والعراق والخليج', 'person': 'الآنسة هبة', 'phone': '+90 551 005 90 96', 'wa': '905510059096'},
-    {'market': 'سوريا', 'person': 'عمار رجب', 'phone': '+963 980 243 748', 'wa': '963980243748'},
-    {'market': 'إسطنبول', 'person': 'الأستاذ علي', 'phone': '+90 507 114 63 77', 'wa': '905071146377'},
-]
-MEGA_BLURB = 'منتجات بشعار مؤسستك بأسعار واضحة وكود لكل منتج.'
+# صورة كل قسم. صور من روح كل قسم (نماذج) بتجي بعد ما يشوفها عمار، و«مطاعم» بطاقة «قريباً» بلا صورة
+SEC_PIC = {'offers': '10/md-of-0004', 'gifts': '12/section-gifts', 'flags': '12/section-flags', 'signs': '10/md-tr-3-0026-b', 'paper': '12/section-paper',
+           'textile': '12/section-textiles', 'awards': '12/section-awards'}
+
+
+def sec_pic(sec):
+    return background.apply(f'/media/2026/{SEC_PIC[sec]}.jpg') if SEC_PIC.get(sec) else ''
+
+
+CONTACTS = [{'market': 'المبيعات وخدمة العملاء', 'person': 'المبيعات وخدمة العملاء', 'phone': PHONE_SALES, 'wa': WA_SALES}]
 
 
 def mega_model():
     out = []
     for it in nav['cat_nav']:
         c = cat_by_path.get(it['path'])
-        if not c or cat_count.get(c['id'], 0) == 0:
-            continue
 
         def kids(items):
-            res = []
-            for k in items:
-                kc = cat_by_path.get(k['path'])
-                if not kc or cat_count.get(kc['id'], 0) == 0:
-                    continue
-                res.append({'name': kc['name'], 'path': kc['path'], 'children': kids(k.get('children', []))})
-            return res
-        img = c.get('image') or ''
-        if not img and cat_products.get(c['id']):
-            first = cat_products[c['id']][0]
-            img = first['images'][0]['src'] if first['images'] else ''
-        out.append({'name': c['name'], 'path': c['path'], 'count': cat_count[c['id']], 'children': kids(it.get('children', [])),
-                    'img': thumb_of(img) if img else '', 'blurb': MEGA_BLURB, 'id': c['id']})
+            return [{'name': k['name'], 'path': k['path'], 'sec': k.get('sec'), 'sub': k.get('sub'), 'children': kids(k.get('children', []))}
+                    for k in items if cat_count.get(cat_by_path[k['path']]['id'], 0)]
+        sec = it['sec']
+        img = sec_pic(sec)
+        soon = sec == 'food'
+        children = kids(it.get('children', []))
+        if not c:
+            children = [{'name': n, 'path': it['path'], 'sec': sec, 'sub': None, 'children': []} for s, n, _ in marketstore.SERVICES if s == sec]
+        out.append({'name': it['name'], 'path': it['path'], 'count': 'قريباً' if soon else (len(nav_products(it)) if c else ''), 'children': children,
+                    'img': thumb_of(img) if img else '', 'blurb': SEC_NOTE[sec], 'sec': sec, 'ar_only': not c})
     return out
 
 
@@ -479,15 +538,16 @@ LD_FIX = [('Madarek Mtabaa', 'Madarek Matbaa'), SHARE_FIX,
 # who we are, for Google: offices, phones and markets as they are on the contact page (Ammar 10 Nov 2026: «قوي ال seo»)
 ORG_FACTS = {
     'foundingDate': '2020',
-    'telephone': '+905516498048',
+    'telephone': '+' + WA_SALES,
+    # عمار 23 ك1 2026: سلّموا مكتب دمشق. المصنع بدوما وبيخدم دمشق وريفها
     'address': [
-        {'@type': 'PostalAddress', 'streetAddress': 'المنطقة الحرة، كفرسوسة', 'addressLocality': 'دمشق', 'addressCountry': 'SY'},
+        {'@type': 'PostalAddress', 'streetAddress': 'دوما', 'addressLocality': 'دوما', 'addressRegion': 'ريف دمشق', 'addressCountry': 'SY'},
         {'@type': 'PostalAddress', 'streetAddress': 'Davutpaşa Cad. Kazım Dinçol San. Sit. No: 81/73', 'addressLocality': 'Zeytinburnu', 'addressRegion': 'İstanbul',
          'addressCountry': 'TR'},
+        {'@type': 'PostalAddress', 'streetAddress': 'بنايات الجامع العالي', 'addressLocality': 'مصراتة', 'addressCountry': 'LY'},
     ],
     'contactPoint': [
-        {'@type': 'ContactPoint', 'contactType': 'sales', 'telephone': '+963980243748', 'areaServed': 'SY', 'availableLanguage': ['ar']},
-        {'@type': 'ContactPoint', 'contactType': 'sales', 'telephone': '+905510059096', 'areaServed': ['LY', 'IQ', 'SA', 'AE', 'KW', 'QA', 'BH', 'OM'],
+        {'@type': 'ContactPoint', 'contactType': 'sales', 'telephone': '+' + WA_SALES, 'areaServed': ['SY', 'LY', 'IQ', 'SA', 'AE', 'KW', 'QA', 'BH', 'OM'],
          'availableLanguage': ['ar', 'en', 'tr']},
     ],
     'areaServed': ['SY', 'LY', 'IQ', 'SA', 'AE', 'KW', 'QA', 'BH', 'OM'],
@@ -660,25 +720,18 @@ def services():
 
 # The eight sections as plain photo tiles: a real product, the name and the count. Ammar 22 Dec 2026 turned down the 3D pieces and then the
 # shelf of books («هن ما لازم يكونوا كتب… اذا بتبسطهم اكتر احسن»). The same tiles stand on the home page and at the top of /shop/.
-SECTIONS = [('/product-category/notebooks/', 'notebooks'),
-            ('/product-category/promotional-ar/', 'gifts'),
-            ('/product-category/offset-ar/', 'paper'),
-            ('/product-category/packaging/', 'packaging'),
-            ('/product-category/kristal/', 'awards'),
-            ('/product-category/flag-ar/', 'flags'),
-            ('/product-category/tekstil-ar/', 'textiles'),
-            ('/product-category/stationery/', 'stationery')]
-
-
 def sections_html(head=''):
     rows = []
-    for path, pic in SECTIONS:
-        c = cat_by_path[path]
-        src = f'/media/2026/12/section-{pic}.jpg'
-        if not os.path.exists(images._file(src)):
-            raise SystemExit(f'the photo of the section {path} is missing: {src}')
-        rows.append({'name': c['name'], 'path': path, 'count': ar_count(cat_count.get(c['id'], 0)),
-                     'big': images.fit(src, 1000), 'small': images.fit(src, 620)})
+    for it in nav['cat_nav']:
+        sec, c = it['sec'], cat_by_path.get(it['path'])
+        row = {'name': it['name'], 'path': it['path'], 'sec': sec, 'ar_only': not c, 'soon': sec == 'food', 'pic': None,
+               'count': ar_count(len(nav_products(it))) if c else ('قريباً' if sec == 'food' else 'خدمات طباعة في دمشق')}
+        if SEC_PIC.get(sec):
+            src = sec_pic(sec)
+            if not os.path.exists(images._file(src)):
+                raise SystemExit(f'the photo of the section {sec} is missing: {src}')
+            row.update(pic=True, big=images.fit(src, 1000), small=images.fit(src, 620))
+        rows.append(row)
     return env.get_template('partials/sections.html').render(rows=rows, head=head)
 
 
@@ -695,8 +748,8 @@ def home_cats(html):
 #   - products come right after it, then the agenda, the ready products, the catalogues, our work, how we work,
 #     where we deliver, the team and the contacts;
 #   - the look is in assets/css/home.css. Words, headings and links are the same as before.
-HOME_ORDER = ['story', 'cats', 'agb', 'ptabs', 'dl', 'works', 'why', 'process', 'markets', 'team', 'cta', 'seo']
-HOME_KEYS = [('story', 'class="mdk-story"'), ('agb', 'class="mdk mdk-agb"'), ('dl', 'class="mdk mdk-dl"'), ('cats', 'class="mdk-cats"'),
+HOME_ORDER = ['story', 'cats', 'ptabs', 'works', 'why', 'process', 'markets', 'team', 'cta', 'seo']
+HOME_KEYS = [('story', 'class="mdk-story"'), ('cats', 'class="mdk-cats"'),
              ('ptabs', 'class="mdk mdk-ptabs"'), ('why', 'mdk-why2'), ('process', 'mdk-process'), ('markets', 'class="mdk mdk-sec mdk-markets"'),
              ('team', 'mdk-team'), ('seo', 'class="mdk-seo'), ('cta', 'class="mdk-cta-band"')]
 
@@ -866,7 +919,8 @@ SHARE_IMG = 'https://www.madarekmatbaa.com/media/2026/10/madarek-share-2026.jpg'
 def load_articles():
     """Each article becomes a page: same templates, sitemap and redirects as the rest."""
     f = os.path.join(ROOT, 'content/articles.json')
-    arts = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else []
+    arts = json.loads(background.apply(one_number(open(f, encoding='utf-8').read()))) if os.path.exists(f) else []
+    arts = newcodes.swap(arts)
     by_sku = {p['sku']: p['path'] for p in products if p.get('sku')}
     by_sku.update({p['sku']: off_to[p['path']] for p in off_products})   # a product taken off: the link opens its category
 
@@ -883,7 +937,7 @@ def load_articles():
         body = (f'<p class="art-meta"><a href="{ARTICLES_BASE}">نصائح الطباعة</a><span>آخر تحديث: {int(d)} {AR_MONTHS[int(mth) - 1]} {y}</span></p>'
                 + re.sub(r'href="sku:([^"]+)"', sku_link, a['body']) + localpages.article_cities(a['slug'])
                 + '<div class="art-cta"><p>عندك طلبية؟ أرسل لنا المنتج والكمية وبلد التسليم، ونرسل لك عرض السعر ونموذج التصميم.</p>'
-                  '<a class="m-btn" href="https://wa.me/905510059096" target="_blank" rel="noopener">اطلب عرض سعر على واتساب</a></div>'
+                  '<a class="m-btn" href="https://wa.me/' + WA_SALES + '" target="_blank" rel="noopener">اطلب عرض سعر على واتساب</a></div>'
                 + (f'<h2>اقرأ أيضاً</h2><ul class="art-more">{others}</ul>' if others else ''))
         desc = H.escape(a['description'], quote=True)
         title = H.escape(a['seo_title'], quote=True)
@@ -975,7 +1029,7 @@ def search_cat_options():
         for it in items:
             c = cat_by_path.get(it['path'])
             if c:
-                out.append({'id': c['id'], 'label': ('— ' * depth) + c['name']})
+                out.append({'id': c['id'], 'label': ('— ' * depth) + it['name']})
             walk(it.get('children', []), depth + 1)
     walk(nav['cat_nav'], 0)
     return out
@@ -989,62 +1043,76 @@ def nav_item_count(item):
     return cat_count.get(c['id'], 0) if c else 0
 
 
-def top_cats(current):
-    chain = []
+def nav_chain(path, items=None):
+    """طريق الصفحة بشجرة الأقسام المتفق عليها: [هدايا دعائية، دفاتر وأجندات]."""
+    for it in (items if items is not None else nav['cat_nav']):
+        if it['path'] == path:
+            return [it]
+        r = nav_chain(path, it.get('children', []))
+        if r:
+            return [it] + r
+    return []
+
+
+def current_chain(current):
+    # صفحة مو بالشجرة (الأقلام، علب أقلام…): أقرب قسم فوقها
     x = current
     while x:
-        chain.append(x['id'])
+        r = nav_chain(x['path'])
+        if r:
+            return r
         x = cats.get(x['parent']) if x['parent'] else None
+    return []
+
+
+_live = set()
+
+
+def live_images():
+    if not _live:
+        _live.update(up.urlsplit(i['src']).path for p in products for i in p['images'])
+    return _live
+
+
+def top_cats(current):
+    chain = {i['path'] for i in current_chain(current)}
     out = []
     for it in nav['cat_nav']:
         c = cat_by_path.get(it['path'])
-        if not c or cat_count.get(c['id'], 0) == 0:
-            continue
-        out.append({'name': c['name'], 'path': c['path'], 'count': cat_count[c['id']],
-                    'current': bool(current and c['id'] == current['id']),
-                    'ancestor': bool(current and c['id'] in chain and c['id'] != current['id'])})
+        out.append({'name': it['name'], 'path': it['path'], 'sec': it['sec'], 'ar_only': not c, 'count': len(nav_products(it)) if c else ('قريباً' if it['sec'] == 'food' else ''),
+                    'current': bool(current and it['path'] == current['path']),
+                    'ancestor': bool(current and it['path'] in chain and it['path'] != current['path'])})
     return out
 
 
-def find_nav(path, items=None):
-    for it in (items if items is not None else nav['cat_nav']):
-        if it['path'] == path:
-            return it
-        r = find_nav(path, it.get('children', []))
-        if r:
-            return r
-    return None
-
-
 def sub_rows(current):
-    """Same rows the old mdk-subnav script built from the category menu."""
+    """The rows of sub-sections over a category's products."""
     if not current:
         return []
-    chain = []
-    x = current
-    while x:
-        chain.insert(0, x)
-        x = cats.get(x['parent']) if x['parent'] else None
-    chain_ids = {c['id'] for c in chain}
+    chain = current_chain(current)
+    extra = next((x for x in nav['cat_extra'] if x['path'] == current['path']), None)
+    if extra:
+        chain = chain + [extra]
+    on = {i['path'] for i in chain} | {current['path']}
     rows = []
-    for c in chain:
-        it = find_nav(c['path'])
-        kids_nav = [k for k in (it or {}).get('children', []) if cat_by_path.get(k['path'])]
-        if not kids_nav:
+    for it in chain:
+        kids_nav = [k for k in it.get('children', []) if cat_by_path.get(k['path']) and cat_count.get(cat_by_path[k['path']]['id'], 0)]
+        c = cat_by_path.get(it['path'])
+        if not kids_nav or not c:
             continue
+        name = it.get('name') or c['name']
         chips = [{'name': 'الكل', 'path': c['path'], 'count': cat_count.get(c['id'], 0), 'on': c['id'] == current['id'],
                   'current': c['id'] == current['id'], 'img': ''}]
         for k in kids_nav:
             kc = cat_by_path[k['path']]
-            if cat_count.get(kc['id'], 0) == 0:
-                continue
+            # صورة قسم من منتج انشال (كان بلا صورة حقيقية): مكانها أول منتج بالقسم
             img = kc.get('image') or ''
-            if not img and cat_products.get(kc['id']):
+            if up.urlsplit(img).path not in live_images() and cat_products.get(kc['id']):
                 f0 = cat_products[kc['id']][0]
                 img = f0['images'][0]['src'] if f0['images'] else ''
-            chips.append({'name': kc['name'], 'path': kc['path'], 'count': cat_count[kc['id']], 'on': kc['id'] in chain_ids,
+            chips.append({'name': k.get('label') or k.get('name') or kc['name'], 'path': kc['path'], 'count': cat_count[kc['id']], 'on': kc['path'] in on,
                           'current': kc['id'] == current['id'], 'img': images.variant(img, 80, 80) if img else ''})
-        rows.append({'name': c['name'], 'chips': chips})
+        rows.append({'name': name, 'chips': chips})
     for r in rows[1:]:
         for k in r['chips']:
             k['img'] = ''
@@ -1065,6 +1133,7 @@ def build_listing(base_path, h1, seo, crumbs, plist, current=None, about=''):
                search_cats=SEARCH_CATS, cat_id=current['id'] if current else None,
                about=about if page == 1 else '', body_class='page-list' + (' is-shop' if not current else ''),
                sections=sections_html() if not current and page == 1 else '',
+               catalogue=desksets.CATALOGUE if current and current['id'] == desksets.CID else '',
                store=marketstore.section_html() if not current and page == 1 else '')
         made.append(url)
     return made
@@ -1078,14 +1147,14 @@ def build_shop():
     about = ''
     for x in shop['parts']:
         if x[0] == 'widget' and x[1] == 'about':
-            about = relink(widget_to_html(x[1], x[2]))
+            about = homepage.fold_about(relink(widget_to_html(x[1], x[2])))
     made += build_listing('/shop/', 'كل المنتجات', shop['seo'], [('الرئيسية', '/'), ('كل المنتجات', '/shop/')],
                           products, None, about)
     for c in catalog['categories']:
         if cat_count.get(c['id'], 0) == 0:
             continue  # empty categories are 301'd (data/redirects_gsc.json)
         crumbs = [(t, p) for t, p in c['breadcrumbs']] + [(c['name'], c['path'])]
-        about = f'<div class="term-description">{relink(c["description"])}</div>' if c['description'].strip() else ''
+        about = f'<div class="term-description">{homepage.fold_about(relink(c["description"]))}</div>' if c['description'].strip() else ''
         made += build_listing(c['path'], c['name'], c['seo'], crumbs, cat_products[c['id']], c, about)
     return made
 
@@ -1095,16 +1164,14 @@ def norm(s):
     return re.sub(r'[\s\-_]+', ' ', (s or '')).strip().lower()
 
 
-def quote_lines(title, sel_rows, var):
+def quote_lines(title, sel_rows, var, codes=None):
     lines = ['مرحباً مدارك، أريد عرض سعر:', title] + sel_rows
-    if var:
-        d = BeautifulSoup(var.get('desc') or '', 'html.parser').get_text()
-        m = re.search(r'MD-[A-Z]{2}-\d{4}-\d{2}', d)
-        code = m.group(0) if m else (var.get('sku') or '')
-        if code:
-            lines.append('رقم الخيار: ' + code)
-        if SHOW_PRICES and var.get('price') is not None:
-            lines.append('السعر المعروض: $' + fmt_num(var['price']))
+    if codes:
+        lines.append('كود المنتج: ' + ' · '.join(codes))
+    if var and var.get('o'):
+        lines.append('رقم الخيار: ' + var['o'])
+    if var and SHOW_PRICES and var.get('price') is not None:
+        lines.append('السعر المعروض: $' + fmt_num(var['price']))
     return lines
 
 
@@ -1148,6 +1215,7 @@ def product_model(p, idx):
         'form': None, 'sel': None,
     }
     url = SITE + p['path']
+    codes = (m['code27'] or {}).get('codes') or ([p['sku']] if p.get('sku') else [])
     if variable:
         rows = p['form']
         keys = [norm(r['name']) for r in rows]
@@ -1161,7 +1229,7 @@ def product_model(p, idx):
             vimg = ''
             if v.get('image') and p['images'] and images.local_url(v['image']) != images.local_url(p['images'][0]['src']):
                 vimg = images.fit(v['image'], 700)['url']
-            vs.append({'a': vals, 'p': v['price'], 's': v.get('sku') or '', 'd': v.get('desc') or '', 'img': vimg,
+            vs.append({'a': vals, 'p': v['price'], 'o': newcodes.option_no(p['sku'], v.get('sku')), 'd': v.get('desc') or '', 'img': vimg,
                        'pb': money_short(v['price']) if v['price'] is not None else ''})
         defaults = [r['default'] for r in rows]
         # open on the cheapest complete option, so the first price a buyer sees matches «from $x»
@@ -1183,18 +1251,17 @@ def product_model(p, idx):
                 v['p'], v['pb'] = None, ''
         m['form'] = rows
         m['sel'] = sel
-        m['pv_json'] = json.dumps({'rows': [r['label'] for r in rows], 'v': vs, 'title': p['name'], 'url': url,
+        m['pv_json'] = json.dumps({'rows': [r['label'] for r in rows], 'v': vs, 'title': p['name'], 'url': url, 'code': ' · '.join(codes),
                                    'phone': WA_SALES}, ensure_ascii=False).replace('</', '<\\/')
         sel_rows = [f'{r["label"]}: {next(o[1] for o in r["options"] if o[0] == d)}' for r, d in zip(rows, defaults)] if sel else []
-        lines = quote_lines(p['name'], sel_rows, {'desc': sel['d'], 'sku': sel['s'], 'price': sel['p']} if sel else None)
+        lines = quote_lines(p['name'], sel_rows, {'price': sel['p'], 'o': sel['o']} if sel else None, codes)
         m['quote_ready'] = bool(sel)
         m['quote_label'] = 'اطلب عرض سعر لهذا الخيار عبر واتساب' if sel else 'اطلب عرض سعر عبر واتساب'
     else:
-        lines = quote_lines(p['name'], [], None)
+        lines = quote_lines(p['name'], [], None, codes)
         m['quote_ready'] = True
         m['quote_label'] = 'اطلب عرض سعر عبر واتساب'
     m['quote_href'] = wa(lines + [url])
-    m['quote_sy'] = f'https://wa.me/963980243748?text=' + up.quote('\n'.join(lines + [url]), safe='')
     m['show_quote'] = bool(variable) or 'md-quote' not in (p['short'] or '')
     return m
 
@@ -1297,7 +1364,7 @@ def merchant_fields(n, p):
     date and no start date (the validFrom warning), so it goes."""
     n.setdefault('brand', {'@type': 'Brand', 'name': 'Madarek'})
     if p.get('sku'):
-        n.setdefault('mpn', p['sku'])
+        n.setdefault('mpn', newcodes.shown(p['sku']) or p['sku'])
     offers = n.get('offers')
     for o in (offers if isinstance(offers, list) else [offers] if isinstance(offers, dict) else []):
         o.pop('priceSpecification', None)
@@ -1424,7 +1491,8 @@ def build_redirects():
             seen.add(s)
             lines.append(f'{s} {dst} 301')
     # addresses of the site before Oct 2026 that no longer exist: search engines and old links still ask for them
-    for src, dst in [('/cart/', '/shop/'), ('/checkout/', '/shop/'), ('/my-account/', '/'), ('/my-account/*', '/'),
+    # الكتالوجات القديمة انشالت (عمار 23 ك1 2026: «كتالوجات حاليا احذفهم كلهم»)، والرابط القديم بيفتح المنتجات. كتالوج أطقم المكاتب بيضل
+    for src, dst in [(f'/{x}', '/shop/') for x in hidden.OLD_PDFS] + [('/cart/', '/shop/'), ('/checkout/', '/shop/'), ('/my-account/', '/'), ('/my-account/*', '/'),
                      ('/wishlist/', '/shop/'), ('/woodmart_slider/*', '/'), ('/wp-admin/*', '/'), ('/wp-login.php', '/'),
                      ('/feed/', '/'), ('/comments/feed/', '/'), 
                      ('/sitemap_index.xml', '/sitemap.xml'), ('/page-sitemap.xml', '/sitemap-pages.xml'), ('/product-sitemap.xml', '/sitemap-products.xml'),
@@ -1543,15 +1611,16 @@ def build_portal_feed():
             for g in groups.values():
                 g['tiers'].sort(key=lambda t: t['qty'])
                 items.append(g)
-        names = {'ar': p['name']}
+        name0 = p.get('name0') or p['name']
+        names = {'ar': name0}
         for l, m in mems.items():
-            t = m.get(p['name'])
+            t = m.get(name0)
             if t and not i18n.has_ar(t):
                 names[l] = t
         row = {
             'model': model, 'name': names, 'url': SITE + p['path'], 'category': trail,
             'images': [SITE + images.local_url(i['src']) for i in p['images']],
-            'summary': _plain(p['short'])[:600], 'price_owner': _price_owner(model), 'on_request': all(not it['tiers'] for it in items),
+            'summary': _plain(p.get('short0') or p['short'])[:600], 'price_owner': _price_owner(model), 'on_request': all(not it['tiers'] for it in items),
             'items': items,
         }
         # the first products (KART-N, BRO…) have no MD code: the portal has its own items for them
@@ -1561,7 +1630,7 @@ def build_portal_feed():
             row['portal_hint'] = PORTAL_SYNC['legacy_hint'][model]
         if model.startswith('MD-OF-'):
             row['bundle'] = []
-            for li in BeautifulSoup(p['short'], 'html.parser').select('li'):
+            for li in BeautifulSoup(p.get('short0') or p['short'], 'html.parser').select('li'):
                 a = li.find('a')
                 linked = every.get(a['href']) if a and a.get('href') else None
                 txt = _plain(str(li))
@@ -1765,7 +1834,6 @@ def main():
         import noprice
         print('prices stripped (pages changed, pages still with a price):', noprice.strip_dist(OUT))
     if not SHOW_LIBYA_CATALOGUE:
-        import hidden
         print('Libya catalogue hidden (pages changed, pages still showing it):', hidden.hide_libya_pages(OUT))
     # the US company's own English page (Ammar, 17 Dec 2026): written last so nothing above rewrites it
     globalpage.build(OUT, SITE)
@@ -1778,6 +1846,7 @@ def main():
     nimg = images.export(OUT, copy_media=not NO_MEDIA)
     if not SHOW_LIBYA_CATALOGUE:
         print('Libya catalogue files left out:', hidden.drop_libya_files(OUT))
+    print('old catalogues left out:', hidden.drop_old_pdfs(OUT))
     if marketstore.LIBYA_STOCK_SOON:
         print('Libya centre photos left out:', hidden.drop_libya_stock(OUT))
     print(f'pages {len(made_pages)} · listing pages {len(made_shop)} · products {len(made_products)} · '

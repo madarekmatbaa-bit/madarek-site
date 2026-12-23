@@ -16,7 +16,7 @@
   var MK = {
     sy: { name: 'سوريا', h: 'منتجات سوق سوريا', lead: 'من مركز دمشق ومركز إسطنبول، وعلى كل منتج مكان تنفيذه ومدته.', show: ['SY', 'TR'], wa: '963980243748' },
     iq: { name: 'العراق', h: 'منتجات سوق العراق', lead: 'نجهّز طلبك في مركز دمشق أو مركز إسطنبول ونشحنه إلى العراق.', show: ['SY', 'TR'], wa: '905510059096' },
-    ly: { name: 'ليبيا', h: 'منتجات سوق ليبيا', lead: 'بضاعة مركز ليبيا جاهزة في ليبيا، والباقي نشحنه من إسطنبول جوًا أو بحرًا.', show: ['LY', 'TR'], wa: '905510059096' },
+    ly: { name: 'ليبيا', h: 'منتجات سوق ليبيا', lead: 'بضاعة مركز ليبيا جاهزة في ليبيا، والباقي من إسطنبول خلال أسبوعين إلى 3 أسابيع، ويتوفر شحن جوي عند الطلب.', show: ['LY', 'TR'], wa: '905510059096' },
     tr: { name: 'تركيا', h: 'منتجات سوق تركيا', lead: 'منتجات مركز إسطنبول.', show: ['TR'], wa: '905510059096' },
     intl: { name: 'الدولي', h: 'كل المنتجات', lead: 'منتجات كل مراكزنا: دمشق وإسطنبول وليبيا. نحدد لك المركز والمدة مع عرض السعر.', show: ['SY', 'TR', 'LY'], wa: '905510059096' }
   };
@@ -119,11 +119,25 @@
     }
   });
 
+  /* روابط الأقسام بالقوائم والرئيسية: الرابط نفسه صفحة القسم (SEO وبلا JS)، والكبسة بتفتح المتجر على هالقسم بسوق الزبون */
+  function secHref(v) { var p = v.split('/'); return '/shop/?sec=' + p[0] + (p[1] ? '&sub=' + p[1] : ''); }
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-sec]');
+    if (a) a.href = secHref(a.getAttribute('data-sec'));
+  }, true);
+  // سطور صفحة المنتج يلي بتتغيّر حسب السوق (data-mk بيطلع لسوقه بس، data-mk-not بيختفي منه)
+  function perMarket() {
+    var m = cur || 'intl', on = d.querySelectorAll('[data-mk="' + m + '"]:not(button)').length > 0;
+    [].forEach.call(d.querySelectorAll('.m-assure [data-mk]'), function (el) { el.hidden = el.getAttribute('data-mk') !== m; });
+    [].forEach.call(d.querySelectorAll('.m-assure [data-mk-not]'), function (el) { el.hidden = on && el.getAttribute('data-mk-not') === m; });
+  }
+
   /* الزر بالراس والنافذة */
   var pop;
   function label() {
     var m = cur || 'intl';
     [].forEach.call(d.querySelectorAll('[data-market-label]'), function (el) { el.innerHTML = '<i class="mk-flag">' + FLAG[m].replace('<svg ', '<svg preserveAspectRatio="xMidYMid slice" ') + '</i><span class="mk-sr">السوق: ' + MK[m].name + '</span>'; el.parentNode.title = 'السوق: ' + MK[m].name; });
+    perMarket();
   }
   function choose(m, first) {
     var dlg = pop || (pop = build());
@@ -161,7 +175,8 @@
     if (m !== 'intl') {
       if (x.s === 'signs' && m !== 'sy') return [];
       // الملابس (عمار 23 ك1): بسوريا مركز دمشق بس، وبالأسواق يلي بتخدمها إسطنبول إسطنبول بس
-      if (x.s === 'paper' || x.s === 'textile') s = m === 'sy' ? ['SY'] : ['TR'];
+      // وباقات المطبوعات بالعروض متلها (كودها بالمركزين)، وباقات الهدايا من إسطنبول لأنو قطعها هونيك (عمار 24 ك1)
+      if (x.s === 'paper' || x.s === 'textile' || (x.s === 'offers' && cs.length > 1)) s = m === 'sy' ? ['SY'] : ['TR'];
       if (x.s === 'flags' && m !== 'sy') s = ['TR'];
     }
     return s.filter(function (c) { return cs.indexOf(c) >= 0; });
@@ -178,7 +193,7 @@
     if (c === 'LY') return { cls: 'ly', t: 'جاهز في مركز ليبيا' };
     if (m === 'sy') return { cls: 'tr', t: 'من إسطنبول · 2 إلى 3 أسابيع' };
     if (m === 'iq') return { cls: 'tr', t: 'من إسطنبول · أسبوعان' };
-    if (m === 'ly') return { cls: 'tr', t: 'من إسطنبول · جوي أو بحري' };
+    if (m === 'ly') return { cls: 'tr', t: 'من إسطنبول · من أسبوعين إلى 3 أسابيع' };
     return { cls: 'tr', t: 'من مركز إسطنبول' };
   }
   var DOT = { sy: '<i class="ms-flag">' + FLAG.sy + '</i>', ly: '<i class="ms-flag">' + FLAG.ly + '</i>', tr: '<i class="ms-flag">' + FLAG.tr + '</i>' };
@@ -251,6 +266,7 @@
     if (soon) $('ms-count').textContent = '';
     if (note) note.hidden = !lySoon || soon;
     $('ms-grid').innerHTML = soon ? soonHTML(SOON.indexOf(st.sec) >= 0 && !(lySoon && st.org === 'a') ? sec[1] : 'بضاعة مركز ليبيا', SOON.indexOf(st.sec) >= 0 ? sec[2] : 'كل المنتجات من إسطنبول متاحة الآن') : a.length ? a.slice(0, st.shown).map(card).join('') : '<p class="ms-empty">لا توجد نتائج. جرّب رقماً أو كلمة أخرى.</p>';
+    $('ms-cat').hidden = !!q || st.sec !== 'gifts' || st.sub !== 'desk';
     var more = $('ms-more');
     more.hidden = a.length <= st.shown;
     more.textContent = 'عرض المزيد (' + Math.max(0, a.length - st.shown) + ')';
@@ -277,7 +293,11 @@
     if (box) {
       fetch('/data/store.json').then(function (r) { return r.json(); }).then(function (j) {
         j.p.forEach(function (x) { x._n = norm(x.n); });
-        data = j; box.hidden = false; d.documentElement.classList.add('has-store'); wire(); render();
+        data = j; box.hidden = false; d.documentElement.classList.add('has-store'); wire();
+        var want = new URLSearchParams(location.search), s = want.get('sec'), u = want.get('sub');
+        if (s && j.s.some(function (x) { return x[0] === s; })) { st.sec = s; if (s === 'gifts' && u && j.u.some(function (x) { return x[0] === u; })) st.sub = u; }
+        render();
+        if (s) box.scrollIntoView({ block: 'start' });
       }).catch(function () {});
     }
     if (cur) return;

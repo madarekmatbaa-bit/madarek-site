@@ -52,15 +52,15 @@ MARKETS = {
 
 CITIES = [
     dict(key='damascus', name='دمشق', tname='دمشق', market='sy', page='/markets/مطبعة-في-سوريا/مطبعة-دمشق/', en='Damascus', country_en='Syria',
-         reach='نسلّم الطلبيات داخل دمشق، ومكتبنا في المنطقة الحرة بكفرسوسة.',
-         deliver='مكتبنا في دمشق في المنطقة الحرة، كفرسوسة. ومركز الإنتاج في ريف دمشق، لذلك نسلّم '
+         reach='مصنعنا في دوما بريف دمشق، ونسلّم الطلبيات داخل دمشق وريفها.',
+         deliver='مصنعنا في دوما بريف دمشق، لذلك نسلّم '
                  'الطلبيات داخل دمشق مباشرة بعد التنفيذ. المنتجات التي تأتي من إسطنبول تصل براً، ونؤكد موعدها في عرض السعر.',
-         order='تواصل مع عمار رجب، مسؤول المبيعات في سوريا، عبر واتساب، أو زر المكتب في المنطقة الحرة بكفرسوسة.'),
+         order='أرسل المنتج أو كوده والكمية عبر واتساب، ونرد عليك بعرض السعر.'),
     dict(key='aleppo', name='حلب', tname='حلب', market='sy', page='/markets/مطبعة-في-سوريا/مطبعة-حلب/', en='Aleppo', country_en='Syria',
          reach='نوصل الطلبيات إلى حلب براً.',
          deliver='نوصل الطلبيات إلى حلب براً، من مركز الإنتاج في ريف دمشق أو من إسطنبول حسب المنتج. الكميات الصغيرة تصل بالشحن الجزئي، '
                  'وللكميات الكبيرة نقترح شاحنة كاملة. نؤكد المسار والموعد في عرض السعر.',
-         order='تواصل مع عمار رجب، مسؤول المبيعات في سوريا، عبر واتساب.'),
+         order='أرسل المنتج أو كوده والكمية عبر واتساب، ونرد عليك بعرض السعر.'),
     dict(key='misrata', name='مصراتة', tname='مصراتة', market='ly', page='/markets/مطبعة-في-ليبيا/مطبعة-مصراتة/', en='Misrata', country_en='Libya',
          reach='مكتب مبيعاتنا في مصراتة، وإلى مينائها تصل شحناتنا من إسطنبول.',
          deliver='في مصراتة مكتب مبيعات مدارك منذ 2024، وإلى مينائها تصل شحناتنا البحرية من إسطنبول بعد 5 إلى 7 أيام إبحار. بعد وصول '
@@ -80,26 +80,26 @@ CITIES = [
          reach='نشحن من تركيا إلى بغداد براً، والعاجل جواً.',
          deliver='نشحن من تركيا إلى بغداد براً للكميات المتوسطة والكبيرة، ونرسل الطلبيات العاجلة والعينات جواً. إذا كانت الطلبية لمعرض أو '
                  'مناسبة فأخبرنا بالموعد عند الطلب، لنختار الطريقة التي توصلها قبله.',
-         order='أرسل المنتج أو كوده والكمية عبر واتساب إلى الآنسة هبة.'),
+         order='أرسل المنتج أو كوده والكمية عبر واتساب، ونرد عليك بعرض السعر.'),
     dict(key='erbil', name='أربيل', tname='أربيل', market='iq', page='/markets/مطبعة-في-العراق/مطبعة-أربيل/', en='Erbil', country_en='Iraq',
          reach='نشحن من تركيا إلى أربيل براً، والعاجل جواً.',
          deliver='أربيل قريبة من الحدود التركية، لذلك نشحن إليها براً من تركيا: شحناً جزئياً للكميات الصغيرة، أو بشاحنة كاملة للطلبيات '
                  'الكبيرة. العاجل نرسله جواً. ونطبع تصميمك كما ترسله، بالعربية أو الكردية أو الإنجليزية.',
-         order='أرسل المنتج أو كوده والكمية عبر واتساب إلى الآنسة هبة.'),
+         order='أرسل المنتج أو كوده والكمية عبر واتساب، ونرد عليك بعرض السعر.'),
     dict(key='riyadh', name='الرياض', tname='الرياض', market='gulf', page='/markets/مطبعة-في-الخليج/مطبعة-الرياض/', en='Riyadh', country_en='Saudi Arabia',
          reach='نشحن إلى الرياض جواً للعاجل، وبحراً للكميات الكبيرة.',
          deliver='نشحن إلى الرياض جواً للطلبيات العاجلة والعينات، وبحراً للكميات الكبيرة. نؤكد الموعد وكلفة الشحن في عرض السعر قبل بدء التنفيذ.',
-         order='أرسل المنتج أو كوده والكمية عبر واتساب إلى الآنسة هبة.'),
+         order='أرسل المنتج أو كوده والكمية عبر واتساب، ونرد عليك بعرض السعر.'),
     dict(key='jeddah', name='جدة', tname='جدة', market='gulf', page='/markets/مطبعة-في-الخليج/مطبعة-جدة/', en='Jeddah', country_en='Saudi Arabia',
          reach='نشحن إلى جدة جواً للعاجل، وبحراً إلى مينائها للكميات الكبيرة.',
          deliver='جدة مدينة ميناء، لذلك تصل الشحنات البحرية للكميات الكبيرة إلى مينائها مباشرة. الطلبيات العاجلة والعينات نرسلها جواً. '
                  'نختار طريقة الشحن حسب الكمية والموعد، ونوضح كلفتها في عرض السعر.',
-         order='أرسل المنتج أو كوده والكمية عبر واتساب إلى الآنسة هبة.'),
+         order='أرسل المنتج أو كوده والكمية عبر واتساب، ونرد عليك بعرض السعر.'),
     dict(key='dubai', name='دبي', tname='دبي', market='gulf', page='/markets/مطبعة-في-الخليج/مطبعة-دبي/', en='Dubai', country_en='United Arab Emirates',
          reach='نشحن إلى دبي جواً للعاجل، وبحراً للكميات الكبيرة.',
          deliver='نشحن إلى دبي جواً للطلبيات العاجلة وهدايا المعارض القريبة، وبحراً للكميات الكبيرة. إذا كانت الطلبية لمعرض فأخبرنا بموعده '
                  'عند الطلب، لنختار الطريقة التي توصلها قبله.',
-         order='أرسل المنتج أو كوده والكمية وموعد المعرض عبر واتساب إلى الآنسة هبة.'),
+         order='أرسل المنتج أو كوده والكمية وموعد المعرض عبر واتساب، ونرد عليك بعرض السعر.'),
 ]
 
 # where each kind of work is made, per market (from the market pages)
@@ -453,7 +453,7 @@ def setup(catalog, pages_raw, contacts):
             raise SystemExit(f'localpages: the market page {m["hub"]} is not in pages-raw.json')
         m['hub_path'] = paths[m['hub']]['path']
         m['hub_title'] = paths[m['hub']]['title']
-        who = next((x for x in contacts if x['market'] == m['contact']), contacts[0])   # Syria has its own line; the rest go to export sales
+        who = contacts[0]   # رقم واحد بكل الأماكن العامة (عمار 23 ك1 2026)
         m.update(person=who['person'], phone=who['phone'], wa=who['wa'])
     style = re.search(r'<style>.*?</style>', paths[CITIES[0]['page']]['parts'][0][1], flags=re.S)
     if not style:
@@ -618,8 +618,8 @@ def render(city, svc):
         # contact
         '<section class="mdk loc-end"><div class="mdk-wrap"><div class="mdk-cta-band"><div>'
         f'<h2>اطلب عرض سعر في {cn}</h2><p>أرسل {svc["send"]} وموعدك، ونرد عليك بعرض سعر ونموذج تصميم.</p></div>'
-        f'<div class="mdk-contacts"><a class="mdk-contact" href="{wa}" rel="noopener" target="_blank"><div><small>{m["name"]} — {m["person"]}</small>'
-        f'<b>{m["phone"]}</b></div><i>واتساب</i></a><a class="mdk-contact" href="mailto:sales@madarekmatbaa.com"><div><small>البريد الإلكتروني</small>'
+        f'<div class="mdk-contacts"><a class="mdk-contact" href="{wa}" rel="noopener" target="_blank"><div><small>{m["person"]}</small>'
+        f'<b dir="ltr">{m["phone"]}</b></div><i>واتساب</i></a><a class="mdk-contact" href="mailto:sales@madarekmatbaa.com"><div><small>البريد الإلكتروني</small>'
         '<b>sales@madarekmatbaa.com</b></div><i>راسلنا</i></a></div></div></div></section></div>')
     desc = (f'{svc["name"]} في {tn} من مطبعة مدارك: {svc["desc_price"].format(**v)}. {m["time_short"]}.' if SHOW_PRICES else
             f'{svc["name"]} في {tn} من مطبعة مدارك، بتصميمك وشعارك. {m["time_short"]}.')

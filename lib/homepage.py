@@ -42,6 +42,13 @@ def fold_why(html):
     return html
 
 
+def fold_about(html):
+    """نص القسم تحت منتجاته (عمار 23 ك1 2026: «اختصر الأشياء اللي ما لها داعي وحافظ على الـSEO»): أول فقرة ظاهرة، وكل عنوان بيفتح نصه."""
+    parts = re.split(r'(?=<h2[ >])', html)
+    folded = [re.sub(r'^(<h2.*?</h2>)(.*)$', r'<details class="m-fold"><summary>\1</summary>\2</details>', p.rstrip(), flags=re.S) for p in parts[1:]]
+    return parts[0] + ''.join(folded)
+
+
 def fold_steps(html):
     """The five steps: number and name stay, the line under each opens on a tap."""
     html, n = re.subn(r'<div class="mdk-step">(<span aria-hidden="true" class="n"></span><h3>.*?</h3>)<p>(.*?)</p></div>',

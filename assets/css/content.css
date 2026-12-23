@@ -1,6 +1,6 @@
 /* Styles of the written pages (guides, markets, about, policies) and of the product texts. */
 /* ===== Madarek 2026 — global styles ===== */
-:root{--md-navy:#0D244C;--md-blue:#3263DB;--md-teal:#50C4C8;--md-gold:#D1B22B;--md-cream:#EDEAE5;--md-ink:#3F4A5E;--md-line:#DCD8D1;--md-radius:20px}
+:root{--md-navy:#0D244C;--md-blue:#3263DB;--md-gold:#D1B22B;--md-cream:#EDEAE5;--md-ink:#3F4A5E;--md-line:#DCD8D1;--md-radius:20px}
 body{color:var(--t-ink);-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4,h5,h6,.title{letter-spacing:0}
 
@@ -74,19 +74,19 @@ bdi{unicode-bidi:isolate}
 .mdk-markets{background:var(--b-navy);color:#C9D2E3;position:relative;overflow:hidden}
 .mdk-markets .mdk-h2{color:#fff}
 .mdk-markets .mdk-lead{color:#C9D2E3}
-.mdk-markets .mdk-eyebrow{color:var(--md-teal)}
+.mdk-markets .mdk-eyebrow{color:var(--md-gold)}
 .mdk-hubs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
 .mdk-hub{border:1px solid rgba(255,255,255,.14);border-radius:var(--md-radius);padding:24px;background:rgba(255,255,255,.03)}
-.mdk-hub small{display:block;color:var(--md-teal);font-weight:600;font-size:13px;margin-bottom:8px}
+.mdk-hub small{display:block;color:var(--md-gold);font-weight:600;font-size:13px;margin-bottom:8px}
 .mdk-hub h3{color:#fff;font-size:20px;font-weight:700;margin:0 0 8px}
 .mdk-hub p{font-size:14.5px;line-height:1.8;margin:0}
 .mdk-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.mdk-chip{padding:9px 18px;border-radius:999px;background:rgba(80,196,200,.12);color:#fff;font-weight:600;font-size:14px}
+.mdk-chip{padding:9px 18px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font-weight:600;font-size:14px}
 /* team */
 .mdk-team{background:var(--bg)}
 .mdk-people{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
 .mdk-person{background:var(--bx-f7f5f1);border-radius:var(--md-radius);padding:24px 20px;display:flex;flex-direction:column}
-.mdk-person q{display:block;font-size:14.5px;line-height:1.85;color:var(--t-ink);quotes:none;flex:1}
+.mdk-person p{display:block;margin:12px 0 0;font-size:14.5px;line-height:1.85;color:var(--t-ink);quotes:none;flex:1}
 .mdk-person .who{margin-top:18px;padding-top:14px;border-top:1px solid var(--lx-dcd8d1)}
 .mdk-person .who b{display:block;color:var(--heading);font-size:16px}
 .mdk-person .who span{font-size:13px;color:var(--t-blue)}
@@ -266,7 +266,7 @@ body .mdk-chip{font-size:13px;padding:8px 16px}
 /* الفريق */
 body .mdk-people{gap:20px}
 body .mdk-person .who b{font-size:15px}
-body .mdk-person q{font-size:14px}
+body .mdk-person p{font-size:14px}
 
 /* نص السيو بالرئيسية */
 body .mdk-seo-grid{gap:28px}
@@ -433,7 +433,7 @@ body .mdk-qa-a p{font-size:15px;line-height:1.9}
 @media (prefers-reduced-motion:reduce){.mdk-fold,.mdk-qa-a,.mdk-qa-q:after,.mdk-fold-btn:after{transition:none}}
 
 /* ===== Madarek shop archive ===== */
-body{--sh-navy:#0D244C;--sh-blue:#3263DB;--sh-teal:#50C4C8;--sh-cream:#EDEAE5;--sh-line:#E3DFD8;--sh-ink:#3F4A5E;--sh-mute:#7D8699}
+body{--sh-navy:#0D244C;--sh-blue:#3263DB;--sh-cream:#EDEAE5;--sh-line:#E3DFD8;--sh-ink:#3F4A5E;--sh-mute:#7D8699}
 /* mobile */
 
 @keyframes mdks-settle{0%{transform:translateY(16px)}to{transform:none}}

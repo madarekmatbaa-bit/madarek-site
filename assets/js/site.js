@@ -15,7 +15,7 @@
       'كل النتائج ({n})': 'All results ({n})', 'اكتب اسم المنتج أو الكود.': 'Type a product name or code.',
       'نتائج البحث عن «{q}» | مطبعة مدارك': 'Search results for “{q}” | Madarek Matbaa', 'جارٍ البحث…': 'Searching…',
       '{c} لـ «{q}»': '{c} for “{q}”', 'مرحباً مدارك، أريد عرض سعر:': 'Hello Madarek, I would like a quote:',
-      'رقم الخيار': 'Option code', 'السعر المعروض': 'Listed price',
+      'رقم الخيار': 'Option no.', 'كود المنتج': 'Product code', 'السعر المعروض': 'Listed price',
       'اطلب عرض سعر لهذا الخيار عبر واتساب': 'Request a quote for this option on WhatsApp',
       'اطلب عرض سعر عبر واتساب': 'Request a quote on WhatsApp',
       'اختر المواصفات والكمية، ثم أرسل الطلب ليصلك عرض السعر.': 'Choose the specifications and quantity, then send the request to receive a quote.',
@@ -29,7 +29,7 @@
       'كل النتائج ({n})': 'Tüm sonuçlar ({n})', 'اكتب اسم المنتج أو الكود.': 'Ürün adını veya kodunu yazın.',
       'نتائج البحث عن «{q}» | مطبعة مدارك': '“{q}” arama sonuçları | Madarek Matbaa', 'جارٍ البحث…': 'Aranıyor…',
       '{c} لـ «{q}»': '“{q}” için {c}', 'مرحباً مدارك، أريد عرض سعر:': 'Merhaba Madarek, fiyat teklifi almak istiyorum:',
-      'رقم الخيار': 'Seçenek kodu', 'السعر المعروض': 'Listelenen fiyat',
+      'رقم الخيار': 'Seçenek no', 'كود المنتج': 'Ürün kodu', 'السعر المعروض': 'Listelenen fiyat',
       'اطلب عرض سعر لهذا الخيار عبر واتساب': 'Bu seçenek için WhatsApp üzerinden teklif isteyin',
       'اطلب عرض سعر عبر واتساب': 'WhatsApp üzerinden teklif isteyin',
       'اختر المواصفات والكمية، ثم أرسل الطلب ليصلك عرض السعر.': 'Özellikleri ve adedi seçin, ardından fiyat teklifi almak için talebinizi gönderin.',
@@ -462,16 +462,12 @@
       if (mainImg) mainImg.src = v && v.img ? v.img : mainSrc;
       var lines = [T('مرحباً مدارك، أريد عرض سعر:'), pv.title];
       sel.forEach(function (x, j) { if (x) lines.push(pv.rows[j] + ': ' + x); });
-      if (v) {
-        var tmp = d.createElement('div'); tmp.innerHTML = v.d || '';
-        var m = (tmp.textContent || '').match(/MD-[A-Z]{2}-\d{4}-\d{2}/), code = m ? m[0] : (v.s || '');
-        if (code) lines.push(T('رقم الخيار') + ': ' + code);
-        if (v.p != null) lines.push(T('السعر المعروض') + ': ' + money(v.p));
-      }
+      if (pv.code) lines.push(T('كود المنتج') + ': ' + pv.code);
+      if (v && v.o) lines.push(T('رقم الخيار') + ': ' + v.o);
+      if (v && v.p != null) lines.push(T('السعر المعروض') + ': ' + money(v.p));
       lines.push(pv.url);
       var text = encodeURIComponent(lines.join('\n'));
-      quote.href = 'https://wa.me/' + (W.MDK_WA || pv.phone) + '?text=' + text;
-      var alt = $('.m-quote-alt'); if (alt) alt.href = 'https://wa.me/963980243748?text=' + text;
+      quote.href = 'https://wa.me/' + pv.phone + '?text=' + text;
       label.textContent = v ? T('اطلب عرض سعر لهذا الخيار عبر واتساب') : T('اطلب عرض سعر عبر واتساب');
       note.textContent = v ? '' : T('اختر المواصفات والكمية، ثم أرسل الطلب ليصلك عرض السعر.');
     }
@@ -635,25 +631,6 @@
       if (e.key === 'ArrowUp') { e.preventDefault(); links[(i - 1 + links.length) % links.length].focus(); }
     });
   });
-
-  /* ---------- Arabic site: the quote button goes to the rep of the visitor's country ---------- */
-  (function () {
-    if (LANG !== 'ar') return;
-    var REP = { SY: '963980243748', TR: '905071146377' }, MAIN = '905510059096';
-    function apply(cc) {
-      var n = REP[cc]; if (!n) return;
-      W.MDK_WA = n;
-      $$('a[href*="wa.me/' + MAIN + '"]').forEach(function (a) { a.href = a.href.replace('wa.me/' + MAIN, 'wa.me/' + n); });
-    }
-    var cc = null;
-    try { cc = sessionStorage.getItem('mdk-cc'); } catch (e) {}
-    if (cc) { apply(cc); return; }
-    fetch('/cdn-cgi/trace').then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
-      var m = /\bloc=([A-Z]{2})/.exec(t || ''); if (!m) return;
-      try { sessionStorage.setItem('mdk-cc', m[1]); } catch (e) {}
-      apply(m[1]);
-    }).catch(function () {});
-  })();
 
   /* ---------- motion (Ammar 5 Nov: «ضف لي موشن على الموقع»): sections and cards rise in as they come into view,
      the market waves draw themselves, the agenda pictures settle. Only what starts below the fold; nothing with reduced motion. ---------- */
