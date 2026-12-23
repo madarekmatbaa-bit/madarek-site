@@ -27,6 +27,7 @@
 .ms-mk-v{display:inline-flex;align-items:center;gap:8px}
 .ms-secs{position:relative;margin-bottom:10px}
 .ms-subs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px}
+.ms-subs[hidden],.ms-tools .ms-org[hidden]{display:none}
 .ms-subs::-webkit-scrollbar{display:none}
 .ms-subs button,.ms-org button{flex:none;height:36px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:14px;color:var(--heading);white-space:nowrap}
 .ms-subs button[aria-pressed=true],.ms-org button[aria-pressed=true]{background:var(--btn-navy);border-color:var(--btn-navy);color:#fff}
@@ -34,7 +35,7 @@
 .ms-q{flex:1 1 280px;max-width:440px}
 .ms-q input{width:100%;height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:15px}
 .ms-org{display:flex;gap:6px}
-.ms-lysoon{display:flex;align-items:center;gap:8px;margin:4px 0 12px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;font-size:15px;color:var(--text-2)}
+.ms-lysoon{display:flex;align-items:center;gap:8px;margin:4px 0 12px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px;color:var(--text-2)}
 .ms-lysoon[hidden]{display:none}
 .ms-lysoon b{color:var(--heading)}
 .ms-count{margin:6px 0 14px;font-size:14px;color:var(--text-3)}
@@ -94,7 +95,28 @@
 .ct-toast{position:fixed;inset-inline:0;bottom:96px;margin:auto;width:max-content;max-width:90vw;padding:10px 18px;border-radius:999px;background:var(--heading);color:var(--on-primary,#fff);font-size:14px;z-index:99}
 .m-cart-add{margin-top:10px;width:100%}
 @media (max-width:640px){.ct-list li{grid-template-columns:48px minmax(0,1fr) 76px 28px}.ct-ph{width:48px;height:48px}.ms-add{inset-inline:8px;bottom:8px;height:32px;font-size:12.5px}}
-.ms-soon{padding:48px 0;text-align:center;font-size:20px;font-weight:700;color:var(--heading)}
+.ms-soon{grid-column:1/-1;position:relative;width:min(100%,560px);margin:18px auto 30px;padding:58px 28px 50px;text-align:center;background:var(--surface);border-radius:4px}
+.ms-soon small{display:block;font-size:15px;color:var(--text-2)}
+.ms-soon > span{display:block;font-size:14px;line-height:1.7;color:var(--text-2)}
+.sn-c{position:absolute;width:22px;height:22px;color:var(--heading)}
+.sn-c::before,.sn-c::after{content:"";position:absolute;background:currentColor}
+.sn-c::before{width:16px;height:1px}.sn-c::after{width:1px;height:16px}
+.c1{top:14px;left:14px}.c2{top:14px;right:14px}.c3{bottom:14px;left:14px}.c4{bottom:14px;right:14px}
+.c1::before{left:0;top:16px}.c1::after{left:16px;top:0}.c2::before{right:0;top:16px}.c2::after{right:16px;top:0}
+.c3::before{left:0;bottom:16px}.c3::after{left:16px;bottom:0}.c4::before{right:0;bottom:16px}.c4::after{right:16px;bottom:0}
+.sn-reg{position:absolute;top:14px;left:50%;width:20px;height:20px;margin-left:-10px;fill:none;stroke:var(--heading);stroke-width:1}
+.sn-w{position:relative;display:inline-block;margin:6px 0 14px;padding:0 14px;font-size:clamp(62px,17vw,104px);line-height:1.55;color:var(--heading)}
+.sn-w b{font-weight:700;opacity:.12}
+.sn-w .sn-ink{position:absolute;inset:0;padding:0 14px;opacity:1}
+.sn-bar{position:absolute;top:12%;bottom:8%;right:0;width:4px;border-radius:2px;background:var(--gold);opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .sn-ink{animation:snInk 6.5s cubic-bezier(.65,0,.35,1) infinite both}
+  .sn-bar{animation:snBar 6.5s cubic-bezier(.65,0,.35,1) infinite both}
+  .sn-reg{animation:snReg 6.5s cubic-bezier(.65,0,.35,1) infinite both}
+}
+@keyframes snInk{0%,6%{clip-path:inset(-25% 0 -15% 100%)}34%,88%{clip-path:inset(-25% 0 -15% 0);opacity:1}97%,100%{clip-path:inset(-25% 0 -15% 0);opacity:0}}
+@keyframes snBar{0%{right:0;opacity:0}6%{right:0;opacity:1}34%{right:calc(100% - 4px);opacity:1}42%,100%{right:calc(100% - 4px);opacity:0}}
+@keyframes snReg{0%,6%{rotate:0deg}34%,100%{rotate:90deg}}
 
 /* عمار 23 ك1: «صار في كثير كتابة لبين ما نوصل للمنتجات… بس بالزاوية العلم فقط»: مع المتجر الصفحة بتبلّش من الأقسام */
 html.has-store .m-cat-head .m-lead,html.has-store .m-cat-head .m-cat-cta,html.has-store .m-cat > .m-crumbs{display:none}
