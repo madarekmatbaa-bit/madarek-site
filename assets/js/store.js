@@ -14,11 +14,11 @@
     intl: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M1.5 10h17M10 1.5c2.6 2.4 3.6 5.2 3.6 8.5S12.6 16.1 10 18.5M10 1.5C7.4 3.9 6.4 6.7 6.4 10s1 6.1 3.6 8.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>'
   };
   var MK = {
-    sy: { name: 'سوريا', h: 'منتجات سوق سوريا', lead: 'من مركز دمشق ومن مركز إسطنبول. على كل منتج مكانه ومدته.', show: ['SY', 'TR'], wa: '963980243748' },
-    iq: { name: 'العراق', h: 'منتجات سوق العراق', lead: 'منجهّز طلبك بمركز دمشق أو بمركز إسطنبول ومنشحنه للعراق.', show: ['SY', 'TR'], wa: '905510059096' },
-    ly: { name: 'ليبيا', h: 'منتجات سوق ليبيا', lead: 'بضاعة مركز ليبيا جاهزة عندك، والباقي منجيبه من إسطنبول بالجو أو بالبحر.', show: ['LY', 'TR'], wa: '905510059096' },
+    sy: { name: 'سوريا', h: 'منتجات سوق سوريا', lead: 'من مركز دمشق ومركز إسطنبول، وعلى كل منتج مكان تنفيذه ومدته.', show: ['SY', 'TR'], wa: '963980243748' },
+    iq: { name: 'العراق', h: 'منتجات سوق العراق', lead: 'نجهّز طلبك في مركز دمشق أو مركز إسطنبول ونشحنه إلى العراق.', show: ['SY', 'TR'], wa: '905510059096' },
+    ly: { name: 'ليبيا', h: 'منتجات سوق ليبيا', lead: 'بضاعة مركز ليبيا جاهزة في ليبيا، والباقي نشحنه من إسطنبول جوًا أو بحرًا.', show: ['LY', 'TR'], wa: '905510059096' },
     tr: { name: 'تركيا', h: 'منتجات سوق تركيا', lead: 'منتجات مركز إسطنبول.', show: ['TR'], wa: '905510059096' },
-    intl: { name: 'الدولي', h: 'كل المنتجات', lead: 'كل مراكزنا: دمشق وإسطنبول وليبيا. منحددلك المركز والمدة مع العرض.', show: ['SY', 'TR', 'LY'], wa: '905510059096' }
+    intl: { name: 'الدولي', h: 'كل المنتجات', lead: 'منتجات كل مراكزنا: دمشق وإسطنبول وليبيا. نحدد لك المركز والمدة مع عرض السعر.', show: ['SY', 'TR', 'LY'], wa: '905510059096' }
   };
   var ORDER = ['sy', 'iq', 'ly', 'tr', 'intl'];
   var CC = { SY: 'sy', IQ: 'iq', LY: 'ly', TR: 'tr' };
@@ -41,8 +41,8 @@
   function build() {
     var dlg = d.createElement('dialog');
     dlg.className = 'mk-dlg';
-    dlg.setAttribute('aria-label', 'اختار السوق');
-    dlg.innerHTML = '<form method="dialog"><b class="mk-h">اختار السوق</b><p class="mk-note">ما عرفنا بلدك. حدّد سوقك لتشوف منتجاته ومدده، أو ابقى على الدولي وبتشوف كل المراكز.</p><div class="mk-list">'
+    dlg.setAttribute('aria-label', 'اختر السوق');
+    dlg.innerHTML = '<form method="dialog"><b class="mk-h">اختر السوق</b><p class="mk-note">لم نتعرّف على بلدك. اختر سوقك لترى منتجاته ومدد تنفيذها، أو ابقَ على الدولي لترى منتجات كل المراكز.</p><div class="mk-list">'
       + ORDER.map(function (k) { return '<button value="' + k + '" data-mk="' + k + '"><i class="mk-flag">' + FLAG[k] + '</i><span>' + MK[k].name + '</span></button>'; }).join('')
       + '</div></form>';
     dlg.addEventListener('close', function () {
@@ -68,10 +68,10 @@
   function code(x, c) { return x.k ? c + '-' + (c === 'SY' && x.y ? x.y : x.k) : ''; }
   function where(x) {
     var m = cur || 'intl', c = main(x);
-    if (c === 'SY') return { cls: 'sy', t: m === 'iq' ? 'من دمشق · 2 لـ 3 أسابيع' : x.st ? 'جاهز بمخزن دمشق' : (x.sv ? 'خدمة بدمشق' : 'بيتنفّذ بدمشق') };
-    if (c === 'LY') return { cls: 'ly', t: 'جاهز بمركز ليبيا' };
-    if (m === 'sy') return { cls: 'tr', t: 'من إسطنبول · 2 لـ 3 أسابيع' };
-    if (m === 'iq') return { cls: 'tr', t: 'من إسطنبول · أسبوعين' };
+    if (c === 'SY') return { cls: 'sy', t: m === 'iq' ? 'من دمشق · 2 إلى 3 أسابيع' : x.st ? 'جاهز في مخزن دمشق' : (x.sv ? 'خدمة في دمشق' : 'يُنفّذ في دمشق') };
+    if (c === 'LY') return { cls: 'ly', t: 'جاهز في مركز ليبيا' };
+    if (m === 'sy') return { cls: 'tr', t: 'من إسطنبول · 2 إلى 3 أسابيع' };
+    if (m === 'iq') return { cls: 'tr', t: 'من إسطنبول · أسبوعان' };
     if (m === 'ly') return { cls: 'tr', t: 'من إسطنبول · جوي أو بحري' };
     return { cls: 'tr', t: 'من مركز إسطنبول' };
   }
@@ -98,7 +98,7 @@
   function card(x) {
     var w = where(x), c = main(x), k = code(x, c);
     var media = x.t ? '<span class="ms-ph"><img src="' + esc(x.t) + '" alt="" width="430" height="430" loading="lazy" decoding="async"></span>'
-      : '<span class="ms-ph ms-svc"><b>' + (x.sv ? 'خدمة بدمشق' : 'مدارك') + '</b><small>صورة الشغل بتنحط هون</small></span>';
+      : '<span class="ms-ph ms-svc"><b>' + (x.sv ? 'خدمة في دمشق' : 'مدارك') + '</b><small>صورة الشغل بتنحط هون</small></span>';
     var href = x.h || wa(x), ext = x.h ? '' : ' target="_blank" rel="noopener"';
     return '<a class="ms-card" href="' + esc(href) + '"' + ext + '>' + media + '<span class="ms-body">'
       + (k ? '<bdi class="ms-code">' + esc(k) + '</bdi>' : '') + '<b class="ms-name">' + esc(x.n) + '</b>'
@@ -111,7 +111,7 @@
     var m = MK[cur || 'intl'], q = st.q.trim(), inMk = data.p.filter(seen);
     $('ms-h').textContent = m.h;
     $('ms-lead').textContent = m.lead;
-    $('ms-ship').textContent = 'الأسعار مو شاملة الشحن، وكلفته بتنضاف على الفاتورة.' + ((cur || 'intl') === 'sy' ? ' ومن إسطنبول في شحن مستعجل خلال 10 أيام بكلفة أعلى.' : '');
+    $('ms-ship').textContent = 'عرض السعر لا يشمل الشحن، وتُضاف كلفته على الفاتورة.' + ((cur || 'intl') === 'sy' ? ' ومن إسطنبول يتوفر شحن مستعجل خلال 10 أيام بكلفة أعلى.' : '');
     var secs = data.s.filter(function (s) { return inMk.some(function (x) { return x.s === s[0]; }); });
     if (!secs.some(function (s) { return s[0] === st.sec; })) st.sec = secs.length ? secs[0][0] : 'gifts';
     $('ms-secs').innerHTML = '<ul class="m-hs-list">' + secs.map(function (s) {

@@ -24,6 +24,15 @@ MDV = {'MDV-N01': 'MDST108', 'MDV-N02': 'MDST106', 'MDV-N03': 'MDST110', 'MDV-G0
 base = lambda c: re.sub(r'-V\d+$', '', c)
 
 
+# موديلات مخزن الشام نفسها بألوان غير (من الصور، 23 ك1): كود واحد واللون حرف بعد السلاش (عمار 23 ك1:
+# «كل منتج له كود واحد واللون بيتفرق بعد المنتج»). يلي مو أكيد إنو نفس الموديل بقائمة tools/codes_2027_unsure.md.
+MDST_GROUPS = [
+    ('قلم بلاستيك أبيض بمشبك ملوّن', [('MDST02', 'R'), ('MDST04', 'K'), ('MDST05', 'V'), ('MDST06', 'G'), ('MDST10', 'B'), ('MDST11', 'O')]),
+    ('قلم بلاستيك ملوّن بمشبك أبيض', [('MDST01', 'G'), ('MDST12', 'N'), ('MDST13', 'R'), ('MDST14', 'L'), ('MDST17', 'O')]),
+    ('قلم بلاستيك أبيض بقبضة ملوّنة', [('MDST07', 'R'), ('MDST08', 'B'), ('MDST15', 'A'), ('MDST16', 'K')]),
+]
+
+
 def group_of(s, u):
     return SEC_GROUP.get(s) or GROUP.get(u, 5)
 
@@ -86,6 +95,11 @@ def main(codes_path, items_path, stop_path):
     for k, o in out.items():
         if k.startswith('MDST') or (items.get(k) or {}).get('dm') == 'ST':
             o['st'] = 1
+    for name, members in MDST_GROUPS:
+        head = out[members[0][0]]
+        for k, l in members:
+            if k in out:
+                out[k].update(n=head['n'], sy=head['sy'], name=name, col=l, grp=members[0][0])
     for k, st in MDV.items():
         if st in out:
             out[k] = dict(out[st], same=st)

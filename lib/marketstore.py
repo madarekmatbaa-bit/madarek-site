@@ -40,7 +40,16 @@ def _key(sku, codes):
 
 def _cols(model, codes):
     """حروف ألوان الموديل (lib/colours.py): SY-1023/R."""
+    g = (codes.get(model) or {}).get('grp')
+    if g:
+        return [o['col'] for k, o in sorted(codes.items()) if o.get('grp') == g]
     return [codes[k]['col'] for k in sorted(codes) if k.startswith(model + '-V') and codes[k].get('col')]
+
+
+def _olds(model, codes):
+    """الأكواد القديمة للمجموعة، للبحث بس (ما بتطلع عالبطاقة)."""
+    g = (codes.get(model) or {}).get('grp')
+    return ' '.join(k for k, o in sorted(codes.items()) if o.get('grp') == g) if g else model
 
 
 def store_rows(products, thumb_of):
@@ -64,7 +73,7 @@ def store_rows(products, thumb_of):
             continue
         seen.add(o['n'])
         rows.append(dict(k=o['n'], y=o.get('sy'), c=','.join(o['c']), s=o['s'], u=o['u'] or '', n=o['name'], t=x['img'], h='',
-                         o=x['old'], v=x['colours'], st=o.get('st', 0), cl=_cols(x['old'], codes)))
+                         o=_olds(x['old'], codes), v=x['colours'], st=o.get('st', 0), cl=_cols(x['old'], codes)))
     for s, name, c in SERVICES:
         rows.append(dict(k='', y=None, c=c, s=s, u='', n=name, t='', h='', o='', v=0, st=0, sv=1))
     for r in rows:
@@ -90,7 +99,7 @@ def section_html():
             '<nav class="m-rail ms-secs" id="ms-secs" aria-label="الأقسام" data-hs></nav>'
             '<div class="ms-subs" id="ms-subs" hidden></div>'
             '<div class="ms-tools"><label class="ms-q"><span class="sr-only">بحث بالرقم أو الاسم</span>'
-            '<input id="ms-q" type="search" placeholder="دوّر بالرقم أو الاسم: 1023، قلم، علم…" autocomplete="off"></label>'
+            '<input id="ms-q" type="search" placeholder="ابحث بالرقم أو الاسم: 1023، قلم، علم…" autocomplete="off"></label>'
             '<div class="ms-org" id="ms-org" role="group" aria-label="المركز"></div></div>'
             '<div class="ms-count" id="ms-count" role="status"></div>'
             '<div class="ms-grid" id="ms-grid"></div>'

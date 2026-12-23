@@ -46,6 +46,9 @@ def main(ly_dir, stop_path, mdst_path, sy_dir):
             im = Image.open(BytesIO(urllib.request.urlopen(PORTAL % f, timeout=30).read()))
         else:
             continue
+        # الصور مكتوب عليها الكود القديم تحت عالشمال: منقصّ الشريط حتى ما يطلع كودين
+        w, h = im.size
+        im = im.crop((int(w * .1), 0, w, int(h * .9)))
         out.append(dict(old=code, key=code, colours=1, img=save(im, code.lower() + '.jpg')))
     json.dump(out, open(os.path.join(ROOT, 'data/market_extra.json'), 'w'), ensure_ascii=False, indent=0)
     print(len(out), 'items')
