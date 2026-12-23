@@ -681,6 +681,13 @@ html[dir=ltr] .mdk-link:after{content:" →"}
 .m-ck-btn{min-width:92px;min-height:40px;padding:8px 16px;border-radius:10px;border:1px solid #fff;background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .m-ck-btn:hover,.m-ck-btn:focus-visible{background:#fff;color:#0D244C}
 @media (max-width:1024px){.m-ck{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+/* الموبايل: شريط صغير سطرين، ما بيغطّي أزرار الصفحة (خطة عمار 24 ك1) */
+@media (max-width:640px){
+  .m-ck{inset-inline:12px;padding:10px 12px;gap:8px 12px;font-size:12.5px;line-height:1.55;border-radius:12px;flex-wrap:nowrap}
+  .m-ck p{flex:1 1 auto}
+  .m-ck-btns{flex:none;gap:6px}
+  .m-ck-btn{min-width:0;min-height:40px;padding:6px 12px;font-size:13px;font-weight:600;border-radius:8px}
+}
 
 /* هوية 2027 (عمار 14 ك1: «اعتمد الهوية يلي اشتغلها سديد بالموقع واعتمد الهاشتاغ ودخلل عليها اللون الاصفر تبعنا»): الذهبي #D1B22B خط تحت الراس وبالتذييل، والهاشتاغين بالتذييل */
 html:not(.over-hero) .m-hdr{border-bottom:2px solid #D1B22B}

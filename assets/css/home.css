@@ -11,7 +11,7 @@ html.over-hero .m-search{background:rgba(255,255,255,.1)}
 html.over-hero .m-search:focus-within{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.32);box-shadow:none}
 
 /* ---------- فيلم العلبة: مسرح كحلي غامق، بلا زخرفة، وأقصر (كان 660vh) ---------- */
-.home .mdk-story{height:480vh;margin-top:-77px;color:#fff}
+.home .mdk-story{height:330vh;margin-top:-77px;color:#fff}
 .home .mdk-story .ms-bg{background:radial-gradient(62% 70% at 33% 58%,#1B3D7D 0%,#11306A 26%,#0B2049 54%,#07132C 100%)}
 .home .mdk-story .ms-bar{display:none}
 /* دائرة التعتيم القديمة بتضل موجودة بلا لون: إخفاؤها كان يخلّي المتصفح يحسب قفزة بالتخطيط بآخر الفيلم */
@@ -90,7 +90,7 @@ html[dir=ltr] .home .mdk-story .ms-ch p{font-size:clamp(15px,1.2vw,18px)}
   .home .mdk-story .ms-cats{display:none}
 }
 @media (max-width:767px),(max-width:1024px) and (orientation:portrait){
-  .home .mdk-story{height:460vh}
+  .home .mdk-story{height:300vh}
   .home .mdk-story .ms-bg{background:radial-gradient(96% 44% at 50% var(--ms-oy,68%),#1F4488 0%,#12326E 28%,#0B2049 58%,#07132C 100%)}
   .home .mdk-story .ms-world{top:0}
   .home .mdk-story .ms-copy{width:auto;height:auto;right:20px;left:20px;top:88px;text-align:center}
@@ -235,28 +235,6 @@ html[dir=ltr] .home .mdk-h2,html[dir=ltr] .home .mdk-agb h2,html[dir=ltr] .home 
   .home details[data-wide]>summary::after{display:none}
 }
 
-/* ---------- لماذا مدارك: صورة استوديو لعيلة المنتجات جنب العنوان (عمار 14 ت2 عن التصوير: «ماعنا دبر حالك») ---------- */
-.home .mdk-why2 .mdk-why2-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"hd shot" "list shot";gap:0 clamp(32px,5vw,80px);align-items:start}
-.home .mdk-why2-hd{grid-area:hd}
-.home .mdk-why2-shot{grid-area:shot;align-self:center;background:var(--surface);border-radius:var(--hx-r);padding:clamp(18px,2.6vw,40px)}
-.home .mdk-why2-shot img{display:block;width:100%;height:auto}
-.home .mdk-why2 .mdk-h2{font-size:clamp(28px,3.3vw,48px)}
-.home .mdk-why2 .mdk-why2-list{grid-area:list;column-gap:36px;row-gap:0;margin-top:clamp(28px,3.2vw,48px)}
-.home .mdk-why2 .mdk-why2-list li{padding:0;border-top:1px solid var(--line)}
-.home .mdk-why2 .mdk-why2-list summary{display:block;padding:22px 0 0}
-.home .mdk-why2 .mdk-why2-list h3{font-size:clamp(18px,1.5vw,21px);margin:0}
-.home .mdk-why2 .mdk-why2-list p{font-size:15.5px;line-height:1.8;color:var(--text-2);padding:8px 0 26px}
-@media (max-width:860px){
-  .home .mdk-why2 .mdk-why2-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:none;gap:0}
-  .home .mdk-why2-hd,.home .mdk-why2-shot,.home .mdk-why2 .mdk-why2-list{grid-area:auto}
-  .home .mdk-why2-hd{text-align:center}
-  .home .mdk-why2-hd .mdk-lead{margin-inline:auto}
-  .home .mdk-why2-shot{margin-top:28px;padding:16px;border-radius:22px}
-  .home .mdk-why2 .mdk-why2-list{grid-template-columns:minmax(0,1fr);margin-top:20px;border-bottom:1px solid var(--line)}
-  .home .mdk-why2 .mdk-why2-list summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;cursor:pointer}
-  .home .mdk-why2 .mdk-why2-list h3{font-size:17px}
-  .home .mdk-why2 .mdk-why2-list p{padding:0 0 18px}
-}
 
 /* ---------- الخطوات ---------- */
 .home .mdk-process{background:var(--surface)}
@@ -350,5 +328,4 @@ html[dir=ltr] .home .mdk-h2,html[dir=ltr] .home .mdk-agb h2,html[dir=ltr] .home 
 }
 
 /* ---------- الوضع الليلي: بطاقات الأقسام بتضل فاتحة لأن رسوماتها مقصوصة لخلفية فاتحة ---------- */
-html[data-theme=dark] .home .mdk-why2-shot{background:#E9E6E0}
 

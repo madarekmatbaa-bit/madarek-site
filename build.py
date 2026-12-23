@@ -34,9 +34,17 @@ WA_SALES, PHONE_SALES = '905074886377', '+90 507 488 63 77'
 OLD_NUMBERS = [('905510059096', '+90 551 005 90 96'), ('963980243748', '+963 980 243 748'), ('905071146377', '+90 507 114 63 77'), ('905516498048', '+90 551 649 80 48')]
 
 
+# رقم واحد لكل معلومة بكل الموقع (خطة عمار 24 ك1 2026: «اعتمد الخطة كلها»): أكثر من 400 منتج، وأربعة مراكز تنفيذ (تركيا وسوريا وليبيا والصين)
+FACTS = [('>+600<', '>+400<'), ('أكثر من 600', 'أكثر من 400'), ('أكثر من 200 منتج', 'أكثر من 400 منتج'), ('شبكة تنفيذ في ثلاث دول', 'شبكة تنفيذ في أربع دول'),
+         ('شبكة تنفيذ وفروع في ثلاث دول', 'شبكة تنفيذ في أربع دول'), ('<small>مكتب مبيعات</small><h3>ليبيا</h3>', '<small>مركز وفرع</small><h3>ليبيا</h3>'),
+         ('عميل مؤسسي', 'جهة تعاملت معنا')]
+
+
 def one_number(raw):
     for _wa, _ph in OLD_NUMBERS:
         raw = raw.replace('wa.me/' + _wa, 'wa.me/' + WA_SALES).replace('phone=' + _wa, 'phone=' + WA_SALES).replace(_ph, PHONE_SALES).replace('+' + _wa, '+' + WA_SALES)
+    for _old, _new in FACTS:
+        raw = raw.replace(_old, _new)
     return raw
 NO_MEDIA = '--no-media' in sys.argv
 
@@ -687,9 +695,10 @@ WORKS = [  # بلا شغل الجهات الحكومية (عمار 7 ت2: «اش
     ('work-uv-pens', 'أقلام معدنية', 'طباعة UV بشعار العميل'),
     ('work-wood-plaque', 'روضة سنودي', 'درع تكريم خشبي محفور بالليزر'),
 ]
-HOME_STATS = [('2020', '', 'نعمل منذ'), ('900', '+', 'جهة تعاملت معنا'), ('3', '', 'مراكز تنفيذ'), ('4', '', 'أسواق نسلّم إليها')]
-DELIVERY = [('سوريا', 'من 8 إلى 13 يوماً', 'التنفيذ في دمشق ثم التوصيل'), ('العراق', 'نحو 10 أيام شحن', 'بعد التنفيذ في تركيا'),
-            ('ليبيا', 'من 14 إلى 21 يوماً شحن', 'بعد التنفيذ في تركيا'), ('الخليج', 'نحو 25 يوماً شحن', 'بعد التنفيذ في تركيا')]
+HOME_STATS = [('2020', '', 'نعمل منذ'), ('900', '+', 'جهة تعاملت معنا'), ('4', '', 'مراكز تنفيذ'), ('4', '', 'أسواق نسلّم إليها')]
+# نفس المدد يلي بصفحة المنتج (assets/js/store.js)
+DELIVERY = [('سوريا', 'من أسبوع إلى 10 أيام', 'للمنتجات التي ننفّذها في دمشق'), ('العراق', 'نحو أسبوعين', 'من إسطنبول، ومن دمشق حتى 3 أسابيع'),
+            ('ليبيا', 'من أسبوعين إلى 3 أسابيع', 'شحن من إسطنبول، والجوي عند الطلب'), ('الخليج', 'نحو 25 يوماً', 'شحن بعد التنفيذ، والعاجل جواً')]
 
 
 def home_works_html():
@@ -758,7 +767,8 @@ def home_cats(html):
 #   - products come right after it, then the agenda, the ready products, the catalogues, our work, how we work,
 #     where we deliver, the team and the contacts;
 #   - the look is in assets/css/home.css. Words, headings and links are the same as before.
-HOME_ORDER = ['story', 'cats', 'ptabs', 'works', 'why', 'process', 'markets', 'team', 'cta', 'seo']
+# «أكثر من مطبعة» (why) انشال من الرئيسية (خطة عمار 24 ك1 2026: الرئيسية أقصر وبلا تكرار): نقاطه الأربعة نفسها بـ«المراحل» و«ننتج حيث الأفضل»
+HOME_ORDER = ['story', 'cats', 'ptabs', 'works', 'process', 'markets', 'team', 'cta', 'seo']
 HOME_KEYS = [('story', 'class="mdk-story"'), ('cats', 'class="mdk-cats"'),
              ('ptabs', 'class="mdk mdk-ptabs"'), ('why', 'mdk-why2'), ('process', 'mdk-process'), ('markets', 'class="mdk mdk-sec mdk-markets"'),
              ('team', 'mdk-team'), ('seo', 'class="mdk-seo'), ('cta', 'class="mdk-cta-band"')]
@@ -907,7 +917,9 @@ def home_redesign(parts):
     found['cta'] = found['cta'].replace('<section class="mdk" style="padding:0 0 96px;background:#fff">', '<section class="mdk mdk-cta">', 1)
     found['seo'] = found['seo'].replace(' style="padding-top:0;background:#fff"', '', 1)
     # less writing on screen, every word still in the page (lib/homepage.py)
-    found['why'], found['process'], found['seo'] = homepage.fold_why(found['why']), homepage.fold_steps(found['process']), homepage.fold_seo(found['seo'])
+    found['process'], found['seo'] = homepage.fold_steps(found['process']), homepage.fold_seo(found['seo'])
+    # الزر تحت المنتجات بيكفي عن رابط تاني لنفس الصفحة فوقها
+    found['ptabs'] = found['ptabs'].replace('<a class="mdk-link" href="/shop/">كل المنتجات</a>', '', 1)
     for k, mark in (('cats', 'class="sc'), ('cta', 'class="mdk mdk-cta"')):
         if mark not in found[k]:
             raise SystemExit(f'home: the {k} section changed its opening tag')
