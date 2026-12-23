@@ -230,7 +230,8 @@
     if (m !== 'intl') {
       if (x.s === 'signs' && m !== 'sy') return [];
       // الملابس (عمار 23 ك1): بسوريا مركز دمشق بس، وبالأسواق يلي بتخدمها إسطنبول إسطنبول بس
-      if (x.s === 'paper' || x.s === 'textile') s = m === 'sy' ? ['SY'] : ['TR'];
+      // وباقات المطبوعات بالعروض متلها (كودها بالمركزين)، وباقات الهدايا من إسطنبول لأنو قطعها هونيك (عمار 24 ك1)
+      if (x.s === 'paper' || x.s === 'textile' || (x.s === 'offers' && cs.length > 1)) s = m === 'sy' ? ['SY'] : ['TR'];
       if (x.s === 'flags' && m !== 'sy') s = ['TR'];
     }
     return s.filter(function (c) { return cs.indexOf(c) >= 0; });
