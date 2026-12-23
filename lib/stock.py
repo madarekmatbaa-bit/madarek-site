@@ -100,8 +100,8 @@ def products(root, categories):
         name = f'{base} {code}'
         colours = [(i[1].get('col') or '', i[0]['img']) for i in items] if len(items) > 1 else []
         named = [COLOUR[c[0]] for c, _ in colours if c and c[0] in COLOUR]
-        imgs = [(i[0]['img'], f'{base} {COLOUR.get((i[1].get("col") or " ")[0], "")}'.strip() + ' بشعار مؤسستك') for i in items]
-        desc = f'{base} جاهز في مخزن دمشق، نطبعه بشعار مؤسستك.'
+        imgs = [(i[0]['img'], ' — '.join(x for x in (base, COLOUR.get((i[1].get('col') or ' ')[0], '')) if x)) for i in items]
+        desc = f'{base} بشعار مؤسستك، من مخزن دمشق مباشرة.'
         specs = ([('الخامة', MADE[u])] if u in MADE else []) + ([('الألوان', '، '.join(named))] if named else [])
         html = (f'<h2>الطباعة والتخصيص</h2><p>{PRINT.get(u, "نضيف شعارك بالطريقة الأنسب للخامة.")} نرسل لك نموذج التصميم، ونبدأ التنفيذ بعد موافقتك.</p>'
                 + _faq([('هل هذا المنتج متوفر الآن؟', 'نعم، القطع موجودة في مخزن دمشق. نؤكد لك الكمية مع عرض السعر.'),

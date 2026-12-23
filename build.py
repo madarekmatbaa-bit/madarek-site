@@ -1280,6 +1280,8 @@ def buy_box(p, m):
             b.extract()
             specs.append((lab, li.get_text(' ', strip=True)))
             li.decompose()
+    opts = {r['label'].rstrip(':') for r in (m['form'] or [])}   # إلها أزرار اختيار فوق
+    specs = [x for x in specs if x[0] not in opts]
     for ul in s.select('.md-specs'):
         if not ul.find('li'):
             ul.decompose()
