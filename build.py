@@ -36,6 +36,7 @@ import images  # noqa: E402
 import i18n  # noqa: E402
 import ranking  # noqa: E402
 import localpages  # noqa: E402
+import marketstore  # noqa: E402
 import homepage  # noqa: E402
 import globalpage  # noqa: E402
 
@@ -47,6 +48,26 @@ def J(path):
 
 
 catalog = J('content/catalog.json')
+# Ilpen models taken off (Ammar, 23 Dec 2026: he marked the photo list, «هدول بس يلي بدي ياهن من ايلبان», then «وقهم من الموقع»).
+# The products stay in content/catalog.json: a code removed from data/products_off.json is back on the site.
+OFF_CODES = set(J('data/products_off.json')['codes'])
+off_products = [p for p in catalog['products'] if p.get('sku') in OFF_CODES]
+catalog['products'] = [p for p in catalog['products'] if p.get('sku') not in OFF_CODES]
+if len(off_products) != len(OFF_CODES):
+    raise SystemExit(f'products_off.json: {len(OFF_CODES)} codes, {len(off_products)} found in the catalogue')
+_off_pics = {os.path.basename(i['src']) for p in off_products for i in p['images']}
+for _c in catalog['categories']:
+    # a category whose cover (or share picture) was a product taken off shows one of its products that stay
+    _seen = set(re.findall(r'[^/\\"\s]+\.(?:jpg|png|webp)', json.dumps([_c.get('image'), _c.get('seo')]))) & _off_pics
+    _p = next((p for p in catalog['products'] if _seen and _c['id'] in p['cats'] and p['images']), None)
+    if _p:
+        _new = _p['images'][0]
+        if os.path.basename(_c.get('image') or '') in _seen:
+            _c['image'], _c['image_alt'] = _new['src'], _new['alt']
+        _seo = json.dumps(_c['seo'])
+        for _f in _seen:
+            _seo = _seo.replace(_f, os.path.basename(_new['src']))
+        _c['seo'] = json.loads(_seo)
 # Samer left (19 Oct 2026); Ali takes the Istanbul line (Ammar, 30 Oct: «حط علي محله حاليا»)
 SOURCE_FIX = [
     ('<div class="mdk-person"><div class="who"><b>سامر بويضاني</b><span>مسؤول التصدير</span></div></div>', ''),
@@ -95,6 +116,8 @@ def relink(html):
     s = ''.join(out)
     for old, new in LINK_FIX:
         s = s.replace(f'href="{old}', f'href="{new}')
+    # a link to a product or a category that was taken off opens the category it belonged to
+    s = re.sub(r'href="(/[^"?#]+)"', lambda m: f'href="{_off_dec.get(up.unquote(m.group(1)), m.group(1))}"', s)
     return s.replace('href=""', 'href="/"')
 
 
@@ -240,10 +263,10 @@ def strip_js_notes(js):
 
 
 def build_assets():
-    css_order = ['base.css', 'content.css', 'm.css', 'home.css', 'i18n.css', 'dark.css', 'y2027.css']
+    css_order = ['base.css', 'content.css', 'm.css', 'home.css', 'i18n.css', 'dark.css', 'y2027.css', 'store.css']
     css = '\n'.join(open(os.path.join(ROOT, 'assets/css', f), encoding='utf-8').read() for f in css_order)
     css = minify_css(css)
-    js = open(os.path.join(ROOT, 'assets/js/site.js'), encoding='utf-8').read()
+    js = '\n'.join(open(os.path.join(ROOT, 'assets/js', f), encoding='utf-8').read() for f in ('site.js', 'store.js'))
     js = strip_js_notes(js)
     names = {}
     for name, body in (('site.css', css), ('site.js', js)):
@@ -291,6 +314,8 @@ for c in catalog['categories']:
     cat_products[c['id']] = ranking.pin_block([p for p in products if set(p['cats']) & ds])
 cat_count = {cid: len(v) for cid, v in cat_products.items()}
 
+
+
 def catlinks(p):
     return [{'name': cats[c]['name'], 'path': cats[c]['path']} for c in p['cats'] if c in cats]
 
@@ -309,6 +334,33 @@ def primary_cat(p):
         if best is None or depth > best[0]:
             best = (depth, c)
     return best[1] if best else None
+
+
+def live_cat_path(p):
+    """The deepest category of a product that still has products in it (where a product taken off is sent)."""
+    c = primary_cat(p)
+    while c and not cat_count.get(c, 0):
+        c = cats[c]['parent']
+    return cats[c]['path'] if c else '/shop/'
+
+
+off_to = {p['path']: live_cat_path(p) for p in off_products}
+# categories left with no product: their address goes to the parent
+for _c in catalog['categories']:
+    if not cat_count.get(_c['id'], 0) and any(_c['id'] in p['cats'] for p in off_products):
+        _up = _c['parent']
+        while _up and not cat_count.get(_up, 0):
+            _up = cats[_up]['parent']
+        off_to[_c['path']] = cats[_up]['path'] if _up else '/shop/'
+_off_dec = {up.unquote(k): v for k, v in off_to.items()}
+
+
+def drop_off_nav(items):
+    """The menus without the categories that were left empty."""
+    return [dict(i, children=drop_off_nav(i.get('children', []))) for i in items if i['path'] not in off_to]
+
+
+nav['cat_nav'] = drop_off_nav(nav['cat_nav'])
 
 
 def thumb_of(src):
@@ -354,6 +406,7 @@ def search_index():
             'i': p['id'], 'n': p['name'], 'u': p['path'], 't': cm['thumb'], 't2': cm['thumb2'], 'a': cm['alt'],
             'c': p['cats'], 'p': low_price(p) if SHOW_PRICES else None, 'd': p.get('date') or '', 's': p.get('sku') or '',
             'h': cm['price_short'], 'b': cm['badge'], 'cn': cm['catname'],
+            'k': ' '.join(marketstore.product_codes(p.get('sku')) and marketstore.product_codes(p.get('sku'))['codes'] or []),
         })
     cl = {c['id']: [c['name'], c['path']] for c in catalog['categories']}
     tree = {c['id']: sorted(descendants(c['id'])) for c in catalog['categories']}
@@ -812,6 +865,7 @@ def load_articles():
     f = os.path.join(ROOT, 'content/articles.json')
     arts = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else []
     by_sku = {p['sku']: p['path'] for p in products if p.get('sku')}
+    by_sku.update({p['sku']: off_to[p['path']] for p in off_products})   # a product taken off: the link opens its category
 
     def sku_link(m):
         if m.group(1) not in by_sku:
@@ -1007,7 +1061,8 @@ def build_listing(base_path, h1, seo, crumbs, plist, current=None, about=''):
                count_text=count_text(total, page), topcats=top_cats(current), subrows=sub_rows(current),
                search_cats=SEARCH_CATS, cat_id=current['id'] if current else None,
                about=about if page == 1 else '', body_class='page-list' + (' is-shop' if not current else ''),
-               sections=sections_html() if not current and page == 1 else '')
+               sections=sections_html() if not current and page == 1 else '',
+               store=marketstore.section_html() if not current and page == 1 else '')
         made.append(url)
     return made
 
@@ -1078,7 +1133,7 @@ def product_model(p, idx):
     nxt = siblings[pos + 1] if pos is not None and pos + 1 < len(siblings) else None
     related = [cards[by_path[r]['id']] for r in p['related'] if r in by_path and by_path[r]['id'] != p['id']][:8]
     m = {
-        'id': p['id'], 'name': p['name'], 'path': p['path'], 'sku': p['sku'], 'crumbs': p['breadcrumbs'],
+        'id': p['id'], 'name': p['name'], 'path': p['path'], 'sku': p['sku'], 'crumbs': p['breadcrumbs'], 'code27': marketstore.product_codes(p['sku']), 'cart_img': (thumb_of(p['images'][0]['src']) if p['images'] else ''),
         'price_html': price_html(p['price'], p['type'] == 'variable'), 'short': relink(p['short']),
         'price_big': price_big(p),
         'catlinks': catlinks(p), 'gallery': gallery_of(p), 'related': related,
@@ -1340,10 +1395,25 @@ def build_robots():
           'User-agent: *\nDisallow: /search/\nDisallow: /en/search/\nDisallow: /tr/arama/\n\nSitemap: ' + SITE + '/sitemap.xml\n')
 
 
+def build_moved():
+    """data/moved.json: address of a product taken off -> its category, in every language. functions/_middleware.js reads it
+    only when a page is not found (_redirects is limited to 2,000 rules, and three languages need more than that)."""
+    slugs = J('data/i18n/slugs.json')
+    moved = {up.unquote(a): b for a, b in off_to.items()}
+    for l in i18n.LANGS:
+        sl = slugs.get(l, {})
+        for a, b in off_to.items():
+            if sl.get(a):
+                moved[up.unquote(sl[a])] = sl.get(b) or i18n.LANGS[l]['root']
+    write(os.path.join(OUT, 'data/moved.json'), json.dumps(moved, ensure_ascii=False, separators=(',', ':')))
+    return len(moved)
+
+
 def build_redirects():
     lines = []
     seen = set()
     for src, dst in J('data/redirects_old.json') + J('data/redirects_gsc.json'):
+        dst = off_to.get(dst, dst)   # not a second hop through a product or a category that was taken off
         # match both the raw UTF-8 path and the percent-encoded form browsers send
         for s in (src, up.quote(up.unquote(src), safe='/').lower(), up.quote(up.unquote(src), safe='/')):
             if s in seen or ' ' in s:
@@ -1433,9 +1503,12 @@ def _plain(html_):
 
 
 def build_portal_feed():
+    # the products taken off the site stay in the feed: the portal is changed last (Ammar, 23 Dec 2026), and a code
+    # missing from the feed would be switched off there at the next sync
     mems = {l: i18n.Memory(ROOT, l) for l in i18n.LANGS}
     out = []
-    for p in products:
+    every = dict(by_path, **{p['path']: p for p in off_products})
+    for p in products + off_products:
         simple = p['type'] != 'variable'
         model = p['sku'] or ''
         cat = primary_cat(p)
@@ -1487,7 +1560,7 @@ def build_portal_feed():
             row['bundle'] = []
             for li in BeautifulSoup(p['short'], 'html.parser').select('li'):
                 a = li.find('a')
-                linked = by_path.get(a['href']) if a and a.get('href') in by_path else None
+                linked = every.get(a['href']) if a and a.get('href') else None
                 txt = _plain(str(li))
                 m = re.match(r'([\d,]+)\s+(.*)', txt)
                 piece = {'name': m.group(2) if m else txt, 'qty': int(m.group(1).replace(',', '')) if m else 1,
@@ -1682,6 +1755,7 @@ def main():
            seo={'title': 'الصفحة غير موجودة | مطبعة مدارك', 'tags': ['<meta name="robots" content="noindex, follow">'], 'ld': []},
            path='/404', body_class='error404')
     write(os.path.join(OUT, 'data/catalog.json'), json.dumps(search_index(), ensure_ascii=False, separators=(',', ':')))
+    print('market store:', marketstore.write_store(OUT, products, thumb_of), 'items')
     sm = build_sitemaps(made_pages)
     langs = build_i18n(made_pages + made_shop + made_products + ['/search/'])
     if not SHOW_PRICES:
@@ -1692,6 +1766,7 @@ def main():
         print('Libya catalogue hidden (pages changed, pages still showing it):', hidden.hide_libya_pages(OUT))
     # the US company's own English page (Ammar, 17 Dec 2026): written last so nothing above rewrites it
     globalpage.build(OUT, SITE)
+    build_moved()
     build_robots()
     nred = build_redirects()
     build_headers()

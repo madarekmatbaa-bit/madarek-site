@@ -1,0 +1,126 @@
+"""الكود الجديد للمنتجات (عمار 23 ك1 2026: «اعتمد»): حرفين مركز التنفيذ ورقم من 4 خانات.
+
+    SY-1023  بيتنفّذ بمركز دمشق      TR-1023  نفس المنتج من إسطنبول      LY-1023  مركز ليبيا
+    أول خانة القسم: 1 أقلام، 2 دفاتر وأجندات، 3 إلكترونيات، 4 علب وأطقم VIP،
+    5 أكواب وميداليات وحقائب وساعات ومنوّعات، 6 أعلام ومراسم، 7 دروع وتكريم، 8 مطبوعات ورقية ولوحات،
+    9 منسوجات ومطاعم ومقاهي وعروض. اللون حرف بعد سلاش (SY-1023/R، lib/colours.py).
+    الرقم نفسه بكل المراكز، إلا المطبوعات الورقية بدمشق: إلها أرقام لحالها من 8501
+    (عمار: «بمركز دمشق كلشي ورقيات اكواد غير تبعات تركيا لانو التنفيذ دمشق»).
+
+    python3 tools/codes_2027.py <codes.json من البوابة> <items.json تصنيف الموقع> <stop.json>
+
+بيكتب data/codes_2027.json: لكل كود قديم (موديل أو لون) رقمه والمراكز يلي بتنفّذه وقسمه.
+الأكواد القديمة ما بتنمسح: بتضل «كود المورد» وبينبحث فيها.
+"""
+import json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GROUP = {'penm': 1, 'penp': 1, 'penset': 1, 'note': 2, 'elec': 3, 'vip': 4, 'mug': 5, 'key': 5, 'bag': 5, 'watch': 5, 'office': 5, 'misc': 5}
+SEC_GROUP = {'flags': 6, 'awards': 7, 'paper': 8, 'signs': 8, 'textile': 9, 'food': 9, 'offers': 9}
+# أكواد كتالوج VIP بالموقع = قطعتها بمخزن الشام (vip-catalog.md)
+MDV = {'MDV-N01': 'MDST108', 'MDV-N02': 'MDST106', 'MDV-N03': 'MDST110', 'MDV-G02': 'MDST111', 'MDV-G03': 'MDST112',
+       'MDV-P01': 'MDST95', 'MDV-P02': 'MDST102', 'MDV-P03': 'MDST97', 'MDV-P04': 'MDST96', 'MDV-P05': 'MDST99',
+       'MDV-P06': 'MDST98', 'MDV-P07': 'MDST103', 'MDV-P08': 'MDST101', 'MDV-E01': 'MDST92', 'MDV-E02': 'MDST94', 'MDV-E03': 'MDST93'}
+base = lambda c: re.sub(r'-V\d+$', '', c)
+
+
+# موديلات مخزن الشام نفسها بألوان غير (من الصور، 23 ك1): كود واحد واللون حرف بعد السلاش (عمار 23 ك1:
+# «كل منتج له كود واحد واللون بيتفرق بعد المنتج»). يلي مو أكيد إنو نفس الموديل بقائمة tools/codes_2027_unsure.md.
+MDST_GROUPS = [
+    ('قلم بلاستيك أبيض بمشبك ملوّن', [('MDST02', 'R'), ('MDST04', 'K'), ('MDST05', 'V'), ('MDST06', 'G'), ('MDST10', 'B'), ('MDST11', 'O')]),
+    ('قلم بلاستيك ملوّن بمشبك أبيض', [('MDST01', 'G'), ('MDST12', 'N'), ('MDST13', 'R'), ('MDST14', 'L'), ('MDST17', 'O')]),
+    ('قلم بلاستيك أبيض بقبضة ملوّنة', [('MDST07', 'R'), ('MDST08', 'B'), ('MDST15', 'A'), ('MDST16', 'K')]),
+]
+
+
+def group_of(s, u):
+    return SEC_GROUP.get(s) or GROUP.get(u, 5)
+
+
+LY_PRICES = '/mnt/project-files/madarek-claude/ملفات-المشروع/claude/murammem/libya-catalog/أسعار ليبيا - المنارة ×1.7 - داخلي.xlsx'
+
+
+def ly_colours():
+    """ألوان كتالوج ليبيا بترتيب تنويعاتها (MD-LY-001-V01 أول سطر للموديل)."""
+    import openpyxl
+    rows = list(openpyxl.load_workbook(LY_PRICES, read_only=True).worksheets[0].iter_rows(values_only=True))[1:]
+    by = {}
+    for r in rows:
+        by.setdefault(r[1], []).append(r[4] or '')
+    return by
+
+
+def main(codes_path, items_path, stop_path):
+    portal = json.load(open(codes_path))
+    items = {x['c']: x for x in json.load(open(items_path))}
+    stop = set(json.load(open(stop_path)))
+    catalog = json.load(open(os.path.join(ROOT, 'content/catalog.json')))['products']
+    out = {}
+    used = {}
+    for x in portal:
+        num = x['new'].split('-')[0]
+        cs = {c.split('-')[0]: c.split('-')[1] for c in x['codes'].split(' / ')}
+        out[x['old']] = dict(n=num, v=int(x['new'].split('-')[1]) if '-' in x['new'] else 0, c=sorted(cs), sy=cs.get('SY') if cs.get('SY') != num else None,
+                             s=x['s'], u=x['u'], name=x['name'])
+        used.setdefault(int(num[0]), set()).add(int(num))
+    nxt = {g: max(v) + 1 for g, v in used.items()}
+    sy_paper = max([int(o['sy']) for o in out.values() if o['sy']] + [8500]) + 1
+    known = set(out) | {base(k) for k in out}
+    for p in sorted(catalog, key=lambda p: [int(t) if t.isdigit() else t for t in re.split(r'(\d+)', p.get('sku') or '')]):
+        sku = p.get('sku') or ''
+        if not sku or sku in known or sku in stop or base(sku) in stop or sku in MDV:
+            continue
+        it = items.get(sku)
+        if not it:
+            continue
+        g = group_of(it['s'], it['u'])
+        cs = (['SY'] if it.get('dm') else []) + (['TR'] if it.get('ist') or not it.get('dm') else [])
+        num = nxt.setdefault(g, g * 1000 + 1)
+        nxt[g] += 1
+        o = dict(n=str(num), v=0, c=cs, sy=None, s=it['s'], u=it['u'], name=p['name'])
+        if g == 8 and 'SY' in cs and 'TR' in cs:
+            o['sy'] = str(sy_paper); sy_paper += 1
+        elif g == 8 and cs == ['SY']:
+            o['n'] = str(sy_paper); sy_paper += 1; nxt[g] -= 1
+        out[sku] = o
+    sys.path.insert(0, os.path.join(ROOT, 'lib'))
+    from colours import letters
+    if os.path.exists(LY_PRICES):
+        for model, cols in ly_colours().items():
+            for i, l in enumerate(letters(cols), 1):
+                k = '%s-V%02d' % (model, i)
+                if k in out and l:
+                    out[k]['col'] = l
+                    out[k]['colour'] = cols[i - 1]
+    for k, o in out.items():
+        if k.startswith('MDST') or (items.get(k) or {}).get('dm') == 'ST':
+            o['st'] = 1
+    for name, members in MDST_GROUPS:
+        here = [m for m in members if m[0] in out]
+        if not here:
+            continue
+        head = out[here[0][0]]
+        for k, l in members:
+            if k in out:
+                out[k].update(n=head['n'], sy=head['sy'], name=name, col=l, grp=here[0][0])
+    # الأعلام كلها من إسطنبول، إلا يلي بمخزن دمشق، وبالهدايا الدعائية دمشق بس لبضاعة المخزن والباقي من إسطنبول (عمار 23 ك1:
+    # «المنتجات اللي بدمشق هي فقط منتجات المخزن اللي في دمشق هي بالهدايا الدعائيه فقط»)
+    for k, o in out.items():
+        if (o['n'].startswith('6') or o['s'] == 'gifts') and not o.get('st') and o['c'] != ['LY']:
+            o['c'] = ['TR']
+            o['sy'] = None
+    for k, st in MDV.items():
+        if st in out:
+            out[k] = dict(out[st], same=st)
+    json.dump(out, open(os.path.join(ROOT, 'data/codes_2027.json'), 'w'), ensure_ascii=False, separators=(',', ':'), sort_keys=True)
+    print(len(out), 'codes')
+
+
+def code_of(o, centre):
+    """الكود الكامل بمركز: SY-1023/R (حرف اللون من lib/colours.py)."""
+    n = o['sy'] if centre == 'SY' and o.get('sy') else o['n']
+    return f'{centre}-{n}' + (f'/{o["col"]}' if o.get('col') else '')
+
+
+if __name__ == '__main__':
+    main(*sys.argv[1:4])

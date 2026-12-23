@@ -1,0 +1,268 @@
+/* السوق والمتجر (عمار 23 ك1 2026): أول زيارة السوق من بلد الزائر، والاختيار بينحفظ بالمتصفح.
+   زر «السوق» بالراس بكل صفحة، والمتجر بصفحة «المنتجات» بيعرض منتجات مراكز السوق بس، بالكود الجديد ومدة كل مركز. */
+(function () {
+  'use strict';
+  var d = document, KEY = 'mdk-market';
+  if ((d.documentElement.lang || 'ar') !== 'ar') return;
+  function $(id) { return d.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var FLAG = {
+    sy: '<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#007a3d"/><rect y="6.67" width="30" height="6.67" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#000"/><g fill="#ce1126"><circle cx="9" cy="10" r="1.6"/><circle cx="15" cy="10" r="1.6"/><circle cx="21" cy="10" r="1.6"/></g></svg>',
+    iq: '<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#ce1126"/><rect y="6.67" width="30" height="6.67" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#000"/><rect x="9" y="9.2" width="12" height="1.6" rx=".8" fill="#007a3d"/></svg>',
+    ly: '<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#239e46"/><rect width="30" height="15" fill="#000"/><rect width="30" height="5" fill="#e70013"/><circle cx="14" cy="10" r="3" fill="#fff"/><circle cx="14.9" cy="10" r="2.4" fill="#000"/><circle cx="17.6" cy="10" r=".9" fill="#fff"/></svg>',
+    tr: '<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#e30a17"/><circle cx="11" cy="10" r="5" fill="#fff"/><circle cx="12.3" cy="10" r="4" fill="#e30a17"/><path d="M16.6 10l4.2-1.4-2.6 3.6V7.8l2.6 3.6z" fill="#fff"/></svg>',
+    intl: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M1.5 10h17M10 1.5c2.6 2.4 3.6 5.2 3.6 8.5S12.6 16.1 10 18.5M10 1.5C7.4 3.9 6.4 6.7 6.4 10s1 6.1 3.6 8.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>'
+  };
+  var MK = {
+    sy: { name: 'سوريا', h: 'منتجات سوق سوريا', lead: 'من مركز دمشق ومركز إسطنبول، وعلى كل منتج مكان تنفيذه ومدته.', show: ['SY', 'TR'], wa: '963980243748' },
+    iq: { name: 'العراق', h: 'منتجات سوق العراق', lead: 'نجهّز طلبك في مركز دمشق أو مركز إسطنبول ونشحنه إلى العراق.', show: ['SY', 'TR'], wa: '905510059096' },
+    ly: { name: 'ليبيا', h: 'منتجات سوق ليبيا', lead: 'بضاعة مركز ليبيا جاهزة في ليبيا، والباقي نشحنه من إسطنبول جوًا أو بحرًا.', show: ['LY', 'TR'], wa: '905510059096' },
+    tr: { name: 'تركيا', h: 'منتجات سوق تركيا', lead: 'منتجات مركز إسطنبول.', show: ['TR'], wa: '905510059096' },
+    intl: { name: 'الدولي', h: 'كل المنتجات', lead: 'منتجات كل مراكزنا: دمشق وإسطنبول وليبيا. نحدد لك المركز والمدة مع عرض السعر.', show: ['SY', 'TR', 'LY'], wa: '905510059096' }
+  };
+  var ORDER = ['sy', 'iq', 'ly', 'tr', 'intl'];
+  var CC = { SY: 'sy', IQ: 'iq', LY: 'ly', TR: 'tr' };
+  // إذا التخزين مسكّر منحفظ بكوكي للجلسة، حتى ما ترجع النافذة بكل صفحة
+  function saved() { try { var v = localStorage.getItem(KEY); if (v) return v; } catch (e) {} var c = d.cookie.match(/(?:^|; )mdk-market=(\w+)/); return c ? c[1] : null; }
+  function save(m) { try { localStorage.setItem(KEY, m); } catch (e) { d.cookie = 'mdk-market=' + m + '; path=/; SameSite=Lax'; } }
+  var cur = MK[saved()] ? saved() : null;
+
+
+  /* السلة (عمار 23 ك1: «بالموقع سلة… يحط انه ارسالها لمندوب المبيعات حسب السوق تبعه»، و«فوق مكان اطلب عرض سعر خليها تكون السلة»):
+     الزبون بيضيف المنتجات بكمياتها، والطلب بيروح واتساب لرقم سوقه، ورقم المبيعات بيحوّله للمندوب حسب البلد (البوابة) */
+  var CKEY = 'mdk-cart', BASKET = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M3 9h18l-1.6 9.2a2 2 0 0 1-2 1.8H6.6a2 2 0 0 1-2-1.8L3 9Z M8 9l2.5-5M16 9l-2.5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var cart = [];
+  try { cart = JSON.parse(localStorage.getItem(CKEY) || '[]') || []; } catch (e) { cart = []; }
+  function keep() { try { localStorage.setItem(CKEY, JSON.stringify(cart)); } catch (e) {} badge(); }
+  function badge() {
+    var n = cart.length;
+    [].forEach.call(d.querySelectorAll('[data-cart-open]'), function (el) {
+      var b = el.querySelector('.ct-n');
+      if (!b) { b = d.createElement('i'); b.className = 'ct-n'; el.appendChild(b); }
+      b.textContent = n ? String(n) : ''; b.hidden = !n;
+    });
+  }
+  function pickCode(codes) {
+    var cs = String(codes || '').split(',').filter(Boolean), m = cur || 'intl', want = { sy: ['SY', 'TR'], iq: ['TR', 'SY'], ly: ['LY', 'TR'], tr: ['TR'], intl: [] }[m];
+    for (var i = 0; i < want.length; i++) for (var j = 0; j < cs.length; j++) if (cs[j].indexOf(want[i] + '-') === 0) return cs[j];
+    return cs[0] || '';
+  }
+  function addItem(it) {
+    for (var i = 0; i < cart.length; i++) if (cart[i].c === it.c && cart[i].n === it.n) { cart[i].q = (cart[i].q || 0) + (it.q || 100); keep(); return; }
+    cart.push({ c: it.c, n: it.n, t: it.t || '', q: it.q || 100 }); keep();
+  }
+  var cdlg;
+  function sendHref() {
+    var m = MK[cur || 'intl'], note = cdlg && cdlg.querySelector('.ct-note') ? cdlg.querySelector('.ct-note').value.trim() : '';
+    var lines = cart.map(function (x, i) { return (i + 1) + '. ' + (x.c ? x.c + ' · ' : '') + x.n + ' · الكمية: ' + x.q; });
+    var msg = 'مرحباً مدارك، أريد عرض سعر لهذه المنتجات — السوق: ' + m.name + '\n' + lines.join('\n') + (note ? '\nملاحظات: ' + note : '');
+    return 'https://wa.me/' + m.wa + '?text=' + encodeURIComponent(msg);
+  }
+  function direct() {
+    var m = MK[cur || 'intl'];
+    return 'https://wa.me/' + m.wa + '?text=' + encodeURIComponent('مرحباً مدارك، أريد عرض سعر — السوق: ' + m.name);
+  }
+  function drawCart() {
+    var m = MK[cur || 'intl'], body = cdlg.querySelector('.ct-body');
+    if (!cart.length) {
+      body.innerHTML = '<p class="ct-empty">لم تضف منتجات بعد. أضفها من صفحة المنتجات، أو اطلب عرض سعر مباشرة.</p>'
+        + '<div class="ct-acts"><a class="m-btn m-btn-primary" href="' + esc(direct()) + '" target="_blank" rel="noopener">اطلب عرض سعر مباشرة</a><a class="ct-link" href="/shop/">تصفّح المنتجات</a></div>';
+      return;
+    }
+    body.innerHTML = '<ul class="ct-list">' + cart.map(function (x, i) {
+      return '<li><span class="ct-ph">' + (x.t ? '<img src="' + esc(x.t) + '" alt="" width="64" height="64" loading="lazy">' : '') + '</span>'
+        + '<span class="ct-txt">' + (x.c ? '<bdi class="ms-code">' + esc(x.c) + '</bdi>' : '') + '<b>' + esc(x.n) + '</b></span>'
+        + '<label class="ct-q"><span>الكمية</span><input type="number" min="1" step="1" inputmode="numeric" value="' + esc(x.q) + '" data-q="' + i + '"></label>'
+        + '<button type="button" class="ct-x" data-x="' + i + '" aria-label="احذف ' + esc(x.n) + '">×</button></li>';
+    }).join('') + '</ul>'
+      + '<label class="ct-nl"><span>ملاحظات (الألوان، الشعار، الموعد)</span><textarea class="ct-note" rows="2"></textarea></label>'
+      + '<p class="ct-to">يصل طلبك إلى مبيعات سوق ' + esc(m.name) + ' عبر واتساب، ويرسل لك المندوب عرض السعر.</p>'
+      + '<div class="ct-acts"><a class="m-btn m-btn-primary ct-send" href="' + esc(sendHref()) + '" target="_blank" rel="noopener">أرسل طلب عرض السعر</a><button type="button" class="ct-link" data-clear>إفراغ السلة</button></div>';
+  }
+  function openCart() {
+    if (!cdlg) {
+      cdlg = d.createElement('dialog'); cdlg.className = 'mk-dlg ct-dlg'; cdlg.setAttribute('aria-label', 'طلب عرض السعر');
+      cdlg.innerHTML = '<div class="ct-head"><b class="mk-h">طلب عرض السعر</b><button type="button" class="ct-close" aria-label="إغلاق">×</button></div><div class="ct-body"></div>';
+      d.body.appendChild(cdlg);
+      cdlg.addEventListener('click', function (e) {
+        if (e.target === cdlg || e.target.closest('.ct-close')) { cdlg.close(); return; }
+        var x = e.target.closest('[data-x]'); if (x) { cart.splice(+x.getAttribute('data-x'), 1); keep(); drawCart(); return; }
+        if (e.target.closest('[data-clear]')) { cart = []; keep(); drawCart(); return; }
+        var sd = e.target.closest('.ct-send'); if (sd) sd.href = sendHref();
+      });
+      cdlg.addEventListener('input', function (e) {
+        var q = e.target.getAttribute && e.target.getAttribute('data-q');
+        if (q != null) { var v = Math.max(1, parseInt(e.target.value, 10) || 1); cart[+q].q = v; keep(); }
+        var sd = cdlg.querySelector('.ct-send'); if (sd) sd.href = sendHref();
+      });
+    }
+    drawCart();
+    if (cdlg.showModal) cdlg.showModal(); else cdlg.setAttribute('open', '');
+  }
+  function toast(t) {
+    var el = d.createElement('div'); el.className = 'ct-toast'; el.setAttribute('role', 'status'); el.textContent = t; d.body.appendChild(el);
+    setTimeout(function () { el.remove(); }, 2200);
+  }
+  d.addEventListener('click', function (e) {
+    if (!e.target.closest) return;
+    var o = e.target.closest('[data-cart-open]'); if (o) { e.preventDefault(); openCart(); return; }
+    var a = e.target.closest('[data-cart-add]');
+    if (a) {
+      e.preventDefault();
+      addItem({ c: pickCode(a.getAttribute('data-codes')), n: a.getAttribute('data-n'), t: a.getAttribute('data-t') });
+      toast('أُضيف إلى طلب عرض السعر');
+    }
+  });
+
+  /* الزر بالراس والنافذة */
+  var pop;
+  function label() {
+    var m = cur || 'intl';
+    [].forEach.call(d.querySelectorAll('[data-market-label]'), function (el) { el.innerHTML = '<i class="mk-flag">' + FLAG[m].replace('<svg ', '<svg preserveAspectRatio="xMidYMid slice" ') + '</i><span class="mk-sr">السوق: ' + MK[m].name + '</span>'; el.parentNode.title = 'السوق: ' + MK[m].name; });
+  }
+  function choose(m, first) {
+    var dlg = pop || (pop = build());
+    dlg.querySelector('.mk-note').hidden = !first;
+    [].forEach.call(dlg.querySelectorAll('[data-mk]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-mk') === (m || cur || 'intl') ? 'true' : 'false'); });
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  }
+  function build() {
+    var dlg = d.createElement('dialog');
+    dlg.className = 'mk-dlg';
+    dlg.setAttribute('aria-label', 'اختر السوق');
+    dlg.innerHTML = '<form method="dialog"><b class="mk-h">اختر السوق</b><p class="mk-note">لم نتعرّف على بلدك. اختر سوقك لترى منتجاته ومدد تنفيذها، أو ابقَ على الدولي لترى منتجات كل المراكز.</p><div class="mk-list">'
+      + ORDER.map(function (k) { return '<button value="' + k + '" data-mk="' + k + '"><i class="mk-flag">' + FLAG[k] + '</i><span>' + MK[k].name + '</span></button>'; }).join('')
+      + '</div></form>';
+    dlg.addEventListener('close', function () {
+      var v = dlg.returnValue;
+      if (MK[v]) { cur = v; save(v); label(); render(true); }
+      else if (!cur) { cur = 'intl'; save('intl'); label(); }
+    });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    d.body.appendChild(dlg);
+    return dlg;
+  }
+  d.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-market-open]'); if (b) { e.preventDefault(); choose(); } });
+
+  /* المتجر */
+  var box = $('mstore'), data = null, st = { sec: 'gifts', sub: 'all', org: 'all', q: '', shown: 48 };
+  function centres(x) { return x.c.split(','); }
+  // الأقسام حسب السوق (عمار 23 ك1): اللوحات والكانفاس بسوريا بس (ما في تنفيذ برّا)، الورقيات بسوريا من دمشق وبباقي الأسواق
+  // من إسطنبول، الأعلام من إسطنبول (وبسوريا كمان يلي بمخزن دمشق)، والمنسوجات والمطاعم «قريباً» بكل الأسواق.
+  var SOON = ['food'];
+  function allowed(x) {
+    var m = cur || 'intl', s = MK[m].show, cs = centres(x);
+    if (SOON.indexOf(x.s) >= 0) return [];
+    if (m !== 'intl') {
+      if (x.s === 'signs' && m !== 'sy') return [];
+      // الملابس (عمار 23 ك1): بسوريا مركز دمشق بس، وبالأسواق يلي بتخدمها إسطنبول إسطنبول بس
+      if (x.s === 'paper' || x.s === 'textile') s = m === 'sy' ? ['SY'] : ['TR'];
+      if (x.s === 'flags' && m !== 'sy') s = ['TR'];
+    }
+    return s.filter(function (c) { return cs.indexOf(c) >= 0; });
+  }
+  function seen(x) { return allowed(x).length > 0; }
+  function main(x) {
+    var a = allowed(x);
+    return a.length ? a[0] : centres(x)[0];
+  }
+  function code(x, c) { return x.k ? c + '-' + (c === 'SY' && x.y ? x.y : x.k) : ''; }
+  function where(x) {
+    var m = cur || 'intl', c = main(x);
+    if (c === 'SY') return { cls: 'sy', t: x.st ? 'جاهز في مخزن دمشق' : (m === 'iq' ? 'من دمشق · أسبوع إلى 10 أيام' : 'يُنفّذ في دمشق · أسبوع إلى 10 أيام') };
+    if (c === 'LY') return { cls: 'ly', t: 'جاهز في مركز ليبيا' };
+    if (m === 'sy') return { cls: 'tr', t: 'من إسطنبول · 2 إلى 3 أسابيع' };
+    if (m === 'iq') return { cls: 'tr', t: 'من إسطنبول · أسبوعان' };
+    if (m === 'ly') return { cls: 'tr', t: 'من إسطنبول · جوي أو بحري' };
+    return { cls: 'tr', t: 'من مركز إسطنبول' };
+  }
+  var DOT = { sy: '<i class="ms-flag">' + FLAG.sy + '</i>', ly: '<i class="ms-flag">' + FLAG.ly + '</i>', tr: '<i class="ms-flag">' + FLAG.tr + '</i>' };
+  function local(x) { var c = main(x); return c === 'SY' || c === 'LY'; }
+  function qOf() { return norm(st.q).replace(/^(sy|tr|ly|cn)-/, '').replace(/\/.*$/, ''); }
+  function norm(s) { return String(s || '').toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ').trim(); }
+  function list() {
+    var q = qOf();
+    var a = data.p.filter(seen);
+    if (q) a = a.filter(function (x) { return x._n.indexOf(q) >= 0 || (x.k && (x.k.indexOf(q) === 0 || (x.y && x.y.indexOf(q) === 0))) || (x.o && x.o.toLowerCase().indexOf(q) >= 0); });
+    else {
+      a = a.filter(function (x) { return x.s === st.sec; });
+      if (st.sec === 'gifts' && st.sub !== 'all') a = a.filter(function (x) { return x.u === st.sub; });
+    }
+    if (st.org === 'a') a = a.filter(local);
+    if (st.org === 'b') a = a.filter(function (x) { return !local(x); });
+    return a.sort(function (x, y) { return (local(y) - local(x)) || ((y.t ? 1 : 0) - (x.t ? 1 : 0)) || (x.k > y.k ? 1 : -1); });
+  }
+  function wa(x) {
+    var c = code(x, main(x));
+    var msg = 'مرحباً مدارك، أريد عرض سعر — ' + MK[cur || 'intl'].name + '\n' + x.n + (c ? '\nكود المنتج: ' + c : '');
+    return 'https://wa.me/' + MK[cur || 'intl'].wa + '?text=' + encodeURIComponent(msg);
+  }
+  function card(x) {
+    var w = where(x), c = main(x), k = code(x, c);
+    var media = x.t ? '<span class="ms-ph"><img src="' + esc(x.t) + '" alt="" width="430" height="430" loading="lazy" decoding="async"></span>'
+      : '<span class="ms-ph ms-svc"><b>' + (x.sv ? 'خدمة في دمشق' : 'مدارك') + '</b><small>تُضاف صورة العمل قريباً</small></span>';
+    var href = x.h || wa(x), ext = x.h ? '' : ' target="_blank" rel="noopener"';
+    return '<div class="ms-cell"><a class="ms-card" href="' + esc(href) + '"' + ext + '>' + media + '<span class="ms-body">'
+      + (k ? '<bdi class="ms-code">' + esc(k) + '</bdi>' : '') + '<b class="ms-name">' + esc(x.n) + '</b>'
+      + (x.cl && x.cl.length ? '<small class="ms-v">الألوان: <bdi>' + x.cl.map(function (l) { return '/' + esc(l); }).join(' ') + '</bdi></small>' : x.v > 1 ? '<small class="ms-v">' + x.v + ' ألوان</small>' : '')
+      + '<span class="ms-org is-' + w.cls + '">' + DOT[w.cls] + '<span>' + esc(w.t) + '</span></span></span></a>'
+      + (x.sv ? '' : '<button type="button" class="ms-add" data-cart-add data-codes="' + esc(k) + '" data-n="' + esc(x.n) + '" data-t="' + esc(x.t) + '">أضف للطلب</button>') + '</div>';
+  }
+  function render(reset) {
+    if (!box || !data) return;
+    if (reset) { st.org = 'all'; st.shown = 48; }
+    var m = MK[cur || 'intl'], q = qOf(), inMk = data.p.filter(seen);
+    var secs = data.s.filter(function (s) { return SOON.indexOf(s[0]) >= 0 || inMk.some(function (x) { return x.s === s[0]; }); });
+    if (!secs.some(function (s) { return s[0] === st.sec; })) st.sec = secs.length ? secs[0][0] : 'gifts';
+    $('ms-secs').innerHTML = '<ul class="m-hs-list">' + secs.map(function (s) {
+      var n = inMk.filter(function (x) { return x.s === s[0]; }).length;
+      return '<li><a href="#" data-s="' + s[0] + '"' + (!q && st.sec === s[0] ? ' class="is-on" aria-current="true"' : '') + '>' + esc(s[1]) + '<small>' + (SOON.indexOf(s[0]) >= 0 ? 'قريباً' : n) + '</small></a></li>';
+    }).join('') + '</ul>';
+    var subs = $('ms-subs');
+    subs.hidden = !!q || st.sec !== 'gifts';
+    subs.innerHTML = [['all', 'الكل']].concat(data.u).filter(function (u) { return u[0] === 'all' || inMk.some(function (x) { return x.s === 'gifts' && x.u === u[0]; }); })
+      .map(function (u) { return '<button type="button" data-u="' + u[0] + '" aria-pressed="' + (st.sub === u[0]) + '">' + esc(u[1]) + '</button>'; }).join('');
+    var opts = m.show.length > 1 && (cur || 'intl') !== 'intl' ? [['all', 'الكل'], ['a', m.show[0] === 'LY' ? 'من مركز ليبيا' : 'من دمشق'], ['b', 'من إسطنبول']] : [];
+    $('ms-org').innerHTML = opts.map(function (o) { return '<button type="button" data-o="' + o[0] + '" aria-pressed="' + (st.org === o[0]) + '">' + o[1] + '</button>'; }).join('');
+    var sec = data.s.filter(function (s) { return s[0] === st.sec; })[0], a = list();
+    $('ms-count').textContent = q ? a.length + ' نتيجة لـ «' + q + '»' : a.length + ' منتج';
+    var soon = !q && SOON.indexOf(st.sec) >= 0;
+    if (soon) $('ms-count').textContent = '';
+    $('ms-grid').innerHTML = soon ? '<p class="ms-empty ms-soon">قريباً</p>' : a.length ? a.slice(0, st.shown).map(card).join('') : '<p class="ms-empty">لا توجد نتائج. جرّب رقماً أو كلمة أخرى.</p>';
+    var more = $('ms-more');
+    more.hidden = a.length <= st.shown;
+    more.textContent = 'عرض المزيد (' + Math.max(0, a.length - st.shown) + ')';
+  }
+  function wire() {
+    $('ms-secs').addEventListener('click', function (e) { var b = e.target.closest('[data-s]'); if (!b) return; e.preventDefault(); st.sec = b.getAttribute('data-s'); st.sub = 'all'; st.q = ''; $('ms-q').value = ''; st.shown = 48; render(); });
+    $('ms-subs').addEventListener('click', function (e) { var b = e.target.closest('[data-u]'); if (!b) return; st.sub = b.getAttribute('data-u'); st.shown = 48; render(); });
+    $('ms-org').addEventListener('click', function (e) { var b = e.target.closest('[data-o]'); if (!b) return; st.org = b.getAttribute('data-o'); st.shown = 48; render(); });
+    $('ms-more').addEventListener('click', function () { st.shown += 48; render(); });
+    var t; $('ms-q').addEventListener('input', function (e) { clearTimeout(t); t = setTimeout(function () { st.q = e.target.value; st.shown = 48; render(); }, 150); });
+  }
+  function start() {
+    label(); badge();
+    // زر الراس وزر الشريط تحت بالموبايل صاروا «السلة»
+    [].forEach.call(d.querySelectorAll('.m-hdr-cta[data-cart-open], .mdk-lbar [data-cart-open]'), function (el) {
+      var ic = el.querySelector('svg'), t = el.querySelector('span');
+      if (ic) ic.outerHTML = BASKET;
+      if (t) t.textContent = 'السلة';
+      el.setAttribute('aria-label', 'السلة وطلب عرض السعر'); el.removeAttribute('target');
+    });
+    if (box) {
+      fetch('/data/store.json').then(function (r) { return r.json(); }).then(function (j) {
+        j.p.forEach(function (x) { x._n = norm(x.n); });
+        data = j; box.hidden = false; d.documentElement.classList.add('has-store'); wire(); render();
+      }).catch(function () {});
+    }
+    if (cur) return;
+    fetch('/cc', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (j) {
+      var m = CC[(j && j.cc) || ''];
+      if (m) { cur = m; save(m); label(); render(true); }
+      // البلد معروف بس ما إلو سوق (الخليج وأوروبا…): الدولي بلا نافذة. النافذة بس إذا ما عرفنا البلد
+      else if (j && j.cc) { cur = 'intl'; save('intl'); label(); render(true); }
+      else { label(); choose('intl', true); }
+    });
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
+})();
