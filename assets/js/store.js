@@ -53,13 +53,13 @@
     return cs[0] || '';
   }
   function addItem(it) {
-    for (var i = 0; i < cart.length; i++) if (cart[i].c === it.c && cart[i].n === it.n) { cart[i].q = (cart[i].q || 0) + (it.q || 100); keep(); return; }
-    cart.push({ c: it.c, n: it.n, t: it.t || '', q: it.q || 100 }); keep();
+    for (var i = 0; i < cart.length; i++) if (cart[i].c === it.c && cart[i].n === it.n && (cart[i].o || '') === (it.o || '')) { cart[i].q = (cart[i].q || 0) + (it.q || 100); keep(); return; }
+    cart.push({ c: it.c, n: it.n, o: it.o || '', t: it.t || '', q: it.q || 100 }); keep();
   }
   var cdlg;
   function sendHref() {
     var m = MK[cur || 'intl'], note = cdlg && cdlg.querySelector('.ct-note') ? cdlg.querySelector('.ct-note').value.trim() : '';
-    var lines = cart.map(function (x, i) { return (i + 1) + '. ' + (x.c ? x.c + ' · ' : '') + x.n + ' · الكمية: ' + x.q; });
+    var lines = cart.map(function (x, i) { return (i + 1) + '. ' + (x.c ? x.c + ' · ' : '') + x.n + (x.o ? ' · ' + x.o : '') + ' · الكمية: ' + x.q; });
     var msg = 'مرحباً مدارك، أريد عرض سعر لهذه المنتجات — السوق: ' + m.name + '\n' + lines.join('\n') + (note ? '\nملاحظات: ' + note : '');
     return 'https://wa.me/' + m.wa + '?text=' + encodeURIComponent(msg);
   }
@@ -76,7 +76,7 @@
     }
     body.innerHTML = '<ul class="ct-list">' + cart.map(function (x, i) {
       return '<li><span class="ct-ph">' + (x.t ? '<img src="' + esc(x.t) + '" alt="" width="64" height="64" loading="lazy">' : '') + '</span>'
-        + '<span class="ct-txt">' + (x.c ? '<bdi class="ms-code">' + esc(x.c) + '</bdi>' : '') + '<b>' + esc(x.n) + '</b></span>'
+        + '<span class="ct-txt">' + (x.c ? '<bdi class="ms-code">' + esc(x.c) + '</bdi>' : '') + '<b>' + esc(x.n) + '</b>' + (x.o ? '<small>' + esc(x.o) + '</small>' : '') + '</span>'
         + '<label class="ct-q"><span>الكمية</span><input type="number" min="1" step="1" inputmode="numeric" value="' + esc(x.q) + '" data-q="' + i + '"></label>'
         + '<button type="button" class="ct-x" data-x="' + i + '" aria-label="احذف ' + esc(x.n) + '">×</button></li>';
     }).join('') + '</ul>'
@@ -114,8 +114,10 @@
     var a = e.target.closest('[data-cart-add]');
     if (a) {
       e.preventDefault();
-      addItem({ c: pickCode(a.getAttribute('data-codes')), n: a.getAttribute('data-n'), t: a.getAttribute('data-t') });
-      toast('أُضيف إلى طلب عرض السعر');
+      var it = { c: pickCode(a.getAttribute('data-codes')), n: a.getAttribute('data-n'), t: a.getAttribute('data-t') };
+      if (pdp && pdp.contains(a)) { var ch = chosen(); it.o = ch.o; it.q = ch.q; if (ch.l && it.c) it.c += '/' + ch.l; if (ch.t) it.t = ch.t; }
+      addItem(it);
+      toast('أُضيف إلى السلة');
     }
   });
 
@@ -125,11 +127,64 @@
     var a = e.target.closest && e.target.closest('a[data-sec]');
     if (a) a.href = secHref(a.getAttribute('data-sec'));
   }, true);
-  // سطور صفحة المنتج يلي بتتغيّر حسب السوق (data-mk بيطلع لسوقه بس، data-mk-not بيختفي منه)
+  /* صفحة المنتج (خطة عمار 24 ك1): الكود والمدة ومركز التنفيذ حسب سوق الزبون، واللون والكمية بيروحوا مع السلة والسؤال */
+  var pdp = d.querySelector('.m-pdp'), NAMES = { SY: 'دمشق', TR: 'إسطنبول', LY: 'ليبيا', CN: 'الصين' };
+  function chosen() {
+    var out = { q: 0, o: '', l: '', t: '' }, opts = [], sw = pdp.querySelector('.m-sws [aria-checked=true]'), qi = $('pq');
+    if (sw) {
+      out.l = sw.getAttribute('data-l'); opts.push('اللون: ' + sw.getAttribute('data-n'));
+      var th = pdp.querySelector('.m-g-thumbs button[data-i="' + sw.getAttribute('data-i') + '"] img'); if (th) out.t = th.getAttribute('src');
+    }
+    [].forEach.call(pdp.querySelectorAll('.m-opts-form .m-opt-row'), function (r) {
+      var on = r.querySelector('.mdk-opt.is-on'), lb = r.querySelector('p').textContent.trim();
+      if (!on) return;
+      var v = on.textContent.trim();
+      if (/كمية|العدد/.test(lb)) { out.q = parseInt(v.replace(/[^0-9]/g, ''), 10) || 0; if (!/^[0-9,. ]+$/.test(v)) opts.push(lb + ': ' + v); }
+      else opts.push(lb + ': ' + v);
+    });
+    if (qi) out.q = Math.max(1, parseInt(qi.value, 10) || 1);
+    if (!out.q) out.q = 1;
+    out.o = opts.join('، ');
+    return out;
+  }
+  function askHref() {
+    var m = MK[cur || 'intl'], b = pdp.querySelector('[data-cart-add]'), ch = chosen(), c = pickCode(b.getAttribute('data-codes'));
+    if (c && ch.l) c += '/' + ch.l;
+    return 'https://wa.me/' + m.wa + '?text=' + encodeURIComponent('مرحباً مدارك، أريد أن أسأل عن هذا المنتج — السوق: ' + m.name + '\n' + b.getAttribute('data-n') + (c ? '\nكود المنتج: ' + c : '')
+      + (ch.o ? '\n' + ch.o : '') + (ch.q > 1 ? '\nالكمية: ' + ch.q : '') + '\n' + location.origin + location.pathname);
+  }
   function perMarket() {
-    var m = cur || 'intl', on = d.querySelectorAll('[data-mk="' + m + '"]:not(button)').length > 0;
-    [].forEach.call(d.querySelectorAll('.m-assure [data-mk]'), function (el) { el.hidden = el.getAttribute('data-mk') !== m; });
-    [].forEach.call(d.querySelectorAll('.m-assure [data-mk-not]'), function (el) { el.hidden = on && el.getAttribute('data-mk-not') === m; });
+    if (!pdp) return;
+    var m = cur || 'intl', cs = (pdp.getAttribute('data-c') || '').split(',').filter(Boolean), x = { c: cs.join(','), s: pdp.getAttribute('data-s'), st: +pdp.getAttribute('data-st') };
+    var btn = pdp.querySelector('[data-cart-add]'), code = $('pcode'), sw = pdp.querySelector('.m-sws [aria-checked=true]'), av = $('pavail');
+    if (code && btn) code.textContent = pickCode(btn.getAttribute('data-codes')) + (sw && sw.getAttribute('data-l') ? '/' + sw.getAttribute('data-l') : '');
+    if (!av || !cs.length || m === 'intl') return;   // الدولي بيضل على سطر الصفحة: كل المراكز ومددها
+    var a = allowed(x), b, s = 'تُحسب المدة من يوم اعتماد التصميم.';
+    if (!a.length) { b = 'اسأل عن توفره في ' + MK[m].name; s = 'نؤكد لك التنفيذ والمدة في عرض السعر.'; }
+    else if (a[0] === 'SY' && m === 'iq') { b = x.st ? 'جاهز في مخزن دمشق' : 'من دمشق: من أسبوعين إلى 3 أسابيع'; if (x.st) s = 'يصل إلى العراق من أسبوعين إلى 3 أسابيع بعد اعتماد التصميم.'; }
+    else if (a[0] === 'SY') { b = x.st ? 'جاهز في مخزن دمشق' : 'التنفيذ في دمشق: من أسبوع إلى 10 أيام'; if (x.st) s = 'الطباعة والتجهيز من أسبوع إلى 10 أيام بعد اعتماد التصميم.'; }
+    else if (a[0] === 'LY') { b = 'جاهز في مركز ليبيا'; s = 'نطبع شعارك بعد اعتماد التصميم.'; }
+    else if (m === 'iq') b = 'من إسطنبول: خلال أسبوعين';
+    else if (m === 'tr') { b = 'من مركز إسطنبول'; s = 'نؤكد لك المدة في عرض السعر.'; }
+    else { b = 'من إسطنبول: من أسبوعين إلى 3 أسابيع'; if (m === 'ly') s = 'يتوفر شحن جوي عند الطلب.'; else if (m === 'sy') s = 'مستعجل؟ يتوفر شحن أسرع خلال 10 أيام بكلفة إضافية.'; }
+    av.querySelector('b').textContent = b; av.querySelector('small').textContent = s;
+    if ($('pcentre') && a.length) $('pcentre').textContent = NAMES[a[0]];
+  }
+  function wirePdp() {
+    if (!pdp) return;
+    pdp.addEventListener('click', function (e) {
+      var c = e.target.closest('.m-sws button'), n = e.target.closest('.m-qtys [data-q]'), k = e.target.closest('#quote');
+      if (c) {
+        [].forEach.call(pdp.querySelectorAll('.m-sws button'), function (b) { b.setAttribute('aria-checked', b === c ? 'true' : 'false'); });
+        $('pcol').textContent = c.getAttribute('data-n');
+        var th = pdp.querySelector('.m-g-thumbs button[data-i="' + c.getAttribute('data-i') + '"]'); if (th) th.click();
+        perMarket();
+      }
+      if (n) { $('pq').value = n.getAttribute('data-q'); mark(); }
+      if (k) k.href = askHref();
+    });
+    function mark() { [].forEach.call(pdp.querySelectorAll('.m-qtys [data-q]'), function (b) { b.classList.toggle('is-on', b.getAttribute('data-q') === $('pq').value); }); }
+    if ($('pq')) $('pq').addEventListener('input', mark);
   }
 
   /* الزر بالراس والنافذة */
@@ -188,7 +243,7 @@
   function code(x, c) { return x.k ? c + '-' + (c === 'SY' && x.y ? x.y : x.k) : ''; }
   function where(x) {
     var m = cur || 'intl', c = main(x);
-    if (c === 'SY') return { cls: 'sy', t: x.st ? 'جاهز في مخزن دمشق' : (m === 'iq' ? 'من دمشق · أسبوع إلى 10 أيام' : 'يُنفّذ في دمشق · أسبوع إلى 10 أيام') };
+    if (c === 'SY') return { cls: 'sy', t: x.st ? 'جاهز في مخزن دمشق' : (m === 'iq' ? 'من دمشق · من أسبوعين إلى 3 أسابيع' : 'يُنفّذ في دمشق · أسبوع إلى 10 أيام') };
     if (c === 'LY') return { cls: 'ly', t: 'جاهز في مركز ليبيا' };
     if (m === 'sy') return { cls: 'tr', t: 'من إسطنبول · 2 إلى 3 أسابيع' };
     if (m === 'iq') return { cls: 'tr', t: 'من إسطنبول · أسبوعان' };
@@ -216,16 +271,16 @@
     var msg = 'مرحباً مدارك، أريد عرض سعر — ' + MK[cur || 'intl'].name + '\n' + x.n + (c ? '\nكود المنتج: ' + c : '');
     return 'https://wa.me/' + MK[cur || 'intl'].wa + '?text=' + encodeURIComponent(msg);
   }
+  var COL = { K: 'أسود', W: 'أبيض', R: 'أحمر', B: 'أزرق', N: 'كحلي', G: 'أخضر', Y: 'أصفر', O: 'برتقالي', P: 'زهري', V: 'بنفسجي', A: 'رمادي', C: 'بني', S: 'فضي', D: 'ذهبي', T: 'شفاف', M: 'ملوّن', L: 'سماوي', Q: 'تركوازي', E: 'بيج' };
   function card(x) {
     var w = where(x), c = main(x), k = code(x, c);
     var media = x.t ? '<span class="ms-ph"><img src="' + esc(x.t) + '" alt="" width="430" height="430" loading="lazy" decoding="async"></span>'
       : '<span class="ms-ph ms-svc"><b>' + (x.sv ? 'خدمة في دمشق' : 'مدارك') + '</b><small>تُضاف صورة العمل قريباً</small></span>';
-    var href = x.h || wa(x), ext = x.h ? '' : ' target="_blank" rel="noopener"';
-    return '<div class="ms-cell"><a class="ms-card" href="' + esc(href) + '"' + ext + '>' + media + '<span class="ms-body">'
+    return '<div class="ms-cell"><a class="ms-card" href="' + esc(x.h || wa(x)) + '">' + media + '<span class="ms-body">'
       + (k ? '<bdi class="ms-code">' + esc(k) + '</bdi>' : '') + '<b class="ms-name">' + esc(x.n) + '</b>'
-      + (x.cl && x.cl.length ? '<small class="ms-v">الألوان: <bdi>' + x.cl.map(function (l) { return '/' + esc(l); }).join(' ') + '</bdi></small>' : x.v > 1 ? '<small class="ms-v">' + x.v + ' ألوان</small>' : '')
+      + (x.cl && x.cl.length ? '<small class="ms-v">' + (x.cl.length > 1 ? 'الألوان: ' : 'اللون: ') + x.cl.map(function (l) { return COL[String(l).charAt(0)] || ''; }).filter(function (n, i, a) { return n && a.indexOf(n) === i; }).join('، ') + '</small>' : x.v > 1 ? '<small class="ms-v">' + x.v + ' ألوان</small>' : '')
       + '<span class="ms-org is-' + w.cls + '">' + DOT[w.cls] + '<span>' + esc(w.t) + '</span></span></span></a>'
-      + (x.sv ? '' : '<button type="button" class="ms-add" data-cart-add data-codes="' + esc(k) + '" data-n="' + esc(x.n) + '" data-t="' + esc(x.t) + '">أضف للطلب</button>') + '</div>';
+      + ('<button type="button" class="ms-add" data-cart-add data-codes="' + esc(k) + '" data-n="' + esc(x.n) + '" data-t="' + esc(x.t) + '">أضف للطلب</button>') + '</div>';
   }
   /* «قريباً» (عمار 23 ك1: «بدي لها تصميم مبتكر… بسيطة بس فيها حركة»): ورقة بعلامات القص، والكلمة بتنطبع عليها
      ورا مسطرة الحبر الذهبية متل الطباعة الحريرية، وبترجع كل كم ثانية. بلا حركة لمين مطفّيها بجهازه (store.css) */
@@ -266,6 +321,7 @@
     if (note) note.hidden = !lySoon || soon;
     $('ms-grid').innerHTML = soon ? soonHTML(SOON.indexOf(st.sec) >= 0 && !(lySoon && st.org === 'a') ? sec[1] : 'بضاعة مركز ليبيا', SOON.indexOf(st.sec) >= 0 ? sec[2] : 'كل المنتجات من إسطنبول متاحة الآن') : a.length ? a.slice(0, st.shown).map(card).join('') : '<p class="ms-empty">لا توجد نتائج. جرّب رقماً أو كلمة أخرى.</p>';
     $('ms-cat').hidden = !!q || st.sec !== 'gifts' || st.sub !== 'desk';
+    remember();
     var more = $('ms-more');
     more.hidden = a.length <= st.shown;
     more.textContent = 'عرض المزيد (' + Math.max(0, a.length - st.shown) + ')';
@@ -273,7 +329,29 @@
     var rail = $('ms-secs').querySelector('ul'), on = rail && rail.querySelector('.is-on');
     if (on) { var rb = rail.getBoundingClientRect(), ob = on.getBoundingClientRect(); if (ob.left < rb.left || ob.right > rb.right) rail.scrollLeft += (ob.left + ob.width / 2) - (rb.left + rb.width / 2); }
   }
+  /* الرجوع من صفحة المنتج بيرجّع لنفس القسم والبحث والمكان (خطة عمار 24 ك1): الحالة بالرابط، والمكان بذاكرة التبويب */
+  function remember() {
+    var p = new URLSearchParams();
+    if (st.sec !== 'gifts' || st.sub !== 'all') p.set('sec', st.sec);
+    if (st.sub !== 'all') p.set('sub', st.sub);
+    if (st.org !== 'all') p.set('from', st.org);
+    if (st.q) p.set('q', st.q);
+    if (st.shown > 48) p.set('n', st.shown);
+    var u = p.toString();
+    try { history.replaceState(history.state, '', location.pathname + (u ? '?' + u : '')); } catch (e) {}
+  }
+  function recall() {
+    var p = new URLSearchParams(location.search), s = p.get('sec'), u = p.get('sub'), o = p.get('from'), n = parseInt(p.get('n'), 10), y = 0;
+    if (s && data.s.some(function (x) { return x[0] === s; })) st.sec = s;
+    if (u && st.sec === 'gifts' && data.u.some(function (x) { return x[0] === u; })) st.sub = u;
+    if (o === 'a' || o === 'b') st.org = o;
+    if (p.get('q')) { st.q = p.get('q'); $('ms-q').value = st.q; }
+    if (n > 48) st.shown = Math.min(n, 960);
+    try { var m = JSON.parse(sessionStorage.getItem('mdk-shop') || 'null'); if (m && m.u === location.search) y = m.y; sessionStorage.removeItem('mdk-shop'); } catch (e) {}
+    return { sec: s, y: y };
+  }
   function wire() {
+    $('ms-grid').addEventListener('click', function (e) { if (e.target.closest('.ms-card')) { try { sessionStorage.setItem('mdk-shop', JSON.stringify({ u: location.search, y: Math.round(window.scrollY) })); } catch (x) {} } });
     $('ms-secs').addEventListener('click', function (e) { var b = e.target.closest('[data-s]'); if (!b) return; e.preventDefault(); st.sec = b.getAttribute('data-s'); st.sub = 'all'; st.q = ''; $('ms-q').value = ''; st.shown = 48; render(); });
     $('ms-subs').addEventListener('click', function (e) { var b = e.target.closest('[data-u]'); if (!b) return; st.sub = b.getAttribute('data-u'); st.shown = 48; render(); });
     $('ms-org').addEventListener('click', function (e) { var b = e.target.closest('[data-o]'); if (!b) return; st.org = b.getAttribute('data-o'); st.shown = 48; render(); });
@@ -281,7 +359,7 @@
     var t; $('ms-q').addEventListener('input', function (e) { clearTimeout(t); t = setTimeout(function () { st.q = e.target.value; st.shown = 48; render(); }, 150); });
   }
   function start() {
-    label(); badge();
+    wirePdp(); label(); badge();
     // زر الراس وزر الشريط تحت بالموبايل صاروا «السلة»
     [].forEach.call(d.querySelectorAll('.m-hdr-cta[data-cart-open], .mdk-lbar [data-cart-open]'), function (el) {
       var ic = el.querySelector('svg'), t = el.querySelector('span');
@@ -293,10 +371,10 @@
       fetch('/data/store.json').then(function (r) { return r.json(); }).then(function (j) {
         j.p.forEach(function (x) { x._n = norm(x.n); });
         data = j; box.hidden = false; d.documentElement.classList.add('has-store'); wire();
-        var want = new URLSearchParams(location.search), s = want.get('sec'), u = want.get('sub');
-        if (s && j.s.some(function (x) { return x[0] === s; })) { st.sec = s; if (s === 'gifts' && u && j.u.some(function (x) { return x[0] === u; })) st.sub = u; }
+        var back = recall();
         render();
-        if (s) box.scrollIntoView({ block: 'start' });
+        if (back.y) { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; requestAnimationFrame(function () { window.scrollTo(0, back.y); }); }
+        else if (back.sec) box.scrollIntoView({ block: 'start' });
       }).catch(function () {});
     }
     if (cur) return;

@@ -72,9 +72,11 @@ def store_rows(products, thumb_of):
         if o['n'] in seen:
             continue
         seen.add(o['n'])
+        if p.get('colours'):
+            n = len(p['colours'])
         img = p['images'][0]['src'] if p['images'] else ''
         rows.append(dict(k=o['n'], y=o.get('sy'), c=','.join(o['c']), s=o['s'], u='desk' if p['sku'].startswith('MD-DS') else o['u'] or '', n=p['name'], t=thumb_of(img) if img else '',
-                         h=p['path'], o=p['sku'], v=n, st=o.get('st', 0), cl=_cols(p['sku'], codes)))
+                         h=p['path'], o=_olds(p['sku'], codes), v=n, st=o.get('st', 0), cl=_cols(p['sku'], codes)))
     for x in extra:
         o = codes[x['key']]
         if LIBYA_STOCK_SOON and o['c'] == ['LY']:
@@ -84,10 +86,11 @@ def store_rows(products, thumb_of):
         seen.add(o['n'])
         rows.append(dict(k=o['n'], y=o.get('sy'), c=','.join(o['c']), s=o['s'], u=o['u'] or '', n=o['name'], t=x['img'], h='',
                          o=_olds(x['old'], codes), v=x['colours'], st=o.get('st', 0), cl=_cols(x['old'], codes)))
+    pages = {p['name']: p['path'] for p in products if p.get('service')}
     for s, name, c in SERVICES:
-        rows.append(dict(k='', y=None, c=c, s=s, u='', n=name, t='', h='', o='', v=0, st=0, sv=1))
+        rows.append(dict(k='', y=None, c=c, s=s, u='', n=name, t='', h=pages.get(name, ''), o='', v=0, st=0, sv=1))
     for r in rows:
-        r['n'] = re.sub(r'\s*\b(MD|MDV|MDST)-?[A-Z0-9-]+\s*$', '', r['n']).strip()
+        r['n'] = re.sub(r'\s*\b(?:(?:MD|MDV|MDST)-?[A-Z0-9-]+|(?:SY|TR|LY|CN)-\d{4})\s*$', '', r['n']).strip()
     return rows
 
 
@@ -115,6 +118,14 @@ def section_html():
             '</section>')
 
 
+CODE_END = re.compile(r'\s*\b(?:(?:MD|MDV|MDST)-?[A-Z0-9-]+|(?:SY|TR|LY|CN)-\d{4})\s*$')
+
+
+def bare(name):
+    """اسم المنتج بلا كوده: الكود إلو مكان واحد بالصفحة."""
+    return CODE_END.sub('', name).strip() or name
+
+
 _CODES = None
 
 
@@ -128,4 +139,4 @@ def product_codes(sku):
         return None
     o = _CODES[k]
     codes = [f'{c}-{o["sy"] if c == "SY" and o.get("sy") else o["n"]}' for c in o['c']]
-    return dict(codes=codes, cols=_cols(sku, _CODES), centres=o['c'])
+    return dict(codes=codes, cols=_cols(sku, _CODES), centres=o['c'], sec=o['s'], stock=1 if o.get('st') else 0)

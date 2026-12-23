@@ -112,6 +112,10 @@ def main(codes_path, items_path, stop_path):
     for k, st in MDV.items():
         if st in out:
             out[k] = dict(out[st], same=st)
+    # منتجات إلها صفحة وعم تنعمل: بالمطبوعات، مو مع «مطاعم ومقاهي قريباً» (خطة عمار 24 ك1 2026)
+    for k in ('KCN', 'MD-PR-0003', 'MD-PR-0010', 'MD-PR-0011', 'MD-PR-0015'):
+        if k in out:
+            out[k]['s'] = 'paper'
     json.dump(out, open(os.path.join(ROOT, 'data/codes_2027.json'), 'w'), ensure_ascii=False, separators=(',', ':'), sort_keys=True)
     print(len(out), 'codes')
 

@@ -46,6 +46,7 @@ import i18n  # noqa: E402
 import ranking  # noqa: E402
 import localpages  # noqa: E402
 import marketstore  # noqa: E402
+import stock  # noqa: E402
 import homepage  # noqa: E402
 import globalpage  # noqa: E402
 import background  # noqa: E402
@@ -303,6 +304,8 @@ def minify_css(css):
 
 # ---------------------------------------------------------------- catalog model
 desksets.apply(catalog)
+# صفحة لكل صنف مخزن وخدمة (lib/stock.py)
+catalog['products'] += stock.products(ROOT, catalog['categories'])
 cats = {c['id']: c for c in catalog['categories']}
 kids = {}
 for c in catalog['categories']:
@@ -669,7 +672,7 @@ WORKS = [  # بلا شغل الجهات الحكومية (عمار 7 ت2: «اش
     ('work-wood-plaque', 'روضة سنودي', 'درع تكريم خشبي محفور بالليزر'),
 ]
 HOME_STATS = [('2020', '', 'نعمل منذ'), ('900', '+', 'جهة تعاملت معنا'), ('3', '', 'مراكز تنفيذ'), ('4', '', 'أسواق نسلّم إليها')]
-DELIVERY = [('سوريا', 'من 8 إلى 13 يوماً', 'تنفيذ محلي والتوصيل مجاني'), ('العراق', 'نحو 10 أيام شحن', 'بعد التنفيذ في تركيا'),
+DELIVERY = [('سوريا', 'من 8 إلى 13 يوماً', 'التنفيذ في دمشق ثم التوصيل'), ('العراق', 'نحو 10 أيام شحن', 'بعد التنفيذ في تركيا'),
             ('ليبيا', 'من 14 إلى 21 يوماً شحن', 'بعد التنفيذ في تركيا'), ('الخليج', 'نحو 25 يوماً شحن', 'بعد التنفيذ في تركيا')]
 
 
@@ -1117,7 +1120,7 @@ def build_listing(base_path, h1, seo, crumbs, plist, current=None, about=''):
     for page in range(1, pages + 1):
         items = [cards[p['id']] for p in plist[(page - 1) * PER_PAGE: page * PER_PAGE]]
         url = base_path + (f'page/{page}/' if page > 1 else '')
-        render('shop.html', file_for(url), seo=seo_paged(seo, base_path, page, pages) if pages > 1 else seo,
+        render('shop.html', file_for(url), seo=seo_paged(seo, base_path, page, pages),
                path=url, active_menu='/shop/', h1=h1, crumbs=crumbs, items=items, total=total, page=page, pages=pages,
                per_page=PER_PAGE, page_url=lambda n: base_path + (f'page/{n}/' if n > 1 else ''),
                count_text=count_text(total, page), topcats=top_cats(current), subrows=sub_rows(current),
@@ -1138,7 +1141,7 @@ def build_shop():
     about = ''
     for x in shop['parts']:
         if x[0] == 'widget' and x[1] == 'about':
-            about = homepage.fold_about(relink(widget_to_html(x[1], x[2])))
+            about = homepage.fold_about(optimize_imgs(relink(widget_to_html(x[1], x[2]))))
     made += build_listing('/shop/', 'كل المنتجات', shop['seo'], [('الرئيسية', '/'), ('كل المنتجات', '/shop/')],
                           products, None, about)
     for c in catalog['categories']:
@@ -1226,7 +1229,9 @@ def product_model(p, idx):
         # open on the cheapest complete option, so the first price a buyer sees matches «from $x»
         full = [v for v in vs if v['p'] is not None and all(v['a'])]
         if full:
-            cheapest = min(full, key=lambda v: v['p'])
+            # بلا أسعار: أول خيار بترتيب الصفحة (الطقم الكامل قبل قطعه)
+            rank = lambda v: [next((i for i, o in enumerate(r['options']) if o[0] == x), 99) for r, x in zip(rows, v['a'])]
+            cheapest = min(full, key=(lambda v: v['p']) if SHOW_PRICES else rank)
             valid = all(any(o[0] == x for o in r['options']) for r, x in zip(rows, cheapest['a']))
             if valid:
                 defaults = list(cheapest['a'])
@@ -1253,8 +1258,37 @@ def product_model(p, idx):
         m['quote_ready'] = True
         m['quote_label'] = 'اطلب عرض سعر عبر واتساب'
     m['quote_href'] = wa(lines + [url])
-    m['show_quote'] = bool(variable) or 'md-quote' not in (p['short'] or '')
+    m.update(buy_box(p, m))
     return m
+
+
+# سطور بصندوق الشراء صار إلها مكانها بالقالب (الكود، زر الطلب)، أو عن الأسعار يلي انشالت من الموقع
+_SHORT_OFF = ('.md-code', '.md-quote', '.md-hint', '.md-ptable')
+
+
+def buy_box(p, m):
+    """صندوق الشراء بصفحة المنتج (خطة عمار 24 ك1): الاسم بلا كود، المواصفات بجدول، والمدة حسب مركز التنفيذ."""
+    s = BeautifulSoup(m['short'] or '', 'html.parser')
+    for sel in _SHORT_OFF:
+        for el in s.select(sel):
+            el.decompose()
+    specs = []
+    for li in s.select('.md-specs li'):
+        b = li.find('strong')
+        if b:
+            lab = b.get_text(' ', strip=True).rstrip(':')
+            b.extract()
+            specs.append((lab, li.get_text(' ', strip=True)))
+            li.decompose()
+    for ul in s.select('.md-specs'):
+        if not ul.find('li'):
+            ul.decompose()
+    cd = m['code27'] or {}
+    centres = [p['service']] if p.get('service') else cd.get('centres') or []
+    qty = any('كمية' in r['label'] or 'العدد' in r['label'] for r in (m['form'] or []))
+    return {'title': marketstore.bare(m['name']), 'short': str(s).strip(), 'specs': specs, 'centres': centres, 'colours': p.get('colours') or [],
+            'sec': p.get('sec') or cd.get('sec') or '', 'stock': cd.get('stock', 0), 'has_qty': qty, 'service': bool(p.get('service')),
+            'crumbs': [(marketstore.bare(c[0]), c[1]) for c in m['crumbs']]}
 
 
 def clean_specs(html):
@@ -1328,7 +1362,8 @@ TRANSIT_DAYS = {'SY': (1, 3), 'LY': (14, 21), 'IQ': (10, 10), **{c: (25, 25) for
 # /return-policy/: products with the customer's name or logo are not returnable (a print fault is reprinted).
 # Shipping costs are quoted per order, so no shippingRate, except Syria: free delivery (Ammar 1 Nov: «توصيل مجاني داخل سوريا خليها»),
 # also said on every product page.
-FREE_SHIPPING = {'SY'}
+# عمار 23 ك1 2026: كل شي غير شامل الشحن، وبيتحسب بعرض السعر
+FREE_SHIPPING = set()
 RETURN_POLICY = {'@type': 'MerchantReturnPolicy', 'applicableCountry': SHIP_TO,
                  'returnPolicyCategory': 'https://schema.org/MerchantReturnNotPermitted',
                  'merchantReturnLink': SITE + '/return-policy/'}
@@ -1571,6 +1606,8 @@ def build_portal_feed():
     out = []
     every = dict(by_path, **{p['path']: p for p in off_products})
     for p in products + off_products:
+        if p.get('site_only'):
+            continue
         simple = p['type'] != 'variable'
         model = p['sku'] or ''
         cat = primary_cat(p)

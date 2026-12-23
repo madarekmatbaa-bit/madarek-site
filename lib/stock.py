@@ -1,0 +1,124 @@
+"""صفحة لكل صنف بالمتجر ما كان إلو صفحة: بضاعة مخزن الشام (data/market_extra.json) والخدمات (marketstore.SERVICES).
+
+عمار 24 ك1 2026: «لمّا عم اضغط على منتج عم ياخدني على الواتساب، هو لازم يطلع لي تفاصيل عن المنتج»، واعتمد خطة الموقع.
+كل صنف بيصير منتج بنفس شكل منتجات content/catalog.json وقت البناء بس، فبياخد صفحته وSEO والبحث والترجمة من نفس الطريق.
+عليه `site_only`: ملف البوابة (portal-feed) ما بيشوفه، لأنو البوابة عندها هالأصناف بأكوادها.
+ألوان الموديل الواحد (grp بـ codes_2027.json) صفحة وحدة، وكل لون بصورته.
+"""
+import json
+import os
+import re
+import urllib.parse as up
+
+import marketstore
+
+SITE = 'https://www.madarekmatbaa.com'
+CAT = {'penp': 80, 'penm': 224, 'note': 296, 'vip': 302, 'key': 276, 'watch': 312, 'bag': 333, 'elec': 330, 'mug': 309, 'flags': 346, 'textile': 79}
+COLOUR = {'K': 'أسود', 'W': 'أبيض', 'R': 'أحمر', 'B': 'أزرق', 'N': 'كحلي', 'G': 'أخضر', 'Y': 'أصفر', 'O': 'برتقالي', 'P': 'زهري', 'V': 'بنفسجي',
+          'A': 'رمادي', 'C': 'بني', 'S': 'فضي', 'D': 'ذهبي', 'T': 'شفاف', 'M': 'ملوّن', 'L': 'سماوي', 'Q': 'تركوازي', 'E': 'بيج'}
+HEX = {'K': '#1b1b1b', 'W': '#ffffff', 'R': '#d2232a', 'B': '#1f5fc4', 'N': '#15264f', 'G': '#0b7a3b', 'Y': '#f2c81e', 'O': '#f07f1d', 'P': '#e88fb0',
+       'V': '#6d3f97', 'A': '#8b9096', 'C': '#7a4b2a', 'S': '#c3c7cc', 'D': '#D1B22B', 'L': '#58b9e6', 'Q': '#22a7a0', 'E': '#d9c7a4'}
+# طباعة الشعار حسب نوع الصنف
+PRINT = {'penp': 'نطبع شعارك على جسم القلم أو المشبك.', 'penm': 'نحفر شعارك بالليزر على المعدن أو نطبعه بتقنية UV.',
+         'note': 'نطبع شعارك على الغلاف أو نحفره حسب خامته.', 'vip': 'نضيف شعارك على العلبة ومحتوياتها.', 'key': 'نحفر شعارك بالليزر أو نطبعه على وجه الميدالية.',
+         'flags': 'نجهّز العلم المناسب للسارية بشعارك أو بعلم الدولة.'}
+MADE = {'penp': 'بلاستيك', 'penm': 'معدن'}
+SERVICE = {
+    'فلكس مطبوع لكل المقاسات': 'لافتات فلكس مطبوعة بألوان كاملة للواجهات والطرق والفعاليات، بالمقاس الذي تحتاجه.',
+    'فينيل لاصق للواجهات والسيارات': 'فينيل لاصق مطبوع ومقصوص لواجهات المحلات والزجاج والسيارات.',
+    'فلكس عاكس': 'فلكس يعكس الضوء ليلاً، للوحات الطرق والمواقع التي تحتاج وضوحاً في العتمة.',
+    'كانفاس مشدود على إطار': 'صورتك أو تصميمك مطبوع على قماش كانفاس ومشدود على إطار، جاهز للتعليق.',
+    'طباعة UV على الخشب والأكريليك والمعدن': 'طباعة مباشرة بتقنية UV على الخشب والأكريليك والمعدن، بألوان كاملة.',
+    'لوحات محلات وواجهات': 'لوحات للمحلات والمكاتب والشركات، من التصميم إلى التنفيذ.',
+    'ستاندات عرض وبانرات': 'ستاندات وبانرات للمعارض والفعاليات ونقاط البيع.',
+    'فيست عاكس بشعاركم': 'فيست عاكس لفرق العمل والسلامة، مطبوع بشعار مؤسستك.',
+    'بترية مطرّزة': 'بترية بشعار مؤسستك مطرّزاً على القماش.',
+}
+
+
+def _path(name):
+    return '/product/' + up.quote(re.sub(r'[^\w]+', '-', name).strip('-').lower()).lower() + '/'
+
+
+def _faq(rows):
+    return '<h2>أسئلة شائعة</h2>' + ''.join(f'<h3>{q}</h3>\n<p>{a}</p>' for q, a in rows)
+
+
+def _seo(name, path, desc, img, crumbs):
+    url = SITE + path
+    tags = ['<meta content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" name="robots"/>',
+            f'<meta content="{desc}" name="description"/>', f'<link href="{url}" rel="canonical"/>',
+            '<meta content="ar_AR" property="og:locale"/>', '<meta content="article" property="og:type"/>',
+            f'<meta content="{name} | مطبعة مدارك" property="og:title"/>', f'<meta content="{desc}" property="og:description"/>',
+            f'<meta content="{url}" property="og:url"/>', '<meta content="مطبعة مدارك - Madarek Matbaa" property="og:site_name"/>',
+            '<meta content="summary_large_image" name="twitter:card"/>']
+    if img:
+        tags.append(f'<meta content="{SITE}{img}" property="og:image"/>')
+    page = {'@type': 'WebPage', '@id': url, 'url': url, 'name': f'{name} | مطبعة مدارك', 'description': desc, 'inLanguage': 'ar',
+            'isPartOf': {'@id': SITE + '/#website'}, 'breadcrumb': {'@id': url + '#breadcrumb'}}
+    if img:
+        page['primaryImageOfPage'] = {'@type': 'ImageObject', 'url': SITE + img, 'contentUrl': SITE + img, 'caption': name}
+    trail = [{'@type': 'ListItem', 'position': i, 'name': n, 'item': SITE + p} for i, (n, p) in enumerate(crumbs, 1)]
+    trail.append({'@type': 'ListItem', 'position': len(trail) + 1, 'name': name})
+    ld = {'@context': 'https://schema.org', '@graph': [page, {'@type': 'BreadcrumbList', '@id': url + '#breadcrumb', 'itemListElement': trail}]}
+    return {'title': f'{name} | مطبعة مدارك', 'tags': tags, 'ld': [json.dumps(ld, ensure_ascii=False)]}
+
+
+def _product(pid, name, sku, imgs, cat, cats, desc, html, specs, extra):
+    path = _path(name)
+    crumbs = [('الرئيسية', '/')]
+    c = cats.get(cat)
+    if c:
+        crumbs += [tuple(b) for b in c['breadcrumbs'] if b[1] != '/'] + [(c['name'], c['path'])]
+    short = f'<p>{desc}</p>' + ('<ul class="md-specs">' + ''.join(f'<li><strong>{a}:</strong> {b}</li>' for a, b in specs) + '</ul>' if specs else '')
+    meta = f'{name} من مطبعة مدارك. {desc} اطلب عرض سعر، ونرسل لك نموذج التصميم قبل التنفيذ.'
+    p = dict(id=pid, name=name, slug=path.split('/')[2], path=path, sku=sku, type='simple',
+             price=dict(price=None, regular=None, sale=None, min=None, max=None, on_sale=False),
+             images=[{'src': i, 'alt': a, 'name': a} for i, a in imgs], cats=[cat] if c else [], short=short, description=html, attributes=[], variations=[],
+             date='2026-12-24T00:00:00', menu_order=0, seo=_seo(name, path, meta, imgs[0][0] if imgs else '', crumbs), breadcrumbs=crumbs, related=[],
+             prev_next=None, form=None, tabs=[{'id': 'description', 'title': 'الوصف', 'html': html}], site_only=True)
+    p.update(extra)
+    return p
+
+
+def products(root, categories):
+    codes = json.load(open(os.path.join(root, 'data/codes_2027.json'), encoding='utf-8'))
+    extra = json.load(open(os.path.join(root, 'data/market_extra.json'), encoding='utf-8'))
+    cats = {c['id']: c for c in categories}
+    models = {}
+    for x in extra:
+        o = codes[x['key']]
+        if marketstore.LIBYA_STOCK_SOON and o['c'] == ['LY']:
+            continue
+        models.setdefault(o['n'], []).append((x, o))
+    out = []
+    for n, items in models.items():
+        x, o = items[0]
+        u = o['u'] or o['s']
+        base = o['name']
+        code = marketstore.product_codes(x['old'])['codes'][0]
+        name = f'{base} {code}'
+        colours = [(i[1].get('col') or '', i[0]['img']) for i in items] if len(items) > 1 else []
+        named = [COLOUR[c[0]] for c, _ in colours if c and c[0] in COLOUR]
+        imgs = [(i[0]['img'], f'{base} {COLOUR.get((i[1].get("col") or " ")[0], "")}'.strip() + ' بشعار مؤسستك') for i in items]
+        desc = f'{base} جاهز في مخزن دمشق، نطبعه بشعار مؤسستك.'
+        specs = ([('الخامة', MADE[u])] if u in MADE else []) + ([('الألوان', '، '.join(named))] if named else [])
+        html = (f'<h2>الطباعة والتخصيص</h2><p>{PRINT.get(u, "نضيف شعارك بالطريقة الأنسب للخامة.")} نرسل لك نموذج التصميم، ونبدأ التنفيذ بعد موافقتك.</p>'
+                + _faq([('هل هذا المنتج متوفر الآن؟', 'نعم، القطع موجودة في مخزن دمشق. نؤكد لك الكمية مع عرض السعر.'),
+                        ('ما أقل كمية للطلب؟', 'تختلف حسب طريقة الطباعة، ونوضحها لك في عرض السعر.')]))
+        out.append(_product(900000 + int(n), name, x['old'], imgs, CAT.get(u), cats, desc, html, specs,
+                            {'colours': [{'l': c, 'n': COLOUR.get(c[:1], c), 'x': HEX.get(c[:1], '#ccc'), 'i': i} for i, (c, _) in enumerate(colours)], 'kind': u}))
+    for i, (sec, title, centre) in enumerate(marketstore.SERVICES):
+        if sec == 'food':   # «مطاعم ومقاهي» قريباً
+            continue
+        html = ('<h2>كيف نبدأ؟</h2><p>أرسل المقاس والكمية ومكان التركيب أو التسليم، وصورة أو تصميماً إن وجد. نجهّز لك التصميم وعرض السعر، ونبدأ بعد موافقتك.</p>'
+                + _faq([('هل تجهّزون التصميم؟', 'نعم، فريق التصميم عندنا يجهّزه ويرسله لك للموافقة قبل التنفيذ.')]))
+        out.append(_product(910000 + i, title, '', [], CAT.get(sec), cats, SERVICE[title], html, [], {'colours': [], 'kind': sec, 'service': centre, 'sec': sec}))
+    same = {}
+    for p in out:
+        same.setdefault(p['kind'], []).append(p['path'])
+    for p in out:
+        row = same[p['kind']]
+        i = row.index(p['path'])
+        p['related'] = (row[i + 1:] + row[:i])[:8]
+    return out
