@@ -314,6 +314,7 @@ html[dir=ltr] .m-hs-next .ico{transform:scaleX(-1)}
 .m-quote-note:empty{display:none}
 .m-assure{list-style:none;margin:26px 0 0;padding:20px 0 0;border-top:1px solid var(--line-2);display:grid;gap:12px}
 .m-assure li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--text-2);line-height:1.6}
+.m-assure li[hidden]{display:none}
 .m-assure .ico{width:20px;height:20px;color:var(--t-blue);margin-top:1px}
 .m-assure b{color:var(--heading);font-weight:600}
 

@@ -404,6 +404,15 @@ def nav_products(it):
     return ids
 
 
+for _it in nav['cat_nav']:
+    # صفحة القسم فيها كل يلي بأقسامه الفرعية (الدفاتر وأطقم المكاتب وعلب الهدايا أبوهم بالكتالوج غير الهدايا الدعائية)،
+    # حتى عدد «الكل» يطابق عدد القسم بالشريط فوقه
+    _c, _ids = cat_by_path.get(_it['path']), nav_products(_it)
+    if _c and len(_ids) > cat_count.get(_c['id'], 0):
+        cat_products[_c['id']] = ranking.pin_block([p for p in products if p['id'] in _ids])
+        cat_count[_c['id']] = len(_ids)
+
+
 def name_nav(items):
     # القوائم بالقالب بتقرا الاسم من هون
     for it in items:

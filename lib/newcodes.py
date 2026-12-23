@@ -36,7 +36,7 @@ def text(s):
     return _rx.sub(lambda m: _map[m.group(1)], s)
 
 
-_BLANK = re.compile(r'Madarek Product (?:MD|MDV|MDST)-[A-Z0-9-]*\d')
+_BLANK = re.compile(r'(?:Madarek Product|منتج مدارك) (?:MD|MDV|MDST|SY|TR|LY)-[A-Z0-9-]*\d')
 
 
 def _named(o, name):
