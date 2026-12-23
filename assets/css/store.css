@@ -154,9 +154,9 @@ html.has-store .m-cat-head::after,html.has-store .m-cat-head h1::after{display:n
 .m-avail small{display:block;font-size:14px;line-height:1.7;color:var(--text-2)}
 .m-act{display:flex;gap:10px}
 .m-act .m-btn{flex:1}
-html[lang=ar] .m-act .m-cart-add{flex:1.7}
-html[lang=ar] .m-act .m-askq{background:none;color:var(--heading);border:1px solid var(--heading)}
-html[lang=ar] .m-act .m-askq:hover{background:var(--heading);color:var(--on-primary,#fff)}
+html[lang] .m-act .m-cart-add{flex:1.7}
+html[lang] .m-act .m-askq{background:none;color:var(--heading);border:1px solid var(--heading)}
+html[lang] .m-act .m-askq:hover{background:var(--heading);color:var(--on-primary,#fff)}
 .m-bag{position:relative;display:none;flex:none;width:50px;height:50px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--heading)}
 .m-bag .ico{width:22px;height:22px}
 .m-facts{margin:24px 0 0}
@@ -169,10 +169,10 @@ html[lang=ar] .m-act .m-askq:hover{background:var(--heading);color:var(--on-prim
 .m-res-no{display:block;width:48px;height:48px;border-radius:8px;background:var(--b-navy)}
 .ct-txt small{font-size:12.5px;color:var(--text-3)}
 @media (max-width:767px){
-  html[lang=ar] body.page-product .mdk-lbar{display:none}
-  html[lang=ar] body.page-product .m-ftr{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
-  html[lang=ar] .m-act{position:fixed;z-index:380;inset-inline:0;bottom:0;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
-  html[lang=ar] .m-act .m-btn{min-height:50px;font-size:15.5px;padding-inline:12px}
-  html[lang=ar] .m-act .m-bag{display:flex}
+  html[lang] body.page-product .mdk-lbar{display:none}
+  html[lang] body.page-product .m-ftr{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  html[lang] .m-act{position:fixed;z-index:380;inset-inline:0;bottom:0;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
+  html[lang] .m-act .m-btn{min-height:50px;font-size:15.5px;padding-inline:12px}
+  html[lang] .m-act .m-bag{display:flex}
 }
 .m-act .m-btn{margin:0}

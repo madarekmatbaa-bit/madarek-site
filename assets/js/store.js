@@ -3,7 +3,36 @@
 (function () {
   'use strict';
   var d = document, KEY = 'mdk-market';
-  if ((d.documentElement.lang || 'ar') !== 'ar') return;
+  /* الإنكليزي والتركي (خطة عمار 24 ك1): نفس السوق والسلة وصفحة المنتج. المتجر المرتّب بالأقسام (#mstore) بالعربي بس */
+  var LANG = (d.documentElement.lang || 'ar').slice(0, 2), SHOP = { ar: '/shop/', en: '/en/shop/', tr: '/tr/urunler/' }[LANG] || '/shop/';
+  var WORDS = {
+    'سوريا': ['Syria', 'Suriye'], 'العراق': ['Iraq', 'Irak'], 'ليبيا': ['Libya', 'Libya'], 'تركيا': ['Türkiye', 'Türkiye'], 'الدولي': ['International', 'Uluslararası'],
+    'دمشق': ['Damascus', 'Şam'], 'إسطنبول': ['Istanbul', 'İstanbul'], 'الصين': ['China', 'Çin'],
+    'السوق': ['Market', 'Pazar'], 'اختر السوق': ['Choose your market', 'Pazarınızı seçin'], 'السلة': ['Basket', 'Sepet'], 'الكمية': ['Quantity', 'Adet'], 'اللون': ['Colour', 'Renk'],
+    'لم نتعرّف على بلدك. اختر سوقك لترى منتجاته ومدد تنفيذها، أو ابقَ على الدولي لترى منتجات كل المراكز.': ['We could not detect your country. Choose your market to see delivery times, or stay on International.', 'Ülkenizi belirleyemedik. Teslim sürelerini görmek için pazarınızı seçin veya Uluslararası’nda kalın.'],
+    'مرحباً مدارك، أريد عرض سعر لهذه المنتجات': ['Hello Madarek, I would like a quote for these products', 'Merhaba Madarek, bu ürünler için teklif istiyorum'],
+    'مرحباً مدارك، أريد عرض سعر': ['Hello Madarek, I would like a quote', 'Merhaba Madarek, teklif istiyorum'],
+    'مرحباً مدارك، أريد أن أسأل عن هذا المنتج': ['Hello Madarek, I have a question about this product', 'Merhaba Madarek, bu ürün hakkında bilgi almak istiyorum'],
+    'ملاحظات': ['Notes', 'Notlar'], 'كود المنتج': ['Product code', 'Ürün kodu'],
+    'لم تضف منتجات بعد. أضفها من صفحة المنتجات، أو اطلب عرض سعر مباشرة.': ['Your basket is empty. Add products from their pages, or request a quote directly.', 'Sepetiniz boş. Ürün sayfalarından ekleyin veya doğrudan teklif isteyin.'],
+    'اطلب عرض سعر مباشرة': ['Request a quote directly', 'Doğrudan teklif isteyin'], 'تصفّح المنتجات': ['Browse products', 'Ürünlere göz atın'],
+    'احذف': ['Remove', 'Sil'], 'ملاحظات (الألوان، الشعار، الموعد)': ['Notes (colours, logo, deadline)', 'Notlar (renk, logo, termin)'],
+    'يصل طلبك إلى مبيعات سوق {m} عبر واتساب، ويرسل لك المندوب عرض السعر.': ['Your request goes to our {m} sales team on WhatsApp, and they send you the quote.', 'Talebiniz WhatsApp üzerinden {m} satış ekibimize ulaşır; teklifi size gönderirler.'],
+    'أرسل طلب عرض السعر': ['Send the quote request', 'Teklif talebini gönder'], 'إفراغ السلة': ['Empty the basket', 'Sepeti boşalt'], 'طلب عرض السعر': ['Quote request', 'Teklif talebi'], 'إغلاق': ['Close', 'Kapat'],
+    'أُضيف إلى السلة': ['Added to the basket', 'Sepete eklendi'], 'السلة وطلب عرض السعر': ['Basket and quote request', 'Sepet ve teklif talebi'],
+    'تُحسب المدة من يوم اعتماد التصميم.': ['Counted from the day you approve the design.', 'Süre, tasarımı onayladığınız günden itibaren hesaplanır.'],
+    'اسأل عن توفره في {m}': ['Ask about availability in {m}', '{m} için stok durumunu sorun'], 'نؤكد لك التنفيذ والمدة في عرض السعر.': ['We confirm production and timing in the quote.', 'Üretimi ve süreyi teklifte teyit ederiz.'],
+    'جاهز في مخزن دمشق': ['In stock in Damascus', 'Şam deposunda stokta'], 'من دمشق: من أسبوعين إلى 3 أسابيع': ['From Damascus: two to 3 weeks', 'Şam’dan: iki ile 3 hafta arası'],
+    'يصل إلى العراق من أسبوعين إلى 3 أسابيع بعد اعتماد التصميم.': ['Reaches Iraq two to 3 weeks after you approve the design.', 'Tasarım onayından iki ile 3 hafta sonra Irak’a ulaşır.'],
+    'التنفيذ في دمشق: من أسبوع إلى 10 أيام': ['Made in Damascus: one week to 10 days', 'Şam’da üretim: bir hafta ile 10 gün arası'],
+    'الطباعة والتجهيز من أسبوع إلى 10 أيام بعد اعتماد التصميم.': ['Printing and packing take one week to 10 days after you approve the design.', 'Baskı ve hazırlık, tasarım onayından sonra bir hafta ile 10 gün sürer.'],
+    'جاهز في مركز ليبيا': ['In stock in Libya', 'Libya merkezinde stokta'], 'نطبع شعارك بعد اعتماد التصميم.': ['We print your logo after you approve the design.', 'Logonuzu tasarım onayından sonra basarız.'],
+    'من إسطنبول: خلال أسبوعين': ['From Istanbul: within two weeks', 'İstanbul’dan: iki hafta içinde'], 'من إسطنبول: من أسبوعين إلى 3 أسابيع': ['From Istanbul: two to 3 weeks', 'İstanbul’dan: iki ile 3 hafta arası'],
+    'من مركز إسطنبول': ['From our Istanbul centre', 'İstanbul merkezimizden'], 'نؤكد لك المدة في عرض السعر.': ['We confirm the timing in the quote.', 'Süreyi teklifte teyit ederiz.'],
+    'يتوفر شحن جوي عند الطلب.': ['Air freight is available on request.', 'Talep üzerine havayolu kargo mümkündür.'],
+    'مستعجل؟ يتوفر شحن أسرع خلال 10 أيام بكلفة إضافية.': ['In a hurry? Faster shipping within 10 days is available at extra cost.', 'Aceleniz mi var? Ek ücretle 10 gün içinde hızlı sevkiyat mümkündür.']
+  };
+  function T(s, m) { var w = LANG !== 'ar' && WORDS[s] && WORDS[s][LANG === 'tr' ? 1 : 0] || s; return m ? w.replace('{m}', m) : w; }
   function $(id) { return d.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var FLAG = {
@@ -59,35 +88,35 @@
   var cdlg;
   function sendHref() {
     var m = MK[cur || 'intl'], note = cdlg && cdlg.querySelector('.ct-note') ? cdlg.querySelector('.ct-note').value.trim() : '';
-    var lines = cart.map(function (x, i) { return (i + 1) + '. ' + (x.c ? x.c + ' · ' : '') + x.n + (x.o ? ' · ' + x.o : '') + ' · الكمية: ' + x.q; });
-    var msg = 'مرحباً مدارك، أريد عرض سعر لهذه المنتجات — السوق: ' + m.name + '\n' + lines.join('\n') + (note ? '\nملاحظات: ' + note : '');
+    var lines = cart.map(function (x, i) { return (i + 1) + '. ' + (x.c ? x.c + ' · ' : '') + x.n + (x.o ? ' · ' + x.o : '') + ' · ' + T('الكمية') + ': ' + x.q; });
+    var msg = T('مرحباً مدارك، أريد عرض سعر لهذه المنتجات') + ' — ' + T('السوق') + ': ' + T(m.name) + '\n' + lines.join('\n') + (note ? '\n' + T('ملاحظات') + ': ' + note : '');
     return 'https://wa.me/' + m.wa + '?text=' + encodeURIComponent(msg);
   }
   function direct() {
     var m = MK[cur || 'intl'];
-    return 'https://wa.me/' + m.wa + '?text=' + encodeURIComponent('مرحباً مدارك، أريد عرض سعر — السوق: ' + m.name);
+    return 'https://wa.me/' + m.wa + '?text=' + encodeURIComponent(T('مرحباً مدارك، أريد عرض سعر') + ' — ' + T('السوق') + ': ' + T(m.name));
   }
   function drawCart() {
     var m = MK[cur || 'intl'], body = cdlg.querySelector('.ct-body');
     if (!cart.length) {
-      body.innerHTML = '<p class="ct-empty">لم تضف منتجات بعد. أضفها من صفحة المنتجات، أو اطلب عرض سعر مباشرة.</p>'
-        + '<div class="ct-acts"><a class="m-btn m-btn-primary" href="' + esc(direct()) + '" target="_blank" rel="noopener">اطلب عرض سعر مباشرة</a><a class="ct-link" href="/shop/">تصفّح المنتجات</a></div>';
+      body.innerHTML = '<p class="ct-empty">' + T('لم تضف منتجات بعد. أضفها من صفحة المنتجات، أو اطلب عرض سعر مباشرة.') + '</p>'
+        + '<div class="ct-acts"><a class="m-btn m-btn-primary" href="' + esc(direct()) + '" target="_blank" rel="noopener">' + T('اطلب عرض سعر مباشرة') + '</a><a class="ct-link" href="' + SHOP + '">' + T('تصفّح المنتجات') + '</a></div>';
       return;
     }
     body.innerHTML = '<ul class="ct-list">' + cart.map(function (x, i) {
       return '<li><span class="ct-ph">' + (x.t ? '<img src="' + esc(x.t) + '" alt="" width="64" height="64" loading="lazy">' : '') + '</span>'
         + '<span class="ct-txt">' + (x.c ? '<bdi class="ms-code">' + esc(x.c) + '</bdi>' : '') + '<b>' + esc(x.n) + '</b>' + (x.o ? '<small>' + esc(x.o) + '</small>' : '') + '</span>'
-        + '<label class="ct-q"><span>الكمية</span><input type="number" min="1" step="1" inputmode="numeric" value="' + esc(x.q) + '" data-q="' + i + '"></label>'
-        + '<button type="button" class="ct-x" data-x="' + i + '" aria-label="احذف ' + esc(x.n) + '">×</button></li>';
+        + '<label class="ct-q"><span>' + T('الكمية') + '</span><input type="number" min="1" step="1" inputmode="numeric" value="' + esc(x.q) + '" data-q="' + i + '"></label>'
+        + '<button type="button" class="ct-x" data-x="' + i + '" aria-label="' + T('احذف') + ' ' + esc(x.n) + '">×</button></li>';
     }).join('') + '</ul>'
-      + '<label class="ct-nl"><span>ملاحظات (الألوان، الشعار، الموعد)</span><textarea class="ct-note" rows="2"></textarea></label>'
-      + '<p class="ct-to">يصل طلبك إلى مبيعات سوق ' + esc(m.name) + ' عبر واتساب، ويرسل لك المندوب عرض السعر.</p>'
-      + '<div class="ct-acts"><a class="m-btn m-btn-primary ct-send" href="' + esc(sendHref()) + '" target="_blank" rel="noopener">أرسل طلب عرض السعر</a><button type="button" class="ct-link" data-clear>إفراغ السلة</button></div>';
+      + '<label class="ct-nl"><span>' + T('ملاحظات (الألوان، الشعار، الموعد)') + '</span><textarea class="ct-note" rows="2"></textarea></label>'
+      + '<p class="ct-to">' + esc(T('يصل طلبك إلى مبيعات سوق {m} عبر واتساب، ويرسل لك المندوب عرض السعر.', T(m.name))) + '</p>'
+      + '<div class="ct-acts"><a class="m-btn m-btn-primary ct-send" href="' + esc(sendHref()) + '" target="_blank" rel="noopener">' + T('أرسل طلب عرض السعر') + '</a><button type="button" class="ct-link" data-clear>' + T('إفراغ السلة') + '</button></div>';
   }
   function openCart() {
     if (!cdlg) {
-      cdlg = d.createElement('dialog'); cdlg.className = 'mk-dlg ct-dlg'; cdlg.setAttribute('aria-label', 'طلب عرض السعر');
-      cdlg.innerHTML = '<div class="ct-head"><b class="mk-h">طلب عرض السعر</b><button type="button" class="ct-close" aria-label="إغلاق">×</button></div><div class="ct-body"></div>';
+      cdlg = d.createElement('dialog'); cdlg.className = 'mk-dlg ct-dlg'; cdlg.setAttribute('aria-label', T('طلب عرض السعر'));
+      cdlg.innerHTML = '<div class="ct-head"><b class="mk-h">' + T('طلب عرض السعر') + '</b><button type="button" class="ct-close" aria-label="' + T('إغلاق') + '">×</button></div><div class="ct-body"></div>';
       d.body.appendChild(cdlg);
       cdlg.addEventListener('click', function (e) {
         if (e.target === cdlg || e.target.closest('.ct-close')) { cdlg.close(); return; }
@@ -117,7 +146,7 @@
       var it = { c: pickCode(a.getAttribute('data-codes')), n: a.getAttribute('data-n'), t: a.getAttribute('data-t') };
       if (pdp && pdp.contains(a)) { var ch = chosen(); it.o = ch.o; it.q = ch.q; if (ch.l && it.c) it.c += '/' + ch.l; if (ch.t) it.t = ch.t; }
       addItem(it);
-      toast('أُضيف إلى السلة');
+      toast(T('أُضيف إلى السلة'));
     }
   });
 
@@ -125,33 +154,33 @@
   function secHref(v) { var p = v.split('/'); return '/shop/?sec=' + p[0] + (p[1] ? '&sub=' + p[1] : ''); }
   d.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-sec]');
-    if (a) a.href = secHref(a.getAttribute('data-sec'));
+    if (a && LANG === 'ar') a.href = secHref(a.getAttribute('data-sec'));
   }, true);
   /* صفحة المنتج (خطة عمار 24 ك1): الكود والمدة ومركز التنفيذ حسب سوق الزبون، واللون والكمية بيروحوا مع السلة والسؤال */
   var pdp = d.querySelector('.m-pdp'), NAMES = { SY: 'دمشق', TR: 'إسطنبول', LY: 'ليبيا', CN: 'الصين' };
   function chosen() {
     var out = { q: 0, o: '', l: '', t: '' }, opts = [], sw = pdp.querySelector('.m-sws [aria-checked=true]'), qi = $('pq');
     if (sw) {
-      out.l = sw.getAttribute('data-l'); opts.push('اللون: ' + sw.getAttribute('data-n'));
+      out.l = sw.getAttribute('data-l'); opts.push(T('اللون') + ': ' + sw.getAttribute('data-n'));
       var th = pdp.querySelector('.m-g-thumbs button[data-i="' + sw.getAttribute('data-i') + '"] img'); if (th) out.t = th.getAttribute('src');
     }
     [].forEach.call(pdp.querySelectorAll('.m-opts-form .m-opt-row'), function (r) {
       var on = r.querySelector('.mdk-opt.is-on'), lb = r.querySelector('p').textContent.trim();
       if (!on) return;
       var v = on.textContent.trim();
-      if (/كمية|العدد/.test(lb)) { out.q = parseInt(v.replace(/[^0-9]/g, ''), 10) || 0; if (!/^[0-9,. ]+$/.test(v)) opts.push(lb + ': ' + v); }
+      if (/كمية|العدد|quantity|qty|adet|miktar/i.test(lb)) { out.q = parseInt(v.replace(/[^0-9]/g, ''), 10) || 0; if (!/^[0-9,. ]+$/.test(v)) opts.push(lb + ': ' + v); }
       else opts.push(lb + ': ' + v);
     });
     if (qi) out.q = Math.max(1, parseInt(qi.value, 10) || 1);
     if (!out.q) out.q = 1;
-    out.o = opts.join('، ');
+    out.o = opts.join(LANG === 'ar' ? '، ' : ', ');
     return out;
   }
   function askHref() {
     var m = MK[cur || 'intl'], b = pdp.querySelector('[data-cart-add]'), ch = chosen(), c = pickCode(b.getAttribute('data-codes'));
     if (c && ch.l) c += '/' + ch.l;
-    return 'https://wa.me/' + m.wa + '?text=' + encodeURIComponent('مرحباً مدارك، أريد أن أسأل عن هذا المنتج — السوق: ' + m.name + '\n' + b.getAttribute('data-n') + (c ? '\nكود المنتج: ' + c : '')
-      + (ch.o ? '\n' + ch.o : '') + (ch.q > 1 ? '\nالكمية: ' + ch.q : '') + '\n' + location.origin + location.pathname);
+    return 'https://wa.me/' + m.wa + '?text=' + encodeURIComponent(T('مرحباً مدارك، أريد أن أسأل عن هذا المنتج') + ' — ' + T('السوق') + ': ' + T(m.name) + '\n' + b.getAttribute('data-n') + (c ? '\n' + T('كود المنتج') + ': ' + c : '')
+      + (ch.o ? '\n' + ch.o : '') + (ch.q > 1 ? '\n' + T('الكمية') + ': ' + ch.q : '') + '\n' + location.origin + location.pathname);
   }
   function perMarket() {
     if (!pdp) return;
@@ -160,7 +189,7 @@
     if (code && btn) code.textContent = pickCode(btn.getAttribute('data-codes')) + (sw && sw.getAttribute('data-l') ? '/' + sw.getAttribute('data-l') : '');
     if (!av || !cs.length || (m === 'intl' && allowed(x).length !== 1)) return;   // الدولي بيضل على سطر الصفحة: كل المراكز ومددها
     var a = allowed(x), b, s = 'تُحسب المدة من يوم اعتماد التصميم.';
-    if (!a.length) { b = 'اسأل عن توفره في ' + MK[m].name; s = 'نؤكد لك التنفيذ والمدة في عرض السعر.'; }
+    if (!a.length) { b = T('اسأل عن توفره في {m}', T(MK[m].name)); s = 'نؤكد لك التنفيذ والمدة في عرض السعر.'; }
     else if (a[0] === 'SY' && m === 'iq') { b = x.st ? 'جاهز في مخزن دمشق' : 'من دمشق: من أسبوعين إلى 3 أسابيع'; if (x.st) s = 'يصل إلى العراق من أسبوعين إلى 3 أسابيع بعد اعتماد التصميم.'; }
     else if (a[0] === 'SY') { b = x.st ? 'جاهز في مخزن دمشق' : 'التنفيذ في دمشق: من أسبوع إلى 10 أيام'; if (x.st) s = 'الطباعة والتجهيز من أسبوع إلى 10 أيام بعد اعتماد التصميم.'; }
     else if (a[0] === 'LY') { b = 'جاهز في مركز ليبيا'; s = 'نطبع شعارك بعد اعتماد التصميم.'; }
@@ -168,8 +197,8 @@
     else if (m === 'intl') b = 'من إسطنبول: من أسبوعين إلى 3 أسابيع';
     else if (m === 'tr') { b = 'من مركز إسطنبول'; s = 'نؤكد لك المدة في عرض السعر.'; }
     else { b = 'من إسطنبول: من أسبوعين إلى 3 أسابيع'; if (m === 'ly') s = 'يتوفر شحن جوي عند الطلب.'; else if (m === 'sy') s = 'مستعجل؟ يتوفر شحن أسرع خلال 10 أيام بكلفة إضافية.'; }
-    av.querySelector('b').textContent = b; av.querySelector('small').textContent = s;
-    if ($('pcentre') && a.length) $('pcentre').textContent = NAMES[a[0]];
+    av.querySelector('b').textContent = T(b); av.querySelector('small').textContent = T(s);
+    if ($('pcentre') && a.length) $('pcentre').textContent = T(NAMES[a[0]]);
   }
   function wirePdp() {
     if (!pdp) return;
@@ -192,7 +221,7 @@
   var pop;
   function label() {
     var m = cur || 'intl';
-    [].forEach.call(d.querySelectorAll('[data-market-label]'), function (el) { el.innerHTML = '<i class="mk-flag">' + FLAG[m].replace('<svg ', '<svg preserveAspectRatio="xMidYMid slice" ') + '</i><span class="mk-sr">السوق: ' + MK[m].name + '</span>'; el.parentNode.title = 'السوق: ' + MK[m].name; });
+    [].forEach.call(d.querySelectorAll('[data-market-label]'), function (el) { el.innerHTML = '<i class="mk-flag">' + FLAG[m].replace('<svg ', '<svg preserveAspectRatio="xMidYMid slice" ') + '</i><span class="mk-sr">' + T('السوق') + ': ' + T(MK[m].name) + '</span>'; el.parentNode.title = T('السوق') + ': ' + T(MK[m].name); });
     perMarket();
   }
   function choose(m, first) {
@@ -204,9 +233,9 @@
   function build() {
     var dlg = d.createElement('dialog');
     dlg.className = 'mk-dlg';
-    dlg.setAttribute('aria-label', 'اختر السوق');
-    dlg.innerHTML = '<form method="dialog"><b class="mk-h">اختر السوق</b><p class="mk-note">لم نتعرّف على بلدك. اختر سوقك لترى منتجاته ومدد تنفيذها، أو ابقَ على الدولي لترى منتجات كل المراكز.</p><div class="mk-list">'
-      + ORDER.map(function (k) { return '<button value="' + k + '" data-mk="' + k + '"><i class="mk-flag">' + FLAG[k] + '</i><span>' + MK[k].name + '</span></button>'; }).join('')
+    dlg.setAttribute('aria-label', T('اختر السوق'));
+    dlg.innerHTML = '<form method="dialog"><b class="mk-h">' + T('اختر السوق') + '</b><p class="mk-note">' + T('لم نتعرّف على بلدك. اختر سوقك لترى منتجاته ومدد تنفيذها، أو ابقَ على الدولي لترى منتجات كل المراكز.') + '</p><div class="mk-list">'
+      + ORDER.map(function (k) { return '<button value="' + k + '" data-mk="' + k + '"><i class="mk-flag">' + FLAG[k] + '</i><span>' + T(MK[k].name) + '</span></button>'; }).join('')
       + '</div></form>';
     dlg.addEventListener('close', function () {
       var v = dlg.returnValue;
@@ -368,8 +397,8 @@
     [].forEach.call(d.querySelectorAll('.m-hdr-cta[data-cart-open], .mdk-lbar [data-cart-open]'), function (el) {
       var ic = el.querySelector('svg'), t = el.querySelector('span');
       if (ic) ic.outerHTML = BASKET;
-      if (t) t.textContent = 'السلة';
-      el.setAttribute('aria-label', 'السلة وطلب عرض السعر'); el.removeAttribute('target');
+      if (t) t.textContent = T('السلة');
+      el.setAttribute('aria-label', T('السلة وطلب عرض السعر')); el.removeAttribute('target');
     });
     if (box) {
       fetch('/data/store.json').then(function (r) { return r.json(); }).then(function (j) {

@@ -1309,11 +1309,9 @@ def product_model(p, idx):
         sel_rows = [f'{r["label"]}: {next(o[1] for o in r["options"] if o[0] == d)}' for r, d in zip(rows, defaults)] if sel else []
         lines = quote_lines(p['name'], sel_rows, {'price': sel['p'], 'o': sel['o']} if sel else None, codes)
         m['quote_ready'] = bool(sel)
-        m['quote_label'] = 'اطلب عرض سعر لهذا الخيار عبر واتساب' if sel else 'اطلب عرض سعر عبر واتساب'
     else:
         lines = quote_lines(p['name'], [], None, codes)
         m['quote_ready'] = True
-        m['quote_label'] = 'اطلب عرض سعر عبر واتساب'
     m['quote_href'] = wa(lines + [url])
     m.update(buy_box(p, m))
     return m
