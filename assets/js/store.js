@@ -213,6 +213,15 @@
       + '<span class="ms-org is-' + w.cls + '">' + DOT[w.cls] + '<span>' + esc(w.t) + '</span></span></span></a>'
       + (x.sv ? '' : '<button type="button" class="ms-add" data-cart-add data-codes="' + esc(k) + '" data-n="' + esc(x.n) + '" data-t="' + esc(x.t) + '">أضف للطلب</button>') + '</div>';
   }
+  /* «قريباً» (عمار 23 ك1: «بدي لها تصميم مبتكر… بسيطة بس فيها حركة»): ورقة بعلامات القص، والكلمة بتنطبع عليها
+     ورا مسطرة الحبر الذهبية متل الطباعة الحريرية، وبترجع كل كم ثانية. بلا حركة لمين مطفّيها بجهازه (store.css) */
+  function soonHTML(title, note) {
+    return '<div class="ms-soon" role="status"><i class="sn-c c1"></i><i class="sn-c c2"></i><i class="sn-c c3"></i><i class="sn-c c4"></i>'
+      + '<svg class="sn-reg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 1v22M1 12h22"/></svg>'
+      + '<small>' + esc(title) + '</small>'
+      + '<div class="sn-w"><b>قريباً</b><b class="sn-ink" aria-hidden="true">قريباً</b><i class="sn-bar"></i></div>'
+      + '<span>' + esc(note) + '</span></div>';
+  }
   function render(reset) {
     if (!box || !data) return;
     if (reset) { st.org = 'all'; st.shown = 48; }
@@ -225,6 +234,7 @@
     }).join('') + '</ul>';
     var subs = $('ms-subs');
     subs.hidden = !!q || st.sec !== 'gifts';
+    $('ms-org').hidden = !q && SOON.indexOf(st.sec) >= 0;
     subs.innerHTML = [['all', 'الكل']].concat(data.u).filter(function (u) { return u[0] === 'all' || inMk.some(function (x) { return x.s === 'gifts' && x.u === u[0]; }); })
       .map(function (u) { return '<button type="button" data-u="' + u[0] + '" aria-pressed="' + (st.sub === u[0]) + '">' + esc(u[1]) + '</button>'; }).join('');
     var opts = m.show.length > 1 && (cur || 'intl') !== 'intl' ? [['all', 'الكل'], ['a', m.show[0] === 'LY' ? 'من مركز ليبيا' + (LY_SOON ? ' (قريباً)' : '') : 'من دمشق'], ['b', 'من إسطنبول']] : [];
@@ -237,13 +247,16 @@
       note.innerHTML = DOT.ly + '<span>بضاعة مركز ليبيا: <b>قريباً</b></span>';
       $('ms-count').parentNode.insertBefore(note, $('ms-count'));
     }
-    if (note) note.hidden = !lySoon;
     var soon = !q && SOON.indexOf(st.sec) >= 0 || lySoon && st.org === 'a' && m.show[0] === 'LY';
     if (soon) $('ms-count').textContent = '';
-    $('ms-grid').innerHTML = soon ? '<p class="ms-empty ms-soon">قريباً</p>' : a.length ? a.slice(0, st.shown).map(card).join('') : '<p class="ms-empty">لا توجد نتائج. جرّب رقماً أو كلمة أخرى.</p>';
+    if (note) note.hidden = !lySoon || soon;
+    $('ms-grid').innerHTML = soon ? soonHTML(SOON.indexOf(st.sec) >= 0 && !(lySoon && st.org === 'a') ? sec[1] : 'بضاعة مركز ليبيا', SOON.indexOf(st.sec) >= 0 ? sec[2] : 'كل المنتجات من إسطنبول متاحة الآن') : a.length ? a.slice(0, st.shown).map(card).join('') : '<p class="ms-empty">لا توجد نتائج. جرّب رقماً أو كلمة أخرى.</p>';
     var more = $('ms-more');
     more.hidden = a.length <= st.shown;
     more.textContent = 'عرض المزيد (' + Math.max(0, a.length - st.shown) + ')';
+    // القسم المختار بيضل ظاهر بالشريط (بلاغ عمار 23 ك1: «قريباً» طلعت وما في قسم معلّم فوق)
+    var rail = $('ms-secs').querySelector('ul'), on = rail && rail.querySelector('.is-on');
+    if (on) { var rb = rail.getBoundingClientRect(), ob = on.getBoundingClientRect(); if (ob.left < rb.left || ob.right > rb.right) rail.scrollLeft += (ob.left + ob.width / 2) - (rb.left + rb.width / 2); }
   }
   function wire() {
     $('ms-secs').addEventListener('click', function (e) { var b = e.target.closest('[data-s]'); if (!b) return; e.preventDefault(); st.sec = b.getAttribute('data-s'); st.sub = 'all'; st.q = ''; $('ms-q').value = ''; st.shown = 48; render(); });
