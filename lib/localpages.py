@@ -15,6 +15,8 @@ import json
 import re
 import urllib.parse as up
 
+import cityuse
+
 SITE = 'https://www.madarekmatbaa.com'
 SHARE_IMG = SITE + '/media/2026/10/madarek-share-2026.jpg'
 TIPS = '/print-tips/'
@@ -603,14 +605,16 @@ def render(city, svc):
         f'<div><ol class="g-steps"><li>ترسل {svc["send"]} وموعدك عبر واتساب.</li><li>نرسل عرض السعر ونموذج التصميم للموافقة.</li>'
         f'<li>بعد دفع 50% نبدأ التنفيذ.</li><li>{m["last_step"].format(city=cn)}</li></ol></div>'
         '</div></div></section>'
+        # who orders it there, in words of its own for each page
+        + cityuse.section(city, svc) +
         # what we need
-        '<section class="mdk g-sec g-alt"><div class="mdk-wrap"><div class="g-head"><h2 class="mdk-h2">ما الذي نحتاجه منك؟</h2></div>'
+        '<section class="mdk g-sec"><div class="mdk-wrap"><div class="g-head"><h2 class="mdk-h2">ما الذي نحتاجه منك؟</h2></div>'
         f'<ul class="g-list loc-need">{lis(svc["tips"])}</ul></div></section>'
         # questions
-        f'<section class="mdk g-sec"><div class="mdk-wrap g-faq"><h2 class="mdk-h2">أسئلة عن {svc["name"]} في {cn}</h2>'
+        f'<section class="mdk g-sec g-alt"><div class="mdk-wrap g-faq"><h2 class="mdk-h2">أسئلة عن {svc["name"]} في {cn}</h2>'
         + ''.join(f'<h3>{q}</h3><p>{a}</p>' for q, a in faq) + '</div></section>'
         # links
-        f'<section class="mdk g-sec g-alt"><div class="mdk-wrap"><div class="g-head"><h2 class="mdk-h2">خدمات طباعة أخرى في {cn}</h2></div>'
+        f'<section class="mdk g-sec"><div class="mdk-wrap"><div class="g-head"><h2 class="mdk-h2">خدمات طباعة أخرى في {cn}</h2></div>'
         '<div class="g-crumbs loc-links">' + ''.join(f'<a href="{page_path(city, s)}">{s["name"]}</a>' for s in others) + '</div>'
         f'<h2 class="mdk-h2 loc-h">{svc["name"]} في مدن أخرى</h2>'
         '<div class="g-crumbs loc-links">' + ''.join(f'<a href="{page_path(c, svc)}">{c["name"]}</a>' for c in cities) + '</div>'

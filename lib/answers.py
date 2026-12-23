@@ -11,7 +11,7 @@ import re
 
 # عنوان قسم الأسئلة بلغات الموقع
 MARK = re.compile(r'أسئلة|Questions|FAQ|Soru', re.I)
-SECTION = re.compile(r'<section\b[^>]*>(.*?)</section>', re.S)
+H2 = re.compile(r'<h2\b[^>]*>(.*?)</h2>', re.S)
 PAIR = re.compile(r'<h3\b[^>]*>(.*?)</h3>\s*<p\b[^>]*>(.*?)</p>', re.S)
 TAG = re.compile(r'<[^>]+>')
 LANG = re.compile(r'<html[^>]*\blang="([a-zA-Z-]+)"')
@@ -23,13 +23,13 @@ def text(s):
 
 
 def pairs(html):
+    """الأسئلة تحت أي عنوان h2 فيه «أسئلة» لحد العنوان يلي بعده أو آخر القسم."""
     out = []
-    for sec in SECTION.findall(html):
-        head = re.search(r'<h2\b[^>]*>(.*?)</h2>', sec, re.S)
-        eyebrow = re.search(r'class="mdk-eyebrow"[^>]*>(.*?)<', sec, re.S)
-        if not (head and MARK.search(text(head.group(1)))) and not (eyebrow and MARK.search(eyebrow.group(1))):
+    for m in H2.finditer(html):
+        if not MARK.search(text(m.group(1))):
             continue
-        for q, a in PAIR.findall(sec):
+        end = min(x for x in (html.find('<h2', m.end()), html.find('</section>', m.end()), len(html)) if x >= 0)
+        for q, a in PAIR.findall(html[m.end():end]):
             q, a = text(q), text(a)
             if q and a and (q.endswith('؟') or q.endswith('?')):
                 out.append((q, a))

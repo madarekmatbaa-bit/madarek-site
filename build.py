@@ -595,6 +595,27 @@ def org_policy(raw):
     return json.dumps(d, ensure_ascii=False)
 
 
+def one_trail(lds):
+    """مسار واحد للصفحة بالبيانات (كان مرتين)، وبلغتها: «الرئيسية» بدل Home (خطة عمار 24 ك1 2026)."""
+    docs = [json.loads(x) for x in lds]
+    trails = [(g, n) for d in docs for g in [d.get('@graph') or [d]] for n in g if n.get('@type') == 'BreadcrumbList']
+    if len(trails) > 1:   # التاني فيه القسم، والأول عليه رابط الصفحة: الأول بيضل بسطور التاني
+        trails[0][1]['itemListElement'] = [{'@type': 'ListItem', 'position': i, 'name': x['item']['name'], 'item': x['item']['@id']} if isinstance(x.get('item'), dict) else x
+                                           for i, x in enumerate(trails[1][1]['itemListElement'], 1)]
+        extra = [n for _, n in trails[1:]]
+        docs = [d for d in docs if not any(d is n for n in extra)]
+        for d in docs:
+            if d.get('@graph'):
+                d['@graph'] = [n for n in d['@graph'] if not any(n is x for x in extra)]
+        docs = [d for d in docs if d.get('@graph') != []]
+    inside = [n for _, n in trails[:1]]
+    for t in inside:
+        first = (t.get('itemListElement') or [{}])[0]
+        if first.get('name') == 'Home':
+            first['name'] = 'الرئيسية'
+    return [json.dumps(d, ensure_ascii=False) for d in docs]
+
+
 def render(tpl, out_path, **ctx):
     if ctx.get('seo') and ctx['seo'].get('ld'):
         lds = []
@@ -602,9 +623,12 @@ def render(tpl, out_path, **ctx):
             for a, b in LD_FIX:
                 x = x.replace(a, b)
             lds.append(org_policy(x))
-        ctx['seo'] = dict(ctx['seo'], ld=lds)
+        ctx['seo'] = dict(ctx['seo'], ld=one_trail(lds))
     if ctx.get('seo') and ctx['seo'].get('tags'):
         ctx['seo'] = dict(ctx['seo'], tags=[t.replace(*SHARE_FIX) for t in ctx['seo']['tags']])
+        # /terms/ كانت بلا canonical
+        if ctx.get('path') and indexable(ctx['seo']) and not any('rel="canonical"' in t for t in ctx['seo']['tags']):
+            ctx['seo']['tags'].append(f'<link href="{SITE}{ctx["path"]}" rel="canonical"/>')
     base = dict(nav=nav, icons=icons, social=SOCIAL, asset=lambda n: ASSETS[n], tracking=True, body_class='',
                 full=False, search_redirect=False, home=False, path='', active_menu='', mega=MEGA, nav_pages=NAV_PAGES,
                 contacts=CONTACTS, total_products=len(products), services=services())
