@@ -39,15 +39,17 @@ import localpages  # noqa: E402
 import marketstore  # noqa: E402
 import homepage  # noqa: E402
 import globalpage  # noqa: E402
+import background  # noqa: E402
 
 images.setup(MEDIA, CACHE)
+background.setup(ROOT)
 
 
 def J(path):
     return json.load(open(os.path.join(ROOT, path), encoding='utf-8'))
 
 
-catalog = J('content/catalog.json')
+catalog = json.loads(background.apply(open(os.path.join(ROOT, 'content/catalog.json'), encoding='utf-8').read()))
 # Ilpen models taken off (Ammar, 23 Dec 2026: he marked the photo list, «هدول بس يلي بدي ياهن من ايلبان», then «وقهم من الموقع»).
 # The products stay in content/catalog.json: a code removed from data/products_off.json is back on the site.
 OFF_CODES = set(J('data/products_off.json')['codes'])
@@ -82,7 +84,7 @@ SOURCE_FIX = [
 _raw = open(os.path.join(ROOT, 'content/pages-raw.json'), encoding='utf-8').read()
 for _a, _b in SOURCE_FIX:
     _raw = _raw.replace(json.dumps(_a, ensure_ascii=False)[1:-1], json.dumps(_b, ensure_ascii=False)[1:-1])
-pages_raw = json.loads(_raw)
+pages_raw = json.loads(background.apply(_raw))
 nav = J('content/nav.json')
 order = {pid: i for i, pid in enumerate(J('data/order_menu.json'))}
 icons = J('assets/icons.json')
@@ -671,7 +673,7 @@ def sections_html(head=''):
     rows = []
     for path, pic in SECTIONS:
         c = cat_by_path[path]
-        src = f'/media/2026/12/section-{pic}.jpg'
+        src = background.apply(f'/media/2026/12/section-{pic}.jpg')
         if not os.path.exists(images._file(src)):
             raise SystemExit(f'the photo of the section {path} is missing: {src}')
         rows.append({'name': c['name'], 'path': path, 'count': ar_count(cat_count.get(c['id'], 0)),
