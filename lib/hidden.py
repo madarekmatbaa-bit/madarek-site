@@ -4,13 +4,14 @@ Libya catalogue 2027 (Ammar 12 Dec 2026: take the Libya catalogue and its photos
 looked at them, then publish): the section on the Libya market page, the download button in the catalogues block,
 the PDF and the model photos. The source (content/pages-raw.json, media/) is untouched.
 """
-import os, re, shutil
+import glob, os, re, shutil
 
 LY_BLOCK = re.compile(r'<!--LY-CATALOG-->.*?<!--/LY-CATALOG-->', re.S)
 LY_CSS = re.compile(r'/\*ly\*/.*?/\*/ly\*/', re.S)
 LY_BTN = re.compile(r'<a\b[^>]*href="[^"]*Madarek-Libya-Catalog-2027\.pdf"[^>]*>.*?</a>', re.S)
 LY_FILES = ['media/2026/12/Madarek-Libya-Catalog-2027.pdf', 'media/2026/12/ly',
             'media/2026/12/ly-posts']
+LY_STOCK = ['media/2026/12/store/md-ly-*.jpg', 'media/2027/01/store/md-ly-*.jpg']
 LY_MARKS = ('Madarek-Libya-Catalog-2027', 'uploads/2026/12/ly/', 'uploads/2026/12/ly-posts/', 'ly-catalog')
 
 
@@ -46,3 +47,11 @@ def drop_libya_files(out):
             os.remove(p)
             n += 1
     return n
+
+
+def drop_libya_stock(out):
+    """Photos of the Libya centre goods while they are held back (marketstore.LIBYA_STOCK_SOON). Returns how many files went."""
+    files = [f for p in LY_STOCK for f in glob.glob(os.path.join(out, p))]
+    for f in files:
+        os.remove(f)
+    return len(files)

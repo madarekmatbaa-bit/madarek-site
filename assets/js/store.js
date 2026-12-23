@@ -20,6 +20,8 @@
     tr: { name: 'تركيا', h: 'منتجات سوق تركيا', lead: 'منتجات مركز إسطنبول.', show: ['TR'], wa: '905510059096' },
     intl: { name: 'الدولي', h: 'كل المنتجات', lead: 'منتجات كل مراكزنا: دمشق وإسطنبول وليبيا. نحدد لك المركز والمدة مع عرض السعر.', show: ['SY', 'TR', 'LY'], wa: '905510059096' }
   };
+  // بضاعة مركز ليبيا «قريباً» (عمار 23 ك1): القيمة من marketstore.LIBYA_STOCK_SOON وقت البناء
+  var LY_SOON = /*LY_SOON*/false;
   var ORDER = ['sy', 'iq', 'ly', 'tr', 'intl'];
   var CC = { SY: 'sy', IQ: 'iq', LY: 'ly', TR: 'tr' };
   // إذا التخزين مسكّر منحفظ بكوكي للجلسة، حتى ما ترجع النافذة بكل صفحة
@@ -33,6 +35,9 @@
   var CKEY = 'mdk-cart', BASKET = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M3 9h18l-1.6 9.2a2 2 0 0 1-2 1.8H6.6a2 2 0 0 1-2-1.8L3 9Z M8 9l2.5-5M16 9l-2.5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var cart = [];
   try { cart = JSON.parse(localStorage.getItem(CKEY) || '[]') || []; } catch (e) { cart = []; }
+  // يلي ضاف صنف من مركز ليبيا قبل الحجب: بينشال من سلته
+  if (LY_SOON && cart.some(isLy)) { cart = cart.filter(function (x) { return !isLy(x); }); try { localStorage.setItem(CKEY, JSON.stringify(cart)); } catch (e) {} }
+  function isLy(x) { return String(x && x.c || '').indexOf('LY-') === 0; }
   function keep() { try { localStorage.setItem(CKEY, JSON.stringify(cart)); } catch (e) {} badge(); }
   function badge() {
     var n = cart.length;
@@ -222,11 +227,18 @@
     subs.hidden = !!q || st.sec !== 'gifts';
     subs.innerHTML = [['all', 'الكل']].concat(data.u).filter(function (u) { return u[0] === 'all' || inMk.some(function (x) { return x.s === 'gifts' && x.u === u[0]; }); })
       .map(function (u) { return '<button type="button" data-u="' + u[0] + '" aria-pressed="' + (st.sub === u[0]) + '">' + esc(u[1]) + '</button>'; }).join('');
-    var opts = m.show.length > 1 && (cur || 'intl') !== 'intl' ? [['all', 'الكل'], ['a', m.show[0] === 'LY' ? 'من مركز ليبيا' : 'من دمشق'], ['b', 'من إسطنبول']] : [];
+    var opts = m.show.length > 1 && (cur || 'intl') !== 'intl' ? [['all', 'الكل'], ['a', m.show[0] === 'LY' ? 'من مركز ليبيا' + (LY_SOON ? ' (قريباً)' : '') : 'من دمشق'], ['b', 'من إسطنبول']] : [];
     $('ms-org').innerHTML = opts.map(function (o) { return '<button type="button" data-o="' + o[0] + '" aria-pressed="' + (st.org === o[0]) + '">' + o[1] + '</button>'; }).join('');
     var sec = data.s.filter(function (s) { return s[0] === st.sec; })[0], a = list();
     $('ms-count').textContent = q ? a.length + ' نتيجة لـ «' + q + '»' : a.length + ' منتج';
-    var soon = !q && SOON.indexOf(st.sec) >= 0;
+    var lySoon = LY_SOON && m.show.indexOf('LY') >= 0, note = $('ms-lysoon');
+    if (lySoon && !note) {
+      note = d.createElement('p'); note.id = note.className = 'ms-lysoon';
+      note.innerHTML = DOT.ly + '<span>بضاعة مركز ليبيا: <b>قريباً</b></span>';
+      $('ms-count').parentNode.insertBefore(note, $('ms-count'));
+    }
+    if (note) note.hidden = !lySoon;
+    var soon = !q && SOON.indexOf(st.sec) >= 0 || lySoon && st.org === 'a' && m.show[0] === 'LY';
     if (soon) $('ms-count').textContent = '';
     $('ms-grid').innerHTML = soon ? '<p class="ms-empty ms-soon">قريباً</p>' : a.length ? a.slice(0, st.shown).map(card).join('') : '<p class="ms-empty">لا توجد نتائج. جرّب رقماً أو كلمة أخرى.</p>';
     var more = $('ms-more');
