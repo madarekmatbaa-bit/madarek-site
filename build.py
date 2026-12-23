@@ -37,6 +37,7 @@ OLD_NUMBERS = [('905510059096', '+90 551 005 90 96'), ('963980243748', '+963 980
 # رقم واحد لكل معلومة بكل الموقع (خطة عمار 24 ك1 2026: «اعتمد الخطة كلها»): أكثر من 400 منتج، وأربعة مراكز تنفيذ (تركيا وسوريا وليبيا والصين)
 FACTS = [('>+600<', '>+400<'), ('أكثر من 600', 'أكثر من 400'), ('أكثر من 200 منتج', 'أكثر من 400 منتج'), ('شبكة تنفيذ في ثلاث دول', 'شبكة تنفيذ في أربع دول'),
          ('شبكة تنفيذ وفروع في ثلاث دول', 'شبكة تنفيذ في أربع دول'), ('<small>مكتب مبيعات</small><h3>ليبيا</h3>', '<small>مركز وفرع</small><h3>ليبيا</h3>'),
+         ('<b>3</b><span>مراكز تنفيذ', '<b>4</b><span>مراكز تنفيذ'), ('المكتب ومركز الإنتاج', 'مركز الإنتاج في دوما'),
          ('عميل مؤسسي', 'جهة تعاملت معنا')]
 
 
@@ -986,6 +987,7 @@ def load_articles():
         y, mth, d = a['updated'].split('-')
         others = ''.join(f'<li><a href="{ARTICLES_BASE}{o["slug"]}/">{H.escape(o["title"])}</a></li>' for o in arts if o['slug'] != a['slug'])
         body = (f'<p class="art-meta"><a href="{ARTICLES_BASE}">نصائح الطباعة</a><span>آخر تحديث: {int(d)} {AR_MONTHS[int(mth) - 1]} {y}</span></p>'
+                + (f'<p class="art-pic"><img src="{a["image"]}" alt="{H.escape(a["title"], quote=True)}" decoding="async"/></p>' if a.get('image') else '')
                 + re.sub(r'href="sku:([^"]+)"', sku_link, a['body']) + localpages.article_cities(a['slug'])
                 + '<div class="art-cta"><p>عندك طلبية؟ أرسل لنا المنتج والكمية وبلد التسليم، ونرسل لك عرض السعر ونموذج التصميم.</p>'
                   '<a class="m-btn" href="https://wa.me/' + WA_SALES + '" target="_blank" rel="noopener">اطلب عرض سعر على واتساب</a></div>'
@@ -1005,7 +1007,7 @@ def load_articles():
         ld = {'@context': 'https://schema.org', '@graph': [
             {'@type': 'Article', '@id': url + '#article', 'headline': a['title'], 'description': a['description'], 'inLanguage': 'ar',
              'datePublished': a['published'] + 'T08:00:00+00:00', 'dateModified': a['updated'] + 'T08:00:00+00:00', 'mainEntityOfPage': url,
-             'image': SHARE_IMG, 'author': org, 'publisher': org},
+             'image': SITE + a['image'] if a.get('image') else SHARE_IMG, 'author': org, 'publisher': org},
             {'@type': 'BreadcrumbList', '@id': url + '#breadcrumb', 'itemListElement': [
                 {'@type': 'ListItem', 'position': 1, 'name': 'الرئيسية', 'item': SITE + '/'},
                 {'@type': 'ListItem', 'position': 2, 'name': 'نصائح الطباعة', 'item': SITE + ARTICLES_BASE},

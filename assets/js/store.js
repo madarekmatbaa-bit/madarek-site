@@ -229,6 +229,7 @@
     dlg.querySelector('.mk-note').hidden = !first;
     [].forEach.call(dlg.querySelectorAll('[data-mk]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-mk') === (m || cur || 'intl') ? 'true' : 'false'); });
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    var on = dlg.querySelector('[data-mk][aria-pressed=true]'); if (on) on.focus();   /* بلاها أول سوق بيبيّن كأنه المختار */
   }
   function build() {
     var dlg = d.createElement('dialog');
