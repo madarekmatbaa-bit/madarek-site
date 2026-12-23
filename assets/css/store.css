@@ -1,8 +1,9 @@
 /* زر السوق بالراس ونافذته، ومتجر الأسواق بصفحة «المنتجات» (lib/marketstore.py، assets/js/store.js) */
-.mk-btn{flex:none;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--heading);font-size:14px;font-weight:600;white-space:nowrap}
-.mk-btn:hover{border-color:var(--gold)}
-.mk-btn .mk-l{color:var(--text-3);font-weight:500}
-.mk-flag{display:inline-flex;width:22px;height:15px;flex:none;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px var(--la-12);color:var(--heading)}
+.mk-btn{flex:none;position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--bg);transition:border-color .2s ease,transform .2s ease}
+.mk-btn:hover{border-color:var(--gold);transform:scale(1.06)}
+.mk-btn::after,.ms-mk::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1px solid var(--gold);opacity:.55;pointer-events:none}
+.mk-flag{display:inline-flex;width:28px;height:28px;flex:none;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px var(--la-12);color:var(--heading)}
+.mk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mk-flag svg{width:100%;height:100%;display:block}
 .mk-dlg{border:0;border-radius:20px;padding:26px;max-width:420px;width:calc(100% - 32px);background:var(--bg);color:var(--text);box-shadow:var(--shadow-2)}
 .mk-dlg::backdrop{background:rgba(13,36,76,.45)}
@@ -13,17 +14,17 @@
 .mk-list button{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;font-weight:600;color:var(--heading);text-align:start}
 .mk-list button:hover{border-color:var(--t-blue)}
 .mk-list button[aria-pressed=true]{border-color:var(--heading);box-shadow:inset 0 0 0 1px var(--heading)}
-.mk-list .mk-flag{width:30px;height:20px}
+.mk-list .mk-flag{width:30px;height:30px}
 .has-store .is-shop .m-rail:not(.ms-secs),.has-store .is-shop .m-toolbar,.has-store .is-shop #grid,.has-store .is-shop .m-more,.has-store .is-shop .m-pager,.has-store .is-shop .sc{display:none}
 .ms[hidden]{display:none}
 .ms{margin:8px 0 40px}
 .ms-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px}
 .ms-where b{display:block;font-size:22px;color:var(--heading)}
 .ms-where span{color:var(--text-2);font-size:15px}
-.ms-mk{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 16px;border:1px solid var(--heading);border-radius:999px;background:var(--bg);color:var(--heading);font-weight:700}
-.ms-mk-l{color:var(--text-3);font-weight:500}
+.ms-mk{position:relative;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--bg);flex:none;transition:transform .2s ease}
+.ms-mk:hover{transform:scale(1.06)}
+.ms-mk .mk-flag{width:34px;height:34px}
 .ms-mk-v{display:inline-flex;align-items:center;gap:8px}
-.ms-ship{margin:12px 0 18px;padding:10px 14px;border-inline-start:3px solid var(--gold);background:var(--surface);border-radius:8px;font-size:14px;color:var(--text-2)}
 .ms-secs{position:relative;margin-bottom:10px}
 .ms-subs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px}
 .ms-subs::-webkit-scrollbar{display:none}
@@ -55,7 +56,44 @@
 .ms-more{display:flex;justify-content:center;margin-top:22px}
 .ms-more [hidden]{display:none}
 @media (max-width:1000px){.ms-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:640px){.ms-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ms-name{font-size:14px}.ms-body{padding:10px}.ms-org{flex-wrap:nowrap;overflow-x:auto}.mk-btn .mk-l{display:none}}
+@media (max-width:640px){.ms-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ms-name{font-size:14px}.ms-body{padding:10px}.ms-org{flex-wrap:nowrap;overflow-x:auto}}
 .mk-v{display:inline-flex;align-items:center;gap:7px}
-@media (max-width:1440px) and (min-width:1025px){.mk-btn .mk-l,.mk-btn .mk-v span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.mk-btn{flex:none;width:44px;height:44px;padding:0;justify-content:center}}
 [data-only=intl][hidden]{display:none!important}
+
+/* الليلي والنهاري بالموبايل جوّا القائمة (mnav.html) حتى ما يزدحم الراس (عمار 23 ك1) */
+@media (max-width:1024px){.m-hdr .m-theme-btn{display:none}}
+
+/* السلة */
+.ms-cell{position:relative;display:flex;flex-direction:column}
+.ms-cell .ms-card{flex:1;padding-bottom:44px}
+.ms-add{position:absolute;inset-inline:12px;bottom:12px;height:34px;border:1px solid var(--heading);border-radius:999px;background:var(--bg);color:var(--heading);font-weight:600;font-size:13.5px}
+.ms-add:hover{background:var(--heading);color:var(--on-primary,#fff)}
+[data-cart-open]{position:relative}
+.ct-n{position:absolute;top:-6px;inset-inline-end:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--gold);color:#0d244c;font:700 12px/20px inherit;font-style:normal;text-align:center}
+.ct-dlg{max-width:560px}
+.ct-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ct-close,.ct-x{border:0;background:none;font-size:24px;line-height:1;color:var(--text-3);padding:4px 8px}
+.ct-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px;max-height:46vh;overflow:auto}
+.ct-list li{display:grid;grid-template-columns:56px minmax(0,1fr) 92px 32px;align-items:center;gap:10px;padding:8px;border:1px solid var(--line);border-radius:12px}
+.ct-ph{width:56px;height:56px;border-radius:8px;overflow:hidden;background:var(--surface)}
+.ct-ph img{width:100%;height:100%;object-fit:cover}
+.ct-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ct-txt b{font-size:14px;color:var(--heading);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ct-q{display:flex;flex-direction:column;font-size:12px;color:var(--text-3)}
+.ct-q input{height:36px;border:1px solid var(--line);border-radius:8px;padding:0 8px;font-size:15px;background:var(--bg);color:var(--heading);width:100%}
+.ct-nl{display:flex;flex-direction:column;gap:6px;margin-top:14px;font-size:13px;color:var(--text-2)}
+.ct-note{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;background:var(--bg);color:var(--heading);resize:vertical}
+.ct-to{margin:12px 0 0;font-size:13.5px;color:var(--text-2)}
+.ct-empty{margin:14px 0 0;color:var(--text-2)}
+.ct-acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:16px}
+.ct-link{border:0;background:none;color:var(--t-blue);font-weight:600;padding:0}
+.ct-toast{position:fixed;inset-inline:0;bottom:96px;margin:auto;width:max-content;max-width:90vw;padding:10px 18px;border-radius:999px;background:var(--heading);color:var(--on-primary,#fff);font-size:14px;z-index:99}
+.m-cart-add{margin-top:10px;width:100%}
+@media (max-width:640px){.ct-list li{grid-template-columns:48px minmax(0,1fr) 76px 28px}.ct-ph{width:48px;height:48px}.ms-add{inset-inline:8px;bottom:8px;height:32px;font-size:12.5px}}
+.ms-soon{padding:48px 0;text-align:center;font-size:20px;font-weight:700;color:var(--heading)}
+
+/* عمار 23 ك1: «صار في كثير كتابة لبين ما نوصل للمنتجات… بس بالزاوية العلم فقط»: مع المتجر الصفحة بتبلّش من الأقسام */
+html.has-store .m-cat-head .m-lead,html.has-store .m-cat-head .m-cat-cta,html.has-store .m-cat > .m-crumbs{display:none}
+html.has-store .m-cat-head{margin:0;padding:0;min-height:0;border:0}
+html.has-store .m-cat-head h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html.has-store .m-cat-head::after,html.has-store .m-cat-head h1::after{display:none}

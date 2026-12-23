@@ -1133,7 +1133,7 @@ def product_model(p, idx):
     nxt = siblings[pos + 1] if pos is not None and pos + 1 < len(siblings) else None
     related = [cards[by_path[r]['id']] for r in p['related'] if r in by_path and by_path[r]['id'] != p['id']][:8]
     m = {
-        'id': p['id'], 'name': p['name'], 'path': p['path'], 'sku': p['sku'], 'crumbs': p['breadcrumbs'], 'code27': marketstore.product_codes(p['sku']),
+        'id': p['id'], 'name': p['name'], 'path': p['path'], 'sku': p['sku'], 'crumbs': p['breadcrumbs'], 'code27': marketstore.product_codes(p['sku']), 'cart_img': (thumb_of(p['images'][0]['src']) if p['images'] else ''),
         'price_html': price_html(p['price'], p['type'] == 'variable'), 'short': relink(p['short']),
         'price_big': price_big(p),
         'catlinks': catlinks(p), 'gallery': gallery_of(p), 'related': related,

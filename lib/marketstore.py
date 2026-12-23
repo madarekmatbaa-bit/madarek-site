@@ -93,9 +93,6 @@ def write_store(out_dir, products, thumb_of):
 def section_html():
     """الهيكل بس: store.js بيعبّيه. بلا JS بتضل قائمة المنتجات العادية تحته."""
     return ('<section class="ms" id="mstore" data-only="ar" aria-label="المتجر حسب السوق" hidden>'
-            '<div class="ms-top"><div class="ms-where"><b id="ms-h"></b><span id="ms-lead"></span></div>'
-            '<button type="button" class="ms-mk" data-market-open><span class="ms-mk-l">السوق</span><span class="ms-mk-v" data-market-label></span></button></div>'
-            '<div class="ms-ship" id="ms-ship"></div>'
             '<nav class="m-rail ms-secs" id="ms-secs" aria-label="الأقسام" data-hs></nav>'
             '<div class="ms-subs" id="ms-subs" hidden></div>'
             '<div class="ms-tools"><label class="ms-q"><span class="sr-only">بحث بالرقم أو الاسم</span>'
@@ -120,4 +117,4 @@ def product_codes(sku):
         return None
     o = _CODES[k]
     codes = [f'{c}-{o["sy"] if c == "SY" and o.get("sy") else o["n"]}' for c in o['c']]
-    return dict(codes=codes, cols=_cols(sku, _CODES))
+    return dict(codes=codes, cols=_cols(sku, _CODES), centres=o['c'])

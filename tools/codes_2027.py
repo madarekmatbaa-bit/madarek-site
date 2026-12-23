@@ -103,6 +103,12 @@ def main(codes_path, items_path, stop_path):
         for k, l in members:
             if k in out:
                 out[k].update(n=head['n'], sy=head['sy'], name=name, col=l, grp=here[0][0])
+    # الأعلام كلها من إسطنبول، إلا يلي بمخزن دمشق، وبالهدايا الدعائية دمشق بس لبضاعة المخزن والباقي من إسطنبول (عمار 23 ك1:
+    # «المنتجات اللي بدمشق هي فقط منتجات المخزن اللي في دمشق هي بالهدايا الدعائيه فقط»)
+    for k, o in out.items():
+        if (o['n'].startswith('6') or o['s'] == 'gifts') and not o.get('st') and o['c'] != ['LY']:
+            o['c'] = ['TR']
+            o['sy'] = None
     for k, st in MDV.items():
         if st in out:
             out[k] = dict(out[st], same=st)
