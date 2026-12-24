@@ -144,7 +144,7 @@ def section_html():
             '<div class="ms-subs" id="ms-subs" hidden></div>'
             '<div class="ms-tools"><label class="ms-q"><span class="sr-only">بحث بالرقم أو الاسم</span>'
             '<input id="ms-q" type="search" placeholder="ابحث بالرقم أو الاسم: 1021، قلم، علم…" autocomplete="off"></label>'
-            '<div class="ms-org" id="ms-org" role="group" aria-label="المركز"></div></div>'
+            '<div class="ms-fl" id="ms-org" role="group" aria-label="المركز"></div></div>'
             '<div class="ms-count" id="ms-count" role="status"></div>'
             f'<a class="ms-cat" id="ms-cat" href="{desksets.CATALOGUE}" target="_blank" rel="noopener" hidden>كتالوج أطقم المكاتب (PDF)</a>'
             '<div class="ms-grid" id="ms-grid"></div>'

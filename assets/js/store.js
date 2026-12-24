@@ -330,6 +330,30 @@
   function orgs() { [].forEach.call(d.querySelectorAll('.m-card-org[data-w]'), function (el) { el.innerHTML = org(el.getAttribute('data-w')); }); }
   function local(x) { var c = main(x); return c === 'SY' || c === 'LY'; }
   function qOf() { return norm(st.q).replace(/^(sy|tr|ly|cn)-/, '').replace(/\/.*$/, ''); }
+  /* الأكثر مبيعاً بكل سوق أول شي (عمار 24 ك1: «أول ما يفتح خلي الأشياء الأكثر مبيعا بالسوق تطلع فوق، مو يطلع القلم البلاستيك»).
+     الترتيب من تقرير مبيعات المنتجات حسب النوع: كل نوع إله وزن، والأنواع بتطلع مخلوطة والأقوى أكتر. العراق والدولي على ترتيب سوريا */
+  var TOP = {
+    sy: { vip: 6, note: 6, penset: 2, penm: 2, elec: 2, bag: 1.4, key: 1, mug: 1, office: 0.8, desk: 0.6, misc: 0.5, watch: 0.3, penp: 0.1 },
+    ly: { vip: 8, penset: 2, penm: 2, key: 1.6, note: 1.5, office: 1.4, misc: 0.8, bag: 0.6, elec: 0.6, mug: 0.6, desk: 0.6, watch: 0.3, penp: 0.1 },
+    tr: { note: 6, bag: 4, penm: 2, penset: 1.5, office: 1, vip: 1, mug: 1, elec: 0.6, key: 0.6, desk: 0.6, misc: 0.4, watch: 0.3, penp: 0.1 }
+  };
+  // باقي الأقسام: أول كلمة بتطابق اسم المنتج بتحدد مكانه
+  var TOPW = {
+    flags: [/طقم علم مقام/, /مقام|تشريفات|^سارية$/, /مكتبي/],
+    paper: [/أكياس/, /كرت شخصي/, /بروشور/, /ظرف|أظرف|ظروف/, /فولدر|ملفات/, /دفتر|دفاتر/, /استيكر/],
+    signs: [/كانفاس/, /^فلكس/, /رول أب/, /فينيل/]
+  };
+  function top() { return TOP[cur] || TOP.sy; }
+  function word(x) { var w = TOPW[x.s] || [], i = 0; while (i < w.length && !w[i].test(x.n)) i++; return i; }
+  function best(a) {
+    var w = top(), n = {};
+    a.forEach(function (x, i) {
+      var g = (local(x) ? 0 : 1e4), u = x.u === 'vip' && /^جراب/.test(x.n) ? 'misc' : x.u, k = (g ? 'b' : 'a') + u;   // جراب القلم مو علبة هدايا
+      n[k] = (n[k] || 0) + 1;
+      x._o = g + (x.s === 'gifts' ? n[k] / (w[u] || 0.2) : word(x)); x._i = i;
+    });
+    return a.sort(function (x, y) { return x._o - y._o || x._i - y._i; });
+  }
   function norm(s) { return String(s || '').toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ').trim(); }
   function list() {
     var q = qOf();
@@ -341,7 +365,8 @@
     }
     if (st.org === 'a') a = a.filter(local);
     if (st.org === 'b') a = a.filter(function (x) { return !local(x); });
-    return a.sort(function (x, y) { return (local(y) - local(x)) || (st.sec === 'offers' ? (y.st || 0) - (x.st || 0) : 0) || ((y.t ? 1 : 0) - (x.t ? 1 : 0)) || ((x.r || x.k) > (y.r || y.k) ? 1 : -1); });
+    a.sort(function (x, y) { return (local(y) - local(x)) || (st.sec === 'offers' ? (y.st || 0) - (x.st || 0) : 0) || ((y.t ? 1 : 0) - (x.t ? 1 : 0)) || ((x.r || x.k) > (y.r || y.k) ? 1 : -1); });
+    return q || st.sec === 'offers' ? a : best(a);
   }
   function wa(x) {
     var c = code(x, main(x));
@@ -381,12 +406,16 @@
     var subs = $('ms-subs');
     subs.hidden = !!q || st.sec !== 'gifts';
     $('ms-org').hidden = !q && SOON.indexOf(st.sec) >= 0;
-    subs.innerHTML = [['all', 'الكل']].concat(data.u).filter(function (u) { return u[0] === 'all' || inMk.some(function (x) { return x.s === 'gifts' && x.u === u[0]; }); })
+    subs.innerHTML = [['all', 'الكل']].concat(data.u.slice().sort(function (x, y) { return top()[y[0]] - top()[x[0]]; })).filter(function (u) { return u[0] === 'all' || inMk.some(function (x) { return x.s === 'gifts' && x.u === u[0]; }); })
       .map(function (u) { return '<button type="button" data-u="' + u[0] + '" aria-pressed="' + (st.sub === u[0]) + '">' + esc(u[1]) + '</button>'; }).join('');
     var opts = m.show.length > 1 && (cur || 'intl') !== 'intl' ? [['all', 'الكل'], ['a', m.show[0] === 'LY' ? 'من مركز ليبيا' + (LY_SOON ? ' (قريباً)' : '') : 'من دمشق'], ['b', 'من إسطنبول']] : [];
-    $('ms-org').innerHTML = opts.map(function (o) { return '<button type="button" data-o="' + o[0] + '" aria-pressed="' + (st.org === o[0]) + '">' + o[1] + '</button>'; }).join('');
+    // المركز زر فلتر صغير جنب البحث (عمار 24 ك1: «احطها اشارة فلترة وحطها جنب البحث مشان اختصر سطر»)
+    var on1 = opts.filter(function (o) { return o[0] === st.org && o[0] !== 'all'; })[0];
+    $('ms-org').hidden = $('ms-org').hidden || !opts.length;
+    $('ms-org').innerHTML = opts.length ? '<details' + (on1 ? ' class="is-on"' : '') + '><summary aria-label="المركز: ' + (on1 ? on1[1] : 'الكل') + '"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary><div>'
+      + opts.map(function (o) { return '<button type="button" data-o="' + o[0] + '" aria-pressed="' + (st.org === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div></details>' : '';
     var sec = data.s.filter(function (s) { return s[0] === st.sec; })[0], a = list();
-    $('ms-count').textContent = q ? a.length + ' نتيجة لـ «' + q + '»' : a.length + ' منتج';
+    $('ms-count').textContent = q ? a.length + ' نتيجة لـ «' + q + '»' : a.length + ' منتج' + (on1 ? ' ' + on1[1] : '');
     var lySoon = LY_SOON && m.show.indexOf('LY') >= 0, note = $('ms-lysoon');
     if (lySoon && !note) {
       note = d.createElement('p'); note.id = note.className = 'ms-lysoon';
@@ -431,8 +460,11 @@
     $('ms-grid').addEventListener('click', function (e) { if (e.target.closest('.ms-card')) { try { sessionStorage.setItem('mdk-shop', JSON.stringify({ u: location.search, y: Math.round(window.scrollY) })); } catch (x) {} } });
     $('ms-secs').addEventListener('click', function (e) { var b = e.target.closest('[data-s]'); if (!b) return; e.preventDefault(); st.sec = b.getAttribute('data-s'); st.sub = 'all'; st.q = ''; $('ms-q').value = ''; st.shown = 48; render(); });
     $('ms-subs').addEventListener('click', function (e) { var b = e.target.closest('[data-u]'); if (!b) return; st.sub = b.getAttribute('data-u'); st.shown = 48; render(); });
-    $('ms-org').addEventListener('click', function (e) { var b = e.target.closest('[data-o]'); if (!b) return; st.org = b.getAttribute('data-o'); st.shown = 48; render(); });
+    $('ms-org').addEventListener('click', function (e) { var b = e.target.closest('[data-o]'); if (!b) return; st.org = b.getAttribute('data-o'); st.shown = 48; render(); var s = $('ms-org').querySelector('summary'); if (s) s.focus(); });
     $('ms-more').addEventListener('click', function () { st.shown += 48; render(); });
+    function shut(back) { var o = $('ms-org').querySelector('details[open]'); if (!o) return; o.open = false; if (back) o.querySelector('summary').focus(); }
+    d.addEventListener('click', function (e) { if (!e.target.closest('#ms-org')) shut(); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(true); });
     var t; $('ms-q').addEventListener('input', function (e) { clearTimeout(t); t = setTimeout(function () { st.q = e.target.value; st.shown = 48; render(); }, 150); });
   }
   function start() {
