@@ -537,7 +537,9 @@ env.globals['desk_catalogue'] = desksets.CATALOGUE
 
 # صورة كل قسم: صور منتجاتنا الحقيقية مرتّبة على ورق مدارك (نماذجها اعتمدها عمار 24 ك1 2026). اللوحات من تصميمنا لحد ما تجي صور شغل حقيقي،
 # و«مطاعم» بطاقة «قريباً» بلا صورة
-SEC_PIC = {s: f'/media/2027/01/sec-{s}.jpg' for s in ('offers', 'gifts', 'flags', 'signs', 'paper', 'textile', 'awards')}
+SEC_PIC = {s: f'/media/2027/01/sec-{s}.jpg' for s in ('offers', 'gifts', 'flags', 'signs', 'paper', 'textile')}
+# الدروع (عمار 24 ك1: «الدروع ما واضحين»): درع خشب وكريستال وميدالية كاملين بشعارنا، بدل صورة درع مقصوصة. اسم جديد لأن الصور بتنحفظ شهر بالمتصفح
+SEC_PIC['awards'] = '/media/2027/01/sec-awards-2.jpg'
 
 
 def sec_pic(sec):
