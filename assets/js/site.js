@@ -678,6 +678,20 @@
     setTimeout(function () { items.forEach(function (el) { if (el.classList.contains('rv') && !el.classList.contains('rv-in')) { var r = el.getBoundingClientRect(); if (r.bottom < 0) { el.classList.add('rv-in'); done(el); } } }); }, 4000);
   })();
 
+  /* ---------- إعلان رمضان: كم يوم ضل، والورقة بتختفي بأول رمضان والإعلان كله بعد العيد ---------- */
+  (function () {
+    var s = $('.rmd'); if (!s) return;
+    var day = function (v) { var p = v.split('-'); return Date.UTC(+p[0], p[1] - 1, +p[2]) / 864e5; }, t = new Date();
+    var now = Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) / 864e5, n = day(s.getAttribute('data-from')) - now;
+    if (now > day(s.getAttribute('data-until'))) { s.hidden = true; return; }
+    if (n < 1) return;
+    var l = $('.rmd-l', s), m = n % 100;
+    var u = LANG === 'en' ? (n === 1 ? 'day' : 'days') + ' to Ramadan' : LANG === 'tr' ? 'gün kaldı'
+      : (n === 2 ? 'يومان' : m >= 3 && m <= 10 ? 'أيام' : m >= 11 ? 'يوماً' : 'يوم') + ' حتى رمضان';
+    l.insertAdjacentHTML('beforeend', '<b>' + n + '</b><small>' + u + '</small>');
+    l.hidden = false;
+  })();
+
   /* ---------- home figures count up once they show (Ammar 7 Nov) ---------- */
   (function () {
     var els = $$('[data-count]'); if (!els.length || reduce || !('IntersectionObserver' in W)) return;
