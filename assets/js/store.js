@@ -222,7 +222,36 @@
   function label() {
     var m = cur || 'intl';
     [].forEach.call(d.querySelectorAll('[data-market-label]'), function (el) { el.innerHTML = '<i class="mk-flag">' + FLAG[m].replace('<svg ', '<svg preserveAspectRatio="xMidYMid slice" ') + '</i><span class="mk-sr">' + T('السوق') + ': ' + T(MK[m].name) + '</span>'; el.parentNode.title = T('السوق') + ': ' + T(MK[m].name); });
-    perMarket();
+    perMarket(); tiles(); ramadan();
+  }
+  // إعلان رمضان: صناديق الصورة الأصلية شغل دمشق وما بتنباع بتركيا، فبهالسوق بتطلع صورة بضاعة إسطنبول (24 ك1)
+  var RMD_IST = ['tr'];
+  function ramadan() {
+    var i = d.querySelector('.rmd-p img'), was, now;
+    if (!i) return;
+    was = i.getAttribute('srcset'); now = was.replace(/ramadan-gifts(-ist)?(-640)?\.webp/g, 'ramadan-gifts' + (RMD_IST.indexOf(cur) >= 0 ? '-ist' : '') + '$2.webp');
+    if (now !== was) { i.setAttribute('srcset', now); i.src = now.split(' ')[0]; }
+  }
+  // العدد تحت مربعات الأقسام (الرئيسية): منتجات سوق الزبون نفسها يلي بيلاقيها جوّا القسم، مو كل المراكز مع بعض (24 ك1)
+  var counts = null;
+  function tiles() {
+    var a = LANG === 'ar' && !box ? [].slice.call(d.querySelectorAll('.sc-t[data-sec]:not(.is-soon)')) : [];
+    if (!a.length) return;
+    if (!counts) {
+      if (counts === null) { counts = false; near(a[0], function () { fetch('/data/store.json').then(function (r) { return r.json(); }).then(function (j) { counts = j.p; tiles(); }).catch(function () {}); }); }
+      return;
+    }
+    a.forEach(function (t) {
+      var sec = t.getAttribute('data-sec'), n = counts.filter(function (x) { return x.s === sec && seen(x); }).length;
+      t.parentNode.hidden = !n;
+      if (n && sec !== 'signs') t.querySelector('.sc-c').textContent = plural(n);
+    });
+  }
+  function plural(n) { var m = n % 100; return n === 1 ? 'منتج واحد' : n === 2 ? 'منتجان' : n + (m >= 3 && m <= 10 ? ' منتجات' : m >= 11 ? ' منتجاً' : ' منتج'); }
+  function near(el, fn) {
+    if (!window.IntersectionObserver) return fn();
+    var o = new IntersectionObserver(function (e) { if (e.some(function (x) { return x.isIntersecting; })) { o.disconnect(); fn(); } }, { rootMargin: '900px 0px' });
+    o.observe(el);
   }
   function choose(m, first) {
     var dlg = pop || (pop = build());
