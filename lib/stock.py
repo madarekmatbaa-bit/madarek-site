@@ -195,7 +195,7 @@ def products(root, categories, listed):
         out.append(_product(910000 + i, title, '', [], CAT.get(sec), cats, SERVICE[title], html, [], {'colours': [], 'kind': sec, 'service': centre, 'sec': sec}))
     for n, title, img in marketstore.PAPER_IST:
         cat, desc, specs = PAPER[title]
-        html = ('<h2>الطباعة والتخصيص</h2><p>نطبعه في إسطنبول بالأوفست أو الديجيتال حسب الكمية، بتصميمك أو بتصميم يجهّزه فريقنا. نرسل لك نموذجاً، ونبدأ التنفيذ بعد موافقتك.</p>'
+        html = ('<h2>الطباعة والتخصيص</h2><p>نطبعه في إسطنبول بالأوفست، بتصميمك أو بتصميم يجهّزه فريقنا. نرسل لك نموذجاً، ونبدأ التنفيذ بعد موافقتك.</p>'
                 '<h2>ملف الطباعة</h2><p>ملف PDF أو AI بألوان CMYK ودقة 300 نقطة في البوصة، مع نزف 3 مم من كل جهة.</p>')
         out.append(_product(920000 + int(n), title, f'TR-{n}', [(f'/media/2027/01/paper-{img}.jpg', title)], cat, cats, desc, html, specs,
                             {'colours': [], 'kind': 'paper', 'ist': True}))

@@ -85,9 +85,14 @@
     for (var i = 0; i < want.length; i++) for (var j = 0; j < cs.length; j++) if (cs[j].indexOf(want[i] + '-') === 0) return cs[j];
     return cs[0] || '';
   }
+  // كمية السلة حسب المنتج (build.cart_qty): المطبوعات من أقل كمية إلها، والباقي 100
+  var CART_Q = /*CART_Q*/{};
+  function baseQ(c) { return CART_Q[(String(c || '').split('/')[0].split('-')[1])] || 100; }
+  function minQ(c) { var q = baseQ(c); return q > 100 ? q : 1; }
   function addItem(it) {
-    for (var i = 0; i < cart.length; i++) if (cart[i].c === it.c && cart[i].n === it.n && (cart[i].o || '') === (it.o || '')) { cart[i].q = (cart[i].q || 0) + (it.q || 100); keep(); return; }
-    cart.push({ c: it.c, n: it.n, o: it.o || '', t: it.t || '', q: it.q || 100 }); keep();
+    if (!it.q) it.q = baseQ(it.c);
+    for (var i = 0; i < cart.length; i++) if (cart[i].c === it.c && cart[i].n === it.n && (cart[i].o || '') === (it.o || '')) { cart[i].q = (cart[i].q || 0) + it.q; keep(); return; }
+    cart.push({ c: it.c, n: it.n, o: it.o || '', t: it.t || '', q: it.q }); keep();
   }
   var cdlg;
   function sendHref() {
@@ -110,7 +115,7 @@
     body.innerHTML = '<ul class="ct-list">' + cart.map(function (x, i) {
       return '<li><span class="ct-ph">' + (x.t ? '<img src="' + esc(x.t) + '" alt="" width="64" height="64" loading="lazy">' : '') + '</span>'
         + '<span class="ct-txt">' + (x.c ? '<bdi class="ms-code">' + esc(x.c) + '</bdi>' : '') + '<b>' + esc(x.n) + '</b>' + (x.o ? '<small>' + esc(x.o) + '</small>' : '') + '</span>'
-        + '<label class="ct-q"><span>' + T('الكمية') + '</span><input type="number" min="1" step="1" inputmode="numeric" value="' + esc(x.q) + '" data-q="' + i + '"></label>'
+        + '<label class="ct-q"><span>' + T('الكمية') + '</span><input type="number" min="' + minQ(x.c) + '" step="1" inputmode="numeric" value="' + esc(x.q) + '" data-q="' + i + '"></label>'
         + '<button type="button" class="ct-x" data-x="' + i + '" aria-label="' + T('احذف') + ' ' + esc(x.n) + '">×</button></li>';
     }).join('') + '</ul>'
       + '<label class="ct-nl"><span>' + T('ملاحظات (الألوان، الشعار، الموعد)') + '</span><textarea class="ct-note" rows="2"></textarea></label>'
@@ -127,6 +132,11 @@
         var x = e.target.closest('[data-x]'); if (x) { cart.splice(+x.getAttribute('data-x'), 1); keep(); drawCart(); return; }
         if (e.target.closest('[data-clear]')) { cart = []; keep(); drawCart(); return; }
         var sd = e.target.closest('.ct-send'); if (sd) sd.href = sendHref();
+      });
+      // الأقل من كمية المنتج بترجع لأقل كمية بعد ما يخلص الكتابة
+      cdlg.addEventListener('change', function (e) {
+        var q = e.target.getAttribute && e.target.getAttribute('data-q');
+        if (q != null && cart[+q].q < minQ(cart[+q].c)) { e.target.value = cart[+q].q = minQ(cart[+q].c); keep(); }
       });
       cdlg.addEventListener('input', function (e) {
         var q = e.target.getAttribute && e.target.getAttribute('data-q');
@@ -175,7 +185,7 @@
       if (/كمية|العدد|quantity|qty|adet|miktar/i.test(lb)) { out.q = parseInt(v.replace(/[^0-9]/g, ''), 10) || 0; if (!/^[0-9,. ]+$/.test(v)) opts.push(lb + ': ' + v); }
       else opts.push(lb + ': ' + v);
     });
-    if (qi) out.q = Math.max(1, parseInt(qi.value, 10) || 1);
+    if (qi) out.q = Math.max(+qi.min || 1, parseInt(qi.value, 10) || 1);
     if (!out.q) out.q = 1;
     out.o = opts.join(LANG === 'ar' ? '، ' : ', ');
     return out;
@@ -218,7 +228,7 @@
       if (k) k.href = askHref();
     });
     function mark() { [].forEach.call(pdp.querySelectorAll('.m-qtys [data-q]'), function (b) { b.classList.toggle('is-on', b.getAttribute('data-q') === $('pq').value); }); }
-    if ($('pq')) $('pq').addEventListener('input', mark);
+    if ($('pq')) { $('pq').addEventListener('input', mark); $('pq').addEventListener('change', function () { if (+this.value < +this.min) { this.value = this.min; mark(); } }); }
   }
 
   /* الزر بالراس والنافذة */
