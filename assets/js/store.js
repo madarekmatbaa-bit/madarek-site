@@ -228,13 +228,13 @@
     [].forEach.call(d.querySelectorAll('[data-market-label]'), function (el) { el.innerHTML = '<i class="mk-flag">' + FLAG[m].replace('<svg ', '<svg preserveAspectRatio="xMidYMid slice" ') + '</i><span class="mk-sr">' + T('السوق') + ': ' + T(MK[m].name) + '</span>'; el.parentNode.title = T('السوق') + ': ' + T(MK[m].name); });
     perMarket(); tiles(); ramadan(); orgs();
   }
-  // إعلان رمضان: صناديق الصورة الأصلية شغل دمشق وما بتنباع بتركيا ولا بليبيا، فبهالسوقين بتطلع صورة بضاعة إسطنبول (24 ك1)
-  var RMD_IST = ['tr', 'ly'];
+  // إعلان رمضان: صناديق الصورة الأصلية وكيسها شغل دمشق وما بينباعوا بتركيا ولا بليبيا، فبهالسوقين بتطلع صورة طقم من إسطنبول (24 ك1)
+  var RMD_TR = ['tr', 'ly'];
   function ramadan() {
-    var i = d.querySelector('.rmd-p img'), was, now;
+    var i = d.querySelector('.rmd-p img'), tr = RMD_TR.indexOf(cur) >= 0, was, now;
     if (!i) return;
-    was = i.getAttribute('srcset'); now = was.replace(/ramadan-gifts(-ist)?(-640)?\.webp/g, 'ramadan-gifts' + (RMD_IST.indexOf(cur) >= 0 ? '-ist' : '') + '$2.webp');
-    if (now !== was) { i.setAttribute('srcset', now); i.src = now.split(' ')[0]; }
+    was = i.getAttribute('srcset'); now = was.replace(/ramadan-gifts(-tr)?(-640)?\.webp/g, 'ramadan-gifts' + (tr ? '-tr' : '') + '$2.webp');
+    if (now !== was) { i.alt = tr ? 'طقم هدايا: دفتر وقلم وميدالية ومطرة' : 'علب هدايا وكيس هدايا'; i.setAttribute('srcset', now); i.src = now.split(' ')[0]; }
   }
   // العدد تحت مربعات الأقسام (الرئيسية): منتجات سوق الزبون نفسها يلي بيلاقيها جوّا القسم، مو كل المراكز مع بعض (24 ك1)
   var counts = null;
