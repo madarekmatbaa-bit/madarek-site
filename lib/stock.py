@@ -92,6 +92,17 @@ def _product(pid, name, sku, imgs, cat, cats, desc, html, specs, extra):
     return p
 
 
+# صفحات أقلام نزلت 24 ك1 وبعدها انضمّ كل موديل بألوانه بصفحة وحدة: الاسم القديم ← رقم الصفحة هلق
+MERGED = {'قلم بلاستيك أبيض بمشبك ملوّن SY-1021': '1021', 'قلم بلاستيك SY-1027': '1021', 'قلم معدن SY-1143': '1143', 'قلم معدن SY-1144': '1143',
+          'قلم معدن SY-1152': '1152', 'قلم معدن SY-1155': '1152', 'قلم معدن SY-1153': '1153', 'قلم معدن SY-1154': '1153',
+          'قلم معدن SY-1148': '1148', 'قلم معدن SY-1149': '1148', 'قلم معدن SY-1137': '1147', 'قلم معدن SY-1157': '1141'}
+
+
+def moved(products):
+    by = {p['name'].rsplit('-', 1)[-1]: p['path'] for p in products if p.get('site_only')}
+    return {_path(a): by[n] for a, n in MERGED.items()}
+
+
 def products(root, categories):
     codes = json.load(open(os.path.join(root, 'data/codes_2027.json'), encoding='utf-8'))
     extra = json.load(open(os.path.join(root, 'data/market_extra.json'), encoding='utf-8'))
@@ -99,7 +110,7 @@ def products(root, categories):
     models = {}
     for x in extra:
         o = codes[x['key']]
-        if marketstore.LIBYA_STOCK_SOON and o['c'] == ['LY']:
+        if o.get('same') or marketstore.LIBYA_STOCK_SOON and o['c'] == ['LY']:
             continue
         models.setdefault(o['n'], []).append((x, o))
     out = []

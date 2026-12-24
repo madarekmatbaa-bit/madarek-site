@@ -139,6 +139,13 @@ def strip_html(html):
 # so the translation keys stay as they are. Order matters: the longer phrase first. An empty replacement drops the sentence.
 PHRASES = {
     'ar': [
+        # بعد اختصار الكتابات (24 ك1): نفس الوعود بلا كلمات الربط
+        (r'(?:كذلك |علاوة على ذلك، )?يظهر السعر مباشرة عند اختيار [^.<]*\.\s?', ''),
+        (r'<h3[^>]*>كيف نحدد الأسعار؟</h3>', '<h3>كيف تحصل على السعر؟</h3>'),
+        (r'(?:في الواقع، )?يظهر لكل منتج سعر يبدأ من أقل كمية متاحة\. بينما تتغير الأسعار حسب الكمية وطريقة الطباعة وبلد التسليم\. لذلك نرسل', 'السعر حسب الكمية وطريقة الطباعة وبلد التسليم. أرسل طلبك ونرسل'),
+        (r'سعرها مناسب للكميات الكبيرة', 'تناسب الكميات الكبيرة'),
+        (r'، وبيطلع السعر مباشرة', '، ونرسل لكم عرض السعر'),
+        (r'سعر النسخة = الغلاف \+ الإضافات المختارة\.\s?', ''),
         # جمل بتحكي عن سعر معروض وهو انشال (جولة 24 ك1)
         (r'السعر للقطعة دون طباعة الشعار\.\s?(?=نسعّر)', ''),
         (r'سعر الطقم الواحد للكمية 100 طقم وأكثر، دون طباعة الشعار والشحن', 'للكمية 100 طقم وأكثر'),
@@ -177,6 +184,14 @@ PHRASES = {
         (r'الأسعار في المتجر (?:بالدولار )?(?:و)?لا تشمل الشحن[،.] لذلك نحسب(?:ه ونوضحه| الشحن إلى مصراتة ونوضحه| تكلفة الشحن إلى مدينتك ونوضحها)', 'نحسب الشحن إلى مدينتك ونوضحه'),
     ],
     'en': [
+        # بعد اختصار الكتابات (24 ك1)
+        (r'The price shows as soon as you choose [^.<]*\.\s?', ''),
+        (r'How do we set prices\?', 'How do you get a price?'),
+        (r'Each product shows a price starting from the smallest quantity\. Prices change with quantity, print method and delivery country\. So we send', 'The price depends on quantity, print method and delivery country. Send us your request and we send'),
+        (r'affordably priced for large quantities', 'well suited to large quantities'),
+        (r'and quantity for an instant price\.', 'and quantity, and we send you a quote.'),
+        (r'Price per copy = cover \+ selected add-ons\.\s?', ''),
+        (r' at clear prices(?=[.,])', ''),
         # جمل بتحكي عن سعر معروض وهو انشال (جولة 24 ك1)
         (r'Price per piece without logo printing\.\s?(?=We price)', ''),
         (r'Price per set for ([^.<]*? sets or more), excluding logo printing and shipping', 'For \\1'),
@@ -214,6 +229,14 @@ PHRASES = {
         (r'Shop prices (?:are in USD and )?exclude shipping(?:\. We|, so we) calculate', 'We calculate'),
     ],
     'tr': [
+        # بعد اختصار الكتابات (24 ك1)
+        (r'(?:Adedi seçtiğinizde fiyat hemen görünür|Üstte [^.<]*? seçince fiyat anında görünür)\.\s?', ''),
+        (r'; fiyat anında görünür\.', '; teklifi size gönderelim.'),
+        (r'Fiyatları nasıl belirliyoruz\?', 'Fiyat nasıl alınır?'),
+        (r'Her üründe en küçük adetten başlayan bir fiyat görünür\. Fiyatlar adede, baskı yöntemine ve teslimat ülkesine göre değişir\. Bu yüzden', 'Fiyat adede, baskı yöntemine ve teslimat ülkesine göre değişir. Talebinizi gönderin,'),
+        (r'Fiyatı büyük adetler için uygundur', 'Büyük adetler için uygundur'),
+        (r'Adet fiyatı = kapak \+ seçilen ilaveler\.\s?', ''),
+        (r' net fiyatlarla sunuyoruz', ' sunuyoruz'),
         # جمل بتحكي عن سعر معروض وهو انشال (جولة 24 ك1)
         (r'Adet fiyatı logo baskısız geçerlidir\.\s?(?=Baskı)', ''),
         (r'set ve üzeri için set başına fiyat; logo baskısı ve kargo hariç', 'set ve üzeri için geçerlidir'),

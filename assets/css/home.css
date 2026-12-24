@@ -287,12 +287,13 @@ html[dir=ltr] .home .mdk-h2,html[dir=ltr] .home .mdk-agb h2,html[dir=ltr] .home 
 .home .mdk-team .mdk-person .who b{font-size:18px;margin-bottom:6px}
 .home .mdk-team .mdk-person .who span{font-size:14.5px;color:var(--text-3)}
 @media (max-width:640px){
-  .home .mdk-team .mdk-people{grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:0}
+  .home .mdk-team .mdk-people{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;border-bottom:0}   /* كل البطاقات نفس الحجم (عمار 24 ك1) */
   .home .mdk-team .mdk-person{padding:22px 10px;border-bottom:1px solid var(--line)}
   .home .mdk-team .mdk-person:nth-child(odd){border-inline-start:0}
   .home .mdk-team .mdk-person:last-child:nth-child(odd){grid-column:1/-1}
   .home .mdk-team .mdk-person:last-child:nth-child(odd) p{max-width:260px}
   .home .mdk-team .mdk-person .who b{font-size:16.5px}
+  [dir=ltr] .home .mdk-team .mdk-person .who b,.home[dir=ltr] .mdk-team .mdk-person .who b{font-size:14.5px;white-space:nowrap}
 }
 
 /* ---------- الختام: دعوة للتواصل بلون الزر، والأرقام قائمة بلا بطاقات ---------- */

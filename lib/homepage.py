@@ -31,7 +31,20 @@ def fold_about(html):
     """نص القسم تحت منتجاته (عمار 23 ك1 2026: «اختصر الأشياء اللي ما لها داعي وحافظ على الـSEO»): أول فقرة ظاهرة، وكل عنوان بيفتح نصه."""
     parts = re.split(r'(?=<h2[ >])', html)
     folded = [re.sub(r'^(<h2.*?</h2>)(.*)$', r'<details class="m-fold"><summary>\1</summary>\2</details>', p.rstrip(), flags=re.S) for p in parts[1:]]
+    # الظاهر جملتين، والباقي بأول قسم مطوي (عمار 24 ك1 2026: «بدي نختصر الكتابات»)
+    m = re.match(r'(\s*(?:<div[^>]*>\s*)*<p>)((?:(?!</p>).)*?\.(?:\s(?:(?!</p>)[^.])*\.)?) ((?:(?!</p>).)+)(</p>.*)$', parts[0], flags=re.S)
+    if m and folded:
+        parts[0] = m[1] + m[2] + m[4]
+        folded[0] = folded[0].replace('</summary>', f'</summary><p>{m[3]}</p>', 1)
     return parts[0] + ''.join(folded)
+
+
+def fold_product(html):
+    """وصف المنتج: أول قسم ظاهر، والباقي كل عنوان بينفتح لحاله."""
+    parts = re.split(r'(?=<h2[ >])', html)
+    shown = 1 if parts[0].strip() else 2
+    return ''.join(parts[:shown]) + ''.join(
+        re.sub(r'^(<h2.*?</h2>)(.*)$', r'<details class="m-fold"><summary>\1</summary>\2</details>', p.rstrip(), flags=re.S) for p in parts[shown:])
 
 
 def fold_steps(html):

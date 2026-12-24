@@ -49,7 +49,7 @@ def _cols(model, codes):
     """حروف ألوان الموديل (lib/colours.py): SY-1023/R."""
     g = (codes.get(model) or {}).get('grp')
     if g:
-        return [o['col'] for k, o in sorted(codes.items()) if o.get('grp') == g]
+        return [o['col'] for k, o in sorted(codes.items()) if o.get('grp') == g and o.get('col')]
     return [codes[k]['col'] for k in sorted(codes) if k.startswith(model + '-V') and codes[k].get('col')]
 
 
@@ -90,7 +90,7 @@ def store_rows(products, thumb_of):
                          h=p['path'], o=_olds(p['sku'], codes), v=n, st=o.get('st', 0), cl=_cols(p['sku'], codes)))
     for x in extra:
         o = codes[x['key']]
-        if LIBYA_STOCK_SOON and o['c'] == ['LY']:
+        if o.get('same') or LIBYA_STOCK_SOON and o['c'] == ['LY']:
             continue
         if o['n'] in seen:
             continue

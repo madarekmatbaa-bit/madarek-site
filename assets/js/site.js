@@ -54,7 +54,7 @@
     return '<article class="m-card" data-id="' + p.i + '"><a class="m-card-media" href="' + esc(p.u) + '" tabindex="-1" aria-hidden="true">' + (p.t ? '<img src="' + esc(p.t) + '" width="430" height="430" alt="' + esc(p.a) + '" loading="lazy" decoding="async">' : '<span class="m-noph"><b>' + esc(p.n) + '</b></span>') +
       (p.t2 ? '<img class="m-card-alt" src="' + esc(p.t2) + '" width="430" height="430" alt="" loading="lazy" decoding="async">' : '') +
       '</a><div class="m-card-body"><p class="m-card-cat">' + esc(p.cn) + '</p><h3 class="m-card-title"><a href="' + esc(p.u) + '">' + esc(p.n) + '</a></h3><p class="m-card-price">' + (p.h || '') +
-      (p.b ? '<span class="m-card-off">-' + p.b + '%</span>' : '') + '</p></div></article>';
+      (p.b ? '<span class="m-card-off">-' + p.b + '%</span>' : '') + '</p>' + (p.w && W.mdkOrg ? '<p class="m-card-org" data-w="' + esc(p.w) + '">' + W.mdkOrg(p.w) + '</p>' : '') + '</div></article>';
   }
   function listFor(data, cat, orderby) {
     var set = null;
