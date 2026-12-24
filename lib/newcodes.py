@@ -5,6 +5,7 @@
 """
 import re
 
+import giftnames
 import marketstore
 
 _map, _rx = {}, None
@@ -31,7 +32,10 @@ def setup(products):
 
 
 def text(s):
-    if not s or 'MD' not in s:
+    if not s:
+        return s
+    s = giftnames.text(s)
+    if 'MD' not in s:
         return s
     return _rx.sub(lambda m: _map[m.group(1)], s)
 
