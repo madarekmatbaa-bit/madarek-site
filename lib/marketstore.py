@@ -80,6 +80,9 @@ TWINS = {'5310', '5311', '5312', '5313', '5314', '3028', '8079'}
 # صورتهن اسم مكتوب، ناطرين صور حقيقية من عمار
 NO_PHOTO = {'7129', '7130', '6198', '6201', '4079', '4081', '5210'}
 
+# مكانه بالمتجر بعد رقم تاني، جنب يلي بيشبهه (عمار 24 ك1 عن قلم «زجل»). الترتيب العادي حسب الرقم
+AFTER = {'1138': '1129'}
+
 
 def store_rows(products, thumb_of):
     codes = json.load(open(os.path.join(ROOT, 'data/codes_2027.json')))
@@ -117,6 +120,8 @@ def store_rows(products, thumb_of):
         rows.append(dict(k=n, y=None, c='TR', s='paper', u='', n=name, t=thumb_of(f) if os.path.exists(ROOT + f) else '', h=pages.get(name, ''), o='', v=0, st=0))
     for r in rows:
         r['n'] = bare(r['n'])
+        if r['k'] in AFTER and r['c'] == 'SY':
+            r['r'] = AFTER[r['k']] + '~'
     rows = [r for r in rows if r['k'] not in TWINS]
     # يلي صورته كتابة بس بيطلع بآخر قسمه لحد ما تجي صورته
     rows.sort(key=lambda r: r['k'] in NO_PHOTO)

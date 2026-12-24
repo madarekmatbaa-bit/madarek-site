@@ -341,7 +341,7 @@
     }
     if (st.org === 'a') a = a.filter(local);
     if (st.org === 'b') a = a.filter(function (x) { return !local(x); });
-    return a.sort(function (x, y) { return (local(y) - local(x)) || (st.sec === 'offers' ? (y.st || 0) - (x.st || 0) : 0) || ((y.t ? 1 : 0) - (x.t ? 1 : 0)) || (x.k > y.k ? 1 : -1); });
+    return a.sort(function (x, y) { return (local(y) - local(x)) || (st.sec === 'offers' ? (y.st || 0) - (x.st || 0) : 0) || ((y.t ? 1 : 0) - (x.t ? 1 : 0)) || ((x.r || x.k) > (y.r || y.k) ? 1 : -1); });
   }
   function wa(x) {
     var c = code(x, main(x));
