@@ -13,9 +13,11 @@ Rules for what is written here:
 import html as H
 import json
 import re
+import sys
 import urllib.parse as up
 
 import cityuse
+import syria
 
 SITE = 'https://www.madarekmatbaa.com'
 SHARE_IMG = SITE + '/media/2026/10/madarek-share-2026.jpg'
@@ -470,6 +472,7 @@ def setup(catalog, pages_raw, contacts):
     waves = re.search(r'<svg aria-hidden="true" class="mdk-waves".*?</svg>', paths[CITIES[0]['page']]['parts'][0][1], flags=re.S)
     _S.update(by_sku=by_sku, var=var, cats=cats, cat_products=cat_products, low=low, price=price, style=style.group(0),
               waves=waves.group(0) if waves else '')
+    syria.setup(sys.modules[__name__], catalog['products'])
 
 
 def page_path(city, svc):
@@ -647,14 +650,20 @@ def render(city, svc):
 
 
 def pages():
-    return [render(c, s) for c in CITIES for s in SERVICES]
+    return [render(c, s) for c in CITIES for s in SERVICES] + syria.pages()
 
 
 def city_section(path, html):
     """The city's own page lists its services, with a price each, above its questions."""
     city = next((c for c in CITIES if c['path'] == path), None)
     if not city:
-        return html
+        if path != MARKETS['sy']['hub_path']:
+            return html
+        at = html.find('<h2 class="mdk-h2">أسئلة شائعة')
+        at = html.rfind('<section', 0, at) if at > 0 else -1
+        if at < 0:
+            raise SystemExit('localpages: the questions section moved on the Syria page')
+        return html[:at] + syria.hub_section() + html[at:]
     at = html.find('<h2 class="mdk-h2">أسئلة شائعة')
     at = html.rfind('<section', 0, at) if at > 0 else -1
     if at < 0:
