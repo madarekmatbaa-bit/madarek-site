@@ -64,6 +64,7 @@ import desksets  # noqa: E402
 import hidden  # noqa: E402
 import newcodes  # noqa: E402
 import pdpcopy  # noqa: E402
+import shorttext  # noqa: E402
 
 images.setup(MEDIA, CACHE)
 background.setup(ROOT)
@@ -110,6 +111,9 @@ _raw = open(os.path.join(ROOT, 'content/pages-raw.json'), encoding='utf-8').read
 for _a, _b in SOURCE_FIX:
     _raw = _raw.replace(json.dumps(_a, ensure_ascii=False)[1:-1], json.dumps(_b, ensure_ascii=False)[1:-1])
 pages_raw = json.loads(background.apply(one_number(_raw)))
+_short = set()
+catalog, pages_raw = shorttext.apply(catalog, _short), shorttext.apply(pages_raw, _short)
+shorttext.check(_short)
 nav = J('content/nav.json')
 order = {pid: i for i, pid in enumerate(J('data/order_menu.json'))}
 icons = J('assets/icons.json')
@@ -393,6 +397,7 @@ for _c in catalog['categories']:
         while _up and not cat_count.get(_up, 0):
             _up = cats[_up]['parent']
         off_to[_c['path']] = cats[_up]['path'] if _up else '/shop/'
+off_to.update(stock.moved(products))
 _off_dec = {up.unquote(k): v for k, v in off_to.items()}
 
 
@@ -467,6 +472,20 @@ def discount(p):
     return round(best * 100) if best >= 0.01 else 0
 
 
+def org_of(p):
+    """مركز التنفيذ على كل بطاقة (عمار 24 ك1 2026: «ما محطوت وين مركز التنفيذ هون»): (المراكز|القسم|بالمخزن، والنص بلا جافاسكربت).
+    store.js بيحط العلم والمدة حسب السوق، بنفس جمل صفحة «المنتجات»."""
+    c = marketstore.product_codes(p.get('sku'))
+    if c:
+        cs, sec, stock_ = c['centres'], c['sec'], c['stock']
+    elif p.get('service'):
+        cs, sec, stock_ = p['service'].split(','), p['sec'], 0
+    else:
+        return None
+    t = 'جاهز في مخزن دمشق' if stock_ else 'من مركز إسطنبول' if 'TR' in cs else 'يُنفّذ في دمشق'
+    return dict(w=f"{','.join(cs)}|{sec}|{stock_}", t=t)
+
+
 def card_model(p):
     imgs = p['images']
     return {
@@ -476,7 +495,7 @@ def card_model(p):
         'alt': (imgs[0]['alt'] or p['name']) if imgs else p['name'],
         'catlinks': catlinks(p), 'price_html': price_html(p['price'], p['type'] == 'variable'),
         'price_short': price_short(p), 'badge': discount(p),
-        'catname': cats[primary_cat(p)]['name'] if primary_cat(p) else '',
+        'catname': cats[primary_cat(p)]['name'] if primary_cat(p) else '', 'org': org_of(p),
     }
 
 
@@ -491,7 +510,7 @@ def search_index():
         rows.append({
             'i': p['id'], 'n': p['name'], 'u': p['path'], 't': cm['thumb'], 't2': cm['thumb2'], 'a': cm['alt'],
             'c': p['cats'], 'p': low_price(p) if SHOW_PRICES else None, 'd': p.get('date') or '', 's': p.get('sku') or '',
-            'h': cm['price_short'], 'b': cm['badge'], 'cn': cm['catname'],
+            'h': cm['price_short'], 'b': cm['badge'], 'cn': cm['catname'], 'w': cm['org']['w'] if cm['org'] else '',
             'k': ' '.join(marketstore.product_codes(p.get('sku')) and marketstore.product_codes(p.get('sku'))['codes'] or []),
         })
     cl = {c['id']: [c['name'], c['path']] for c in catalog['categories']}
@@ -741,7 +760,7 @@ def home_works_html():
                     for n, plus, label in HOME_STATS)
     return ('<section class="mdk mdk-sec mdk-works"><div class="mdk-wrap">'
             '<div class="mdk-head"><div><h2 class="mdk-h2">من شغلنا</h2>'
-            '<p class="mdk-lead">صور من طلبيات سلّمناها، لا نماذج تصميم.</p></div>'
+            '<p class="mdk-lead">طلبيات سلّمناها.</p></div>'
             '<a class="mdk-link" href="/contact-us/">اطلب عرض سعر</a></div>'
             f'<div class="mdk-works-rail" data-hs><div class="mdk-works-list m-hs-list">{cards}</div>'
             f'<button type="button" class="m-hs-btn m-hs-prev" tabindex="-1" aria-hidden="true">{ico("caret-left")}</button>'
@@ -1275,7 +1294,7 @@ def product_model(p, idx):
         'prev': {'name': prev['name'], 'path': prev['path']} if prev else None,
         'next': {'name': nxt['name'], 'path': nxt['path']} if nxt else None,
         'back': cats[pc]['path'] if pc else '/shop/',
-        'tabs': [dict(t, html=clean_specs(t['html']) if t['id'] == 'specs' else relink(t['html']),
+        'tabs': [dict(t, html=clean_specs(t['html']) if t['id'] == 'specs' else homepage.fold_product(relink(t['html'])),
                       title={'معلومات إضافية': 'المواصفات'}.get(t['title'], t['title'])) for t in p['tabs']],
         'form': None, 'sel': None,
     }

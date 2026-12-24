@@ -28,6 +28,10 @@
     'الطباعة والتجهيز من أسبوع إلى 10 أيام بعد اعتماد التصميم.': ['Printing and packing take one week to 10 days after you approve the design.', 'Baskı ve hazırlık, tasarım onayından sonra bir hafta ile 10 gün sürer.'],
     'جاهز في مركز ليبيا': ['In stock in Libya', 'Libya merkezinde stokta'], 'نطبع شعارك بعد اعتماد التصميم.': ['We print your logo after you approve the design.', 'Logonuzu tasarım onayından sonra basarız.'],
     'من إسطنبول: خلال أسبوعين': ['From Istanbul: within two weeks', 'İstanbul’dan: iki hafta içinde'], 'من إسطنبول: من أسبوعين إلى 3 أسابيع': ['From Istanbul: two to 3 weeks', 'İstanbul’dan: iki ile 3 hafta arası'],
+    'من مركز دمشق': ['From our Damascus centre', 'Şam merkezimizden'], 'من دمشق · من أسبوعين إلى 3 أسابيع': ['From Damascus · two to 3 weeks', 'Şam’dan · iki ile 3 hafta'],
+    'يُنفّذ في دمشق · أسبوع إلى 10 أيام': ['Made in Damascus · one week to 10 days', 'Şam’da üretim · bir hafta ile 10 gün'],
+    'من إسطنبول · 2 إلى 3 أسابيع': ['From Istanbul · 2 to 3 weeks', 'İstanbul’dan · 2 ile 3 hafta'], 'من إسطنبول · أسبوعان': ['From Istanbul · two weeks', 'İstanbul’dan · iki hafta'],
+    'من إسطنبول · من أسبوعين إلى 3 أسابيع': ['From Istanbul · 2 to 3 weeks', 'İstanbul’dan · 2 ile 3 hafta'],
     'من مركز إسطنبول': ['From our Istanbul centre', 'İstanbul merkezimizden'], 'نؤكد لك المدة في عرض السعر.': ['We confirm the timing in the quote.', 'Süreyi teklifte teyit ederiz.'],
     'يتوفر شحن جوي عند الطلب.': ['Air freight is available on request.', 'Talep üzerine havayolu kargo mümkündür.'],
     'مستعجل؟ يتوفر شحن أسرع خلال 10 أيام بكلفة إضافية.': ['In a hurry? Faster shipping within 10 days is available at extra cost.', 'Aceleniz mi var? Ek ücretle 10 gün içinde hızlı sevkiyat mümkündür.']
@@ -222,10 +226,10 @@
   function label() {
     var m = cur || 'intl';
     [].forEach.call(d.querySelectorAll('[data-market-label]'), function (el) { el.innerHTML = '<i class="mk-flag">' + FLAG[m].replace('<svg ', '<svg preserveAspectRatio="xMidYMid slice" ') + '</i><span class="mk-sr">' + T('السوق') + ': ' + T(MK[m].name) + '</span>'; el.parentNode.title = T('السوق') + ': ' + T(MK[m].name); });
-    perMarket(); tiles(); ramadan();
+    perMarket(); tiles(); ramadan(); orgs();
   }
-  // إعلان رمضان: صناديق الصورة الأصلية شغل دمشق وما بتنباع بتركيا، فبهالسوق بتطلع صورة بضاعة إسطنبول (24 ك1)
-  var RMD_IST = ['tr'];
+  // إعلان رمضان: صناديق الصورة الأصلية شغل دمشق وما بتنباع بتركيا ولا بليبيا، فبهالسوقين بتطلع صورة بضاعة إسطنبول (24 ك1)
+  var RMD_IST = ['tr', 'ly'];
   function ramadan() {
     var i = d.querySelector('.rmd-p img'), was, now;
     if (!i) return;
@@ -316,6 +320,14 @@
     return { cls: 'tr', t: 'من مركز إسطنبول' };
   }
   var DOT = { sy: '<i class="ms-flag">' + FLAG.sy + '</i>', ly: '<i class="ms-flag">' + FLAG.ly + '</i>', tr: '<i class="ms-flag">' + FLAG.tr + '</i>' };
+  /* المركز والمدة على بطاقات باقي الموقع (الرئيسية، الأقسام، المنتجات ذات الصلة، البحث)، ومنتج مو لهالسوق بيقول مركزه بس */
+  function org(w) {
+    var p = w.split('|'), x = { c: p[0], s: p[1], st: +p[2] }, o = where(x);
+    if (!seen(x)) o = main(x) === 'SY' ? { cls: 'sy', t: 'من مركز دمشق' } : { cls: 'tr', t: 'من مركز إسطنبول' };
+    return DOT[o.cls] + '<span>' + esc(T(o.t)) + '</span>';
+  }
+  window.mdkOrg = org;
+  function orgs() { [].forEach.call(d.querySelectorAll('.m-card-org[data-w]'), function (el) { el.innerHTML = org(el.getAttribute('data-w')); }); }
   function local(x) { var c = main(x); return c === 'SY' || c === 'LY'; }
   function qOf() { return norm(st.q).replace(/^(sy|tr|ly|cn)-/, '').replace(/\/.*$/, ''); }
   function norm(s) { return String(s || '').toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ').trim(); }
