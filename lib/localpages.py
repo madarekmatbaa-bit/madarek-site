@@ -15,6 +15,8 @@ import json
 import re
 import urllib.parse as up
 
+import cityuse
+
 SITE = 'https://www.madarekmatbaa.com'
 SHARE_IMG = SITE + '/media/2026/10/madarek-share-2026.jpg'
 TIPS = '/print-tips/'
@@ -22,10 +24,10 @@ TIPS = '/print-tips/'
 # ---------------------------------------------------------------- markets and cities
 MARKETS = {
     'sy': dict(name='سوريا', hub='/markets/مطبعة-في-سوريا/', contact='سوريا',
-               time='من اعتماد التصميم إلى التسليم في {city}: من 8 إلى 13 يوماً. التنفيذ يأخذ من 7 إلى 10 أيام، والتوصيل من يوم إلى 3 أيام.',
-               time_short='التسليم خلال 8 إلى 13 يوماً من اعتماد التصميم، والتوصيل مجاني',
-               ship_line='<b>التوصيل داخل سوريا:</b> من يوم إلى 3 أيام، وهو مجاني.',
-               price_note='التوصيل داخل سوريا مجاني.', price_note_np='التوصيل داخل سوريا مجاني.',
+               time='التنفيذ في دمشق من أسبوع إلى 10 أيام بعد اعتماد التصميم، ثم التوصيل إلى {city} من يوم إلى 3 أيام.',
+               time_short='التنفيذ من أسبوع إلى 10 أيام، والتوصيل من يوم إلى 3 أيام',
+               ship_line='<b>التوصيل داخل سوريا:</b> من يوم إلى 3 أيام.',
+               price_note='كلفة التوصيل نوضحها في عرض السعر.', price_note_np='كلفة التوصيل نوضحها في عرض السعر.',
                last_step='نسلّمك الطلبية في {city}، وتدفع الباقي عند التجهيز.'),
     'ly': dict(name='ليبيا', hub='/markets/مطبعة-في-ليبيا/', contact='ليبيا',
                time='التنفيذ يأخذ من 7 إلى 10 أيام بعد اعتماد التصميم. بعده يأخذ الشحن البحري من أسبوعين إلى ثلاثة من الباب إلى الباب.',
@@ -35,9 +37,9 @@ MARKETS = {
                price_note_np='كلفة الشحن إلى {city} نحسبها ونوضحها في عرض السعر.',
                last_step='تدفع الباقي عند تجهيز البضاعة، ثم نشحنها إلى مصراتة.'),
     'iq': dict(name='العراق', hub='/markets/مطبعة-في-العراق/', contact='العراق',
-               time='التنفيذ يأخذ من 7 إلى 10 أيام بعد اعتماد التصميم، ثم نحو 10 أيام للشحن إلى {city}.',
-               time_short='التنفيذ من 7 إلى 10 أيام، ثم نحو 10 أيام للشحن',
-               ship_line='<b>الشحن إلى {city}:</b> نحو 10 أيام.',
+               time='الطلبية من إسطنبول تصل إلى {city} خلال أسبوعين تقريباً بعد اعتماد التصميم، ومن دمشق خلال أسبوعين إلى 3 أسابيع.',
+               time_short='نحو أسبوعين من إسطنبول، ومن أسبوعين إلى 3 أسابيع من دمشق',
+               ship_line='<b>التسليم في {city}:</b> نحو أسبوعين من إسطنبول، ومن أسبوعين إلى 3 أسابيع من دمشق.',
                price_note='الأسعار لا تشمل الشحن إلى {city}. نحسبه ونوضحه في عرض السعر.',
                price_note_np='كلفة الشحن إلى {city} نحسبها ونوضحها في عرض السعر.',
                last_step='تدفع الباقي عند تجهيز البضاعة، ثم نشحنها إلى {city}.'),
@@ -603,14 +605,16 @@ def render(city, svc):
         f'<div><ol class="g-steps"><li>ترسل {svc["send"]} وموعدك عبر واتساب.</li><li>نرسل عرض السعر ونموذج التصميم للموافقة.</li>'
         f'<li>بعد دفع 50% نبدأ التنفيذ.</li><li>{m["last_step"].format(city=cn)}</li></ol></div>'
         '</div></div></section>'
+        # who orders it there, in words of its own for each page
+        + cityuse.section(city, svc) +
         # what we need
-        '<section class="mdk g-sec g-alt"><div class="mdk-wrap"><div class="g-head"><h2 class="mdk-h2">ما الذي نحتاجه منك؟</h2></div>'
+        '<section class="mdk g-sec"><div class="mdk-wrap"><div class="g-head"><h2 class="mdk-h2">ما الذي نحتاجه منك؟</h2></div>'
         f'<ul class="g-list loc-need">{lis(svc["tips"])}</ul></div></section>'
         # questions
-        f'<section class="mdk g-sec"><div class="mdk-wrap g-faq"><h2 class="mdk-h2">أسئلة عن {svc["name"]} في {cn}</h2>'
+        f'<section class="mdk g-sec g-alt"><div class="mdk-wrap g-faq"><h2 class="mdk-h2">أسئلة عن {svc["name"]} في {cn}</h2>'
         + ''.join(f'<h3>{q}</h3><p>{a}</p>' for q, a in faq) + '</div></section>'
         # links
-        f'<section class="mdk g-sec g-alt"><div class="mdk-wrap"><div class="g-head"><h2 class="mdk-h2">خدمات طباعة أخرى في {cn}</h2></div>'
+        f'<section class="mdk g-sec"><div class="mdk-wrap"><div class="g-head"><h2 class="mdk-h2">خدمات طباعة أخرى في {cn}</h2></div>'
         '<div class="g-crumbs loc-links">' + ''.join(f'<a href="{page_path(city, s)}">{s["name"]}</a>' for s in others) + '</div>'
         f'<h2 class="mdk-h2 loc-h">{svc["name"]} في مدن أخرى</h2>'
         '<div class="g-crumbs loc-links">' + ''.join(f'<a href="{page_path(c, svc)}">{c["name"]}</a>' for c in cities) + '</div>'

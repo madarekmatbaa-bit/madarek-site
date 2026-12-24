@@ -3,6 +3,10 @@
 "⟦1⟧البريد الإلكتروني⟦/1⟧⟦2⟧sales@madarekmatbaa.com⟦/2⟧",
 "⟦1⟧Email⟦/1⟧⟦2⟧sales@madarekmatbaa.com⟦/2⟧"
 ],
+"00229e2068fdb60c": [
+"⟦1⟧ستاندات عرض وبانرات⟦/1⟧⟦2⟧تُضاف صورة العمل قريباً⟦/2⟧",
+"⟦1⟧Display stands and banners⟦/1⟧⟦2⟧Photo coming soon⟦/2⟧"
+],
 "0022f3ebeb8ef03a": [
 "نشحن جواً أو بحراً، وتدفع الباقي عند تجهيز البضاعة.",
 "We ship by air or sea, and you pay the balance when the goods are ready."
@@ -14,6 +18,10 @@
 "002880a0715dd5bb": [
 "بالإضافة إلى ذلك، نرسل لك نموذج التصميم قبل التنفيذ، وبالتالي تعرف شكل كل قطعة قبل الطباعة.",
 "In addition, we send you a design proof before production, so you know how each piece will look before printing."
+],
+"002a49bbc313d39b": [
+"دفتر ملاحظات غلاف لين",
+"Soft-Cover Notebook"
 ],
 "00333a3acc92f91a": [
 "القاعدة فقط · لعلم ⟨0⟩ سم",
@@ -59,9 +67,17 @@
 "شاحن لاسلكي ⟨0⟩",
 "Wireless Charger ⟨0⟩"
 ],
+"00b728b5705c7368": [
+"قلم بلاستيك أبيض بقبضة ملوّنة — أزرق",
+"White plastic pen with a coloured grip — Blue"
+],
 "00bf23f23a5b639c": [
 "غلاف ملوّن سلوفان مت",
 "Coloured cover with matte lamination"
+],
+"00c749b293bc9c8a": [
+"مغناطيس يحمل شعارك ورقمك، يبقى على الثلاجة أو اللوح المعدني.",
+"A magnet with your logo and number that stays on the fridge or a metal board."
 ],
 "00ca4ce2abfe4635": [
 "طباعة أعلام مكتبية بشعارك | مطبعة مدارك",
@@ -123,9 +139,17 @@
 "المطبوعات الورقية التجارية أساس هوية أي شركة في معاملاتها اليومية. فمثلاً تطلب المحلات والمطاعم والشركات والجهات الحكومية هذا المنتج في عملها اليومي. تصفّح المزيد من ⟦1⟧مطبوعات المطاعم والخدمات⟦/1⟧ أو كل ⟦2⟧منتجات مدارك⟦/2⟧.",
 "Commercial paper printing is the foundation of any company's identity in its daily dealings. Shops, restaurants, companies and government bodies, for example, order this product in their daily work. Browse more ⟦1⟧restaurant and service printing⟦/1⟧ or all ⟦2⟧Madarek products⟦/2⟧."
 ],
+"013d4d8477732846": [
+"دفتر ملاحظات خياطة · ⟨0⟩ سم",
+"Sewn Notebook · ⟨0⟩ cm"
+],
 "013ed4e59d6dc4c7": [
 "علم مقام وتشريفات — القماش فقط",
 "Ceremonial Flag — Fabric Only"
+],
+"013ff80b0a988108": [
+"بنفسجي",
+"Purple"
 ],
 "0149101850916acd": [
 "باقة الأساسي: دفتر وقلم وميدالية | مطبعة مدارك",
@@ -214,6 +238,10 @@
 "024339dbea4883ea": [
 "لقياس الزيارات وتحسين الإعلانات عبر Google وMeta: بموافقتك فقط، ويمكنك سحبها في أي وقت.",
 "To measure visits and improve advertising through Google and Meta: only with your consent, which you can withdraw at any time."
+],
+"0248d0fa52a1afd5": [
+"ستاندات وبانرات للمعارض والفعاليات ونقاط البيع.",
+"Stands and banners for exhibitions, events and points of sale."
 ],
 "025006777a63d97f": [
 "قبعة قطن بشعاركم",
@@ -391,6 +419,10 @@
 "عن شواحن وكابلات",
 "About Chargers and Cables"
 ],
+"03f06ed2c687d76b": [
+"بوستر | مطبعة مدارك",
+"Poster | Madarek Matbaa"
+],
 "04049750fc9e271c": [
 "ورق عادي",
 "Standard Paper"
@@ -402,6 +434,10 @@
 "04205e4952a7e849": [
 "آلية ألمنيوم قابلة للطي مع حقيبة حمل",
 "Foldable Aluminium Mechanism with Carry Bag"
+],
+"0425e4912fcd0852": [
+"ميدالية مفاتيح معدن · مفتاح تنفيس",
+"Metal Keychain · Bleed Key"
 ],
 "0437f757d021505f": [
 "حامل أقلام — معاد التدوير — الكود ⟨0⟩",
@@ -519,6 +555,10 @@
 "رقم الخيار",
 "Option code"
 ],
+"0527254e552c52c9": [
+"قلم بلاستيك ملوّن بمشبك أبيض",
+"Coloured plastic pen with a white clip"
+],
 "053a6ee52aa75439": [
 "لذلك جمعنا جدول الأسعار الكامل أعلى الصفحة بجانب السعر. باختصار، تتوفر الكميات من ⟨0⟩ حتى ⟨1⟩ قطعة، بينما يتغير السعر حسب الخيار والكمية.",
 "The full price table is at the top of the page. Quantities range from ⟨0⟩ to ⟨1⟩ pieces, and price varies with option and quantity."
@@ -567,6 +607,10 @@
 "حافظات بطاقات⟦1⟧⟨0⟩⟦/1⟧",
 "Card Holders⟦1⟧⟨0⟩⟦/1⟧"
 ],
+"05960be57511e94d": [
+"دفتر ملاحظات جلد سالپا · ⟨0⟩ سم",
+"Salpa Leather Notebook · ⟨0⟩ cm"
+],
 "0599f5e764e96b77": [
 "قلم حبر جاف — خيزران",
 "Ballpoint Pen — Bamboo"
@@ -583,9 +627,17 @@
 "يتوفر هذا المنتج بالمواصفات التالية: معدن · مع فتاحة. علاوة على ذلك، نوضح في الجدول التالي الأكواد والكميات والأسعار لكل خيار.",
 "This product is available in the following specifications: Metal · With Opener. The table below also shows the codes, quantities and prices for each option."
 ],
+"05c2ab106d294e11": [
+"ملف الطباعة",
+"Print file"
+],
 "05c609425edc748c": [
 "آلات حاسبة مطبوعة من مطبعة مدارك بطباعة شعارك وهويتك. أسعار واضحة لكل منتج، وعروض أسعار سريعة عبر واتساب، وشحن إلى سوريا وليبيا والعراق والخليج.",
 "Printed calculators with your logo, by Madarek Matbaa. Clear prices, WhatsApp quotes, shipping to the Gulf."
+],
+"05dcf2617588eb30": [
+"مغناطيس دعائي",
+"Promotional magnet"
 ],
 "05e29843302c22a6": [
 "قلم حبر جاف ألمنيوم ⟨0⟩",
@@ -658,6 +710,10 @@
 "064b9c5596b15315": [
 "📧 البريد الإلكتروني: ⟦1⟧support@madarekmatbaa.com⟦/1⟧",
 "📧 Email: ⟦1⟧support@madarekmatbaa.com⟦/1⟧"
+],
+"064da5387a909857": [
+"تقويم مكتبي | مطبعة مدارك",
+"Desk calendar | Madarek Matbaa"
 ],
 "0675a64249283270": [
 "دفاتر وأجندات",
@@ -739,6 +795,10 @@
 "مع قميص",
 "With Sleeve"
 ],
+"0738b8e1bb0a21e6": [
+"نحفر شعارك على المعدن بالليزر، أو نطبعه بألوانه بتقنية ⟨0⟩.",
+"We laser-engrave your logo on the metal, or print it in full colour with ⟨0⟩."
+],
 "074997884b33b2fc": [
 "⟦1⟧قلم حبر جاف معاد التدوير · صديق للبيئة ⟨0⟩⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ جاهز للتخصيص بشعار مؤسستك. تُعد الأقلام من أكثر الهدايا الدعائية استخداماً في المؤتمرات والمعارض والبنوك وشركات التأمين. يبدأ سعر قلم حبر جاف معاد التدوير · صديق للبيئة ⟨1⟩ من ⟨2⟩ للقطعة.",
 "⟦1⟧Recycled Ballpoint Pen · Eco-Friendly ⟨0⟩⟦/1⟧ with your logo, by ⟦2⟧Madarek Matbaa⟦/2⟧. From ⟨2⟩ per piece."
@@ -750,6 +810,10 @@
 "0766b99c729cf327": [
 "قلم رولر مع جراب ⟨0⟩ | مطبعة مدارك",
 "Rollerball Pen with Pouch ⟨0⟩ | Madarek Matbaa"
+],
+"076e7efa2bc22de2": [
+"كابل شحن يحتاجه الجميع، ويبقى شعارك معه في كل مكان.",
+"A charging cable everyone needs, so your logo goes wherever it goes."
 ],
 "077116d57aed0714": [
 "⟦1⟧قلم رولر معدن ⟨0⟩⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ جاهز للتخصيص بشعار مؤسستك. تُعد الأقلام من أكثر الهدايا الدعائية استخداماً في المؤتمرات والمعارض والبنوك وشركات التأمين. يبدأ سعر قلم رولر معدن ⟨1⟩ من ⟨2⟩ للقطعة.",
@@ -823,6 +887,10 @@
 "شكل L · طقم كامل (حامل كروم + علم مطبوع)",
 "L-Shape · Full set (chrome stand + printed flag)"
 ],
+"081ad7bf2db0ad26": [
+"قلم جل بخط واضح ولون ثابت، عملي للمكاتب والدورات التدريبية.",
+"A gel pen with a clear line and steady colour, practical for offices and training courses."
+],
 "081f2208e28ff8e8": [
 "ذاكرة ⟨0⟩ معدن · بلاستيك ⟨1⟩",
 "⟨0⟩ Metal · Plastic Flash Drive ⟨1⟩"
@@ -875,6 +943,10 @@
 "كابل شحن",
 "Charging Cable"
 ],
+"08994977df465712": [
+"⟨0⟩ غيغابايت، ⟨1⟩ غيغابايت، ⟨2⟩ غيغابايت",
+"⟨0⟩ GB, ⟨1⟩ GB, ⟨2⟩ GB"
+],
 "089cd11e33e4704e": [
 "⟦1⟧⟦2/⟧⟦/1⟧⟦3⟧ساعات⟦4⟧⟨0⟩⟦/4⟧⟦/3⟧",
 "⟦1⟧⟦2/⟧⟦/1⟧⟦3⟧Clocks & watches⟦4⟧⟨0⟩⟦/4⟧⟦/3⟧"
@@ -898,6 +970,10 @@
 "08d9d8487390e9e7": [
 "طقم أقلام ⟨0⟩ | مطبعة مدارك",
 "Pen Set ⟨0⟩ | Madarek Matbaa"
+],
+"08e037095f522c85": [
+"قلم بلاستيك ملوّن بمشبك أبيض — أخضر",
+"Coloured plastic pen with a white clip — Green"
 ],
 "08ed9b9a1b916504": [
 "طقم مكتب كريستال فاخر بزخرفة فيروزية ⟨0⟩",
@@ -955,6 +1031,14 @@
 "صندوق هدايا «الوقار» بالطباعة الذهبية",
 "Al-Waqar Gift Box with Gold Foil Print"
 ],
+"0969e229705d7555": [
+"آلة حاسبة ⟨0⟩ خانات",
+"⟨0⟩-Digit Calculator"
+],
+"096bc67d9f0108fc": [
+"نحفر شعارك بالليزر أو نطبعه على وجه الميدالية. نرسل لك نموذج التصميم، ونبدأ التنفيذ بعد موافقتك.",
+"We laser-engrave or print your logo on the face of the keyring. We send you the design proof and start production once you approve."
+],
 "096d470da86093b3": [
 "⟦1⟧المواصفات:⟦/1⟧ قابل للطي",
 "⟦1⟧Specifications:⟦/1⟧ Foldable"
@@ -982,6 +1066,10 @@
 "09a9f86bda3dd9d0": [
 "⟦1⟧المواصفات:⟦/1⟧ سيراميك",
 "⟦1⟧Specifications:⟦/1⟧ Ceramic"
+],
+"09ac629789b7e72e": [
+"فواحات سيارة بالشكل والتصميم الذي تختاره.",
+"Car air fresheners in the shape and design you choose."
 ],
 "09c00cfe5627de5c": [
 "دفتر ملاحظات غلاف صلب · سلك ⟨0⟩",
@@ -1035,6 +1123,10 @@
 "علم العراق المكتبي والسارية، ورول أب وأعلام إعلانية.",
 "Iraqi desk flag and flagpole, roll-up banners and advertising flags."
 ],
+"0a521a67ed55cc7e": [
+"ممحاة للمدارس والمكاتب، توزَّع بسهولة في الفعاليات.",
+"An eraser for schools and offices, easy to hand out at events."
+],
 "0a52eb36d6ebcbe0": [
 "كيف تطلب طقم مكتب جلد بالساعة؟",
 "How do I order a Leather Desk Set with Clock?"
@@ -1074,6 +1166,10 @@
 "0a971d524d2e54db": [
 "ترمس معدني مطبوع عليه شعار مدارك",
 "Metal flask printed with the Madarek logo"
+],
+"0aa54ba1d1378dba": [
+"دفتر ملاحظات معاد التدوير · رباط مطاطي",
+"Recycled Notebook · Elastic Band"
 ],
 "0ab3f551b5f39110": [
 "⟦1⟧⟦/1⟧⟦2⟧⟨0⟩⟦3⟧ غ⟦/3⟧⟦/2⟧⟦4⟧بروشور وفلاير⟦/4⟧",
@@ -1195,6 +1291,10 @@
 "لماذا تطلب من مدارك؟",
 "Why order from Madarek?"
 ],
+"0bf54875dab1264d": [
+"نضيف شعارك على العلبة ومحتوياتها. نرسل لك نموذج التصميم، ونبدأ التنفيذ بعد موافقتك.",
+"We add your logo to the box and its contents. We send you the design proof and start production once you approve."
+],
 "0bf6be8f6ea1fdd3": [
 "⟦1⟧طقم مكتب خشبي بالكرة وإطار الساعة⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧، هدية مكتبية أنيقة للشركات والمؤسسات مع إضافة شعاركم. يبدأ سعر طقم مكتب خشبي بالكرة وإطار الساعة من ⟨0⟩ للقطعة، ونشحن إلى سوريا وليبيا والعراق والسعودية ودول الخليج.",
 "⟦1⟧Wooden Desk Set with Ball and Clock Frame⟦/1⟧ with your logo, by ⟦2⟧Madarek Matbaa⟦/2⟧, an elegant office gift. From ⟨0⟩ per piece; shipping to the Gulf."
@@ -1206,6 +1306,10 @@
 "0bf9dff0abaec07f": [
 "بوابة الموظفين",
 "Employee Portal"
+],
+"0bfc69d86cf39f85": [
+"هودي لفرق العمل في الشتاء، بشعارك على الصدر أو الظهر.",
+"A hoodie for teams in winter, with your logo on the chest or back."
 ],
 "0bfcef8891ace338": [
 "كود المنتج: ⟨0⟩ المواصفات: معدن الخيارات المتاحة: ⟨1⟩ غيغابايت، ⟨2⟩ غيغابايت، ⟨3⟩ غيغابايت، ⟨4⟩ غيغابايت، ⟨5⟩ غيغابايت الخيار الكمية السعر معدن · ⟨6⟩ غيغابايت ⟨7⟩ قطعة ⟨8⟩ معدن · ⟨9⟩ غيغابايت ⟨10⟩ قطعة ⟨11⟩ معدن · ⟨12⟩ غيغابايت ⟨13⟩ قطعة ⟨14⟩ معدن · ⟨15⟩ غيغابايت ⟨16⟩ قطعة ⟨17⟩ معدن · ⟨18⟩ غيغابايت ⟨19⟩ قطعة ⟨20⟩ قابل للتخصيص بشعار مؤسستك وألوانها، ونقترح عليك طريقة الطباعة الأنسب للخامة. اطلب عرض سعر عبر واتسابمبيعات سوريا الأسعار بالدولار للمنتج دون طباعة الشعار، ولا تشمل الضريبة والشحن. للكميات الكبيرة اطلب عرض سعر خاص.",
@@ -1266,6 +1370,14 @@
 "0c5f8ddb403c9444": [
 "استيكر لاصق ⟨0⟩ جرام عدد ⟨1⟩",
 "Adhesive Sticker ⟨0⟩ gsm, Quantity ⟨1⟩"
+],
+"0c618b1464cd86c4": [
+"قلم معدن ⟨0⟩ | مطبعة مدارك",
+"Metal pen ⟨0⟩ | Madarek Matbaa"
+],
+"0c6b4b15d4c98c11": [
+"لوحات محلات وواجهات",
+"Shop and facade signs"
 ],
 "0c6dab93f9820c2d": [
 "كيف تطلب فتاحة سدادات؟",
@@ -1339,6 +1451,10 @@
 "قلم جل — بلاستيك — الكود ⟨0⟩",
 "Gel Pen — Plastic — Code ⟨0⟩"
 ],
+"0d425be63e38c7e1": [
+"تختلف حسب المقاس والورق، ونوضحها لك في عرض السعر.",
+"It depends on size and paper; we state it in the quote."
+],
 "0d53b09da8487c3b": [
 "منظم أعمال مع باوربانك — ⟨0⟩ مللي أمبير/ساعة — الكود ⟨1⟩",
 "Business Organiser with Power Bank — ⟨0⟩ mAh — Code ⟨1⟩"
@@ -1346,6 +1462,10 @@
 "0d62f70d03258c0b": [
 "⟦1⟧العدد ⟨0⟩ كيس⟦/1⟧⟦2⟧العدد ⟨1⟩ كيس⟦/2⟧",
 "⟦1⟧⟨0⟩ bags⟦/1⟧⟦2⟧⟨1⟩ bags⟦/2⟧"
+],
+"0d70e6fd0cf95d92": [
+"وضع الشعار",
+"Logo method"
 ],
 "0d793001b4679a94": [
 "طباعة تيشيرتات وملابس",
@@ -1639,6 +1759,10 @@
 "قلمان، علبة دبابيس، حامل ورق · الكريستال",
 "Two Pens, Pin Box, Paper Holder · Crystal"
 ],
+"0fd627de9b3d96f0": [
+"قلم حبر جاف معاد التدوير · صديق للبيئة",
+"Recycled · Eco-Friendly Ballpoint Pen"
+],
 "0fda3f57db371d6a": [
 "طقم مكتب كريستال رخامي ذهبي من مطبعة مدارك مع شعار شركتك. يبدأ السعر من ⟨0⟩. اطلب عرض سعر عبر واتساب والشحن إلى سوريا وليبيا والعراق والخليج.",
 "Marble gold crystal desk set with your logo, by Madarek Matbaa. From ⟨0⟩. Quote on WhatsApp; shipping to the Gulf."
@@ -1674,6 +1798,10 @@
 "1024fe1c4c3dd102": [
 "دفتر ملاحظات معاد التدوير · أوراق لاصقة ⟨0⟩",
 "Recycled Notebook · Sticky Notes ⟨0⟩"
+],
+"102d04f1cc1c67a5": [
+"علبة أقلام مفرد",
+"Single Pen Case"
 ],
 "1030fdb6a04aa9b6": [
 "طقم قرطاسية معاد التدوير | مطبعة مدارك",
@@ -1783,6 +1911,10 @@
 "ساعة، قلمان ذهبيان، حامل كروت · الكريستال",
 "Clock, two gold pens, card holder · Crystal"
 ],
+"11af6fc5b9ac952b": [
+"ترمس ⟨0⟩ مل",
+"Vacuum Flask ⟨0⟩ ml"
+],
 "11c08feb20c57a47": [
 "هل تطبعون علم مكتبي مطبوع بتصميمنا؟",
 "Can you print a printed desk flag with our design?"
@@ -1798,6 +1930,10 @@
 "11cc9a2e9cc4fcad": [
 "⟦1⟧ولاعة معدن⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ جاهز للتخصيص بشعار مؤسستك. الولاعات الدعائية هدية اقتصادية بكميات كبيرة، وتناسب المقاهي والمطاعم وشركات التوزيع. يبدأ سعر ولاعة معدن من ⟨0⟩ للقطعة.",
 "⟦1⟧Metal Lighter⟦/1⟧ with your logo, by ⟦2⟧Madarek Matbaa⟦/2⟧. From ⟨0⟩ per piece."
+],
+"11d98f1e28c41246": [
+"منظم أعمال مع باوربانك ⟨0⟩ مللي أمبير/ساعة",
+"Business Organiser with Power Bank ⟨0⟩ mAh"
 ],
 "11e1c57ec5a919d9": [
 "⟦1⟧قلم حبر جاف معدن ⟨0⟩⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ جاهز للتخصيص بشعار مؤسستك. تُعد الأقلام من أكثر الهدايا الدعائية استخداماً في المؤتمرات والمعارض والبنوك وشركات التأمين. يبدأ سعر قلم حبر جاف معدن ⟨1⟩ من ⟨2⟩ للقطعة.",
@@ -1834,6 +1970,10 @@
 "1226f3a50e3eb849": [
 "كيف تطلب ورق رسمي؟",
 "How do I order Letterheads?"
+],
+"122af60e88cdfa2c": [
+"مغناطيس دعائي من مطبعة مدارك. مغناطيس يحمل شعارك ورقمك، يبقى على الثلاجة أو اللوح المعدني. اطلب عرض سعر، ونرسل لك نموذج التصميم قبل التنفيذ.",
+"Promotional magnet by Madarek Matbaa. A magnet with your logo and number that stays on the fridge or a metal board. Request a quote and we send a design proof before production."
 ],
 "1230e1809fb81af3": [
 "قلم حبر جاف — بلاستيك — الكود ⟨0⟩",
@@ -1939,6 +2079,10 @@
 "⟦1⟧المحتوى:⟦/1⟧ عمود كامل مع قاعدة، العمود فقط، القاعدة فقط، القمة فقط",
 "⟦1⟧Contents:⟦/1⟧ Complete post with base, Post only, Base only, Finial only"
 ],
+"13192219bed8bd73": [
+"قلم بلاستيك ملوّن بمشبك أبيض — برتقالي",
+"Coloured plastic pen with a white clip — Orange"
+],
 "131c682fdda3faf8": [
 "أحمر ⟨0⟩ سم بنهايات كروم",
 "Red ⟨0⟩ cm with Chrome Ends"
@@ -2014,6 +2158,10 @@
 "13ba60a2f9dff8e0": [
 "تثبيت الطلبية",
 "Confirming the order"
+],
+"13d6ff2c78b6fa9f": [
+"⟨0⟩ و⟨1⟩ أو مقاس خاص",
+"⟨0⟩, ⟨1⟩ or a custom size"
 ],
 "13db3fe914acf30d": [
 "ميدالية مفاتيح معدن · مفتاح تنفيس ⟨0⟩ بشعارك من مدارك. يبدأ السعر من ⟨1⟩. اطلب عرض سعر عبر واتساب، ونشحن لسوريا وليبيا والعراق والخليج.",
@@ -2130,6 +2278,10 @@
 "15179951a90b407d": [
 "⟦1⟧دفتر ملاحظات كرافت · غلاف صلب ⟨0⟩⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ جاهز للتخصيص بشعار مؤسستك. الدفاتر والأجندات المطبوعة من أهم هدايا نهاية العام للموظفين والعملاء. يبدأ سعر دفتر ملاحظات كرافت · غلاف صلب ⟨1⟩ من ⟨2⟩ للقطعة.",
 "⟦1⟧Kraft Notebook · Hard Cover ⟨0⟩⟦/1⟧ with your logo, by ⟦2⟧Madarek Matbaa⟦/2⟧. From ⟨2⟩ per piece."
+],
+"1538b403cc703782": [
+"قلم بلاستيك أبيض بقبضة ملوّنة ⟨0⟩ | مطبعة مدارك",
+"White plastic pen with a coloured grip ⟨0⟩ | Madarek Matbaa"
 ],
 "153bbf92affac197": [
 "مدة الاحتفاظ",
@@ -2259,6 +2411,10 @@
 "ساعة، قلم ذهبي، حامل كروت · الكريستال",
 "Clock, gold pen, card holder · Crystal"
 ],
+"16aeea8d64e249df": [
+"بترية مطرّزة",
+"Embroidered patches"
+],
 "16b25fee4824d08b": [
 "هل يمكن إضافة شعارنا على طقم مكتب كريستال عريض؟",
 "Can our logo be added to a wide crystal desk set?"
@@ -2275,6 +2431,10 @@
 "حامل أقلام معاد التدوير من مطبعة مدارك، قابل للطباعة بشعار شركتك. يبدأ السعر من ⟨0⟩. اطلب عرض سعر عبر واتساب والشحن إلى سوريا وليبيا والعراق والخليج.",
 "Recycled pen holder with your logo, by Madarek Matbaa. From ⟨0⟩. Quote on WhatsApp; shipping to the Gulf."
 ],
+"16dbc5907a2daa64": [
+"حامل أقلام جلد صناعي",
+"PU Leather Pen Holder"
+],
 "16e1580f2293c761": [
 "شكل L رمادي بقاعدة مستطيلة",
 "Grey L-Shape with Rectangular Base"
@@ -2282,6 +2442,10 @@
 "16f0dfd842e77ba2": [
 "حامل أقلام من مطبعة مدارك، قابل للطباعة بشعار شركتك. يبدأ السعر من ⟨0⟩. اطلب عرض سعر عبر واتساب والشحن إلى سوريا وليبيا والعراق والخليج.",
 "Pen holder with your logo, by Madarek Matbaa. From ⟨0⟩. Quote on WhatsApp; shipping to the Gulf."
+],
+"16f7943d0f3b3dc0": [
+"سارية بشعار مؤسستك",
+"Flagpole with your company logo"
 ],
 "16f83ed8e575954b": [
 "ورق ⟨0⟩ غ",
@@ -2314,6 +2478,14 @@
 "171bbe30f1bb2b9e": [
 "مطبعة في أربيل",
 "Printing Company in Erbil"
+],
+"171d5001c90a6239": [
+"قلم رولر معدن · ملمس مطاطي",
+"Metal · Soft-Touch Rollerball Pen"
+],
+"172090ac99edd6b9": [
+"كمية أخرى",
+"Another quantity"
 ],
 "1727d50110a4dfa4": [
 "كيف تطلب دفتر ملاحظات غلاف صلب؟",
@@ -2410,6 +2582,10 @@
 "184e2c1e8a512490": [
 "⟦1⟧طقم مكتب كريستال ⟨0⟩ قطع ملوّن ⟨1⟩⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧، هدية مكتبية أنيقة للشركات والمؤسسات مع إضافة شعاركم. يبدأ سعر طقم مكتب كريستال ⟨2⟩ قطع ملوّن ⟨3⟩ من ⟨4⟩ للقطعة، ونشحن إلى سوريا وليبيا والعراق والسعودية ودول الخليج.",
 "⟦1⟧⟨0⟩-Piece Coloured Crystal Desk Set ⟨1⟩⟦/1⟧ with your logo, by ⟦2⟧Madarek Matbaa⟦/2⟧, an elegant office gift. From ⟨4⟩ per piece; shipping to the Gulf."
+],
+"1851eb3e2c6292c1": [
+"طباعة ⟨0⟩ على الخشب والأكريليك والمعدن | مطبعة مدارك",
+"⟨0⟩ printing on wood, acrylic and metal | Madarek Matbaa"
 ],
 "185cc9c91a7f14ae": [
 "المحتوى المضمّن من مواقع أخرى",
@@ -2535,6 +2711,10 @@
 "طباعة ورق رسمي بشعار الشركة | مطبعة مدارك",
 "Letterhead Printing with Your Company Logo | Madarek Matbaa"
 ],
+"19e987d8d7d4c6f0": [
+"أجندة جلد حراري · ⟨0⟩ سم",
+"Thermo Leather Planner · ⟨0⟩ cm"
+],
 "19ef9f5c62eb9ac3": [
 "مواصفات مفرش مكتب جلد مع ماوس باد",
 "Leather Desk Pad with Mouse Pad Specifications"
@@ -2554,6 +2734,10 @@
 "1a1668ae7e7fb2c6": [
 "كيف تطلب دفتر ملاحظات جلد حراري؟",
 "How do I order a Thermo Leather Notebook?"
+],
+"1a1680d5632066bc": [
+"رمادي",
+"Grey"
 ],
 "1a178371e4ffba6b": [
 "هوية جديدة ومنصة رقمية",
@@ -2710,6 +2894,14 @@
 "1b17810af0a3889d": [
 "نعمل مع المتاجر والعلامات التجارية والشركات في جدة. كما نجهّز هدايا رمضان ونهاية السنة، وهدايا المعارض. كذلك نطبع مطبوعات المطاعم والمقاهي، مثل المفارش الورقية والكاسات المطبوعة بشعارك.",
 "We work with stores, brands and companies in Jeddah on Ramadan, year-end and exhibition gifts, and restaurant materials such as placemats and cups."
+],
+"1b1fb0cd7154318f": [
+"فلكس يعكس الضوء ليلاً، للوحات الطرق والمواقع التي تحتاج وضوحاً في العتمة.",
+"Flex that reflects light at night, for road signs and sites that must be seen in the dark."
+],
+"1b291df3281c1d88": [
+"ستاندات عرض وبانرات",
+"Display stands and banners"
 ],
 "1b3bfb487317ca71": [
 "قبل المناسبة بشهر على الأقل، وقبل المعرض بستة أسابيع. وبالتالي يبقى وقت كافٍ للتصميم والموافقة والتنفيذ.",
@@ -2931,6 +3123,10 @@
 "علاوة على ذلك، نطبع علم العراق على الأعلام المكتبية والساريات والرايات، إضافة إلى أعلام الشركات بشعارها.",
 "Furthermore, we print the Iraqi flag on desk flags, flagpoles and banners, as well as company flags with their logo."
 ],
+"1d4f0efaf6d38f76": [
+"الشكل",
+"Shape"
+],
 "1d5db263086a9e0d": [
 "يتم استبدال المنتج إذا:",
 "The product is replaced if:"
@@ -2959,6 +3155,14 @@
 "طقم مكتب كريستال أسود بالساعة | مطبعة مدارك",
 "Black Crystal Desk Set with Clock | Madarek Matbaa"
 ],
+"1da9fa6f76d382bc": [
+"طباعة ⟨0⟩ على الخشب والأكريليك والمعدن",
+"⟨0⟩ printing on wood, acrylic and metal"
+],
+"1daac1863d66c16c": [
+"⟦1⟧التنفيذ في دمشق: من أسبوع إلى ⟨0⟩ أيام⟦/1⟧⟦2⟧تُحسب المدة من يوم اعتماد التصميم.⟦/2⟧",
+"⟦1⟧Made in Damascus: one week to ⟨0⟩ days⟦/1⟧⟦2⟧Counted from the day you approve the design.⟦/2⟧"
+],
 "1daffed48163cc4b": [
 "⟦1⟧⟦2/⟧⟦/1⟧⟦3⟧مستلزمات مكتب⟦4⟧⟨0⟩⟦/4⟧⟦/3⟧",
 "⟦1⟧⟦2/⟧⟦/1⟧⟦3⟧Office accessories⟦4⟧⟨0⟩⟦/4⟧⟦/3⟧"
@@ -2970,6 +3174,10 @@
 "1dbae825068fef26": [
 "نحجز الحاوية أو الشاحنة لطلبيتك وحدك ونغلقها حتى الوصول. يناسب الكميات الكبيرة ويقلل احتمال التلف.",
 "We reserve the container or truck for your order alone and keep it sealed until arrival, which suits large quantities and reduces damage risk."
+],
+"1de3be23f3c02912": [
+"قلم بلاستيك",
+"Plastic pen"
 ],
 "1dece8eecae933c1": [
 "⟦1⟧كوب جلد طبيعي⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ جاهز للتخصيص بشعار مؤسستك. الأكواب والترامس من الهدايا المفضلة للموظفين والعملاء، لأنها تُستخدم في المكتب والسفر. يبدأ سعر كوب جلد طبيعي من ⟨0⟩ للقطعة.",
@@ -3015,6 +3223,10 @@
 "أطقم الهدايا الفاخرة",
 "Premium Gift Sets"
 ],
+"1e41258681ed1610": [
+"قلم رولر مع علبة",
+"Rollerball Pen with Box"
+],
 "1e4cb663a4312858": [
 "هدايا الشركات",
 "Corporate Gifts"
@@ -3038,6 +3250,10 @@
 "1e72298f4ce8975b": [
 "سوريا، ريف دمشق، دوما⟦1/⟧نخدم دمشق وريفها",
 "Douma, Rural Damascus, Syria⟦1/⟧Serving Damascus and its countryside"
+],
+"1e77a61398ac97e6": [
+"حامل يثبّت الهاتف في السيارة أمام السائق أثناء الطريق.",
+"A holder that keeps the phone in front of the driver on the road."
 ],
 "1e89fa1bf2627e4d": [
 "علم يدوي",
@@ -3115,6 +3331,10 @@
 "⟦1⟧طقم كابلات ⟨0⟩⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ جاهز للتخصيص بشعار مؤسستك. تناسب الإلكترونيات الدعائية هدايا كبار العملاء والموظفين وحملات إطلاق المنتجات. يبدأ سعر طقم كابلات ⟨1⟩ من ⟨2⟩ للقطعة.",
 "⟦1⟧Cable Set ⟨0⟩⟦/1⟧ with your logo, by ⟦2⟧Madarek Matbaa⟦/2⟧. From ⟨2⟩ per piece."
 ],
+"1f4836accbc20105": [
+"⟦1⟧سوريا⟦/1⟧⟦2⟧من ⟨0⟩ إلى ⟨1⟩ يوماً⟦/2⟧⟦3⟧التنفيذ في دمشق ثم التوصيل⟦/3⟧",
+"⟦1⟧Syria⟦/1⟧⟦2⟧⟨0⟩ to ⟨1⟩ days⟦/2⟧⟦3⟧Production in Damascus, then delivery⟦/3⟧"
+],
 "1f4f3f790b90d430": [
 "أظرف مطبوعة من مطبعة مدارك بطباعة حسب تصميمك. يبدأ السعر من ⟨0⟩. اطلب عرض سعر عبر واتساب والشحن إلى سوريا وليبيا والعراق والخليج.",
 "Envelopes printed to your design, by Madarek Matbaa. From ⟨0⟩. Quote on WhatsApp; shipping to the Gulf."
@@ -3127,6 +3347,10 @@
 "مواصفات مسطرة خشب",
 "Wooden Ruler Specifications"
 ],
+"1f7bf5bd9e63b0ab": [
+"جراب يحفظ القلم ويعطيه شكل الهدية.",
+"A sleeve that protects the pen and turns it into a gift."
+],
 "1f7dbbc17fcd8c39": [
 "هل يمكن طباعة شعارنا على ممحاة؟",
 "Can our logo be printed on an eraser?"
@@ -3134,6 +3358,10 @@
 "1f8402beb18728f5": [
 "⟦1⟧ساريات جدارية وتلسكوبية⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧، ضمن قسم الأعلام الإعلانية الخارجية. لتثبيت العلم على الجدران والواجهات. يبدأ السعر من ⟨0⟩ (زيادة طول لكل نصف متر).",
 "⟦1⟧Wall-Mounted and Telescopic Flagpoles⟦/1⟧ by ⟦2⟧Madarek Matbaa⟦/2⟧, for mounting flags on walls and facades. From ⟨0⟩ (extra length per half metre)."
+],
+"1f88a86c8fb533a8": [
+"بترية مطرّزة | مطبعة مدارك",
+"Embroidered patches | Madarek Matbaa"
 ],
 "1f8a7b1e3cd368ac": [
 "التغليف والتعبئة⟦1⟧⟨0⟩⟦/1⟧",
@@ -3154,6 +3382,10 @@
 "1fbe4d8874324ef4": [
 "⟦1⟧طقم علم مقام (علم + سارية + قاعدة)⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧، ضمن قسم أعلام المقام والتشريفات. علم ساتان مطبوع بالألوان الكاملة، المقاس القياسي ⟨0⟩ سم. يبدأ السعر من ⟨1⟩ (كروم · ⟨2⟩ سم · بدون شراشيب).",
 "⟦1⟧Office Flag Set (Flag + Pole + Base)⟦/1⟧ by ⟦2⟧Madarek Matbaa⟦/2⟧: a full-colour satin flag, standard size ⟨0⟩ cm. From ⟨1⟩ (chrome · ⟨2⟩ cm · without fringe)."
+],
+"1fd0a0516382fd5b": [
+"قلم بلاستيك أبيض بمشبك ملوّن — بنفسجي",
+"White plastic pen with a coloured clip — Purple"
 ],
 "1fd2ab6627205f1b": [
 "متى أطلب هدايا معرض في دبي؟",
@@ -3267,6 +3499,10 @@
 "⟦1⟧مصباح يدوي معدن ⟨0⟩⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ جاهز للتخصيص بشعار مؤسستك. الأدوات العملية مثل المصابيح وأدوات الجيب تناسب شركات النفط والمقاولات والسيارات. يبدأ سعر مصباح يدوي معدن ⟨1⟩ من ⟨2⟩ للقطعة.",
 "⟦1⟧Metal Flashlight ⟨0⟩⟦/1⟧ with your logo, by ⟦2⟧Madarek Matbaa⟦/2⟧. From ⟨2⟩ per piece."
 ],
+"20eb10155a77dea7": [
+"بوستر من مطبعة مدارك. بوستر بألوان كاملة للإعلان عن منتج أو فعالية داخل المحل والمكتب والمعرض. اطلب عرض سعر، ونرسل لك نموذج التصميم قبل التنفيذ.",
+"Poster by Madarek Matbaa. A full-colour poster to announce a product or event in your shop, office or stand. Request a quote and we send a design proof before production."
+],
 "20f49de376b22b56": [
 "قلم «جَلي» المعدني بنقشة مائلة، جاف أو سائل من مطبعة مدارك بشعاركم: جسم معدني بنقشة مائلة. اطلب عرض سعر عبر واتساب.",
 "“Jali” metal pen with diagonal pattern, ballpoint or rollerball from Madarek Matbaa with your logo: metal barrel with a diagonal pattern. Request a quote on WhatsApp."
@@ -3278,6 +3514,10 @@
 "211c63eaaf7b410c": [
 "جاكيت فليس بسحّاب كامل، دافئ وخفيف، بألوان متعددة. المقاسات من S إلى ⟨0⟩، ونحدد معك عدد القطع لكل مقاس ولون.",
 "Full-zip fleece jacket, warm and light, in many colours. Sizes S to ⟨0⟩; we agree the number of pieces per size and colour with you."
+],
+"211cd3b5ab80bffe": [
+"فيست للفرق الميدانية والمندوبين.",
+"A vest for field teams and sales reps."
 ],
 "2134832d93163960": [
 "كما نعرض لكل منتج سعراً وكوداً في المتجر، ثم نرسل لك نموذج التصميم للموافقة قبل التنفيذ.",
@@ -3399,6 +3639,10 @@
 "مظلة — خشب — الكود ⟨0⟩",
 "Umbrella — Wood — Code ⟨0⟩"
 ],
+"22069633b33157ac": [
+"قلم معدني بوزن مريح في اليد، يصلح هدية يومية للعملاء والموظفين.",
+"A metal pen with a comfortable weight, an everyday gift for clients and staff."
+],
 "2214db51507e06ac": [
 "⟦1⟧مصانع⟦/1⟧⟦2⟧شركات تجارية⟦/2⟧⟦3⟧محلات⟦/3⟧⟦4⟧معارض⟦/4⟧⟦5⟧تغليف منتجات⟦/5⟧",
 "⟦1⟧Factories⟦/1⟧⟦2⟧Trading companies⟦/2⟧⟦3⟧Shops⟦/3⟧⟦4⟧Exhibitions⟦/4⟧⟦5⟧Product packaging⟦/5⟧"
@@ -3435,6 +3679,10 @@
 "مواصفات حامل هاتف مع مرآة",
 "Phone Holder with Mirror Specifications"
 ],
+"2270c7d7ca9db331": [
+"مركز التنفيذ",
+"Production centre"
+],
 "2288277d91af9344": [
 "كروت شخصية وبروشورات وأظرف وورق رسمي بهوية شركتك، بالأوفست أو الديجيتال حسب الكمية.",
 "Business cards, brochures, envelopes and letterheads in your company identity, offset or digital depending on quantity."
@@ -3462,6 +3710,10 @@
 "22e9e00b42810d73": [
 "ترمس ⟨0⟩ مل ⟨1⟩ | مطبعة مدارك",
 "Vacuum Flask ⟨0⟩ ml ⟨1⟩ | Madarek Matbaa"
+],
+"22fb71e24a78620d": [
+"قلم بلاستيك أبيض بمشبك ملوّن أحمر بشعار مؤسستك",
+"White plastic pen with a red clip and your company logo"
 ],
 "2310b9d5b4f00286": [
 "مطبعة في سوريا",
@@ -3518,6 +3770,10 @@
 "23865f74afa0b81b": [
 "ميدالية مفاتيح خشب من مطبعة مدارك، قابل للطباعة بشعار شركتك. يبدأ السعر من ⟨0⟩. اطلب عرض سعر عبر واتساب والشحن إلى سوريا وليبيا والعراق والخليج.",
 "Wooden Keychain with your logo, by Madarek Matbaa. From ⟨0⟩. Quote on WhatsApp; shipping to the Gulf."
+],
+"23894f8392ca4c0b": [
+"قلم معدن ⟨0⟩",
+"Metal pen ⟨0⟩"
 ],
 "2392c0860a6a1cb7": [
 "لوحة اسم مكتبية جلد بقلمين ⟨0⟩ من مطبعة مدارك مع شعار شركتك. يبدأ السعر من ⟨1⟩. اطلب عرض سعر عبر واتساب، ونشحن لسوريا وليبيا والعراق والخليج.",
@@ -3578,6 +3834,10 @@
 "240fd17b11fe47ae": [
 "هل يمكن إضافة شعارنا على طقم مكتب كريستال بقلمين ذهبيين؟",
 "Can our logo be added to a crystal desk set with two gold pens?"
+],
+"241908204502b9f2": [
+"قلم بلاستيك أبيض بقبضة ملوّنة ⟨0⟩ من مطبعة مدارك. قلم بلاستيك أبيض بقبضة ملوّنة بشعار مؤسستك، من مخزن دمشق مباشرة. اطلب عرض سعر، ونرسل لك نموذج التصميم قبل التنفيذ.",
+"White plastic pen with a coloured grip ⟨0⟩ from Madarek Matbaa. White plastic pen with a coloured grip with your company logo, straight from our Damascus warehouse. Request a quote and we send the design proof before production."
 ],
 "241c0e016ef62ede": [
 "مواصفات دفتر ملاحظات جلد صناعي",
@@ -3739,6 +3999,10 @@
 "رأس مدبب علوي نحاس أصلي",
 "Genuine brass upper pointed finial"
 ],
+"256c59230790cf35": [
+"قلم بلاستيك أبيض بقبضة ملوّنة — أسود",
+"White plastic pen with a coloured grip — Black"
+],
 "256c96b4a454e961": [
 "فرق سعر: قطعة تعليق أطول من ⟨0⟩ سم",
 "Price difference: hanger longer than ⟨0⟩ cm"
@@ -3746,6 +4010,10 @@
 "2572f0170a022d7e": [
 "نطبع بالأوفست أو الديجيتال حسب الكمية، ونراجع الملف معك قبل الطباعة. كذلك نوفر القص والتجليد والتغليف حسب الطلب. بالإضافة إلى ذلك، يجهّز فريق التصميم في مدارك نموذجاً نهائياً ويرسله لك للموافقة قبل التنفيذ.",
 "We print by offset or digital, depending on quantity, and go through the file with you before printing. We also offer cutting, binding and packaging on request. Madarek's design team also prepares a final proof and sends it to you for approval before production."
+],
+"2574bdd552be08a6": [
+"⟦1⟧⟦/1⟧⟦2⟧أحمر⟦/2⟧",
+"⟦1⟧⟦/1⟧⟦2⟧Red⟦/2⟧"
 ],
 "2578876fc71c260b": [
 "نعم، نشحن إلى سوريا وليبيا والعراق والسعودية وباقي دول الخليج. كذلك نحسب لك تكلفة الشحن مع عرض السعر.",
@@ -3887,6 +4155,10 @@
 "فريق واحد يتابع طلبك حتى التسليم، فتعرف دائماً بمن تتصل.",
 "One team follows your order until delivery, so you always know who to call."
 ],
+"27455c617d287941": [
+"طقم مفكات صغير للمكتب والسيارة، هدية يستعملها العميل فعلاً.",
+"A small screwdriver set for the office and car, a gift clients really use."
+],
 "275d2e70f5f93ad5": [
 "ترمس خيزران · ⟨0⟩ مل ⟨1⟩ | مطبعة مدارك",
 "Bamboo Vacuum Flask · ⟨0⟩ ml ⟨1⟩ | Madarek Matbaa"
@@ -3907,9 +4179,17 @@
 "قلم حبر جاف — مع جراب",
 "Ballpoint Pen — With Pouch"
 ],
+"27aae600b5ea0e17": [
+"⟦1⟧لوحات محلات وواجهات⟦/1⟧⟦2⟧تُضاف صورة العمل قريباً⟦/2⟧",
+"⟦1⟧Shop and facade signs⟦/1⟧⟦2⟧Photo coming soon⟦/2⟧"
+],
 "27abae62de2b4428": [
 "هل يمكن إضافة شعارنا على طقم مكتب جلد مع حامل جوال؟",
 "Can our logo be added to a leather desk set with phone holder?"
+],
+"27ac74d9acf23305": [
+"شمعة معطرة للهدايا والضيافة والمناسبات.",
+"A scented candle for gifts, hospitality and occasions."
 ],
 "27adfc26fd90b6e5": [
 "شبكة تنفيذ في ثلاث دول",
@@ -4015,6 +4295,10 @@
 "حامل علم مكتبي نحاس أصلي",
 "Genuine Brass Desk Flag Holder"
 ],
+"28886bc9a683903d": [
+"دفتر ⟨0⟩",
+"Notebook ⟨0⟩"
+],
 "288c6a8076daae11": [
 "⟦1⟧منظم أعمال مع باوربانك ⟨0⟩ مللي أمبير/ساعة ⟨1⟩⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ جاهز للتخصيص بشعار مؤسستك. تناسب الإلكترونيات الدعائية هدايا كبار العملاء والموظفين وحملات إطلاق المنتجات. يبدأ سعر منظم أعمال مع باوربانك ⟨2⟩ مللي أمبير/ساعة ⟨3⟩ من ⟨4⟩ للقطعة.",
 "⟦1⟧Business Organiser with Power Bank ⟨0⟩ mAh ⟨1⟩⟦/1⟧ with your logo, by ⟦2⟧Madarek Matbaa⟦/2⟧. From ⟨4⟩ per piece."
@@ -4022,6 +4306,10 @@
 "289408e5f639652e": [
 "مصباح مكتبي مع شحن لاسلكي خيزران · شحن لاسلكي ⟨0⟩ بشعارك من مدارك. يبدأ السعر من ⟨1⟩. نشحن لسوريا وليبيا والعراق والخليج، واطلب عرضك عبر واتساب.",
 "Bamboo Desk Lamp with Wireless Charging ⟨0⟩ and your logo, by Madarek. From ⟨1⟩. Shipping to the Gulf."
+],
+"289ddcc19246d419": [
+"علبة هدايا جلد",
+"Leather Gift Box"
 ],
 "289f5a0f293d8b21": [
 "أقل كمية ⟨0⟩ قطع من نفس التصميم",
@@ -4115,6 +4403,10 @@
 "كيف تطلب سارية وعلم مراسم خشبية؟",
 "How do I order a Wooden Ceremonial Flagpole and Flag?"
 ],
+"29a77ff195ab3b0b": [
+"مصباح يدوي صغير للسيارة والبيت وفرق العمل.",
+"A small torch for the car, home and work teams."
+],
 "29bb61721dbe53ed": [
 "عناوين مطبعة مدارك",
 "Madarek Matbaa addresses"
@@ -4138,6 +4430,10 @@
 "29fbbaf00487f524": [
 "ميدالية مفاتيح — خشب",
 "Keychain — Wood"
+],
+"29fed45e05097d83": [
+"الإضافات",
+"Extras"
 ],
 "2a00c654ce6dad4f": [
 "دفتر ملاحظات — كرافت · غلاف صلب — الكود ⟨0⟩",
@@ -4182,6 +4478,10 @@
 "2a335a01aa9c39da": [
 "🔁 أولاً: سياسة الإرجاع",
 "🔁 First: Return Policy"
+],
+"2a362a54622871fa": [
+"باوربانك يشحن الهاتف خارج المكتب، هدية يستعملها العميل كثيراً.",
+"A power bank that charges the phone away from the office, a gift clients use often."
 ],
 "2a39416d14a6984a": [
 "السعر للباقة كاملة شامل التصميم والشحن البري إلى ليبيا.",
@@ -4287,6 +4587,10 @@
 "قلم حبر جاف مع جراب ⟨0⟩ | مطبعة مدارك",
 "Ballpoint Pen with Pouch ⟨0⟩ | Madarek Matbaa"
 ],
+"2b47c7e2c0163b95": [
+"مؤشر حرارة",
+"Temperature indicator"
+],
 "2b50746247da1af2": [
 "طقم «رُقعة»: دفتر أزرق بباور بانك وقلم من مطبعة مدارك بشعاركم: دفتر أزرق فيه باور بانك. اطلب عرض سعر عبر واتساب.",
 "“Ruqaa” set: blue power bank notebook and pen from Madarek Matbaa with your logo: a blue notebook with a built-in power bank and a metal clasp. Request a quote on WhatsApp."
@@ -4347,6 +4651,10 @@
 "⟦1⟧باوربانك ⟨0⟩ مللي أمبير/ساعة ⟨1⟩⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ جاهز للتخصيص بشعار مؤسستك. تناسب الإلكترونيات الدعائية هدايا كبار العملاء والموظفين وحملات إطلاق المنتجات. يبدأ سعر باوربانك ⟨2⟩ مللي أمبير/ساعة ⟨3⟩ من ⟨4⟩ للقطعة.",
 "⟦1⟧Power Bank ⟨0⟩ mAh ⟨1⟩⟦/1⟧ with your logo, by ⟦2⟧Madarek Matbaa⟦/2⟧. From ⟨4⟩ per piece."
 ],
+"2bb27c5a66c4c6f3": [
+"قلم بلاستيك أبيض بمشبك ملوّن",
+"White plastic pen with a coloured clip"
+],
 "2bb8efba8b4cb94d": [
 "يتوفر هذا المنتج بالمواصفات التالية: ⟨0⟩ م. علاوة على ذلك، نوضح في الجدول التالي الأكواد والكميات والأسعار لكل خيار.",
 "This product is available in the following specifications: ⟨0⟩ m. The table below also shows the codes, quantities and prices for each option."
@@ -4406,6 +4714,10 @@
 "2c4b69c702bc00da": [
 "نردّ المبالغ المدفوعة بطرق أخرى بالطريقة نفسها التي دُفعت بها، أو بطريقة نتفق عليها مع العميل.",
 "Payments made by other methods are refunded the same way they were paid, or by a method agreed with the customer."
+],
+"2c59d20ba3e34fad": [
+"لوحة معدنية للتكريم أو لاسم المكتب، بالنص الذي تختاره.",
+"A metal plaque for awards or an office nameplate, with the text you choose."
 ],
 "2c5ba8a8c1069f36": [
 "⟦1⟧طقم تلوين ⟨0⟩ قطع ⟨1⟩⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ جاهز للتخصيص بشعار مؤسستك. القرطاسية المطبوعة تناسب المدارس والجامعات والدورات وورش العمل. يبدأ سعر طقم تلوين ⟨2⟩ قطع ⟨3⟩ من ⟨4⟩ للقطعة.",
@@ -4470,6 +4782,10 @@
 "2cf37b9c97a792f5": [
 "قلم حبر جاف ⟨0⟩ من مطبعة مدارك، قابل للطباعة بشعار شركتك. يبدأ السعر من ⟨1⟩. اطلب عرض سعر عبر واتساب والشحن إلى سوريا وليبيا والعراق والخليج.",
 "Ballpoint Pen ⟨0⟩ with your logo, by Madarek Matbaa. From ⟨1⟩. Quote on WhatsApp; shipping to the Gulf."
+],
+"2cf812ed0232a286": [
+"كانفاس مشدود على إطار | مطبعة مدارك",
+"Canvas stretched on a frame | Madarek Matbaa"
 ],
 "2cff26fde471591a": [
 "الإنتاج والجودة",
@@ -4543,6 +4859,10 @@
 "بغلاف ⟨0⟩ · ⟨1⟩ سم · لونين",
 "With ⟨0⟩ Cover · ⟨1⟩ cm · Two Colours"
 ],
+"2d9a15faf562f70f": [
+"طباعة مباشرة بتقنية ⟨0⟩ على الخشب والأكريليك والمعدن، بألوان كاملة.",
+"Direct ⟨0⟩ printing on wood, acrylic and metal in full colour."
+],
 "2dab4b04024899bf": [
 "زيادة طول لكل نصف متر",
 "Add-on: extra length per half metre"
@@ -4615,6 +4935,10 @@
 "علب هدايا بشعارك",
 "Gift boxes with your logo"
 ],
+"2e49c46a72a6c1b2": [
+"بترية بشعار مؤسستك مطرّزاً على القماش.",
+"Patches with your company logo embroidered on fabric."
+],
 "2e6380b978f26f14": [
 "شكل T رباعي — ذراع ⟨0⟩ أو ⟨1⟩ سم",
 "Quadruple T-Shape — ⟨0⟩ or ⟨1⟩ cm arm"
@@ -4678,6 +5002,10 @@
 "2f1aa79d5e7f3171": [
 "قلم رصاص أسود من مطبعة مدارك، قابل للطباعة بشعار شركتك. يبدأ السعر من ⟨0⟩. اطلب عرض سعر عبر واتساب والشحن إلى سوريا وليبيا والعراق والخليج.",
 "Black Pencil with your logo, by Madarek Matbaa. From ⟨0⟩. Quote on WhatsApp; shipping to the Gulf."
+],
+"2f203ec5c4fb61e3": [
+"قلم حبر جاف بلاستيك",
+"Plastic Ballpoint Pen"
 ],
 "2f2923eb0e3ece24": [
 "جراب دفتر — جلد طبيعي — الكود ⟨0⟩",
@@ -4758,6 +5086,10 @@
 "2fee541685ec9e86": [
 "أسواق مدارك بالتفصيل",
 "Madarek Markets in Detail"
+],
+"2ff0bb76da04f730": [
+"نطبع شعارك بالطباعة الحريرية للون الواحد، أو بتقنية ⟨0⟩ عندما تكون ألوانه متعددة.",
+"We screen-print single-colour logos, and use ⟨0⟩ when the logo has several colours."
 ],
 "2ffb2bfb3cf61029": [
 "طقم مكتب كريستال بثلاثة أقلام، هدية مكتبية أنيقة للشركات والمؤسسات مع شعاركم بطباعة ⟨0⟩.",
@@ -4935,6 +5267,10 @@
 "ولاعة معدن | مطبعة مدارك",
 "Metal Lighter | Madarek Matbaa"
 ],
+"318c1591c43aea71": [
+"⟦1⟧+⟨0⟩⟦/1⟧⟦2⟧جهة تعاملت معنا⟦/2⟧",
+"⟦1⟧+⟨0⟩⟦/1⟧⟦2⟧clients served⟦/2⟧"
+],
 "3192664fdc180b00": [
 "⟦1⟧قبعة قطن بشعاركم⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ لفرق العمل والفعاليات والهدايا. يبدأ السعر من ⟨0⟩ للقطعة.",
 "⟦1⟧Cotton caps with your logo⟦/1⟧ from ⟦2⟧Madarek Matbaa⟦/2⟧ for staff, events and gifts. From ⟨0⟩ per piece."
@@ -5099,6 +5435,14 @@
 "يتوفر هذا المنتج بالمواصفات التالية: معدن · مفتاح تنفيس. علاوة على ذلك، نوضح في الجدول التالي الأكواد والكميات والأسعار لكل خيار.",
 "This product is available in the following specifications: Metal · Bleed Key. The table below also shows the codes, quantities and prices for each option."
 ],
+"332d24390a81aae6": [
+"فاصل كتاب يحمل اسم مؤسستك، للمكتبات والمدارس ومعارض الكتب.",
+"A bookmark with your company name, for libraries, schools and book fairs."
+],
+"333193bae9042029": [
+"قبعة قطن للحملات والرياضة وفرق التوزيع.",
+"A cotton cap for campaigns, sports and distribution teams."
+],
 "333dd03f6f2d5239": [
 "حامل كروت كريستال بقلم من مطبعة مدارك مع شعار شركتك. يبدأ السعر من ⟨0⟩. اطلب عرض سعر عبر واتساب والشحن إلى سوريا وليبيا والعراق والخليج.",
 "Crystal card holder with pen, with your logo, by Madarek Matbaa. From ⟨0⟩. Quote on WhatsApp; shipping to the Gulf."
@@ -5159,6 +5503,10 @@
 "مواصفات ولاعة",
 "Lighter Specifications"
 ],
+"33ec2e26be4e1cce": [
+"شاحن لاسلكي شحن لاسلكي",
+"Wireless Charger"
+],
 "33f09d65dd3e4f8f": [
 "⟦1⟧صندوق «الأصالة» الدمشقي بالموزاييك⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ لهدايا كبار الضيوف في المؤتمرات والمعارض والمناسبات الرسمية، ولهدايا الشركات لعملائها وموظفيها.",
 "⟦1⟧Al-Asala Damascene Mosaic Box⟦/1⟧ by ⟦2⟧Madarek Matbaa⟦/2⟧, for VIP guests at conferences, exhibitions and official events, and for corporate gifts to clients and staff."
@@ -5174,6 +5522,10 @@
 "3404e6acbcb9ee91": [
 "ميدالية مفاتيح — معدن · مع علبة",
 "Keychain — Metal · With Box"
+],
+"340d12af6df6d156": [
+"تقويم حائط من مطبعة مدارك. تقويم حائط لسنة ⟨0⟩ بصورك وهوية مؤسستك، هدية تبقى أمام عميلك طوال السنة. اطلب عرض سعر، ونرسل لك نموذج التصميم قبل التنفيذ.",
+"Wall calendar by Madarek Matbaa. A ⟨0⟩ wall calendar with your photos and brand identity, a gift your client sees all year. Request a quote and we send a design proof before production."
 ],
 "34177103f93b85b0": [
 "ترمس مقاوم للانقلاب من مطبعة مدارك، قابل للطباعة بشعار شركتك. يبدأ السعر من ⟨0⟩. اطلب عرض سعر عبر واتساب والشحن إلى سوريا وليبيا والعراق والخليج.",
@@ -5218,6 +5570,10 @@
 "349d348241a4f926": [
 "كيف تطلب ملفات الجيب؟",
 "How do I order Pocket Folders?"
+],
+"349da976da9cb4b0": [
+"المطبوعات الورقية التجارية",
+"Commercial printing"
 ],
 "34a47d9d8f658d09": [
 "علبة هدايا ⟨0⟩ من مطبعة مدارك، قابل للطباعة بشعار شركتك. يبدأ السعر من ⟨1⟩. اطلب عرض سعر عبر واتساب، ونشحن لسوريا وليبيا والعراق والخليج.",
@@ -5307,6 +5663,10 @@
 "طقم هدايا فاخر — الكود ⟨0⟩",
 "Premium Gift Set — Code ⟨0⟩"
 ],
+"35ab1537f56a9f57": [
+"تقويم حائط",
+"Wall calendar"
+],
 "35ab72faba88958e": [
 "منظم أعمال مع باوربانك — ⟨0⟩ مللي أمبير/ساعة · ⟨1⟩",
 "Business Organiser with Power Bank — ⟨0⟩ mAh · ⟨1⟩"
@@ -5314,6 +5674,10 @@
 "35be21fa83e2c8e0": [
 "مواصفات حامل هاتف",
 "Phone Holder Specifications"
+],
+"35c27b18a41a1825": [
+"ميدالية بشعار مؤسستك",
+"Keyring with your company logo"
 ],
 "35c4eb573954f423": [
 "حقيبة ظهر — الكود ⟨0⟩",
@@ -5386,6 +5750,10 @@
 "36303ae27c94943a": [
 "طباعة دفاتر وأجندات ⟨0⟩ بشعارك | مطبعة مدارك",
 "Notebook and ⟨0⟩ Diary Printing with Your Logo | Madarek Matbaa"
+],
+"36318cea29788f79": [
+"علبة هدايا جلد حراري · ⟨0⟩ سم",
+"Thermo Leather Gift Box · ⟨0⟩ cm"
 ],
 "363e3932fe965199": [
 "لا، السعر المعروض للقطعة دون الشعار. لذلك نسعّر الطباعة حسب الكمية ونرسلها مع عرض السعر.",
@@ -5583,6 +5951,10 @@
 "دفتر ملاحظات جلد حراري · ⟨0⟩ سم ⟨1⟩ بشعارك من مدارك. يبدأ السعر من ⟨2⟩. اطلب عرض سعر عبر واتساب، ونشحن لسوريا وليبيا والعراق والخليج.",
 "Thermo leather notebook · ⟨0⟩ cm ⟨1⟩ with your logo, by Madarek. From ⟨2⟩. Shipping to the Gulf."
 ],
+"37e9e36c610fc9e4": [
+"فاصل كتاب صديق للبيئة · أوراق لاصقة",
+"Eco-Friendly Bookmark · Sticky Notes"
+],
 "37f375532a281c3b": [
 "مواصفات أكياس ورقية",
 "Paper Bags Specifications"
@@ -5646,6 +6018,10 @@
 "38793c572f465bc2": [
 "عن الأقلام",
 "About Pens"
+],
+"387df0afb56b73f4": [
+"مكبر صوت بلوتوث",
+"Bluetooth Speaker"
 ],
 "38908cb7fa181215": [
 "نطبع الشعار على الغلاف بالطباعة الحرارية أو الحفر بالليزر، ونطبع الصفحات الداخلية بهويتك عند الطلب. كما يمكن إضافة علبة أو حزام مطبوع. بالإضافة إلى ذلك، يجهّز فريق التصميم في مدارك نموذجاً نهائياً ويرسله لك للموافقة قبل التنفيذ.",
@@ -5731,6 +6107,10 @@
 "عن أطقم الهدايا",
 "About Gift Sets"
 ],
+"396c7b5e57f2e4df": [
+"دفتر ملاحظات غلاف صلب · سلك",
+"Hard-Cover Notebook · Spiral"
+],
 "3975fa8a5ecb2285": [
 "من يتابع طلبك في كل سوق",
 "Who follows your order in each market"
@@ -5774,6 +6154,10 @@
 "39f3c7174afa7c92": [
 "شاحن لاسلكي — مغناطيسي · للسيارة",
 "Wireless Charger — Magnetic · Car"
+],
+"39f93a0a3293a099": [
+"علبة هدايا كرتون مغلف · ⟨0⟩ سم",
+"Wrapped Cardboard Gift Box · ⟨0⟩ cm"
 ],
 "3a0c8ccf11d9b068": [
 "أو حاويتان ⟨0⟩ قدماً حسب الوزن والخط.",
@@ -5835,9 +6219,17 @@
 "مواصفات طقم مكتب كريستال بزخرفة",
 "Crystal Desk Set with Ornament Specifications"
 ],
+"3aecfa6759dcb195": [
+"قلم بلاستيك أبيض بمشبك ملوّن ⟨0⟩ من مطبعة مدارك. قلم بلاستيك أبيض بمشبك ملوّن بشعار مؤسستك، من مخزن دمشق مباشرة. اطلب عرض سعر، ونرسل لك نموذج التصميم قبل التنفيذ.",
+"White plastic pen with a coloured clip ⟨0⟩ from Madarek Matbaa. White plastic pen with a coloured clip with your company logo, straight from our Damascus warehouse. Request a quote and we send the design proof before production."
+],
 "3affb265fa2a8eb8": [
 "دفاتر مستندات رسمية بكربون | مطبعة مدارك",
 "Official Carbon Document Books | Madarek Matbaa"
+],
+"3b1338ec25bdaea9": [
+"هل تجهّزون التصميم؟",
+"Do you prepare the design?"
 ],
 "3b31be046ff9600d": [
 "كرتون معطّر",
@@ -5951,6 +6343,14 @@
 "نعم، فريق التصميم الداخلي يجهّز التصميم أو يراجع ملفاتك قبل الطباعة.",
 "Yes. Our in-house design team prepares the design or reviews your files before printing."
 ],
+"3c44e664316b6dc0": [
+"قلم بلاستيك أبيض بمشبك ملوّن ⟨0⟩ | مطبعة مدارك",
+"White plastic pen with a coloured clip ⟨0⟩ | Madarek Matbaa"
+],
+"3c4d38c394a3c0b3": [
+"⟦1⟧⟦/1⟧⟦2⟧سماوي⟦/2⟧",
+"⟦1⟧⟦/1⟧⟦2⟧Sky blue⟦/2⟧"
+],
 "3c5354f0536c73c3": [
 "راية عمودية بعصا علوية وحبل تعليق",
 "Vertical banner with a top rod and hanging cord"
@@ -5991,6 +6391,10 @@
 "⟦1⟧⟨0⟩ جرام⟦/1⟧⟦2⟧⟨1⟩ جرام⟦/2⟧⟦3⟧⟨2⟩ جرام⟦/3⟧",
 "⟦1⟧⟨0⟩ gsm⟦/1⟧⟦2⟧⟨1⟩ gsm⟦/2⟧⟦3⟧⟨2⟩ gsm⟦/3⟧"
 ],
+"3cda28d27acfb20f": [
+"ميدالية ⟨0⟩ | مطبعة مدارك",
+"Keyring ⟨0⟩ | Madarek Matbaa"
+],
 "3ceab479fb3af749": [
 "ارتفاع العمود ⟨0⟩ سم تقريباً",
 "Column height approx. ⟨0⟩ cm"
@@ -6007,6 +6411,10 @@
 "بطاقة بريستول ⟨0⟩ سم مطبوعة: شهادات، بطاقات تعريف، فواصل.شوف جدول الخيارات والأسعار تحت، واذكر رقم الخيار لما تطلب عرض السعر. السعر للكمية كاملة، دون الشحن.",
 "Printed Bristol card, ⟨0⟩ cm: certificates, ID cards, dividers. See the options and prices table below and quote the option code when you request a quote. The price is for the full quantity, excluding shipping."
 ],
+"3d0fd050f5320cba": [
+"مركز الإنتاج في دوما، والتنفيذ العاجل.",
+"Our production centre in Douma, for urgent orders too."
+],
 "3d1a498bf779471b": [
 "دفتر ملاحظات غلاف لين · مع علبة ⟨0⟩",
 "Soft-Cover Notebook · with Box ⟨0⟩"
@@ -6019,6 +6427,10 @@
 "طقم مكتب كريستال أسود وذهبي من مطبعة مدارك مع شعار شركتك. يبدأ السعر من ⟨0⟩. اطلب عرض سعر عبر واتساب والشحن إلى سوريا وليبيا والعراق والخليج.",
 "Black and gold crystal desk set with your logo, by Madarek Matbaa. From ⟨0⟩. Quote on WhatsApp; shipping to the Gulf."
 ],
+"3d45d089c16ec9c4": [
+"مظلة بمساحة واسعة للشعار، يراها كل من حول صاحبها.",
+"An umbrella with a wide print area, seen by everyone around its owner."
+],
 "3d6777e7b8f83dfc": [
 "مستلزمات مكتب",
 "Office accessories"
@@ -6026,6 +6438,10 @@
 "3d6adb6f289e162a": [
 "القمة فقط",
 "Top only"
+],
+"3d712e2a86a6db62": [
+"قلم رصاص للمدارس والدورات والفعاليات، ومساحته تكفي لاسم مؤسستك.",
+"A pencil for schools, courses and events, with room for your company name."
 ],
 "3d7236da332f9a86": [
 "⟦1⟧المواصفات:⟦/1⟧ ⟨0⟩ مل · ثلاثي",
@@ -6183,6 +6599,10 @@
 "⟦1⟧قلم حبر جاف صديق للبيئة⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ جاهز للتخصيص بشعار مؤسستك. تُعد الأقلام من أكثر الهدايا الدعائية استخداماً في المؤتمرات والمعارض والبنوك وشركات التأمين. يبدأ سعر قلم حبر جاف صديق للبيئة من ⟨0⟩ للقطعة.",
 "⟦1⟧Eco-Friendly Ballpoint Pen⟦/1⟧ with your logo, by ⟦2⟧Madarek Matbaa⟦/2⟧. From ⟨0⟩ per piece."
 ],
+"3eea5c270e8d1a58": [
+"بطاقات دعوة | مطبعة مدارك",
+"Invitation cards | Madarek Matbaa"
+],
 "3eeced07b7ab0c37": [
 "دفاتر مستندات رسمية بكربون",
 "Official Carbon Document Books"
@@ -6206,6 +6626,10 @@
 "3f0509daa8e29ba8": [
 "الصورة السابقة",
 "Previous image"
+],
+"3f12dc67d78030a0": [
+"قلم فيه شريحة ⟨0⟩، تفتح رابطاً تختاره عند تقريب الهاتف منه.",
+"A pen with an ⟨0⟩ chip that opens a link you choose when a phone comes near."
 ],
 "3f17ebf4468bc759": [
 "أظرف مطبوعة بهوية المؤسسة: ظرف كيس ورق ⟨0⟩ غ بأربعة مقاسات، وظرف دبلوماسي بلاصق سيليكون.",
@@ -6302,6 +6726,10 @@
 "3fd272fc01730bb9": [
 "مرآة جيب مربع",
 "Square Pocket Mirror"
+],
+"3fd5eab3cd0fb8c0": [
+"قلم بلاستيك ملوّن بمشبك أبيض — أحمر",
+"Coloured plastic pen with a white clip — Red"
 ],
 "3fe97f038f6d1b66": [
 "⟦1⟧المواصفات:⟦/1⟧ إضاءة ⟨0⟩",
@@ -6447,6 +6875,10 @@
 "لوحة ألعاب مع شحن لاسلكي — شحن لاسلكي — الكود ⟨0⟩",
 "Gaming Pad with Wireless Charging — Wireless Charging — Code ⟨0⟩"
 ],
+"4143b71a7c035169": [
+"حفر بالليزر أو طباعة ⟨0⟩",
+"Laser engraving or ⟨0⟩ printing"
+],
 "415db25e18c9d88a": [
 "أرسل المنتج والكمية والموعد، ثم نرد عليك بعرض سعر ونموذج تصميم.",
 "Send the product, quantity and date, and we will reply with a quote and a design proof."
@@ -6458,6 +6890,10 @@
 "41609407bbe389d0": [
 "سارية علم وأعلام خارجية بشعارك | مطبعة مدارك",
 "Custom Flagpoles and Outdoor Flags with Logo | Madarek Matbaa"
+],
+"4163529f0b64c3ca": [
+"ميدالية ⟨0⟩ من مطبعة مدارك. ميدالية بشعار مؤسستك، من مخزن دمشق مباشرة. اطلب عرض سعر، ونرسل لك نموذج التصميم قبل التنفيذ.",
+"Keyring ⟨0⟩ from Madarek Matbaa. Keyring with your company logo, straight from our Damascus warehouse. Request a quote and we send the design proof before production."
 ],
 "4173cc6062c4451c": [
 "⟦1⟧حامل أقلام⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ جاهز للتخصيص بشعار مؤسستك. مستلزمات المكتب الدعائية ترافق الموظف وعملاءك في العمل اليومي. يبدأ سعر حامل أقلام من ⟨0⟩ للقطعة.",
@@ -6515,9 +6951,17 @@
 "⟦1⟧المواصفات:⟦/1⟧ صديق للبيئة · أوراق لاصقة",
 "⟦1⟧Specifications:⟦/1⟧ Eco-Friendly · Sticky Notes"
 ],
+"4218ccca710c1a18": [
+"⟦1⟧كانفاس مشدود على إطار⟦/1⟧⟦2⟧تُضاف صورة العمل قريباً⟦/2⟧",
+"⟦1⟧Canvas stretched on a frame⟦/1⟧⟦2⟧Photo coming soon⟦/2⟧"
+],
 "421bba82a5d5d71a": [
 "يُبلغنا العميل خلال سبعة أيام من استلام الطلب.",
 "The customer reports the problem within seven days of receiving the order."
+],
+"421bead7c96f71ab": [
+"دفتر بغلاف جلدي للاجتماعات، يليق بهدايا الموظفين والعملاء.",
+"A notebook with a leather-look cover for meetings, suited to staff and client gifts."
 ],
 "421d979ac1722e88": [
 "منظم مكتب بشعارك ⟨0⟩ | مطبعة مدارك",
@@ -6583,6 +7027,10 @@
 "قاعدة ماوس — جلد صناعي",
 "Mouse Pad — PU Leather"
 ],
+"42ce170bde8b8954": [
+"مطبوعات ورقية تجارية من مطبعة مدارك بطباعة شعارك وهويتك. أسعار واضحة لكل منتج، وعروض أسعار سريعة عبر واتساب، وشحن إلى سوريا وليبيا والعراق والخليج.",
+"Commercial printing by Madarek Matbaa with your logo and identity. Quick quotes on WhatsApp and delivery to Syria, Libya, Iraq and the Gulf."
+],
 "42d49b4f73f5912d": [
 "قلم حبر جاف ألمنيوم ⟨0⟩ من مطبعة مدارك بشعار شركتك. يبدأ السعر من ⟨1⟩. اطلب عرض سعر عبر واتساب، ونشحن لسوريا وليبيا والعراق والخليج.",
 "Aluminium Ballpoint Pen ⟨0⟩ with your logo, by Madarek Matbaa. From ⟨1⟩. Quote on WhatsApp; shipping to the Gulf."
@@ -6618,6 +7066,10 @@
 "42fa79bc70673834": [
 "ونبعد النصوص والشعار عن الحافة بهامش آمن، فلا يقترب القص من الاسم أو رقم الهاتف.",
 "We keep text and the logo inside a safe margin, so the cut never comes close to the name or phone number."
+],
+"42faa6597d1504a1": [
+"⟦1⟧⟦/1⟧⟦2⟧كحلي⟦/2⟧",
+"⟦1⟧⟦/1⟧⟦2⟧Navy⟦/2⟧"
 ],
 "43025753f8843901": [
 "ثلاثي · الأعلام المطبوعة فقط",
@@ -6658,6 +7110,10 @@
 "434459d16a4fa61a": [
 "كما نطبع تصميمك كما ترسله، سواء كان بالعربية أو الكردية أو الإنجليزية. وبالتالي يصل كل منتج بلغة علامتك.",
 "We print your design exactly as you send it, in Arabic, Kurdish or English, so every product speaks your brand's language."
+],
+"43457943c77f3258": [
+"علبة هدايا فنية ⟨0⟩ من مطبعة مدارك. علبة هدايا فنية بشعار مؤسستك، من مخزن دمشق مباشرة. اطلب عرض سعر، ونرسل لك نموذج التصميم قبل التنفيذ.",
+"Art gift box ⟨0⟩ from Madarek Matbaa. Art gift box with your company logo, straight from our Damascus warehouse. Request a quote and we send the design proof before production."
 ],
 "4345b615795ec9ef": [
 "يتوفر هذا المنتج بالمواصفات التالية: ملمس مطاطي. علاوة على ذلك، نوضح في الجدول التالي الأكواد والكميات والأسعار لكل خيار.",
@@ -6758,6 +7214,10 @@
 "446c779a49019393": [
 "⟦1⟧باوربانك خيزران⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ جاهز للتخصيص بشعار مؤسستك. تناسب الإلكترونيات الدعائية هدايا كبار العملاء والموظفين وحملات إطلاق المنتجات. يبدأ سعر باوربانك خيزران من ⟨0⟩ للقطعة.",
 "⟦1⟧Bamboo Power Bank⟦/1⟧ with your logo, by ⟦2⟧Madarek Matbaa⟦/2⟧. From ⟨0⟩ per piece."
+],
+"447a51f93141799a": [
+"نعم، القطع موجودة في مخزن دمشق. نؤكد لك الكمية مع عرض السعر.",
+"Yes, the items are in our Damascus warehouse. We confirm the quantity with your quote."
 ],
 "448b3442bd4b2b86": [
 "هل يمكن طباعة شعارنا على كوب سيراميك؟",
@@ -6938,6 +7398,10 @@
 "46a99a887d52abba": [
 "طقم مكتب خشبي كلاسيكي | مطبعة مدارك",
 "Classic Wooden Desk Set | Madarek Matbaa"
+],
+"46b7b582d6a23e6a": [
+"قلم بلاستيك ملوّن بمشبك أبيض ⟨0⟩ | مطبعة مدارك",
+"Coloured plastic pen with a white clip ⟨0⟩ | Madarek Matbaa"
 ],
 "46b7e4aa8873f38a": [
 "طقم مكتب كريستال بقلمين ذهبيين | مطبعة مدارك",
@@ -7187,6 +7651,10 @@
 "طقم أقلام مولانا",
 "Mawlana Pen Set"
 ],
+"48ee5be98781efd6": [
+"فلكس عاكس من مطبعة مدارك. فلكس يعكس الضوء ليلاً، للوحات الطرق والمواقع التي تحتاج وضوحاً في العتمة. اطلب عرض سعر، ونرسل لك نموذج التصميم قبل التنفيذ.",
+"Reflective flex from Madarek Matbaa. Flex that reflects light at night, for road signs and sites that must be seen in the dark. Request a quote and we send the design proof before production."
+],
 "48f717fca5e78bae": [
 "طلبات ⟨0⟩ سم · أصل + نسخة · لون واحد",
 "Orders ⟨0⟩ cm · Original + 1 copy · One Colour"
@@ -7226,6 +7694,14 @@
 "4962da332cf73505": [
 "⟦1⟧دفتر ملاحظات غلاف لين · ⟨0⟩ مم ⟨1⟩⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ جاهز للتخصيص بشعار مؤسستك. الدفاتر والأجندات المطبوعة من أهم هدايا نهاية العام للموظفين والعملاء. يبدأ سعر دفتر ملاحظات غلاف لين · ⟨2⟩ مم ⟨3⟩ من ⟨4⟩ للقطعة.",
 "⟦1⟧Soft Cover Notebook · ⟨0⟩ mm ⟨1⟩⟦/1⟧ with your logo, by ⟦2⟧Madarek Matbaa⟦/2⟧. From ⟨4⟩ per piece."
+],
+"496e8325c0c7dfea": [
+"أداة صغيرة تجمع عدة وظائف، للرحلات والسيارة.",
+"A small tool that does several jobs, for trips and the car."
+],
+"4982e6027140185e": [
+"قلم بلاستيك ملوّن بمشبك أبيض ⟨0⟩ من مطبعة مدارك. قلم بلاستيك ملوّن بمشبك أبيض بشعار مؤسستك، من مخزن دمشق مباشرة. اطلب عرض سعر، ونرسل لك نموذج التصميم قبل التنفيذ.",
+"Coloured plastic pen with a white clip ⟨0⟩ from Madarek Matbaa. Coloured plastic pen with a white clip with your company logo, straight from our Damascus warehouse. Request a quote and we send the design proof before production."
 ],
 "49845f70a6b923eb": [
 "⟦1⟧المواصفات:⟦/1⟧ مفرد",
@@ -7303,6 +7779,10 @@
 "مناسب لمكاتب الاستقبال وطاولات الاجتماعات",
 "Suitable for reception desks and meeting tables"
 ],
+"4a3192bd16404ef6": [
+"الشعار والطباعة",
+"Logo and printing"
+],
 "4a41024e9ddbdb0c": [
 "⟦1⟧⟨0⟩⟦/1⟧⟦2⟧مراكز تنفيذ⟦/2⟧",
 "⟦1⟧⟨0⟩⟦/1⟧⟦2⟧Production centres⟦/2⟧"
@@ -7378,6 +7858,10 @@
 "4ac63fca742b7a13": [
 "⟦1⟧الطول:⟦/1⟧ ⟨0⟩ سم، ⟨1⟩ سم",
 "⟦1⟧Length:⟦/1⟧ ⟨0⟩ cm, ⟨1⟩ cm"
+],
+"4ad20f8cdf5dfef1": [
+"نطبع شعارك على جسم القلم أو المشبك. نرسل لك نموذج التصميم، ونبدأ التنفيذ بعد موافقتك.",
+"We print your logo on the barrel or the clip. We send you the design proof and start production once you approve."
 ],
 "4ae016cd4d235b14": [
 "⟦1⟧المحتوى:⟦/1⟧ طقم كامل (حامل كروم + علم مطبوع)، الأعلام المطبوعة فقط",
@@ -7458,6 +7942,10 @@
 "4b8f09b3044d8b00": [
 "يتوفر هذا المنتج بالمواصفات التالية: معدن · جلد. علاوة على ذلك، نوضح في الجدول التالي الأكواد والكميات والأسعار لكل خيار.",
 "This product is available in the following specifications: Metal · Leather. The table below also shows the codes, quantities and prices for each option."
+],
+"4ba41ea7a15cff1d": [
+"ذاكرة ⟨0⟩ ألمنيوم · ⟨1⟩ غيغابايت",
+"⟨0⟩ Aluminium Flash Drive · ⟨1⟩ GB"
 ],
 "4bb36f55c0450f80": [
 "قلم كاونتر بسلك حلزوني — الكود ⟨0⟩",
@@ -7566,6 +8054,10 @@
 "4c8917780ed8a453": [
 "حامل كروت كريستال بقلم، هدية مكتبية أنيقة للشركات والمؤسسات مع شعاركم بطباعة ⟨0⟩.",
 "Crystal card holder with pen, an elegant desk gift for companies and institutions, with your logo in ⟨0⟩ printing."
+],
+"4c9ff00cc7f35780": [
+"بطاقات دعوة",
+"Invitation cards"
 ],
 "4ca2c20a2f2ed05b": [
 "أعلام مكتبية وأطقم علم مقام ورايات بشعارك أو بعلم الدولة.",
@@ -7719,6 +8211,10 @@
 "مواصفات طقم مكتب خشبي بقاعدة جلد",
 "Wooden Desk Set with Leather Base Specifications"
 ],
+"4e0ea12d3945c41f": [
+"أرسل المقاس والكمية ومكان التركيب أو التسليم، وصورة أو تصميماً إن وجد. نجهّز لك التصميم وعرض السعر، ونبدأ بعد موافقتك.",
+"Send the size, the quantity and the installation or delivery location, with a photo or design if you have one. We prepare the design and quote, and start once you approve."
+],
 "4e1c43003d513ad4": [
 "شاحن لاسلكي مضيء «طُغراء» من مطبعة مدارك بشعاركم: شاحن لاسلكي مضيء. اطلب عرض سعر عبر واتساب.",
 "“Tughra” light-up wireless charger from Madarek Matbaa with your logo: light-up wireless charger. Request a quote on WhatsApp."
@@ -7767,6 +8263,10 @@
 "سماعات أذن — خيزران · بلوتوث",
 "Earphones — Bamboo · Bluetooth"
 ],
+"4e7ecefdb538a724": [
+"سارية ⟨0⟩",
+"Flagpole ⟨0⟩"
+],
 "4e81813d83bdbedf": [
 "مواصفات طقم مفرش مكتب جلد ⟨0⟩ قطع",
 "⟨0⟩-Piece Leather Desk Pad Set Specifications"
@@ -7774,6 +8274,10 @@
 "4e94faccee275f7b": [
 "للسيارة",
 "For Car"
+],
+"4e9d20d122dc2647": [
+"دفتر ملاحظات غلاف صلب",
+"Hard-Cover Notebook"
 ],
 "4ea00af1148d0018": [
 "طقم مكتب كريستال شفاف | مطبعة مدارك",
@@ -7835,6 +8339,10 @@
 "كابل شحن ⟨0⟩ | مطبعة مدارك",
 "Charging Cable ⟨0⟩ | Madarek Matbaa"
 ],
+"4ef5529f1fe18291": [
+"زجاجة مياه للرياضة والعمل والمدارس.",
+"A water bottle for sport, work and school."
+],
 "4effcf68f1dc0c4f": [
 "دفاتر ملاحظات ومكعبات ورق مطبوعة بشعارك | مطبعة مدارك",
 "Notepads and Paper Cubes Printed with Your Logo | Madarek Matbaa"
@@ -7878,6 +8386,10 @@
 "4f39605a9714110a": [
 "⟦1⟧موزع ⟨0⟩ ⟨1⟩⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ جاهز للتخصيص بشعار مؤسستك. تناسب الإلكترونيات الدعائية هدايا كبار العملاء والموظفين وحملات إطلاق المنتجات. يبدأ سعر موزع ⟨2⟩ ⟨3⟩ من ⟨4⟩ للقطعة.",
 "⟦1⟧⟨0⟩ Hub ⟨1⟩⟦/1⟧ with your logo, by ⟦2⟧Madarek Matbaa⟦/2⟧. From ⟨4⟩ per piece."
+],
+"4f4524a39345c067": [
+"⟨0⟩ غيغابايت، ⟨1⟩ غيغابايت",
+"⟨0⟩ GB, ⟨1⟩ GB"
 ],
 "4f521df6ad9d49dd": [
 "باقة الهوية الكاملة: ⟨0⟩ قطعة | مطبعة مدارك",
@@ -7935,6 +8447,10 @@
 "مواصفات طقم «قِرطاس»: دفتر بباور بانك وقلم وكوب حراري",
 "“Qirtas” set: power bank notebook, pen and thermal mug specifications"
 ],
+"4fa629ef164d17f0": [
+"سارية ⟨0⟩ | مطبعة مدارك",
+"Flagpole ⟨0⟩ | Madarek Matbaa"
+],
 "4fa940169d7675c7": [
 "قبل رمضان بشهرين، وبثلاثة أشهر إذا كان التنفيذ في الصين.",
 "Two months before Ramadan, or three months if production is in China."
@@ -7962,6 +8478,10 @@
 "4fc79b97a9f5abc7": [
 "بطاقة بريستول ⟨0⟩ سم مطبوعة: شهادات، بطاقات تعريف، فواصل.",
 "Printed Bristol card, ⟨0⟩ cm: certificates, ID cards, dividers."
+],
+"4fce3ba56b0c6101": [
+"أجندة بغلاف جلدي لتنظيم المواعيد على مدار السنة.",
+"A planner with a leather-look cover to organise appointments all year."
 ],
 "4fd2a1f9d7a0e60e": [
 "طقم تلوين ⟨0⟩ قطع ⟨1⟩",
@@ -7999,6 +8519,10 @@
 "آلة حاسبة ⟨0⟩ خانات ⟨1⟩ | مطبعة مدارك",
 "⟨0⟩-Digit Calculator ⟨1⟩ | Madarek Matbaa"
 ],
+"501603f5333bf04c": [
+"طقم أقلام في علبة تقديم، هدية رسمية للشركاء والمدراء.",
+"A pen set in a presentation box, a formal gift for partners and managers."
+],
 "5017a23afa3b59eb": [
 "طقم أقلام — مفرد",
 "Pen Set — Single"
@@ -8022,6 +8546,10 @@
 "502dc2a305bcbe05": [
 "⟦1⟧قصة مستقيمة⟦/1⟧⟦2⟧قصة خاصة⟦/2⟧",
 "⟦1⟧Straight cut⟦/1⟧⟦2⟧Custom cut⟦/2⟧"
+],
+"502e90c8a6f44470": [
+"كرتون مغلف",
+"Wrapped cardboard"
 ],
 "50439c5a917d042a": [
 "هل يمكن إضافة شعارنا على طقم مكتب كريستال كبير؟",
@@ -8111,6 +8639,10 @@
 "كرتوناج صلب",
 "Rigid cartonnage"
 ],
+"5196dde99284eaa5": [
+"نطبعه في إسطنبول بالأوفست أو الديجيتال حسب الكمية، بتصميمك أو بتصميم يجهّزه فريقنا. نرسل لك نموذجاً، ونبدأ التنفيذ بعد موافقتك.",
+"We print it in Istanbul, offset or digital depending on the quantity, with your design or one our team prepares. We send a proof and start after you approve it."
+],
 "51a54a81729168b0": [
 "في مطبعة مدارك، نسعى لتوفير أفضل تجربة طباعة لعملائنا. ونفخر بجودة منتجاتنا واهتمامنا بأدق التفاصيل. ومع ذلك، نُدرك أن هناك حالات قد تستدعي الإرجاع أو الاستبدال. فيما يلي سياستنا في هذا الخصوص:",
 "We take pride in the quality of our products and the smallest details. If a return or exchange is needed, our policy is below:"
@@ -8150,6 +8682,10 @@
 "522691e6ae61cb7a": [
 "مفرد · الأعلام المطبوعة فقط",
 "Single · Printed flags only"
+],
+"52432b12c663778f": [
+"دمشق، إسطنبول",
+"Damascus, Istanbul"
 ],
 "5243555dd2b4dab2": [
 "المتجر",
@@ -8319,6 +8855,10 @@
 "منتجاتنا وأكوادها ونبذة عن الشركة، في ملفات جاهزة للتحميل.",
 "Our products, their codes and a company profile, in ready-to-download files."
 ],
+"542796ab7d1eef19": [
+"طقم أقلام ملمس مطاطي",
+"Rubber-Touch Pen Set"
+],
 "5427b98ef2bbf2b7": [
 "مواصفات قاعدة كوب جلد صناعي",
 "PU Leather Coaster Specifications"
@@ -8367,6 +8907,10 @@
 "أجندات · دفاتر ملاحظات · تقويمات مكتبية",
 "Planners · Notebooks · Desk Calendars"
 ],
+"54a8aa32fa815995": [
+"قلم معدن بشعار مؤسستك، من مخزن دمشق مباشرة.",
+"Metal pen with your company logo, straight from our Damascus warehouse."
+],
 "54aa665dac23e34b": [
 "لا يحتاج تجهيز ألواح، لذلك يناسب الطلب العاجل.",
 "It needs no plate preparation, so it suits urgent orders."
@@ -8407,6 +8951,10 @@
 "⟦1⟧حامل هاتف مع مرآة⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ جاهز للتخصيص بشعار مؤسستك. إكسسوارات الهواتف من الهدايا اليومية التي لا تفارق العميل. يبدأ سعر حامل هاتف مع مرآة من ⟨0⟩ للقطعة.",
 "⟦1⟧Phone Holder with Mirror⟦/1⟧ with your logo, by ⟦2⟧Madarek Matbaa⟦/2⟧. From ⟨0⟩ per piece."
 ],
+"551536b32a856c86": [
+"فيست عاكس بشعاركم | مطبعة مدارك",
+"Reflective vest with your logo | Madarek Matbaa"
+],
 "5516675e4dd0f150": [
 "في دمشق: المنطقة الحرة، كفرسوسة. كما لدينا مركز إنتاج في ريف دمشق.",
 "Damascus: Free Zone, Kafr Sousa. We also have a production centre in Damascus Countryside."
@@ -8422,6 +8970,10 @@
 "552e2ce7690a69f0": [
 "لن نقوم ببيع أو تأجير معلوماتك الشخصية لأي طرف ثالث. ومع ذلك، قد نشارك معلوماتك الشخصية مع أطراف ثالثة موثوقة تساعدنا في تشغيل موقعنا وإدارة أعمالنا أو تقديم الخدمات لك، شريطة أن توافق هذه الأطراف على الحفاظ على سرية هذه المعلومات.",
 "We never sell or rent your personal information, though we may share it with trusted parties who help us operate and agree to keep it confidential."
+],
+"553c5048a65ef4a3": [
+"قلم بلاستيك أبيض بمشبك ملوّن — أخضر",
+"White plastic pen with a coloured clip — Green"
 ],
 "553d5a3624b71921": [
 "سعر العلبة ⟨0⟩ للقطعة على طلبية ⟨1⟩ علبة، وهو سعر العلبة فارغة. محتوى الهدية يُسعَّر على حدة. اطلب العرض عبر واتساب.",
@@ -8487,6 +9039,10 @@
 "قد تظهر فروق طفيفة في درجات الألوان والمقاسات بين البروفة والمنتج النهائي بحسب طبيعة المواد وطرق الطباعة.",
 "Slight differences in colour and size may appear between the proof and the final product, depending on the materials and printing methods."
 ],
+"565dcc8bf3c1ec44": [
+"قلم بلاستيك أبيض بقبضة ملوّنة بشعار مؤسستك، من مخزن دمشق مباشرة.",
+"White plastic pen with a coloured grip with your company logo, straight from our Damascus warehouse."
+],
 "5665ae9aad94aaf9": [
 "ذاكرة ⟨0⟩ ألمنيوم · ⟨1⟩ غيغابايت ⟨2⟩ | مطبعة مدارك",
 "⟨0⟩ Aluminium Flash Drive · ⟨1⟩ GB ⟨2⟩ | Madarek Matbaa"
@@ -8502,6 +9058,10 @@
 "5670951d34aa1fc4": [
 "مقاوم للانقلاب · ⟨0⟩ مل",
 "Tip-Resistant · ⟨0⟩ ml"
+],
+"567fd7776f09c828": [
+"سماوي",
+"Sky blue"
 ],
 "569173627193b256": [
 "القاعدة فقط",
@@ -8559,6 +9119,10 @@
 "منظم أعمال مع باوربانك — MagSafe · ⟨0⟩ مللي أمبير/ساعة",
 "Business Organiser with Power Bank — MagSafe · ⟨0⟩ mAh"
 ],
+"5702df60938069c3": [
+"قلم بلاستيك ⟨0⟩ | مطبعة مدارك",
+"Plastic pen ⟨0⟩ | Madarek Matbaa"
+],
 "570b39e11c081627": [
 "كرت شخصي ⟨0⟩ عدد",
 "Business Card ⟨0⟩ pcs"
@@ -8566,6 +9130,10 @@
 "57137ca12eb1f663": [
 "⟦1⟧شاحن لاسلكي مضيء «طُغراء»⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧، من المجموعة الخاصة ⟨0⟩، لهدايا الشركات والمعارض والحملات الدعائية.",
 "⟦1⟧“Tughra” light-up wireless charger⟦/1⟧ from ⟦2⟧Madarek Matbaa⟦/2⟧, part of the Special Collection ⟨0⟩, for corporate gifts, exhibitions and promotional campaigns."
+],
+"571cd1bd3be2f9c4": [
+"اللون: ⟦1⟧أحمر⟦/1⟧",
+"Colour: ⟦1⟧Red⟦/1⟧"
 ],
 "573a79f302dae3d9": [
 "دفاتر بورق كربون ذاتي، مرقمة، مطبوعة بشعاركم. الدفتر ⟨0⟩ طقم.",
@@ -8686,6 +9254,10 @@
 "588b7a3407c2206c": [
 "البحث في المنتجات",
 "Search products"
+],
+"588c6f6153123e71": [
+"حامل هاتف للسيارة",
+"Car Phone Holder"
 ],
 "5890d45067d551b4": [
 "تُعد أطقم المكتب من أكثر هدايا الشركات قيمة للمدراء وكبار العملاء. فمثلاً تقدمها البنوك والوزارات والشركات في المناسبات ونهاية العام والافتتاحات. كما تضيف لمسة احترافية لمكاتب الإدارة والاستقبال. تصفّح المزيد من ⟦1⟧منظمات وأطقم مكتب⟦/1⟧ أو كل ⟦2⟧منتجات مدارك⟦/2⟧.",
@@ -8855,6 +9427,10 @@
 "نشحن الطلبية بحراً من إسطنبول إلى مصراتة، ثم نرتّب نقلها إلى بنغازي. لذلك نؤكد لك الموعد والتكلفة في عرض السعر.",
 "We ship by sea from Istanbul to Misrata, then arrange transport to Benghazi. The quote confirms date and cost."
 ],
+"5a6a888637d71691": [
+"غلاف لين، مع علبة",
+"Soft cover, with box"
+],
 "5a90a1a35c821f3f": [
 "سارية خشبية مع حمالة",
 "Wooden flagpole with bracket"
@@ -8898,6 +9474,10 @@
 "5ae2221b9d11f4d2": [
 "قلم حبر جاف — ⟨0⟩",
 "Ballpoint Pen — ⟨0⟩"
+],
+"5aeb8152bf565628": [
+"ما أقل كمية للطلب؟",
+"What is the minimum order?"
 ],
 "5af0c0b6563134a2": [
 "قلم حبر جاف — صديق للبيئة — الكود ⟨0⟩",
@@ -9046,6 +9626,10 @@
 "5c8aa93a3abd15f7": [
 "مطبعة مدارك تخدم شركات دبي والإمارات بهدايا الشركات وهدايا المعارض والمطبوعات. نطبع في تركيا أو الصين، ثم نشحن جواً للعاجل، وبحراً للكميات الكبيرة.",
 "Madarek Matbaa serves companies in Dubai and the UAE with corporate and exhibition gifts and printing, made in Turkey or China, shipped by air or sea."
+],
+"5c97e0e0834b367e": [
+"باوربانك شحن لاسلكي · ⟨0⟩ مللي أمبير/ساعة",
+"Wireless Charging Power Bank · ⟨0⟩ mAh"
 ],
 "5ca6484e430877fb": [
 "حامل علم مكتبي بذراع (شكل T و L) | مطبعة مدارك",
@@ -9303,6 +9887,10 @@
 "⟦1⟧⟦2/⟧⟦/1⟧⟦3⟧⟦4⟧العروض والباقات⟦/4⟧⟦5⟧تصفّح القسم ⟦6/⟧⟦/5⟧⟦/3⟧",
 "⟦1⟧⟦2/⟧⟦/1⟧⟦3⟧⟦4⟧Offers and Bundles⟦/4⟧⟦5⟧Browse the section ⟦6/⟧⟦/5⟧⟦/3⟧"
 ],
+"5eacb8b786684e39": [
+"غلاف صلب، سلك",
+"Hard cover, wire-bound"
+],
 "5eb03f6f3bae6e05": [
 "هو أداة تسويقية فعالة تُستخدم لتوزيع المعلومات حول منتج أو خدمة معينة. يتضمن عادةً تفاصيل حول المنتج أو الخدمة، وفوائدها، وأسعارها، وكيفية الحصول عليها. يمكن تصميمه بأشكال وأحجام مختلفة، مما يجعله أداة مرنة لتلبية احتياجات التسويق المختلفة.",
 "A marketing tool that distributes information about a product or service: details, benefits, prices and how to get it, in many shapes and sizes."
@@ -9354,6 +9942,10 @@
 "5f2adb4b73e27936": [
 "أعلام ومراسم",
 "Flags & ceremonies"
+],
+"5f34a211eb89f23c": [
+"تطريز أو طباعة",
+"Embroidery or printing"
 ],
 "5f36b8208582456e": [
 "كيف تطلب معطف مطر؟",
@@ -9446,6 +10038,10 @@
 "5fe59243061bc7eb": [
 "طباعة دفاتر طلبات ومفارش ورقية للمطاعم وفرشات أرضية ورقية للسيارات بتصميمك من مطبعة مدارك. شحن إلى سوريا وليبيا والعراق والخليج.",
 "Order pads, paper placemats for restaurants and paper car floor mats printed with your design from Madarek Matbaa. Shipping to Syria, Libya, Iraq and the Gulf."
+],
+"5fede447dd3c9373": [
+"جاكيت فليس دافئ لفرق العمل الخارجية.",
+"A warm fleece jacket for outdoor teams."
 ],
 "5ff3f6dffb399e3e": [
 "ورق رسمي وأظرف",
@@ -9590,6 +10186,10 @@
 "613af507c2ce9f38": [
 "فتاحة سدادات — الكود ⟨0⟩",
 "Cap Opener — Code ⟨0⟩"
+],
+"61425fe70fa78ffc": [
+"⟦1⟧فيست عاكس بشعاركم⟦/1⟧⟦2⟧تُضاف صورة العمل قريباً⟦/2⟧",
+"⟦1⟧Reflective vest with your logo⟦/1⟧⟦2⟧Photo coming soon⟦/2⟧"
 ],
 "614eec0c4d8aec38": [
 "ننتج حيث الأفضل… ونسلّم حيث أنت",
@@ -9755,6 +10355,10 @@
 "طقم عناية بالأظافر مع مرآة",
 "Nail Care Set with Mirror"
 ],
+"62e776070fd20e05": [
+"نكبس شعارك على الجلد ليظهر بلون الغلاف نفسه، أو نطبعه بألوانه.",
+"We deboss your logo so it takes the colour of the cover, or print it in full colour."
+],
 "62f13d8b27dce8c3": [
 "العروض والباقات⟦1⟧⟨0⟩⟦/1⟧",
 "Offers and Bundles⟦1⟧⟨0⟩⟦/1⟧"
@@ -9839,6 +10443,10 @@
 "طقم مفكات مع مصباح",
 "Screwdriver Set with Flashlight"
 ],
+"63cb1ee51a3abcde": [
+"ترمس مؤشر حرارة · جلد",
+"Temperature Indicator Vacuum Flask · Leather"
+],
 "63d617d7e2ef7052": [
 "يتوفر هذا المنتج بالمواصفات التالية: معدن. علاوة على ذلك، نوضح في الجدول التالي الأكواد والكميات والأسعار لكل خيار.",
 "Available in this specification: Metal. The table below shows the codes, quantities and prices for each option."
@@ -9866,6 +10474,10 @@
 "64120f2b165cd242": [
 "بدون صفحات إعلانية",
 "No advertising pages"
+],
+"642b0ffb2a4f4fda": [
+"كبس أو طباعة على الجلد",
+"Debossing or printing on leather"
 ],
 "6430b1d11cd99ec3": [
 "شمعة معطرة من مطبعة مدارك، قابل للطباعة بشعار شركتك. يبدأ السعر من ⟨0⟩. اطلب عرض سعر عبر واتساب والشحن إلى سوريا وليبيا والعراق والخليج.",
@@ -9919,6 +10531,10 @@
 "هل يمكن إضافة شعارنا على طقم مفرش مكتب جلد مبطّن؟",
 "Can our logo be added to a padded leather desk pad set?"
 ],
+"64a2e59b8afe94a2": [
+"⟦1⟧العراق⟦/1⟧⟦2⟧نحو أسبوعين⟦/2⟧⟦3⟧من إسطنبول، ومن دمشق حتى ⟨0⟩ أسابيع⟦/3⟧",
+"⟦1⟧Iraq⟦/1⟧⟦2⟧About two weeks⟦/2⟧⟦3⟧From Istanbul; up to ⟨0⟩ weeks from Damascus⟦/3⟧"
+],
 "64aad42b398e7810": [
 "يتوفر هذا المنتج بالمواصفات التالية: مع مرآة. علاوة على ذلك، نوضح في الجدول التالي الأكواد والكميات والأسعار لكل خيار.",
 "This product is available in the following specifications: With Mirror. The table below also shows the codes, quantities and prices for each option."
@@ -9930,6 +10546,10 @@
 "64b8e588dca33c69": [
 "هل تطبعون بالكردية والإنجليزية؟",
 "Do you print in Kurdish and English?"
+],
+"64c712a0f5f000d8": [
+"ذاكرة ⟨0⟩ معدن",
+"⟨0⟩ Metal Flash Drive"
 ],
 "64d57fdb767f9640": [
 "⟦1⟧علبة هدايا كرتون مغلف · ⟨0⟩ سم ⟨1⟩⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ جاهز للتخصيص بشعار مؤسستك. علب الهدايا الفاخرة تمنح هديتك قيمة أكبر وانطباعاً أول مميزاً. يبدأ سعر علبة هدايا كرتون مغلف · ⟨2⟩ سم ⟨3⟩ من ⟨4⟩ للقطعة.",
@@ -9950,6 +10570,10 @@
 "64f114eb3a132c4a": [
 "حامل أقلام — شحن لاسلكي",
 "Pen Holder — Wireless Charging"
+],
+"6516fbb725d6fd5c": [
+"ميدالية مفاتيح معدن · جلد",
+"Metal Keychain · Leather"
 ],
 "65259eefaaaaeabf": [
 "دفتر ملاحظات جلد صناعي من مطبعة مدارك، قابل للطباعة بشعار شركتك. يبدأ السعر من ⟨0⟩. اطلب عرض سعر عبر واتساب والشحن إلى سوريا وليبيا والعراق والخليج.",
@@ -10030,6 +10654,10 @@
 "65e66fc7baf95de3": [
 "إضاءة سيلفي ⟨0⟩ إضاءة ⟨1⟩",
 "Selfie Light ⟨0⟩ Lighting ⟨1⟩"
+],
+"65edeb4b7c35e580": [
+"قلم رولر داخل علبته، جاهز للإهداء من لحظة استلامه.",
+"A rollerball pen in its box, ready to give the moment it arrives."
 ],
 "65ee0ae4b8a00073": [
 "طقم عناية بالأظافر مع مرآة | مطبعة مدارك",
@@ -10223,9 +10851,17 @@
 "⟦1⟧ترمس ثلاثي⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ جاهز للتخصيص بشعار مؤسستك. الأكواب والترامس من الهدايا المفضلة للموظفين والعملاء، لأنها تُستخدم في المكتب والسفر. يبدأ سعر ترمس ثلاثي من ⟨0⟩ للقطعة.",
 "⟦1⟧Triple Vacuum Flask⟦/1⟧ with your logo, by ⟦2⟧Madarek Matbaa⟦/2⟧. From ⟨0⟩ per piece."
 ],
+"6805c86ab83c5cbf": [
+"فلكس مطبوع لكل المقاسات",
+"Printed flex banner in any size"
+],
 "680730f8cb9ce23d": [
 "مكتبنا الرئيسي: Davutpaşa Cad. Kazım Dinçol San. Sit. No:⟨0⟩/⟨1⟩, Zeytinburnu, İstanbul, Türkiye.",
 "Our head office: Davutpaşa Cad. Kazım Dinçol San. Sit. No:⟨0⟩/⟨1⟩, Zeytinburnu, İstanbul, Türkiye."
+],
+"680b89aab2394f16": [
+"مستطيل أو مقصوص حسب التصميم",
+"Rectangular or cut to the design"
 ],
 "68130b13d65b411b": [
 "علم قطرة (Teardrop)",
@@ -10234,6 +10870,10 @@
 "682af6876c41a3e8": [
 "علبة أقلام مفرد ⟨0⟩ | مطبعة مدارك",
 "Single Pen Case ⟨0⟩ | Madarek Matbaa"
+],
+"68353b0f1ac5abd6": [
+"فينيل لاصق للواجهات والسيارات من مطبعة مدارك. فينيل لاصق مطبوع ومقصوص لواجهات المحلات والزجاج والسيارات. اطلب عرض سعر، ونرسل لك نموذج التصميم قبل التنفيذ.",
+"Adhesive vinyl for shopfronts and vehicles from Madarek Matbaa. Printed and cut adhesive vinyl for shopfronts, glass and vehicles. Request a quote and we send the design proof before production."
 ],
 "683e26d8d2af6413": [
 "مظلة — الكود ⟨0⟩",
@@ -10331,6 +10971,10 @@
 "منظم مكتب شحن لاسلكي | مطبعة مدارك",
 "Wireless Charging Desk Organiser | Madarek Matbaa"
 ],
+"68f662d0c9282b50": [
+"ساعة حائط ⟨0⟩ مم",
+"Wall Clock ⟨0⟩ mm"
+],
 "68f7480ee340a5a4": [
 "مواصفات قواعد الأعلام الخارجية",
 "Outdoor Flag Bases Specifications"
@@ -10350,6 +10994,10 @@
 "6908aeceb2252c7f": [
 "تطبع ⟦1⟧مطبعة مدارك⟦/1⟧ مطبوعات المطاعم والخدمات: دفاتر طلبات، ومفارش ورقية للصواني والطاولات، وفرشات أرضية ورقية لمغاسل ومراكز صيانة السيارات. نطبعها بتصميمك وشعارك، ونشحن إلى سوريا وليبيا والعراق والخليج.",
 "⟦1⟧Madarek Matbaa⟦/1⟧ prints for restaurants and services: order pads, paper placemats for trays and tables, and paper floor mats for car washes and service centres. We print your design and logo and ship to Syria, Libya, Iraq and the Gulf."
+],
+"6910859d7569340d": [
+"باوربانك ⟨0⟩ مللي أمبير/ساعة",
+"Power Bank ⟨0⟩ mAh"
 ],
 "6913f2b2dd6686b4": [
 "سماكة الورق",
@@ -10431,6 +11079,10 @@
 "التسليم من المطبعة إلى دبي",
 "Delivery from our printing house to Dubai"
 ],
+"69f31bba26eb580d": [
+"نحفر شعارك بالليزر على المعدن أو نطبعه بتقنية ⟨0⟩. نرسل لك نموذج التصميم، ونبدأ التنفيذ بعد موافقتك.",
+"We laser-engrave your logo on the metal or print it with ⟨0⟩. We send you the design proof and start production once you approve."
+],
 "69f9e33b5c1268c4": [
 "نحفر الشعار بالليزر على الخشب والجلد أو نطبعه بتقنية ⟨0⟩، ونرسل لك نموذجاً نهائياً للموافقة قبل التنفيذ.",
 "We laser-engrave your logo on wood and leather or print it with ⟨0⟩, and send you a final proof to approve before production."
@@ -10438,6 +11090,10 @@
 "69fe1659dfb69995": [
 "كل قطعة تفتح قسماً من أقسام المتجر الثمانية",
 "Each item opens one of the store's eight sections"
+],
+"69ff1020cf686d70": [
+"⟦1⟧فلكس عاكس⟦/1⟧⟦2⟧تُضاف صورة العمل قريباً⟦/2⟧",
+"⟦1⟧Reflective flex⟦/1⟧⟦2⟧Photo coming soon⟦/2⟧"
 ],
 "6a0ede6258ef9efe": [
 "شواحن وكابلات مطبوعة بشعارك | مطبعة مدارك",
@@ -10459,6 +11115,10 @@
 "كيف تطلب ميدالية مفاتيح معدن؟",
 "How do I order a Metal Keychain?"
 ],
+"6a2b9fc62df256e7": [
+"سلك مع علّاقة",
+"Wire-bound with a hanger"
+],
 "6a4ae0fb0a411eb0": [
 "كود المنتج: ⟨0⟩المواصفات: ألمنيوم · ⟨1⟩ غيغابايتقابل للتخصيص بشعار مؤسستك وألوانها، ونقترح عليك طريقة الطباعة الأنسب للخامة.اطلب عرض سعر عبر واتسابمبيعات سورياالأسعار بالدولار للمنتج دون طباعة الشعار، ولا تشمل الضريبة والشحن. للكميات الكبيرة اطلب عرض سعر خاص.",
 "Product code: ⟨0⟩ Specifications: Aluminium · ⟨1⟩ GB Customisable with your organisation's logo and colours. We suggest the best printing method for the material. Request a quote on WhatsApp. Syria Sales. Prices are in USD for the product without logo printing and exclude tax and shipping. For large quantities, request a special quote."
@@ -10470,6 +11130,10 @@
 "6a5dc66f14cb37c1": [
 "هل يمكن إضافة شعارنا على طقم مكتب كريستال ⟨0⟩ قطع ملوّن؟",
 "Can our logo be added to a ⟨0⟩-piece coloured crystal desk set?"
+],
+"6a76123519c6ffc1": [
+"فينيل لاصق للواجهات والسيارات | مطبعة مدارك",
+"Adhesive vinyl for shopfronts and vehicles | Madarek Matbaa"
 ],
 "6a834282f052ce07": [
 "⟦1⟧المواصفات:⟦/1⟧ جلد صناعي",
@@ -10607,6 +11271,10 @@
 "رول أب وأعلام وبروشورات وهدايا للزوار، قبل المعرض بستة أسابيع.",
 "Roll-ups, flags, brochures and visitor gifts, six weeks before the exhibition."
 ],
+"6ba1dde0d4456739": [
+"ظرف مطبوع عند الطلب",
+"Printed envelope on request"
+],
 "6ba5e8ff8d23b92c": [
 "كابل شحن ثلاثي من مطبعة مدارك، قابل للطباعة بشعار شركتك. يبدأ السعر من ⟨0⟩. اطلب عرض سعر عبر واتساب والشحن إلى سوريا وليبيا والعراق والخليج.",
 "3-in-1 Charging Cable with your logo, by Madarek Matbaa. From ⟨0⟩. Quote on WhatsApp; shipping to the Gulf."
@@ -10614,6 +11282,10 @@
 "6bd00dee40497277": [
 "مواصفات بولو نص كم بشعاركم",
 "Short-sleeve polo shirt specifications"
+],
+"6be607821e3ddd47": [
+"ورقة إعلانية بوجه أو وجهين للتوزيع في المعارض والمحلات ومع الطلبيات.",
+"A one- or two-sided sheet to hand out at exhibitions, in shops and with orders."
 ],
 "6bf60facbb7fb11f": [
 "طقم «قِرطاس»: دفتر بباور بانك وقلم وكوب حراري | مطبعة مدارك",
@@ -10698,6 +11370,10 @@
 "6c9b15e22173b1fb": [
 "تطبع ⟦1⟧مطبعة مدارك⟦/1⟧ أكياساً ورقية بشعار متجرك أو مطعمك أو شركتك، بمقاسات وأنواع ورق متعددة تناسب المحلات والمطاعم والمعارض. نطبعها حسب تصميمك وألوان هويتك، ونشحن إلى سوريا وليبيا والعراق والخليج.",
 "⟦1⟧Madarek Matbaa⟦/1⟧ prints paper bags with the logo of your shop, restaurant or company, in several sizes and paper types for shops, restaurants and exhibitions. We print to your design and brand colours and ship to Syria, Libya, Iraq and the Gulf."
+],
+"6c9f52c1d01a04da": [
+"بترية مطرّزة من مطبعة مدارك. بترية بشعار مؤسستك مطرّزاً على القماش. اطلب عرض سعر، ونرسل لك نموذج التصميم قبل التنفيذ.",
+"Embroidered patches from Madarek Matbaa. Patches with your company logo embroidered on fabric. Request a quote and we send the design proof before production."
 ],
 "6cb34b254bd922b1": [
 "كود المنتج: ⟨0⟩ يُباع بالمتر، الحد الأدنى ⟨1⟩ متراً النوع: فينيل بدون طباعة ⟨2⟩ سم، راشل مطبوع ⟨3⟩ سم، راشل مطبوع ⟨4⟩ سم، راشل مطبوع ⟨5⟩ سم الخيار الكمية السعر فينيل بدون طباعة ⟨6⟩ سم ⟨7⟩ متر ⟨8⟩ راشل مطبوع ⟨9⟩ سم ⟨10⟩ متر ⟨11⟩ راشل مطبوع ⟨12⟩ سم ⟨13⟩ متر ⟨14⟩ راشل مطبوع ⟨15⟩ سم ⟨16⟩ متر ⟨17⟩ الحد الأدنى ⟨18⟩ مترًا اختر الخيار من القائمة لمعرفة سعره. نطبع العلم بشعارك أو بعلم الدولة، ويراجع فريق التصميم الملفات قبل التنفيذ. اطلب عرض سعر عبر واتسابمبيعات سوريا الأسعار بالدولار للقطعة، وتشمل الطباعة حسب المواصفات، ولا تشمل التصميم والضريبة والشحن.",
@@ -10867,6 +11543,10 @@
 "حامل أقلام — بلاستيك — الكود ⟨0⟩",
 "Pen Holder — Plastic — Code ⟨0⟩"
 ],
+"6e4cf5c4653ff569": [
+"نطبع شعارك وتصميمك بالألوان على وجه الساعة.",
+"We print your logo and design in full colour on the clock face."
+],
 "6e5212aae4308fb2": [
 "تناسب الأعلام والساريات مكاتب الإدارة والوزارات وقاعات الاجتماعات والفنادق والمعارض والفعاليات. تصفّح المزيد من ⟦1⟧الأعلام المكتبية⟦/1⟧ أو كل منتجات ⟦2⟧الأعلام والعرض الإعلاني⟦/2⟧.",
 "Flags and flagpoles suit executive offices, ministries, meeting rooms, hotels, exhibitions and events. Browse more ⟦1⟧desk flags⟦/1⟧ or all ⟦2⟧Flags and Advertising Display⟦/2⟧ products."
@@ -10975,9 +11655,17 @@
 "آلة حاسبة ⟨0⟩ خانات ⟨1⟩",
 "⟨0⟩-Digit Calculator ⟨1⟩"
 ],
+"6fac083c24b2a442": [
+"أحمر، أزرق، رمادي، أسود",
+"Red, Blue, Grey, Black"
+],
 "6fb6c49f206ac937": [
 "أقلام ودفاتر وحقائب قماش لزوار جناحك.",
 "Pens, notebooks and fabric bags for visitors to your stand."
+],
+"6fbb65dd00ec773f": [
+"حقيبة تحمل الحاسوب والأوراق، للموظفين وضيوف المؤتمرات.",
+"A bag that carries the laptop and papers, for staff and conference guests."
 ],
 "6fbbde6ed11aeb88": [
 "⟦1⟧المواصفات:⟦/1⟧ معدن · ⟨0⟩ غيغابايت",
@@ -11014,6 +11702,10 @@
 "701997f0757d3151": [
 "منتجات بشعار مؤسستك بأسعار واضحة وكود لكل منتج.",
 "Products with your organisation's logo at clear prices, with a code for each product."
+],
+"701f92a0ade09c0a": [
+"حامل يرفع الهاتف على المكتب للمكالمات المرئية والمتابعة.",
+"A stand that raises the phone on the desk for video calls and viewing."
 ],
 "70205bbbac261d60": [
 "⟨0⟩ بوصة",
@@ -11075,6 +11767,10 @@
 "كيف تطلب طقم مكتب كريستال أسود بالساعة؟",
 "How do I order a Black Crystal Desk Set with Clock?"
 ],
+"70ac73fe059e2d7d": [
+"⟦1⟧بترية مطرّزة⟦/1⟧⟦2⟧تُضاف صورة العمل قريباً⟦/2⟧",
+"⟦1⟧Embroidered patches⟦/1⟧⟦2⟧Photo coming soon⟦/2⟧"
+],
 "70adda2256445972": [
 "إكسسوارات الهواتف⟦1⟧⟨0⟩⟦/1⟧",
 "Phone accessories⟦1⟧⟨0⟩⟦/1⟧"
@@ -11126,6 +11822,10 @@
 "7117c3a08fb9c3e4": [
 "⟦1⟧المواصفات:⟦/1⟧ معدن · جلد",
 "⟦1⟧Specifications:⟦/1⟧ Metal · Leather"
+],
+"711bf09649a5bd29": [
+"هل هذا المنتج متوفر الآن؟",
+"Is this product available now?"
 ],
 "713c66c58360d997": [
 "كيف تطلب ترمس مؤشر حرارة؟",
@@ -11239,6 +11939,10 @@
 "⟦1⟧الخليج — الآنسة هبة⟦/1⟧⟦2⟧+⟨0⟩ ⟨1⟩ ⟨2⟩ ⟨3⟩ ⟨4⟩⟦/2⟧",
 "⟦1⟧Gulf — Ms Heba⟦/1⟧⟦2⟧+⟨0⟩ ⟨1⟩ ⟨2⟩ ⟨3⟩ ⟨4⟩⟦/2⟧"
 ],
+"727a9e88c34c3fd4": [
+"بطاقات دعوة من مطبعة مدارك. بطاقات دعوة للافتتاحات والمؤتمرات وحفلات التكريم، بهوية مؤسستك. اطلب عرض سعر، ونرسل لك نموذج التصميم قبل التنفيذ.",
+"Invitation cards by Madarek Matbaa. Invitation cards for openings, conferences and award ceremonies, in your brand identity. Request a quote and we send a design proof before production."
+],
 "727ba6f67979a686": [
 "شريط قياس — ⟨0⟩ م",
 "Measuring Tape — ⟨0⟩ m"
@@ -11334,6 +12038,10 @@
 "734584f1d5535f40": [
 "طقم مكتب كريستال شفاف، هدية مكتبية أنيقة للشركات والمؤسسات مع شعاركم بطباعة ⟨0⟩.",
 "Clear crystal desk set, an elegant office gift for companies and institutions, with your logo in ⟨0⟩ printing."
+],
+"7347faab77e04072": [
+"سارية بشعار مؤسستك، من مخزن دمشق مباشرة.",
+"Flagpole with your company logo, straight from our Damascus warehouse."
 ],
 "7349523a7e9db616": [
 "استيكر لاصق",
@@ -11431,6 +12139,10 @@
 "⟦1⟧⟦2⟧⟨0⟩⟦/2⟧+⟦/1⟧⟦3⟧جهة تعاملت معنا⟦/3⟧",
 "⟦1⟧⟦2⟧⟨0⟩⟦/2⟧+⟦/1⟧⟦3⟧organisations served⟦/3⟧"
 ],
+"7427625e579f80f5": [
+"دفتر بشعار مؤسستك",
+"Notebook with your company logo"
+],
 "7429ee6cd0468014": [
 "ميدالية مفاتيح ⟨0⟩ من مطبعة مدارك، قابل للطباعة بشعار شركتك. يبدأ السعر من ⟨1⟩. اطلب عرض سعر عبر واتساب، ونشحن لسوريا وليبيا والعراق والخليج.",
 "Keychain ⟨0⟩ with your logo, by Madarek Matbaa. From ⟨1⟩. Quote on WhatsApp; shipping to the Gulf."
@@ -11522,6 +12234,10 @@
 "7508fb7eb3e142ba": [
 "كيف تصل الطلبية من المطبعة إلى الخليج؟",
 "How does an order get from the printing house to the Gulf?"
+],
+"750b2931e641855d": [
+"علبة هدايا فنية بشعار مؤسستك، من مخزن دمشق مباشرة.",
+"Art gift box with your company logo, straight from our Damascus warehouse."
 ],
 "7524e035fd536c9f": [
 "المحتويات: حامل أقلام، قلم، ورق ملاحظات، حامل كروت",
@@ -11619,6 +12335,10 @@
 "حقيبة ظهر ⟨0⟩ من مطبعة مدارك، قابل للطباعة بشعار شركتك. يبدأ السعر من ⟨1⟩. اطلب عرض سعر عبر واتساب، ونشحن لسوريا وليبيا والعراق والخليج.",
 "Backpack ⟨0⟩ with your logo, by Madarek Matbaa. From ⟨1⟩. Quote on WhatsApp; shipping to the Gulf."
 ],
+"75e44d76d30e1f80": [
+"فيست عاكس بشعاركم من مطبعة مدارك. فيست عاكس لفرق العمل والسلامة، مطبوع بشعار مؤسستك. اطلب عرض سعر، ونرسل لك نموذج التصميم قبل التنفيذ.",
+"Reflective vest with your logo from Madarek Matbaa. Reflective vests for work and safety teams, printed with your company logo. Request a quote and we send the design proof before production."
+],
 "75e5479bbda1a890": [
 "كما نختار مركز التنفيذ الأنسب لكل طلب: ريف دمشق للأعلام والطباعة السريعة، وإسطنبول للتشكيلة الأوسع والهدايا الفاخرة.",
 "We choose the best centre for each order: Damascus Countryside for flags and fast printing, Istanbul for the wider range and luxury gifts."
@@ -11654,6 +12374,10 @@
 "7638b89f8ae805d7": [
 "⟨0⟩ ⟦1⟧ورق رسمي ⟨1⟩ غرام⟦/1⟧",
 "⟨0⟩ ⟦1⟧⟨1⟩ gsm letterhead sheets⟦/1⟧"
+],
+"763f3fb22206ecdf": [
+"طباعة ⟨0⟩ على الخشب والأكريليك والمعدن من مطبعة مدارك. طباعة مباشرة بتقنية ⟨1⟩ على الخشب والأكريليك والمعدن، بألوان كاملة. اطلب عرض سعر، ونرسل لك نموذج التصميم قبل التنفيذ.",
+"⟨0⟩ printing on wood, acrylic and metal from Madarek Matbaa. Direct ⟨1⟩ printing on wood, acrylic and metal in full colour. Request a quote and we send the design proof before production."
 ],
 "764003b168026e57": [
 "حامل هاتف — خشب — الكود ⟨0⟩",
@@ -11743,6 +12467,10 @@
 "⟦1⟧أصل + نسخة⟦/1⟧⟦2⟧أصل + نسختين⟦/2⟧⟦3⟧أصل + ⟨0⟩ نسخ⟦/3⟧",
 "⟦1⟧Original + 1 copy⟦/1⟧⟦2⟧Original + 2 copies⟦/2⟧⟦3⟧Original + ⟨0⟩ copies⟦/3⟧"
 ],
+"7732164eb7b66fc3": [
+"ميدالية مفاتيح خيزران",
+"Bamboo Keychain"
+],
 "773b86cb4a768f8f": [
 "احسب حجم شحنتك",
 "Calculate your shipment volume"
@@ -11823,6 +12551,10 @@
 "⟦1⟧شاحن لاسلكي خيزران⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ جاهز للتخصيص بشعار مؤسستك. تناسب الإلكترونيات الدعائية هدايا كبار العملاء والموظفين وحملات إطلاق المنتجات. يبدأ سعر شاحن لاسلكي خيزران من ⟨0⟩ للقطعة.",
 "⟦1⟧Bamboo Wireless Charger⟦/1⟧ with your logo, by ⟦2⟧Madarek Matbaa⟦/2⟧. From ⟨0⟩ per piece."
 ],
+"77babf44b878c749": [
+"سلك مع قاعدة",
+"Wire-bound with a stand"
+],
 "77bf2a2d342f20ed": [
 "أطقم مكاتب",
 "Desk sets"
@@ -11891,6 +12623,10 @@
 "⟦1⟧طقم كامل · ⟨0⟩ سم⟦/1⟧⟦2⟧القماش المطبوع فقط · ⟨1⟩ سم⟦/2⟧⟦3⟧القاعدة فقط⟦/3⟧⟦4⟧السارية فقط · لعلم ⟨2⟩ سم · حديد أسود (ذراع ⟨3⟩ سم)⟦/4⟧⟦5⟧السارية فقط · لعلم ⟨4⟩ سم · ألمنيوم (ذراع ⟨5⟩ سم)⟦/5⟧⟦6⟧السارية فقط · لعلم ⟨6⟩ سم · حديد أسود⟦/6⟧⟦7⟧السارية فقط · لعلم ⟨7⟩ سم · ألمنيوم⟦/7⟧⟦8⟧السارية فقط · لعلم ⟨8⟩ سم · حديد أسود⟦/8⟧⟦9⟧السارية فقط · لعلم ⟨9⟩ سم · ألمنيوم⟦/9⟧⟦10⟧السارية فقط · لعلم ⟨10⟩ سم · حديد أسود⟦/10⟧⟦11⟧السارية فقط · لعلم ⟨11⟩ سم · ألمنيوم⟦/11⟧⟦12⟧السارية فقط · لعلم ⟨12⟩ سم · حديد أسود⟦/12⟧⟦13⟧السارية فقط · لعلم ⟨13⟩ سم · ألمنيوم⟦/13⟧⟦14⟧فرق سعر: ذراع ⟨14⟩ سم بدل ⟨15⟩ سم⟦/14⟧⟦15⟧فرق سعر: ذراع ⟨16⟩ سم بدل ⟨17⟩ سم⟦/15⟧",
 "⟦1⟧Complete set · ⟨0⟩ cm⟦/1⟧⟦2⟧Fabric only · ⟨1⟩ cm⟦/2⟧⟦3⟧Base only⟦/3⟧⟦4⟧Pole only · ⟨2⟩ cm flag · Black iron (⟨3⟩ cm arm)⟦/4⟧⟦5⟧Pole only · ⟨4⟩ cm flag · Aluminium (⟨5⟩ cm arm)⟦/5⟧⟦6⟧Pole only · ⟨6⟩ cm flag · Black iron⟦/6⟧⟦7⟧Pole only · ⟨7⟩ cm flag · Aluminium⟦/7⟧⟦8⟧Pole only · ⟨8⟩ cm flag · Black iron⟦/8⟧⟦9⟧Pole only · ⟨9⟩ cm flag · Aluminium⟦/9⟧⟦10⟧Pole only · ⟨10⟩ cm flag · Black iron⟦/10⟧⟦11⟧Pole only · ⟨11⟩ cm flag · Aluminium⟦/11⟧⟦12⟧Pole only · ⟨12⟩ cm flag · Black iron⟦/12⟧⟦13⟧Pole only · ⟨13⟩ cm flag · Aluminium⟦/13⟧⟦14⟧Price difference: ⟨14⟩ cm arm vs ⟨15⟩ cm⟦/14⟧⟦15⟧Price difference: ⟨16⟩ cm arm vs ⟨17⟩ cm⟦/15⟧"
 ],
+"7871c0f125ea7fbb": [
+"السعة",
+"Capacity"
+],
 "78749e55bf1e691a": [
 "مساحة اللوحة المعدنية: ⟨0⟩ مم",
 "Metal plate area: ⟨0⟩ mm"
@@ -11927,6 +12663,10 @@
 "⟦1⟧قلم «جَلي» المعدني بنقشة مائلة، جاف أو سائل⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧، من المجموعة الخاصة ⟨0⟩، لهدايا الشركات والمؤتمرات والمعارض.",
 "⟦1⟧“Jali” metal pen with diagonal pattern, ballpoint or rollerball⟦/1⟧ from ⟦2⟧Madarek Matbaa⟦/2⟧, part of the Special Collection ⟨0⟩, for corporate gifts, conferences and exhibitions."
 ],
+"78d3f7449cded664": [
+"المقاسات",
+"Sizes"
+],
 "78e0bbcf5f35eed2": [
 "دروع خشبية وكريستال ولوحات تكريم",
 "Wooden and Crystal Shields and Recognition Plaques"
@@ -11958,6 +12698,10 @@
 "7901126c4b9671b8": [
 "كيف تطلب علبة طعام بلاستيك؟",
 "How do I order a Plastic Food Container?"
+],
+"790507d9df147271": [
+"بطاقات دعوة للافتتاحات والمؤتمرات وحفلات التكريم، بهوية مؤسستك.",
+"Invitation cards for openings, conferences and award ceremonies, in your brand identity."
 ],
 "790a5103ab26ac9a": [
 "تقدّم ⟦1⟧مطبعة مدارك⟦/1⟧ تشكيلة واسعة من ميداليات مفاتيح دعائية بهوية علامتك التجارية. الميداليات هدية خفيفة وعملية تناسب المعارض وفعاليات الشركات ووكالات السيارات والعقارات. علاوة على ذلك، سعرها مناسب للكميات الكبيرة.",
@@ -12007,6 +12751,10 @@
 "الفرق في من يشغل الحاوية: تشارك المساحة مع شحنات أخرى، أو تحجزها كاملة لطلبيتك.",
 "The difference is who fills the container: you share it with other shipments, or book it for your order alone."
 ],
+"798d30c5479927e7": [
+"لوحات للمحلات والمكاتب والشركات، من التصميم إلى التنفيذ.",
+"Signs for shops, offices and companies, from design to production."
+],
 "7990f98fda677142": [
 "⟦1⟧⟦2/⟧⟦/1⟧⟦3⟧⟦4⟧هدايا دعائية⟦/4⟧⟦5⟧تصفّح القسم ⟦6/⟧⟦/5⟧⟦/3⟧",
 "⟦1⟧⟦2/⟧⟦/1⟧⟦3⟧⟦4⟧Promotional gifts⟦/4⟧⟦5⟧Browse the section ⟦6/⟧⟦/5⟧⟦/3⟧"
@@ -12034,6 +12782,10 @@
 "79b810862d57de01": [
 "تناسب الأعلام والساريات مكاتب الإدارة والوزارات وقاعات الاجتماعات والفنادق والمعارض والفعاليات. تصفّح المزيد من ⟦1⟧الأعلام والساريات⟦/1⟧ أو كل منتجات ⟦2⟧الأعلام والعرض الإعلاني⟦/2⟧.",
 "Flags and flagpoles suit executive offices, ministries, meeting rooms, hotels, exhibitions and events. Browse more ⟦1⟧flags and flagpoles⟦/1⟧ or all ⟦2⟧Flags and Advertising Display⟦/2⟧ products."
+],
+"79b8fbc795f2a0aa": [
+"صورتك أو تصميمك مطبوع على قماش كانفاس ومشدود على إطار، جاهز للتعليق.",
+"Your photo or design printed on canvas and stretched on a frame, ready to hang."
 ],
 "79bf1a1b2011a34e": [
 "معلومات حول مدارك",
@@ -12203,6 +12955,10 @@
 "واتساب",
 "WhatsApp"
 ],
+"7b5fbf052b4b46e8": [
+"دفتر عملي للاجتماعات والدورات والمؤتمرات.",
+"A practical notebook for meetings, courses and conferences."
+],
 "7b6537f7c5db79d3": [
 "كود المنتج: ⟨0⟩المواصفات: كرافت · ⟨1⟩ سمقابل للتخصيص بشعار مؤسستك وألوانها، ونقترح عليك طريقة الطباعة الأنسب للخامة.اطلب عرض سعر عبر واتسابمبيعات سورياالأسعار بالدولار للمنتج دون طباعة الشعار، ولا تشمل الضريبة والشحن. للكميات الكبيرة اطلب عرض سعر خاص.",
 "Product code: ⟨0⟩ Specifications: Kraft · ⟨1⟩ cm Customisable with your organisation's logo and colours. We suggest the best printing method for the material. Request a quote on WhatsApp. Syria Sales. Prices are in USD for the product without logo printing and exclude tax and shipping. For large quantities, request a special quote."
@@ -12326,6 +13082,10 @@
 "7c6f9a88d9c5a1b5": [
 "كم يستغرق التنفيذ؟",
 "How long does production take?"
+],
+"7c7933d77582add9": [
+"⟦1⟧سوريا⟦/1⟧⟦2⟧من أسبوع إلى ⟨0⟩ أيام⟦/2⟧⟦3⟧للمنتجات التي ننفّذها في دمشق⟦/3⟧",
+"⟦1⟧Syria⟦/1⟧⟦2⟧One week to ⟨0⟩ days⟦/2⟧⟦3⟧For products we make in Damascus⟦/3⟧"
 ],
 "7c8e5c9aadbb681e": [
 "مصباح يدوي معدن ⟨0⟩ من مطبعة مدارك، قابل للطباعة بشعار شركتك. يبدأ السعر من ⟨1⟩. اطلب عرض سعر عبر واتساب، ونشحن لسوريا وليبيا والعراق والخليج.",
@@ -12535,6 +13295,10 @@
 "طباعة ⟨0⟩ و⟨1⟩، وحفر بالليزر على المعادن، وطباعة الأعلام والأقمشة، إضافة إلى الأوفست والديجيتال للمطبوعات.",
 "⟨0⟩ and ⟨1⟩ printing, laser engraving on metal, flag and fabric printing, plus offset and digital printing for paper."
 ],
+"7e6d8856fb464ad4": [
+"بولو للزي الموحد في الفروع والمعارض والفعاليات.",
+"A polo shirt for staff uniforms in branches, exhibitions and events."
+],
 "7e6db57d997fffc9": [
 "بورسلان",
 "Porcelain"
@@ -12679,6 +13443,10 @@
 "مصباح مكتبي",
 "Desk Lamp"
 ],
+"7f66f180d06130b8": [
+"فيست عاكس بشعاركم",
+"Reflective vest with your logo"
+],
 "7f7c4325e02045aa": [
 "كيف تطلب ممحاة؟",
 "How do I order an Eraser?"
@@ -12726,6 +13494,10 @@
 "800ad8568547c009": [
 "مظلة خشب",
 "Wooden Umbrella"
+],
+"801ed25c72b7a938": [
+"أسود، دائري",
+"Black, round"
 ],
 "801f8575ec10fdcb": [
 "مطبعة في الخليج لطباعة هدايا الشركات والأجندات والمطبوعات بشعارك. نخدم السعودية والإمارات وقطر، ونشحن جواً للعاجل وبحراً للكميات الكبيرة.",
@@ -12859,6 +13631,10 @@
 "طباعة حرارية على القماش",
 "Heat-Transfer Printing on Fabric"
 ],
+"8135be2f706e05ba": [
+"قلم بلاستيك أبيض بمشبك ملوّن — أحمر",
+"White plastic pen with a coloured clip — Red"
+],
 "813774d18fc393af": [
 "ابحث في حوامل أقلام",
 "Search in Pen Holders"
@@ -12951,6 +13727,10 @@
 "البند",
 "Item"
 ],
+"81ebb85d311e9375": [
+"قاعدة ماوس تشحن الهاتف لاسلكياً، قطعتان في مكان واحد على المكتب.",
+"A mouse pad that charges the phone wirelessly: two items in one place on the desk."
+],
 "81f19ffd367ad8c8": [
 "الدروع والتكريم",
 "Awards and Recognition"
@@ -13023,6 +13803,10 @@
 "الألوان المتوفرة: أخضر، أزرق، فضي، أسود.",
 "Available colours: green, blue, silver, black."
 ],
+"8316f81a586c048e": [
+"تقويم حائط لسنة ⟨0⟩ بصورك وهوية مؤسستك، هدية تبقى أمام عميلك طوال السنة.",
+"A ⟨0⟩ wall calendar with your photos and brand identity, a gift your client sees all year."
+],
 "8324ed548e07f3a5": [
 "طباعة هدايا دعائية",
 "Promotional gift printing"
@@ -13087,6 +13871,10 @@
 "زجاجة مياه | مطبعة مدارك",
 "Water Bottle | Madarek Matbaa"
 ],
+"83b55af9e8ab7617": [
+"ملف ⟨0⟩ أو ⟨1⟩ بألوان ⟨2⟩ ودقة ⟨3⟩ نقطة في البوصة، مع نزف ⟨4⟩ مم من كل جهة.",
+"A ⟨0⟩ or ⟨1⟩ file in ⟨2⟩ colours at ⟨3⟩ dots per inch, with a ⟨4⟩ mm bleed on each side."
+],
 "83c88d61444c4f89": [
 "في مركز ريف دمشق نطبع بتقنيات ⟨0⟩ و⟨1⟩، كما نحفر بالليزر على المعادن ونطبع الأعلام والأقمشة. لذلك تصل الطلبيات العاجلة دون انتظار الشحن من الخارج.",
 "Our Damascus Countryside centre prints with ⟨0⟩ and ⟨1⟩, engraves metal and prints flags and fabric, so urgent orders skip overseas shipping."
@@ -13114,6 +13902,10 @@
 "83fd94cdeaa6cfb1": [
 "ساعة ثلاجة من مطبعة مدارك، قابل للطباعة بشعار شركتك. يبدأ السعر من ⟨0⟩. اطلب عرض سعر عبر واتساب والشحن إلى سوريا وليبيا والعراق والخليج.",
 "Fridge clock with your logo, by Madarek Matbaa. From ⟨0⟩. Quote on WhatsApp; shipping to the Gulf."
+],
+"83fefe9ba011e979": [
+"آلة حاسبة مكتبية بأرقام كبيرة، للمحاسبة والمبيعات ونقاط البيع.",
+"A desk calculator with large digits, for accounting, sales and points of sale."
 ],
 "83ff2cf04fc4ca45": [
 "هل يمكن طباعة شعارنا على علبة أقلام؟",
@@ -13307,6 +14099,10 @@
 "أداة جيب متعددة الوظائف ⟨0⟩ من مطبعة مدارك بشعار شركتك. يبدأ السعر من ⟨1⟩. اطلب عرض سعر عبر واتساب، ونشحن لسوريا وليبيا والعراق والخليج.",
 "Multifunction pocket tool ⟨0⟩ with your logo, by Madarek Matbaa. From ⟨1⟩. Shipping to the Gulf."
 ],
+"85e4ea1935dbb165": [
+"قلم بلاستيك أبيض بقبضة ملوّنة أحمر بشعار مؤسستك",
+"White plastic pen with a red grip and your company logo"
+],
 "85ea3d3dc41cd6c0": [
 "قلم رصاص آلي معدني بأربعة ألوان ورأس ذهبي.",
 "Metal mechanical pencil in four colours with a gold tip."
@@ -13419,6 +14215,10 @@
 "كيف تطلب حامل كروت كريستال بقلم؟",
 "How do I order a Crystal Card Holder with Pen?"
 ],
+"86c4c442157ac47d": [
+"كيف نبدأ؟",
+"How do we start?"
+],
 "86cdab8384e06a2f": [
 "علب هدايا كرافت وعلب أقلام وجرابات مطبوعة بشعارك من مطبعة مدارك، لأطقم الهدايا والمناسبات. شحن إلى سوريا وليبيا والعراق والخليج.",
 "Kraft gift boxes, pen cases and pouches with your logo, for gift sets and occasions. Shipping to the Gulf."
@@ -13487,6 +14287,10 @@
 "هل يمكن طباعة شعارنا على كوب؟",
 "Can our logo be printed on a mug?"
 ],
+"87751f559d0024d4": [
+"قلم معدن بشعار مؤسستك",
+"Metal pen with your company logo"
+],
 "877ef4a6c9b1b6c1": [
 "ذاكرة ⟨0⟩ ⟨1⟩ | مطبعة مدارك",
 "⟨0⟩ Flash Drive ⟨1⟩ | Madarek Matbaa"
@@ -13510,6 +14314,10 @@
 "8798d70bccd51298": [
 "منظم أعمال مع باوربانك — شحن لاسلكي · ⟨0⟩ مللي أمبير/ساعة",
 "Business Organiser with Power Bank — Wireless Charging · ⟨0⟩ mAh"
+],
+"879f9e03f9beadff": [
+"قلم بلاستيك ملوّن بمشبك أبيض بشعار مؤسستك، من مخزن دمشق مباشرة.",
+"Coloured plastic pen with a white clip with your company logo, straight from our Damascus warehouse."
 ],
 "87bdcefff7fd7dd8": [
 "⟦1⟧⟨0⟩ ورقة⟦/1⟧⟦2⟧⟨1⟩ ورقة⟦/2⟧",
@@ -13550,6 +14358,10 @@
 "883b836ac876e857": [
 "نحفر الشعار بالليزر على الخشب والخيزران، ونطبع على الأجسام المعاد تدويرها بالطباعة الحريرية. بالإضافة إلى ذلك، يراجع فريق التصميم ملفاتك ويرسل لك نموذجاً نهائياً قبل التنفيذ.",
 "We laser-engrave the logo on wood and bamboo and screen-print on recycled bodies. We send a final proof before production."
+],
+"8846b2c31d6436e8": [
+"درع لتكريم الموظفين والضيوف والشركاء، بنص المناسبة واسم المكرَّم.",
+"An award for staff, guests and partners, with the occasion and the recipient's name."
 ],
 "884b4f49eecc31b7": [
 "الطريقة الأنسب لكل منتج",
@@ -13610,6 +14422,10 @@
 "88f20151cc1124e4": [
 "علم شراعي (Feather) — الكود ⟨0⟩",
 "Feather Flag — Code ⟨0⟩"
+],
+"88ff5dc18a599f26": [
+"طباعة مطبوعات ورقية تجارية بشعارك",
+"Commercial printing with your logo"
 ],
 "8900f95057c97010": [
 "مسطرة خشب | مطبعة مدارك",
@@ -13723,6 +14539,10 @@
 "حامل هاتف — خيزران",
 "Phone Holder — Bamboo"
 ],
+"89f729c7723f83d3": [
+"مطبوعات ورقية تجارية بشعارك | مطبعة مدارك",
+"Commercial printing with your logo | Madarek Matbaa"
+],
 "89f9ce49b109af81": [
 "ورق مراسلات · لونين",
 "Correspondence Paper · Two Colours"
@@ -13738,6 +14558,10 @@
 "89fec25fefe9d38f": [
 "طقم أقلام — نقش بارز · مفرد — الكود ⟨0⟩",
 "Pen Set — Embossed · Single — Code ⟨0⟩"
+],
+"8a048e9d1a0618ce": [
+"⟦1⟧فلكس مطبوع لكل المقاسات⟦/1⟧⟦2⟧تُضاف صورة العمل قريباً⟦/2⟧",
+"⟦1⟧Printed flex banner in any size⟦/1⟧⟦2⟧Photo coming soon⟦/2⟧"
 ],
 "8a07f437858ba41c": [
 "طقم مكتب كريستال ⟨0⟩ قطع رخامي ⟨1⟩",
@@ -13778,6 +14602,10 @@
 "8a591f374dc1179c": [
 "هل يمكن طباعة شعارنا على مبراة؟",
 "Can our logo be printed on a pencil sharpener?"
+],
+"8a61204162422b74": [
+"ميدالية بشعار مؤسستك، من مخزن دمشق مباشرة.",
+"Keyring with your company logo, straight from our Damascus warehouse."
 ],
 "8a671ffe725b1872": [
 "مطبعة بغداد لطباعة الهدايا الدعائية والرول أب والأعلام والمطبوعات بشعار شركتك. نطبع في تركيا ونشحن براً أو جواً إلى بغداد.",
@@ -14091,6 +14919,10 @@
 "إلى أين تشحنون؟",
 "Where do you ship to?"
 ],
+"8d733a1c06baeef0": [
+"صديق للبيئة، أوراق لاصقة",
+"Eco-friendly, sticky notes"
+],
 "8d7c7dc2a51b5b4b": [
 "طباعة ساعات حائط دعائية بشعارك | مطبعة مدارك",
 "Promotional Wall Clock Printing with Your Logo | Madarek Matbaa"
@@ -14167,6 +14999,10 @@
 "طقم كامل · ⟨0⟩ سم",
 "Full set · ⟨0⟩ cm"
 ],
+"8e97062730d1de84": [
+"سارية ⟨0⟩ من مطبعة مدارك. سارية بشعار مؤسستك، من مخزن دمشق مباشرة. اطلب عرض سعر، ونرسل لك نموذج التصميم قبل التنفيذ.",
+"Flagpole ⟨0⟩ from Madarek Matbaa. Flagpole with your company logo, straight from our Damascus warehouse. Request a quote and we send the design proof before production."
+],
 "8e9d467fa16725ea": [
 "الشحن البحري يصل ميناء جدة مباشرة.",
 "Sea freight reaches Jeddah port directly."
@@ -14178,6 +15014,10 @@
 "8ea364ea1b3b7598": [
 "⟦1⟧قرطاسية وتلوين⟦/1⟧⟦2⟧⟨0⟩⟦/2⟧",
 "⟦1⟧Stationery and Colouring⟦/1⟧⟦2⟧⟨0⟩⟦/2⟧"
+],
+"8ec18a9f12bc735c": [
+"قلم بلاستيك ⟨0⟩",
+"Plastic pen ⟨0⟩"
 ],
 "8edf1bef1a01396c": [
 "⟦1⟧حامل كروت كريستال بقلم⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧، هدية مكتبية أنيقة للشركات والمؤسسات مع إضافة شعاركم. يبدأ سعر حامل كروت كريستال بقلم من ⟨0⟩ للقطعة، ونشحن إلى سوريا وليبيا والعراق والسعودية ودول الخليج.",
@@ -14339,6 +15179,10 @@
 "اسأل عن الحاوية",
 "Ask about the container"
 ],
+"9025be21c20e15c6": [
+"فلاير إعلاني من مطبعة مدارك. ورقة إعلانية بوجه أو وجهين للتوزيع في المعارض والمحلات ومع الطلبيات. اطلب عرض سعر، ونرسل لك نموذج التصميم قبل التنفيذ.",
+"Advertising flyer by Madarek Matbaa. A one- or two-sided sheet to hand out at exhibitions, in shops and with orders. Request a quote and we send a design proof before production."
+],
 "902dee9a1a773115": [
 "⟦1⟧⟦2/⟧⟦/1⟧⟦3⟧أقلام معدن⟦4⟧⟨0⟩⟦/4⟧⟦/3⟧",
 "⟦1⟧⟦2/⟧⟦/1⟧⟦3⟧Metal pens⟦4⟧⟨0⟩⟦/4⟧⟦/3⟧"
@@ -14383,6 +15227,10 @@
 "القاعدة",
 "Base"
 ],
+"907be91fc9f7fdb2": [
+"مركز الإنتاج في دوما.",
+"Our production centre in Douma."
+],
 "90af5966f88d0d53": [
 "مواصفات لوحة ألعاب مع شحن لاسلكي",
 "Gaming Pad with Wireless Charging Specifications"
@@ -14390,6 +15238,10 @@
 "90b54242395add20": [
 "مطبعة في الخليج: طقم هدايا فاخر بشعار من مدارك",
 "Gulf printing company: luxury gift set with a logo by Madarek"
+],
+"90b69373a36da270": [
+"أحمر، أسود، بنفسجي، أخضر، أزرق، برتقالي",
+"Red, Black, Purple, Green, Blue, Orange"
 ],
 "90c6f02bd02cbe19": [
 "هل تطبعون راية تذكارية بتصميمنا؟",
@@ -14503,6 +15355,10 @@
 "مطلية بطرفين مدببين وسلك",
 "Plated with Two Pointed Ends and Wire"
 ],
+"92460ddc4b55344a": [
+"لافتات فلكس مطبوعة بألوان كاملة للواجهات والطرق والفعاليات، بالمقاس الذي تحتاجه.",
+"Full-colour flex banners for facades, roads and events, in the size you need."
+],
 "92572ed8cfc51d2c": [
 "الخيار",
 "Option"
@@ -14538,6 +15394,10 @@
 "930327ae3c32bfb2": [
 "تقدّم ⟦1⟧مطبعة مدارك⟦/1⟧ سارية علم لكل استخدام: ساريات خارجية وجدارية وللسيارات وللمراسم، مع أعلام مطبوعة بشعارك. الأعلام والساريات وحواجز التنظيم تناسب المعارض والفنادق والمباني الرسمية والفعاليات. لذلك نجهّزها جاهزة للتركيب في الداخل والخارج.",
 "⟦1⟧Madarek Matbaa⟦/1⟧ offers a flagpole for every use (outdoor, wall-mounted, car, ceremonial) and flags printed with your logo."
+],
+"93065ad577b8c117": [
+"دفتر من ورق معاد تدويره، للاجتماعات وورشات العمل.",
+"A recycled-paper notebook for meetings and workshops."
 ],
 "9309452dec410bbc": [
 "أقسام الساعات",
@@ -14627,6 +15487,10 @@
 "جلد شامواه",
 "Suede"
 ],
+"93cff808053fd483": [
+"كوكيز Google وMeta لقياس الزيارات والإعلانات، بموافقتك فقط. ⟦1⟧سياسة الخصوصية⟦/1⟧",
+"Google and Meta cookies measure visits and ads, only with your consent. ⟦1⟧Privacy policy⟦/1⟧"
+],
 "93edb92e0cdca84e": [
 "هدايا منزلية⟦1⟧⟨0⟩⟦/1⟧",
 "Home gifts⟦1⟧⟨0⟩⟦/1⟧"
@@ -14707,6 +15571,10 @@
 "ريف دمشق — دوما. نخدم دمشق وريفها.",
 "Douma, Rural Damascus. We serve Damascus and its countryside."
 ],
+"9491a06d9100d974": [
+"فلكس عاكس | مطبعة مدارك",
+"Reflective flex | Madarek Matbaa"
+],
 "94953abc5a123031": [
 "مطبعة مدارك في سوريا تخدم أكبر أسواقنا اليوم. مصنعنا في دوما بريف دمشق، لذلك ننفّذ الطلبيات العاجلة محلياً، بينما تصل التشكيلة الأوسع من إسطنبول.",
 "Madarek in Syria serves our largest market today. Our factory is in Douma, Rural Damascus, so urgent orders are made locally while the wider range comes from Istanbul."
@@ -14742,6 +15610,10 @@
 "94e433d3821bdc75": [
 "⟦1⟧الدروع والتكريم⟦/1⟧⟦2⟧⟨0⟩⟦/2⟧",
 "⟦1⟧Award Shields and Recognition⟦/1⟧⟦2⟧⟨0⟩⟦/2⟧"
+],
+"94ff7424ca2af3ad": [
+"طقم هدايا مرتب داخل علبته، تقدّمه باسم مؤسستك لكبار العملاء والموظفين.",
+"A gift set arranged in its box, presented in your company's name to key clients and staff."
 ],
 "9505a9d0f89d9400": [
 "مستند رسمي بتخريم · لونين",
@@ -14855,9 +15727,17 @@
 "⟦1⟧مطبعة في الخليج⟦/1⟧⟦2⟧مطبعة الرياض⟦/2⟧⟦3⟧مطبعة جدة⟦/3⟧⟦4⟧مطبعة دبي⟦/4⟧",
 "⟦1⟧Printing Company in the Gulf⟦/1⟧⟦2⟧Printing Company in Riyadh⟦/2⟧⟦3⟧Printing Company in Jeddah⟦/3⟧⟦4⟧Printing Company in Dubai⟦/4⟧"
 ],
+"96109d9346459722": [
+"قلم بلاستيك أبيض بمشبك ملوّن بشعار مؤسستك، من مخزن دمشق مباشرة.",
+"White plastic pen with a coloured clip with your company logo, straight from our Damascus warehouse."
+],
 "9622b3aa204ec9b2": [
 "قمة نحاس أصلي",
 "Genuine Brass Finial"
+],
+"96564550aed5001f": [
+"تقدّم ⟦1⟧مطبعة مدارك⟦/1⟧ تشكيلة واسعة من مطبوعات ورقية تجارية بهوية علامتك التجارية. المطبوعات الورقية التجارية أساس هوية أي شركة في معاملاتها اليومية. فمثلاً تحتاجها المحلات والشركات والجهات الحكومية في الفواتير والعقود والإيصالات.",
+"⟦1⟧Madarek Matbaa⟦/1⟧ offers a wide range of commercial printing in your brand identity. Printed papers are the base of any company’s identity in its daily dealings. Shops, companies and public bodies need them for invoices, contracts and receipts."
 ],
 "965eadab413007ee": [
 "حامل هاتف مع مرآة من مطبعة مدارك، قابل للطباعة بشعار شركتك. يبدأ السعر من ⟨0⟩. اطلب عرض سعر عبر واتساب والشحن إلى سوريا وليبيا والعراق والخليج.",
@@ -14898,6 +15778,10 @@
 "96c121b0a39c88fd": [
 "معدن · جلد",
 "Metal · Leather"
+],
+"96cab1ba1b55e339": [
+"أحمر",
+"Red"
 ],
 "96ccbb226bb7f1a5": [
 "ماذا تطبع مطبعة مدارك للعراق؟",
@@ -15039,6 +15923,10 @@
 "مسطرة خشب من مطبعة مدارك، قابل للطباعة بشعار شركتك. يبدأ السعر من ⟨0⟩. اطلب عرض سعر عبر واتساب والشحن إلى سوريا وليبيا والعراق والخليج.",
 "Wooden Ruler with your logo, by Madarek Matbaa. From ⟨0⟩. Quote on WhatsApp; shipping to the Gulf."
 ],
+"98510b833c95f8f3": [
+"دفتر ملاحظات صديق للبيئة · أوراق لاصقة",
+"Eco-Friendly Notebook · Sticky Notes"
+],
 "985d3a3a1288aa7f": [
 "كوشيه ⟨0⟩ غ",
 "Coated Paper ⟨0⟩ gsm"
@@ -15046,6 +15934,10 @@
 "986582bfa8bc47de": [
 "هل تشحن مطبعة مدارك إلى العراق؟",
 "Does Madarek Matbaa ship to Iraq?"
+],
+"98681bfdd79b4aec": [
+"ترمس للقهوة والشاي في المكتب والسيارة والسفر.",
+"A vacuum flask for coffee and tea at the office, in the car and on the road."
 ],
 "987250aec26a38f2": [
 "⟦1⟧لمعة موضعية Spot ⟨0⟩⟦/1⟧⟦2⟧لمعة على الشعار أو جزء من التصميم فقط، بينما يبقى الباقي مطفياً.⟦/2⟧",
@@ -15079,6 +15971,10 @@
 "غطاء خصوصية للكاميرا من مطبعة مدارك، قابل للطباعة بشعار شركتك. يبدأ السعر من ⟨0⟩. اطلب عرض سعر عبر واتساب والشحن إلى سوريا وليبيا والعراق والخليج.",
 "Camera privacy cover with your logo, by Madarek Matbaa. From ⟨0⟩. Quote on WhatsApp; shipping to the Gulf."
 ],
+"98c4d92a5f9daeb2": [
+"تيشيرت قطن للحملات والفرق والفعاليات.",
+"A cotton T-shirt for campaigns, teams and events."
+],
 "98d043f42c9682ad": [
 "كيف تطلب طقم مكتب جلد مع حامل جوال؟",
 "How do I order a Leather Desk Set with Phone Holder?"
@@ -15090,6 +15986,10 @@
 "98fa187182a30cfc": [
 "هل يمكن طباعة ورق نماذج متصلة بدون طباعة بتصميمنا الخاص؟",
 "Can you print unprinted continuous form paper with our own design?"
+],
+"99000faf7b43a994": [
+"اسأل عنه",
+"Ask us"
 ],
 "9902535d9a50a54c": [
 "⟦1⟧⟦2/⟧⟦3⟧⟦4⟧كتالوج المنتجات ⟨0⟩⟦/4⟧⟦5⟧⟨1⟩ · ⟨2⟩ ميغابايت⟦/5⟧⟦/3⟧⟦/1⟧⟦6⟧⟦7/⟧⟦8⟧⟦9⟧الملف التعريفي للشركة⟦/9⟧⟦10⟧⟨3⟩ · ⟨4⟩ ميغابايت⟦/10⟧⟦/8⟧⟦/6⟧",
@@ -15155,9 +16055,17 @@
 "⟦1⟧مفرش ورقي للمطاعم⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ تُطبع حسب تصميمك وبيانات شركتك. يبدأ سعر مفرش ورقي للمطاعم من ⟨0⟩ حسب الكمية والخيار، ونشحن إلى سوريا وليبيا والعراق والسعودية ودول الخليج.",
 "⟦1⟧Paper Placemat for Restaurants⟦/1⟧ printed to your design, by ⟦2⟧Madarek Matbaa⟦/2⟧. From ⟨0⟩, by quantity and option. Shipping to the Gulf."
 ],
+"998ca9eff0df169f": [
+"قلم بلاستيك أبيض بقبضة ملوّنة — رمادي",
+"White plastic pen with a coloured grip — Grey"
+],
 "99919cf5b2f87529": [
 "تطريز ذهبي",
 "Gold embroidery"
+],
+"9994081469262a10": [
+"بوستر",
+"Poster"
 ],
 "9995163de1a883e8": [
 "⟦1⟧⟦2/⟧⟦/1⟧⟦3⟧⟦4⟧الهدايا الدعائية⟦/4⟧⟦5⟧تصفّح القسم ⟦6/⟧⟦/5⟧⟦/3⟧",
@@ -15302,6 +16210,10 @@
 "9b58edd964df7914": [
 "علبة هدايا",
 "Gift Box"
+],
+"9b5e8ffa53aaddf9": [
+"قلم بلاستيك أبيض بقبضة ملوّنة ⟨0⟩",
+"White plastic pen with a coloured grip ⟨0⟩"
 ],
 "9b6351892274df03": [
 "آلة حاسبة خيزران",
@@ -15563,6 +16475,10 @@
 "ملف بجيب | مطبعة مدارك",
 "Pocket Folder | Madarek Matbaa"
 ],
+"9e3480209704e88c": [
+"ميدالية",
+"Keyring"
+],
 "9e3717b4c7106533": [
 "كاشطة ثلج للسيارة ⟨0⟩ من مطبعة مدارك، قابل للطباعة بشعار شركتك. يبدأ السعر من ⟨1⟩. اطلب عرض سعر عبر واتساب، ونشحن لسوريا وليبيا والعراق والخليج.",
 "Car Snow Scraper ⟨0⟩ with your logo, by Madarek Matbaa. From ⟨1⟩. Quote on WhatsApp; shipping to the Gulf."
@@ -15582,6 +16498,10 @@
 "9e562740148657b7": [
 "التغييرات في سياسة الخصوصية",
 "Changes to the Privacy Policy"
+],
+"9e7b19b7e042adb1": [
+"مفتاح تنفيس",
+"Tyre valve key"
 ],
 "9e7faf0ad89a5a24": [
 "جراب دفتر جلد طبيعي ⟨0⟩ | مطبعة مدارك",
@@ -15615,6 +16535,10 @@
 "⟦1⟧دفاتر وأجندات⟦/1⟧⟦2⟧⟨0⟩⟦/2⟧",
 "⟦1⟧Notebooks and Planners⟦/1⟧⟦2⟧⟨0⟩⟦/2⟧"
 ],
+"9ea9e620904288ea": [
+"حاجب شمس لزجاج السيارة، بمساحة إعلان كبيرة لشعارك.",
+"A sunshade for the car windscreen, with a large area for your logo."
+],
 "9eaaed582e2c1059": [
 "المحتويات: لوحة اسم، قلمان، حامل أقلام، علبة دبابيس",
 "Contents: nameplate, two pens, pen holder, pin box"
@@ -15647,6 +16571,10 @@
 "كود المنتج: ⟨0⟩المواصفات: جلد حراري · ⟨1⟩ سمقابل للتخصيص بشعار مؤسستك وألوانها، ونقترح عليك طريقة الطباعة الأنسب للخامة.اطلب عرض سعر عبر واتسابمبيعات سورياالأسعار بالدولار للمنتج دون طباعة الشعار، ولا تشمل الضريبة والشحن. للكميات الكبيرة اطلب عرض سعر خاص.",
 "Product code: ⟨0⟩ Specifications: Thermo Leather · ⟨1⟩ cm Customisable with your organisation's logo and colours. We suggest the best printing method for the material. Request a quote on WhatsApp. Syria Sales. Prices are in USD for the product without logo printing and exclude tax and shipping. For large quantities, request a special quote."
 ],
+"9ef7aa88a4dd5d0d": [
+"⟦1⟧فينيل لاصق للواجهات والسيارات⟦/1⟧⟦2⟧تُضاف صورة العمل قريباً⟦/2⟧",
+"⟦1⟧Adhesive vinyl for shopfronts and vehicles⟦/1⟧⟦2⟧Photo coming soon⟦/2⟧"
+],
 "9f0ff9284bd652ec": [
 "محتويات عرض الهوية البصرية",
 "What the Brand Identity Offer includes"
@@ -15666,6 +16594,10 @@
 "9f3048e3bd2e6329": [
 "باقة الهوية الكاملة",
 "Complete Brand Identity Bundle"
+],
+"9f34b08cf82ca2e8": [
+"دفتر ملاحظات غلاف لين · مع علبة",
+"Soft-Cover Notebook · with Box"
 ],
 "9f353773ac8045bd": [
 "من علبة المنتج إلى هدية المعرض.",
@@ -15722,6 +16654,10 @@
 "9fee802bbbf6b1e0": [
 "غلاف لين · مع علبة",
 "Soft Cover · with Box"
+],
+"9ffa746e7dc25930": [
+"كرافت",
+"Kraft"
 ],
 "a02787b936ec975b": [
 "هل يشمل السعر الشحن إلى بغداد؟",
@@ -15927,6 +16863,10 @@
 "⟦1⟧ميدالية مفاتيح جلد طبيعي⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ جاهز للتخصيص بشعار مؤسستك. الميداليات هدية خفيفة وعملية تناسب المعارض وفعاليات الشركات ووكالات السيارات والعقارات. يبدأ سعر ميدالية مفاتيح جلد طبيعي من ⟨0⟩ للقطعة.",
 "⟦1⟧Genuine Leather Keychain⟦/1⟧ with your logo, by ⟦2⟧Madarek Matbaa⟦/2⟧. From ⟨0⟩ per piece."
 ],
+"a27f5115d2b15dd7": [
+"⟦1⟧⟦/1⟧⟦2⟧بنفسجي⟦/2⟧",
+"⟦1⟧⟦/1⟧⟦2⟧Purple⟦/2⟧"
+],
 "a28296871e60d8ba": [
 "قلم رصاص ميكانيكي معدن من مطبعة مدارك، قابل للطباعة بشعار شركتك. يبدأ السعر من ⟨0⟩. اطلب عرض سعر عبر واتساب والشحن إلى سوريا وليبيا والعراق والخليج.",
 "Metal Mechanical Pencil with your logo, by Madarek Matbaa. From ⟨0⟩. Quote on WhatsApp; shipping to the Gulf."
@@ -15938,6 +16878,10 @@
 "a28b3b6682429015": [
 "كيف تطلب حامل ساريات تشريفات متعدد؟",
 "How do I order a Multi Ceremonial Flagpole Holder?"
+],
+"a28be57f28ae6ff5": [
+"معدن، جلد",
+"Metal, leather"
 ],
 "a2a34ff06cfd3c94": [
 "كيف تطلب قلم رولر مع علبة؟",
@@ -15978,6 +16922,10 @@
 "a2df66cd2821e302": [
 "شاحن لاسلكي مضيء.",
 "Light-up wireless charger."
+],
+"a2eee4fcb22a9989": [
+"جلد سالپا",
+"Salpa leather"
 ],
 "a2f68935371a6a0a": [
 "علبة هدايا «الوفاء» الجلدية | مطبعة مدارك",
@@ -16035,6 +16983,10 @@
 "جهّز ملفات شعارك قبل الطباعة.",
 "Prepare your logo files before printing."
 ],
+"a3877b07a83394f4": [
+"يجهّز فريق التصميم نموذجاً بشعارك على المنتج، ولا نبدأ التنفيذ قبل موافقتك عليه.",
+"Our design team prepares a proof of your logo on the product, and we do not start production until you approve it."
+],
 "a38ca3f482f10e0a": [
 "حامل هاتف شحن لاسلكي من مطبعة مدارك، قابل للطباعة بشعار شركتك. يبدأ السعر من ⟨0⟩. اطلب عرض سعر عبر واتساب والشحن إلى سوريا وليبيا والعراق والخليج.",
 "Wireless charging phone holder with your logo, by Madarek Matbaa. From ⟨0⟩. Quote on WhatsApp; shipping to the Gulf."
@@ -16058,6 +17010,10 @@
 "a3c4589f2cfd0f74": [
 "العدد ⟨0⟩ كيس",
 "Quantity ⟨0⟩ bags"
+],
+"a3c4beb455d81c3d": [
+"⟨0⟩ غيغابايت، ⟨1⟩ غيغابايت، ⟨2⟩ غيغابايت، ⟨3⟩ غيغابايت",
+"⟨0⟩ GB, ⟨1⟩ GB, ⟨2⟩ GB, ⟨3⟩ GB"
 ],
 "a3eb3bda62a3da44": [
 "دفاتر وملاحظات مطبوعة",
@@ -16086,6 +17042,10 @@
 "a439ad2905454580": [
 "بغلاف ⟨0⟩ · ⟨1⟩ سم · لون واحد",
 "With ⟨0⟩ Cover · ⟨1⟩ cm · One Colour"
+],
+"a445deb69a0c52e4": [
+"لوحات محلات وواجهات | مطبعة مدارك",
+"Shop and facade signs | Madarek Matbaa"
 ],
 "a44e892c85635cac": [
 "كرت شخصي | مطبعة مدارك",
@@ -16271,6 +17231,10 @@
 "هل يمكن طباعة شعارنا على طقم عناية بالأظافر؟",
 "Can our logo be printed on a nail care set?"
 ],
+"a5afe02912d29d13": [
+"ترمس فيه مؤشر يعرض حرارة المشروب، هدية مميزة للمكتب والسفر.",
+"A vacuum flask with an indicator that shows the drink's temperature, a distinctive gift for office and travel."
+],
 "a5bbc0de62f0f2f7": [
 "خطط للكمية والميزانية والموعد",
 "Plan the quantity, budget and date"
@@ -16282,6 +17246,10 @@
 "a5c8d601fd69256b": [
 "قلم «مُسلسل» الأسود المنقوش، جاف أو سائل من مطبعة مدارك بشعاركم: أسود مطفي بجسم منقوش. اطلب عرض سعر عبر واتساب.",
 "“Musalsal” black engraved pen, ballpoint or rollerball from Madarek Matbaa with your logo: matt black with an engraved barrel. Request a quote on WhatsApp."
+],
+"a5c8ea51eaacb5cf": [
+"قلم بلاستيك بشعار مؤسستك، من مخزن دمشق مباشرة.",
+"Plastic pen with your company logo, straight from our Damascus warehouse."
 ],
 "a5cec80e8e1a9010": [
 "كيف تطلب طقم هدايا فاخر مع علبة؟",
@@ -16295,6 +17263,10 @@
 "نحاس أصلي مصقول",
 "Polished Genuine Brass"
 ],
+"a60593e3fb67f3cf": [
+"قلم بلاستيك أبيض بمشبك ملوّن — برتقالي",
+"White plastic pen with a coloured clip — Orange"
+],
 "a6339f64c2160871": [
 "⟦1⟧المواصفات:⟦/1⟧ ⟨0⟩ مم",
 "⟦1⟧Specifications:⟦/1⟧ ⟨0⟩ mm"
@@ -16307,9 +17279,17 @@
 "📱 أو عبر واتساب: [رقمك هنا]",
 "📱 Or via WhatsApp: [your number here]"
 ],
+"a648029b88f67850": [
+"مركز وفرع",
+"Centre and branch"
+],
 "a65139560d87a622": [
 "⟦1⟧حامل هاتف خيزران⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ جاهز للتخصيص بشعار مؤسستك. إكسسوارات الهواتف من الهدايا اليومية التي لا تفارق العميل. يبدأ سعر حامل هاتف خيزران من ⟨0⟩ للقطعة.",
 "⟦1⟧Bamboo Phone Holder⟦/1⟧ with your logo, by ⟦2⟧Madarek Matbaa⟦/2⟧. From ⟨0⟩ per piece."
+],
+"a675677c30079b59": [
+"مغناطيس دعائي | مطبعة مدارك",
+"Promotional magnet | Madarek Matbaa"
 ],
 "a678ac2e9758e2f4": [
 "بلاستيك · مفرد",
@@ -16335,9 +17315,17 @@
 "المحتويات: مفرش مكتب، حامل أقلام، حامل أوراق، مكعب ملاحظات، ماوس باد، قواعد أكواب",
 "Contents: desk mat, pen holder, paper holder, note cube, mouse pad, coasters"
 ],
+"a698806cc1a77b83": [
+"⟨0⟩ و⟨1⟩ و⟨2⟩ أو مقاس خاص",
+"⟨0⟩, ⟨1⟩, ⟨2⟩ or a custom size"
+],
 "a6aaacd41e0f54be": [
 "دفاتر مستندات رسمية بكربون من مطبعة مدارك بطباعة حسب تصميمك. يبدأ السعر من ⟨0⟩. اطلب عرض سعر عبر واتساب والشحن إلى سوريا وليبيا والعراق والخليج.",
 "Official carbon document books printed to your design, by Madarek Matbaa. From ⟨0⟩. Quote on WhatsApp; shipping to the Gulf."
+],
+"a6b0763996ccb785": [
+"أخضر",
+"Green"
 ],
 "a6b36e8625b9331e": [
 "يتوفر هذا المنتج بالمواصفات التالية: خشب · ⟨0⟩ قطع. علاوة على ذلك، نوضح في الجدول التالي الأكواد والكميات والأسعار لكل خيار.",
@@ -16346,6 +17334,10 @@
 "a6b9e2218228d83c": [
 "كود المنتج: ⟨0⟩المواصفات: غلاف لينقابل للتخصيص بشعار مؤسستك وألوانها، ونقترح عليك طريقة الطباعة الأنسب للخامة.اطلب عرض سعر عبر واتسابمبيعات سورياالأسعار بالدولار للمنتج دون طباعة الشعار، ولا تشمل الضريبة والشحن. للكميات الكبيرة اطلب عرض سعر خاص.",
 "Product code: ⟨0⟩ Specifications: Softcover Customisable with your organisation's logo and colours. We suggest the best printing method for the material. Request a quote on WhatsApp. Syria Sales. Prices are in USD for the product without logo printing and exclude tax and shipping. For large quantities, request a special quote."
+],
+"a6bb80801cb7bbd6": [
+"ساعة حائط للمكاتب والمدارس والفروع، وشعارك في وسطها طوال السنة.",
+"A wall clock for offices, schools and branches, with your logo on its face all year."
 ],
 "a6ce7c8e1cc0797c": [
 "دفتر وقلم وميدالية فاخرة",
@@ -16366,6 +17358,10 @@
 "a6de2c7f1775eeef": [
 "⟦1⟧أكياس ورقية مطبوعة⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ تُطبع حسب تصميمك وبيانات شركتك. يبدأ سعر أكياس ورقية مطبوعة من ⟨0⟩ حسب الكمية والخيار، ونشحن إلى سوريا وليبيا والعراق والسعودية ودول الخليج.",
 "⟦1⟧Printed Paper Bags⟦/1⟧ to your design, by ⟦2⟧Madarek Matbaa⟦/2⟧. From ⟨0⟩, by quantity and option. Shipping to the Gulf."
+],
+"a6debf4941273a59": [
+"نشحن إلى سوريا وليبيا والعراق والخليج، ونحسب الشحن في عرض السعر.",
+"We ship to Syria, Libya, Iraq and the Gulf, and include shipping in your quote."
 ],
 "a6e0259916adfedc": [
 "هل تطبعون حامل علم مكتبي بذراع بتصميمنا؟",
@@ -16431,6 +17427,10 @@
 "فاصل كتاب مغناطيسي | مطبعة مدارك",
 "Magnetic Bookmark | Madarek Matbaa"
 ],
+"a76d45214576cec5": [
+"علبة تقديم للأقلام تكمّل الهدية وتحمي القلم.",
+"A presentation box for pens that completes the gift and protects the pen."
+],
 "a77098b948842b6b": [
 "إذا تركت تعليقًا، فإن التعليق وبياناته الوصفية يتم الاحتفاظ بها إلى أجل غير مسمى. هذا لكي نتمكن من التعرف على أي تعليقات متابعة والموافقة عليها تلقائيًا بدلاً من الاحتفاظ بها في قائمة انتظار للمراجعة.",
 "Comments and their metadata are kept indefinitely, so follow-up comments can be approved automatically instead of waiting in moderation."
@@ -16463,6 +17463,10 @@
 "يتوفر هذا المنتج بالمواصفات التالية: خيزران. علاوة على ذلك، نوضح في الجدول التالي الأكواد والكميات والأسعار لكل خيار.",
 "This product is available in the following specifications: Bamboo. The table below also shows the codes, quantities and prices for each option."
 ],
+"a7c381806e32e2c5": [
+"دفتر بغلاف كرافت بسيط، يبرز عليه الشعار بلون واحد.",
+"A notebook with a plain kraft cover that shows off a single-colour logo."
+],
 "a7c83b6a71739e55": [
 "هل يمكن طباعة دفتر إيصالات بكعب بتصميمنا الخاص؟",
 "Can you print a receipt book with stubs with our own design?"
@@ -16482,6 +17486,10 @@
 "a7ef1ad001d0efbc": [
 "كيف ننفّذ الطلب",
 "How we fulfil an order"
+],
+"a7f99d6605a3dc8a": [
+"دفتر ملاحظات غلاف لين · ⟨0⟩ مم",
+"Soft-Cover Notebook · ⟨0⟩ mm"
 ],
 "a819bfd3ffcb0bed": [
 "مواصفات فيست (صدرية) بشعاركم",
@@ -16703,6 +17711,10 @@
 "حقيبة لابتوب ⟨0⟩",
 "Laptop Bag ⟨0⟩"
 ],
+"aaa4e88b7470ad67": [
+"وجه واحد أو وجهان",
+"One or two sides"
+],
 "aad634fe732909e6": [
 "الأسعار في المتجر لا تشمل الشحن، لذلك نحسبه ونوضحه في عرض السعر.",
 "Shop prices exclude shipping, so we calculate it and show it in the quote."
@@ -16771,6 +17783,10 @@
 "شكل قطرة يبقى مفروداً مع الهواء",
 "Teardrop shape that stays extended in the wind"
 ],
+"ab76c647e1426dc5": [
+"ميدالية يحملها العميل مع مفاتيحه كل يوم.",
+"A keyring clients carry with their keys every day."
+],
 "ab7cdbdfac07ec26": [
 "⟦1⟧⟦2/⟧⟦/1⟧⟦3⟧علب وأطقم ⟨0⟩⟦4⟧⟨1⟩⟦/4⟧⟦/3⟧",
 "⟦1⟧⟦2/⟧⟦/1⟧⟦3⟧⟨0⟩ boxes & sets⟦4⟧⟨1⟩⟦/4⟧⟦/3⟧"
@@ -16798,6 +17814,10 @@
 "abd11f03afd92d26": [
 "اختر المنتج وانسخ الكود، ثم أرسل الكود والكمية وبلد التسليم عبر ⟦1⟧واتساب⟦/1⟧. بعد ذلك نرسل لك عرض السعر ونموذج التصميم للموافقة. للتفاصيل زر صفحة ⟦2⟧تواصل معنا⟦/2⟧.",
 "Choose the product and copy the code, then send the code, quantity and delivery country on ⟦1⟧WhatsApp⟦/1⟧. We then send you the quote and the design proof for approval. For details, visit the ⟦2⟧Contact Us⟦/2⟧ page."
+],
+"abd46404269b654d": [
+"قلم خفيف واقتصادي للمعارض والمؤتمرات والتوزيع بكميات كبيرة.",
+"A light, economical pen for exhibitions, conferences and large giveaways."
 ],
 "abde2511beb4683a": [
 "كابل شحن فلين | مطبعة مدارك",
@@ -16927,6 +17947,10 @@
 "⟦1⟧⟦2/⟧⟦/1⟧⟦3⟧دفاتر وأجندات⟦4⟧⟨0⟩⟦/4⟧⟦/3⟧",
 "⟦1⟧⟦2/⟧⟦/1⟧⟦3⟧Notebooks & diaries⟦4⟧⟨0⟩⟦/4⟧⟦/3⟧"
 ],
+"ad17c231f8295dd3": [
+"قلم رولر بحبر سائل يكتب بسلاسة، مناسب للتوقيع ولهدايا الاجتماعات.",
+"A rollerball pen with liquid ink that writes smoothly, suited to signing and meeting gifts."
+],
 "ad1d02e9deccf6c0": [
 "طقم أقلام تلوين معاد التدوير — معاد التدوير — الكود ⟨0⟩",
 "Recycled Colouring Pencil Set — Recycled — Code ⟨0⟩"
@@ -17047,6 +18071,10 @@
 "قاعدة واحدة مقاس ⟨0⟩ وسماكة ⟨1⟩ مم لعدة أعلام",
 "One base, size ⟨0⟩ and thickness ⟨1⟩ mm, for several flags"
 ],
+"ae54caa3866beb68": [
+"طباعة ملوّنة على وجه الساعة",
+"Colour printing on the clock face"
+],
 "ae61f16c94797b3b": [
 "فرشة أرضية ورقية للسيارة — ⟨0⟩ سم · كرافت ⟨1⟩ غ",
 "Paper Car Floor Mat — ⟨0⟩ cm · Kraft ⟨1⟩ gsm"
@@ -17115,6 +18143,10 @@
 "كيف تطلب ولاعة؟",
 "How do I order a Lighter?"
 ],
+"aef46e672fe7af4d": [
+"⟦1⟧⟦/1⟧⟦2⟧رمادي⟦/2⟧",
+"⟦1⟧⟦/1⟧⟦2⟧Grey⟦/2⟧"
+],
 "aef969ea63fa2970": [
 "ذاكرة ⟨0⟩ — الكود ⟨1⟩",
 "⟨0⟩ Flash Drive — Code ⟨1⟩"
@@ -17147,6 +18179,10 @@
 "استيكر لاصق من مطبعة مدارك بطباعة حسب تصميمك. يبدأ السعر من ⟨0⟩. اطلب عرض سعر عبر واتساب والشحن إلى سوريا وليبيا والعراق والخليج.",
 "Adhesive stickers printed to your design, by Madarek Matbaa. From ⟨0⟩. Quote on WhatsApp; shipping to the Gulf."
 ],
+"af61defbb3934060": [
+"تقويم حائط | مطبعة مدارك",
+"Wall calendar | Madarek Matbaa"
+],
 "af662889569c98ff": [
 "⟨0⟩ غ للمراسلات، ⟨1⟩ غ للملفات، و⟨2⟩ غ للكروت، بما يناسب كل استخدام.",
 "⟨0⟩ gsm for correspondence, ⟨1⟩ gsm for folders and ⟨2⟩ gsm for cards, to suit each use."
@@ -17154,6 +18190,10 @@
 "af7a4ac3c29628cd": [
 "حامل هاتف — خيزران — الكود ⟨0⟩",
 "Phone Holder — Bamboo — Code ⟨0⟩"
+],
+"af7bac26d168bc6e": [
+"كانفاس مشدود على إطار من مطبعة مدارك. صورتك أو تصميمك مطبوع على قماش كانفاس ومشدود على إطار، جاهز للتعليق. اطلب عرض سعر، ونرسل لك نموذج التصميم قبل التنفيذ.",
+"Canvas stretched on a frame from Madarek Matbaa. Your photo or design printed on canvas and stretched on a frame, ready to hang. Request a quote and we send the design proof before production."
 ],
 "af8d452435f67089": [
 "كيف تصل الطلبية من المطبعة إلى بغداد؟",
@@ -17431,6 +18471,10 @@
 "حامل هاتف — معدن",
 "Phone Holder — Metal"
 ],
+"b2c75802688907ee": [
+"طقم صغير للعناية بالأظافر، هدية خفيفة لليد والسفر.",
+"A small manicure set, a light gift for the handbag and travel."
+],
 "b2c88245ae5e3c9b": [
 "عن ساعات مكتبية",
 "About Desk Clocks"
@@ -17458,6 +18502,10 @@
 "b31823b255a067ff": [
 "مطبعة مدارك شركة للطباعة التجارية والتغليف والهدايا الدعائية. ننفّذ في تركيا وسوريا والصين، ولدينا مكاتب في إسطنبول ودمشق ومصراتة. يتولّى تحصيل المدفوعات بالبطاقة Madarek Matbaa, ⟨0⟩، وهي شركة ذات مسؤولية محدودة مسجّلة في ولاية ديلاوير بالولايات المتحدة.",
 "Madarek Matbaa is a commercial printing, packaging and promotional gifts company. We produce in Türkiye, Syria and China, with offices in Istanbul, Damascus and Misrata. Card payments are collected by Madarek Matbaa, ⟨0⟩, a limited liability company registered in the State of Delaware, United States."
+],
+"b31e981a52f9731f": [
+"علبة هدايا فنية",
+"Art gift box"
 ],
 "b3277d1e7021ed0d": [
 "كروم · ثلاثي",
@@ -17515,6 +18563,14 @@
 "⟦1⟧المواصفات:⟦/1⟧ شحن لاسلكي",
 "⟦1⟧Specifications:⟦/1⟧ Wireless Charging"
 ],
+"b3c6435b49a39e08": [
+"نطبع شعارك على الغلاف أو نحفره حسب خامته. نرسل لك نموذج التصميم، ونبدأ التنفيذ بعد موافقتك.",
+"We print or engrave your logo on the cover, depending on the material. We send you the design proof and start production once you approve."
+],
+"b3cdc6b25042e43c": [
+"تختلف حسب طريقة الطباعة، ونوضحها لك في عرض السعر.",
+"It depends on the printing method; we state it in your quote."
+],
 "b3d228a476c7db70": [
 "⟦1⟧ساعة حائط ⟨0⟩ مم · ⟨1⟩ سم ⟨2⟩⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ جاهز للتخصيص بشعار مؤسستك. ساعات الحائط والمكتب هدية مؤسسية تبقى أمام العين سنوات طويلة. يبدأ سعر ساعة حائط ⟨3⟩ مم · ⟨4⟩ سم ⟨5⟩ من ⟨6⟩ للقطعة.",
 "⟦1⟧Wall Clock ⟨0⟩ mm · ⟨1⟩ cm ⟨2⟩⟦/1⟧ with your logo, by ⟦2⟧Madarek Matbaa⟦/2⟧. From ⟨6⟩ per piece."
@@ -17530,6 +18586,10 @@
 "b3e3093d842c4753": [
 "مواصفات موزع ⟨0⟩",
 "Dispenser ⟨0⟩ Specifications"
+],
+"b3ef2098c5530da0": [
+"قلم معدن ⟨0⟩ من مطبعة مدارك. قلم معدن بشعار مؤسستك، من مخزن دمشق مباشرة. اطلب عرض سعر، ونرسل لك نموذج التصميم قبل التنفيذ.",
+"Metal pen ⟨0⟩ from Madarek Matbaa. Metal pen with your company logo, straight from our Damascus warehouse. Request a quote and we send the design proof before production."
 ],
 "b3fc3e86f1dfb966": [
 "يتوفر هذا المنتج بالمواصفات التالية: معدن · ملمس مطاطي. علاوة على ذلك، نوضح في الجدول التالي الأكواد والكميات والأسعار لكل خيار.",
@@ -17558,6 +18618,10 @@
 "b468693f9953df31": [
 "غلاف جلد صناعي ناعم بخياطة ظاهرة، يُغلق بشريط مغناطيسي عليه لوحة معدنية لامعة. مساحة واضحة لشعار الجهة دون أن تزاحم التصميم.",
 "Soft faux-leather cover with visible stitching, closed by a magnetic strap with a polished metal plate. A clear space for your logo that does not crowd the design."
+],
+"b468a491315aaa09": [
+"علبة هدايا فنية ⟨0⟩",
+"Art gift box ⟨0⟩"
 ],
 "b46fca6bb8ced133": [
 "طقم هدايا فاخر مع حقيبة — الكود ⟨0⟩",
@@ -17650,6 +18714,10 @@
 "b56081d18fa380f6": [
 "سماكة القاعدة ⟨0⟩ أو ⟨1⟩ مم (⟨2⟩ مم أثقل وأثبت)",
 "Base thickness ⟨0⟩ or ⟨1⟩ mm (⟨2⟩ mm is heavier and more stable)"
+],
+"b5687b6adfcdbc8e": [
+"فينيل لاصق مطبوع ومقصوص لواجهات المحلات والزجاج والسيارات.",
+"Printed and cut adhesive vinyl for shopfronts, glass and vehicles."
 ],
 "b578418b8f92b162": [
 "كيف تطلب مصباح مكتبي مع شحن لاسلكي؟",
@@ -17787,6 +18855,10 @@
 "حامل هاتف جلد صناعي ⟨0⟩ من مطبعة مدارك بشعار شركتك. يبدأ السعر من ⟨1⟩. اطلب عرض سعر عبر واتساب، ونشحن لسوريا وليبيا والعراق والخليج.",
 "PU leather phone holder ⟨0⟩ with your logo, by Madarek Matbaa. From ⟨1⟩. Quote on WhatsApp; shipping to the Gulf."
 ],
+"b68c896ef183d2da": [
+"قلم بلاستيك أبيض بقبضة ملوّنة — أحمر",
+"White plastic pen with a coloured grip — Red"
+],
 "b6977b722c648137": [
 "كل الأسواق",
 "All Markets"
@@ -17810,6 +18882,10 @@
 "b6a3e6c6e72677cf": [
 "حلول طباعة تجارية بمعايير عالمية لأسواق المنطقة.",
 "Commercial printing solutions to international standards for the markets of the region."
+],
+"b6a4d341247d5cab": [
+"تقويم مكتبي لسنة ⟨0⟩ بقاعدة كرتونية، يحمل شعارك على مكتب عميلك طوال السنة.",
+"A ⟨0⟩ desk calendar on a card stand that keeps your logo on your client’s desk all year."
 ],
 "b6a9ac666f50b763": [
 "مواصفات ساعة مكتبية",
@@ -17923,6 +18999,10 @@
 "ميدالية مفاتيح — معدن · مع فتاحة",
 "Keychain — Metal · With Opener"
 ],
+"b791d81f72277ebe": [
+"فلكس مطبوع لكل المقاسات من مطبعة مدارك. لافتات فلكس مطبوعة بألوان كاملة للواجهات والطرق والفعاليات، بالمقاس الذي تحتاجه. اطلب عرض سعر، ونرسل لك نموذج التصميم قبل التنفيذ.",
+"Printed flex banner in any size from Madarek Matbaa. Full-colour flex banners for facades, roads and events, in the size you need. Request a quote and we send the design proof before production."
+],
 "b797ddca8b7a6594": [
 "كم تستغرق الطلبية حتى تصل إلى ليبيا؟",
 "How long does it take for an order to reach Libya?"
@@ -17967,9 +19047,17 @@
 "طقم هدايا فاخر — خيزران · مع علبة",
 "Premium Gift Set — Bamboo · with Box"
 ],
+"b83057c8a0efff83": [
+"علبة تجمع قطع الهدية في مكانها، وتُقدَّم باسم مؤسستك.",
+"A box that holds the gift items in place, presented in your company's name."
+],
 "b83584c3107e3719": [
 "كيف تطلب قلم كاونتر بسلك حلزوني؟",
 "How do I order a Counter Pen with Spiral Cord?"
+],
+"b84d2f88516d8487": [
+"⟦1⟧من إسطنبول: من أسبوعين إلى ⟨0⟩ أسابيع⟦/1⟧⟦2⟧تُحسب المدة من يوم اعتماد التصميم.⟦/2⟧",
+"⟦1⟧From Istanbul: two to ⟨0⟩ weeks⟦/1⟧⟦2⟧Counted from the day you approve the design.⟦/2⟧"
 ],
 "b86e8ccc53878783": [
 "قلم رولر — معدن",
@@ -18003,9 +19091,17 @@
 "⟦1⟧كرت شخصي⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ يُطبع حسب تصميمك ومقاساتك. المطبوعات الورقية التجارية أساس هوية أي شركة في معاملاتها اليومية. يبدأ سعر كرت شخصي من ⟨0⟩ حسب الكمية والخيار.",
 "⟦1⟧Business Card⟦/1⟧ printed to your design and sizes, by ⟦2⟧Madarek Matbaa⟦/2⟧. From ⟨0⟩, by quantity and option."
 ],
+"b8d7eb63846fcb30": [
+"قلم بلاستيك أبيض بمشبك ملوّن — أزرق",
+"White plastic pen with a coloured clip — Blue"
+],
 "b8e03c6df4b26c1b": [
 "سلوفان مطفي",
 "Matte lamination"
+],
+"b8e4a84bf2cf8147": [
+"قلم حبر جاف معدن · ملمس مطاطي",
+"Metal · Soft-Touch Ballpoint Pen"
 ],
 "b8e83e93e20171fd": [
 "⟦1⟧طقم ميدالية معدنية وأزرار أكمام بعلبة معدن · مع علبة ⟨0⟩⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ جاهز للتخصيص بشعار مؤسستك. أطقم الهدايا الفاخرة مناسبة لكبار العملاء والشركاء والمناسبات الرسمية. يبدأ سعر طقم ميدالية معدنية وأزرار أكمام بعلبة معدن · مع علبة ⟨1⟩ من ⟨2⟩ للقطعة.",
@@ -18071,6 +19167,10 @@
 "أوفست",
 "Offset"
 ],
+"b98611b70bc892d0": [
+"علبة هدايا فنية بشعار مؤسستك",
+"Art gift box with your company logo"
+],
 "b986d8fb163cffad": [
 "الرئيسية",
 "Home"
@@ -18098,6 +19198,10 @@
 "b9b2083fd0195ae8": [
 "علبة هدايا كرتون مغلف · برشام ⟨0⟩ | مطبعة مدارك",
 "Wrapped Cardboard Gift Box · Riveted ⟨0⟩ | Madarek Matbaa"
+],
+"b9b7b341949bd725": [
+"أخضر، كحلي، أحمر، سماوي، برتقالي",
+"Green, Navy, Red, Sky blue, Orange"
 ],
 "b9ba22ddc694e1d1": [
 "لذلك نؤكد لك الموعد والتكلفة في عرض السعر قبل بدء التنفيذ.",
@@ -18131,6 +19235,10 @@
 "كيس هدايا من الكرتون الفاخر بمقابض من الحبل الذهبي، يرافق العلبة عند التسليم. نطبع الشعار بطباعة ذهبية.",
 "A premium board gift bag with gold rope handles, to carry the box on delivery. We print the logo in gold."
 ],
+"b9eeed2d4523c4d0": [
+"فلكس عاكس",
+"Reflective flex"
+],
 "b9f80ebf5aa56784": [
 "منظم أعمال مع باوربانك شحن لاسلكي · ⟨0⟩ مللي أمبير/ساعة ⟨1⟩ بشعارك من مدارك. يبدأ السعر من ⟨2⟩. نشحن لسوريا وليبيا والعراق والخليج.",
 "Business Organiser with Wireless Charging Power Bank · ⟨0⟩ mAh ⟨1⟩ with your logo, by Madarek. From ⟨2⟩. Shipping to the Gulf."
@@ -18138,6 +19246,10 @@
 "ba10b3d4ab6068e6": [
 "علبة ورق ملاحظات من مطبعة مدارك بطباعة حسب تصميمك. يبدأ السعر من ⟨0⟩. اطلب عرض سعر عبر واتساب والشحن إلى سوريا وليبيا والعراق والخليج.",
 "Note paper box printed to your design, by Madarek Matbaa. From ⟨0⟩. Quote on WhatsApp; shipping to the Gulf."
+],
+"ba158af88229f7ab": [
+"قلم بلاستيك ملوّن بمشبك أبيض — كحلي",
+"Coloured plastic pen with a white clip — Navy"
 ],
 "ba2452002582d8b8": [
 "مطبعة مدارك — طباعة وتغليف وهدايا دعائية",
@@ -18214,6 +19326,10 @@
 "bab33fa518bdc407": [
 "ذهبي · القاعدة فقط",
 "Gold · Base only"
+],
+"bac67207082bdccc": [
+"نطبع شعارك على الغلاف بلون واحد أو بألوانه الكاملة.",
+"We print your logo on the cover in one colour or in full colour."
 ],
 "bad02bd9080c55c8": [
 "عن إلكترونيات دعائية",
@@ -18327,6 +19443,10 @@
 "نُقدّر تفهّمكم بأن بعض منتجات الطباعة ⟦1⟧لا يمكن استرجاعها⟦/1⟧ بسبب تخصيصها حسب طلب العميل.",
 "Some printed products ⟦1⟧cannot be returned⟦/1⟧ because they are customised to the client's order."
 ],
+"bbfeaa7ba2c65d3d": [
+"دفتر بغلاف صلب يحمي أوراقه في الاستعمال اليومي.",
+"A hard-cover notebook that protects its pages in daily use."
+],
 "bc105e16e4c117a4": [
 "متى يحق للعميل الإرجاع أو إعادة الطباعة",
 "When a customer can return an item or get a reprint"
@@ -18354,6 +19474,10 @@
 "bc3da935210f1125": [
 "⟦1⟧صندوق هدايا «المجد» المطرّز⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ لهدايا كبار الضيوف في المؤتمرات والمعارض والمناسبات الرسمية، ولهدايا الشركات لعملائها وموظفيها.",
 "⟦1⟧Al-Majd Embroidered Gift Box⟦/1⟧ by ⟦2⟧Madarek Matbaa⟦/2⟧, for VIP guests at conferences, exhibitions and official events, and for corporate gifts to clients and staff."
+],
+"bc48713ba94a23b2": [
+"حامل هاتف جلد صناعي",
+"PU Leather Phone Holder"
 ],
 "bc4a74cae5b6e927": [
 "زجاجات مياه⟦1⟧⟨0⟩⟦/1⟧",
@@ -18446,6 +19570,10 @@
 "bcff97ccbd3cf21d": [
 "نعم، نطبع الأعلام في مركز ريف دمشق، لذلك تصل الطلبية بسرعة. أما الساريات والقواعد الفاخرة فقد تأتي من إسطنبول.",
 "Yes. We print flags at our Damascus Countryside centre for quick delivery. Premium flagpoles and bases may come from Istanbul."
+],
+"bd062f40e026df1c": [
+"طقم كابلات شحن مجموع في قطعة واحدة، سهل الحمل في السفر.",
+"A set of charging cables in one piece, easy to carry when travelling."
 ],
 "bd0ab22428019c7b": [
 "مواصفات قلم كاونتر بسلك حلزوني",
@@ -18599,6 +19727,10 @@
 "حافظة بطاقات — جلد صناعي — الكود ⟨0⟩",
 "Card Holder — PU Leather — Code ⟨0⟩"
 ],
+"be83d1867e7419a3": [
+"علبة هدايا كرتون مغلف · برشام",
+"Wrapped Cardboard Gift Box · Riveted"
+],
 "be84346082c476c3": [
 "كيف تطلب حامل علم مكتبي بذراع (شكل T و L)؟",
 "How do I order a Desk Flag Stand with Arm (T and L Shape)?"
@@ -18699,6 +19831,10 @@
 "علبة هدايا «الوفاء» الجلدية",
 "Al-Wafaa Leather Gift Box"
 ],
+"bf97b9a60bca7eff": [
+"رباط مطاطي",
+"Elastic band"
+],
 "bf9f5bca7b865c9f": [
 "نصنع الانطباع الأول لعلامتك التجارية… ونحرص أن يدوم",
 "We create the first impression of your brand… and make sure it lasts"
@@ -18767,6 +19903,10 @@
 "نضيف الشعار بالحفر بالليزر أو بطباعة ⟨0⟩ حسب الخامة. كما يمكن جمع أكثر من قطعة في طقم واحد بعلبة مطبوعة. بالإضافة إلى ذلك، يجهّز فريق التصميم في مدارك نموذجاً نهائياً ويرسله لك للموافقة قبل التنفيذ.",
 "We add your logo by laser engraving or ⟨0⟩ printing, depending on the material. Several pieces can also be combined into one set in a printed box. In addition, Madarek's design team prepares a final proof and sends it to you for approval before production."
 ],
+"c08be7adbc6a88b9": [
+"حافظة تجمع بطاقات العمل وتحميها في الجيب أو الحقيبة.",
+"A holder that keeps business cards together and protected in the pocket or bag."
+],
 "c08d4ffa405207eb": [
 "كوب سيراميك سيراميك من مطبعة مدارك، قابل للطباعة بشعار شركتك. يبدأ السعر من ⟨0⟩. اطلب عرض سعر عبر واتساب والشحن إلى سوريا وليبيا والعراق والخليج.",
 "Ceramic Mug with your logo, by Madarek Matbaa. From ⟨0⟩. Quote on WhatsApp; shipping to the Gulf."
@@ -18818,6 +19958,10 @@
 "c158a256505befff": [
 "المحتويات: ساعة، قلم، لوحة اسم، علبة دبابيس",
 "Contents: clock, pen, nameplate, pin box"
+],
+"c15b883ef949e978": [
+"شاحن لاسلكي للمكتب، تضع عليه الهاتف فيبدأ الشحن.",
+"A wireless desk charger: place the phone on it and charging starts."
 ],
 "c15ce973095e156b": [
 "صندوق هدايا «السموّ» الأبيض | مطبعة مدارك",
@@ -18963,6 +20107,10 @@
 "قلم حبر جاف أسود مطفي بمشبك ذهبي وردي.",
 "Matt black ballpoint pen with a rose-gold clip."
 ],
+"c39f2b9bba7b1685": [
+"قلم بلاستيك ملوّن بمشبك أبيض أخضر بشعار مؤسستك",
+"Green plastic pen with a white clip and your company logo"
+],
 "c3c00903932a651f": [
 "الحقائب",
 "Bags"
@@ -19015,6 +20163,10 @@
 "هل لدى مطبعة مدارك مكتب في ليبيا؟",
 "Does Madarek Matbaa have an office in Libya?"
 ],
+"c42cd96c00298276": [
+"نعم، فريق التصميم عندنا يجهّزه ويرسله لك للموافقة قبل التنفيذ.",
+"Yes, our design team prepares it and sends it for your approval before production."
+],
 "c430126a4c73056a": [
 "طقم عناية بالأظافر ⟨0⟩ | مطبعة مدارك",
 "Nail Care Set ⟨0⟩ | Madarek Matbaa"
@@ -19042,6 +20194,10 @@
 "c46359608d1ef107": [
 "مستلزمات مكتبية دعائية بشعارك | مطبعة مدارك",
 "Promotional Office Accessories with Your Logo | Madarek Matbaa"
+],
+"c4693624a5e7c4d5": [
+"دفتر من مواد صديقة للبيئة، للاجتماعات وورشات العمل.",
+"A notebook made of eco-friendly materials, for meetings and workshops."
 ],
 "c469ef3ecc3c2dcb": [
 "ذهبي · مفرد",
@@ -19107,6 +20263,10 @@
 "مواصفات سماعات أذن بلوتوث",
 "Bluetooth Earphones Specifications"
 ],
+"c53263d6323a62f9": [
+"نقترح عليك طريقة وضع الشعار الأنسب للخامة قبل أن نبدأ.",
+"We suggest the logo method that suits the material before we start."
+],
 "c538723f42444926": [
 "يتوفر هذا المنتج بالمواصفات التالية: صديق للبيئة. علاوة على ذلك، نوضح في الجدول التالي الأكواد والكميات والأسعار لكل خيار.",
 "This product is available in the following specifications: Eco-Friendly. The table below also shows the codes, quantities and prices for each option."
@@ -19155,6 +20315,10 @@
 "حامل هاتف — للسيارة",
 "Phone Holder — Car"
 ],
+"c5d5337270366f80": [
+"نحفر شعارك على الخشب بالليزر، أو نطبعه بألوانه بتقنية ⟨0⟩.",
+"We laser-engrave your logo on the wood, or print it in full colour with ⟨0⟩."
+],
 "c5e50396c9dfbc33": [
 "زجاجة مياه من مطبعة مدارك، قابل للطباعة بشعار شركتك. يبدأ السعر من ⟨0⟩. اطلب عرض سعر عبر واتساب والشحن إلى سوريا وليبيا والعراق والخليج.",
 "Water bottle with your logo, by Madarek Matbaa. From ⟨0⟩. Quote on WhatsApp; shipping to the Gulf."
@@ -19178,6 +20342,10 @@
 "c6136b2780d3500d": [
 "قلم حبر جاف معاد التدوير · صديق للبيئة ⟨0⟩ بشعارك من مدارك. يبدأ السعر من ⟨1⟩. اطلب عرض سعر عبر واتساب، ونشحن لسوريا وليبيا والعراق والخليج.",
 "Recycled · Eco-Friendly Ballpoint Pen ⟨0⟩ with your logo, by Madarek. From ⟨1⟩. Shipping to the Gulf."
+],
+"c614d0caa83fff42": [
+"⟦1⟧⟦/1⟧⟦2⟧برتقالي⟦/2⟧",
+"⟦1⟧⟦/1⟧⟦2⟧Orange⟦/2⟧"
 ],
 "c6308997771ca1a6": [
 "الأسعار بالدولار للمنتج دون طباعة الشعار، ولا تشمل الضريبة والشحن. للكميات الكبيرة اطلب عرض سعر خاص.",
@@ -19383,6 +20551,10 @@
 "دفتر إيصالات بكعب — ربع ⟨0⟩ · ⟨1⟩ ورقة",
 "Receipt Book with Stub — Quarter ⟨0⟩ · ⟨1⟩ Sheets"
 ],
+"c843771824e7c85e": [
+"التجليد",
+"Binding"
+],
 "c847d729389b743b": [
 "الإلغاء والإرجاع والاسترداد",
 "Cancellation, returns and refunds"
@@ -19547,6 +20719,10 @@
 "تدفع على حجم شحنتك فقط",
 "You pay only for your shipment's volume"
 ],
+"c9d140cc68a2d591": [
+"ذاكرة ⟨0⟩ تسلّم عليها ملفاتك وعروضك وتبقى مع العميل.",
+"A ⟨0⟩ drive for handing over your files and presentations, and it stays with the client."
+],
 "c9d8c6bf073ff6ba": [
 "قاعدة أعلام الدول الخشبية (⟨0⟩ سارية) — الكود ⟨1⟩",
 "Wooden Country Flags Stand (⟨0⟩ Poles) — Code ⟨1⟩"
@@ -19607,6 +20783,10 @@
 "طباعة قواعد ماوس وأكواب مطبوعة بشعارك",
 "Printing Mouse Pads and Coasters with Your Logo"
 ],
+"cab4e4e61507f0c0": [
+"ستاندات عرض وبانرات من مطبعة مدارك. ستاندات وبانرات للمعارض والفعاليات ونقاط البيع. اطلب عرض سعر، ونرسل لك نموذج التصميم قبل التنفيذ.",
+"Display stands and banners from Madarek Matbaa. Stands and banners for exhibitions, events and points of sale. Request a quote and we send the design proof before production."
+],
 "cab695e7fe9485bc": [
 "صندوق هدايا «العهد» بلوحة الروماك | مطبعة مدارك",
 "Al-Ahd Gift Box with Gold Plate | Madarek Matbaa"
@@ -19659,6 +20839,10 @@
 "شواحن وكابلات⟦1⟧⟨0⟩⟦/1⟧",
 "Chargers and Cables⟦1⟧⟨0⟩⟦/1⟧"
 ],
+"cb52310b53049c89": [
+"برتقالي",
+"Orange"
+],
 "cb6ec5fe8e11bb74": [
 "طباعة ميداليات مفاتيح دعائية بشعارك",
 "Printing Promotional Keychains with Your Logo"
@@ -19707,9 +20891,17 @@
 "طقم أقلام — نقش بارز · مفرد",
 "Pen Set — Embossed · Single"
 ],
+"cbd6a4b4b6c384e6": [
+"⟦1⟧طباعة ⟨0⟩ على الخشب والأكريليك والمعدن⟦/1⟧⟦2⟧تُضاف صورة العمل قريباً⟦/2⟧",
+"⟦1⟧⟨0⟩ printing on wood, acrylic and metal⟦/1⟧⟦2⟧Photo coming soon⟦/2⟧"
+],
 "cbd7562965d0cb1f": [
 "طقم مفرش مكتب جلد مبطّن",
 "Padded Leather Desk Mat Set"
+],
+"cbe2585bab895be5": [
+"⟨0⟩ مم، ⟨1⟩ سم",
+"⟨0⟩ mm, ⟨1⟩ cm"
 ],
 "cbe83defdf14cc90": [
 "كابل شحن فلين",
@@ -19767,6 +20959,10 @@
 "طقم تلوين — ⟨0⟩ قطع",
 "Colouring Set — ⟨0⟩ Pieces"
 ],
+"cc47a45121447617": [
+"كانفاس مشدود على إطار",
+"Canvas stretched on a frame"
+],
 "cc590b049b8c8ff8": [
 "نعم، لدينا مكتب مبيعات في مصراتة منذ ⟨0⟩ ومركز تنفيذ فيها منذ ⟨1⟩. لذلك ننفّذ جزءاً من الطلبات داخل ليبيا، ونتابع طلبك ونرتّب التسليم.",
 "Yes. We have had a sales office in Misrata since ⟨0⟩ and a production centre there since ⟨1⟩, so we produce part of the orders inside Libya, follow up your order and arrange delivery."
@@ -19791,6 +20987,10 @@
 "هل يمكن طباعة مفرش ورقي للمطاعم بتصميمنا الخاص؟",
 "Can you print a restaurant paper placemat with our own design?"
 ],
+"cc94b2a858d773c0": [
+"فينيل لاصق للواجهات والسيارات",
+"Adhesive vinyl for shopfronts and vehicles"
+],
 "ccb19d7076ede1e0": [
 "📬 كيف تقدم طلب إرجاع أو استبدال؟",
 "📬 How do you submit a return or exchange request?"
@@ -19811,6 +21011,10 @@
 "قلم حبر جاف معدني «توقيع» | مطبعة مدارك",
 "“Tawqi” metal ballpoint pen | Madarek Matbaa"
 ],
+"cccf547c731993fd": [
+"دفتر ملاحظات جلد حراري · ⟨0⟩ سم",
+"Thermo Leather Notebook · ⟨0⟩ cm"
+],
 "ccf023cdf926aacf": [
 "مطبعة في ليبيا لطباعة الهدايا الدعائية والمطبوعات والتغليف بشعارك. مكتب في مصراتة، وشحن بحري من إسطنبول، وتسليم في طرابلس وبنغازي.",
 "Printing company in Libya: gifts, printing, packaging with your logo. Misrata office; sea freight from Istanbul; delivery to Tripoli and Benghazi."
@@ -19827,6 +21031,10 @@
 "اطلب عرض سعر في العراق",
 "Request a quote in Iraq"
 ],
+"cd1ba80709d6922d": [
+"خياطة",
+"Stitched"
+],
 "cd1d03eb42e570d9": [
 "مواصفات ترمس ثلاثي",
 "Triple Vacuum Flask Specifications"
@@ -19834,6 +21042,10 @@
 "cd1dd7ab6856660f": [
 "يتوفر هذا المنتج بالمواصفات التالية: ⟨0⟩ مل. علاوة على ذلك، نوضح في الجدول التالي الأكواد والكميات والأسعار لكل خيار.",
 "This product is available in the following specifications: ⟨0⟩ ml. The table below also shows the codes, quantities and prices for each option."
+],
+"cd2653d2737a6875": [
+"دفتر ملاحظات كرافت · غلاف صلب",
+"Kraft Notebook · Hard Cover"
 ],
 "cd3b65e2268b5e04": [
 "شاحن لاسلكي ⟨0⟩ | مطبعة مدارك",
@@ -19850,6 +21062,10 @@
 "cd5c9e44042a0a98": [
 "⟨0⟩ سم · القماش المطبوع فقط",
 "⟨0⟩ cm · Printed fabric only"
+],
+"cd739a406eb3f5de": [
+"دفتر ⟨0⟩ من مطبعة مدارك. دفتر بشعار مؤسستك، من مخزن دمشق مباشرة. اطلب عرض سعر، ونرسل لك نموذج التصميم قبل التنفيذ.",
+"Notebook ⟨0⟩ from Madarek Matbaa. Notebook with your company logo, straight from our Damascus warehouse. Request a quote and we send the design proof before production."
 ],
 "cd78e671157fafd6": [
 "معاد التدوير · رباط مطاطي",
@@ -19878,6 +21094,10 @@
 "cdb16fa95f141e26": [
 "أخضر، رمادي فحمي",
 "Green, charcoal grey"
+],
+"cdbf99d1476567c1": [
+"السنة",
+"Year"
 ],
 "cdcb5bddac33ab95": [
 "نطبع الشعار على الغلاف بالطباعة الحرارية أو الحفر بالليزر، ونطبع الصفحات الداخلية بهويتك عند الطلب. كما يمكن إضافة علبة أو حزام مطبوع. بالإضافة إلى ذلك، يراجع فريق التصميم ملفاتك ويرسل لك نموذجاً نهائياً قبل التنفيذ.",
@@ -19926,6 +21146,10 @@
 "ce2c1a233896f644": [
 "سارية علم سيارة من مطبعة مدارك بمقاسات وخيارات متعددة. يبدأ السعر من ⟨0⟩، مع الطباعة بشعارك والشحن إلى سوريا وليبيا والعراق والخليج.",
 "Car flagpole in several sizes, with your logo, by Madarek Matbaa. From ⟨0⟩. Shipping to the Gulf."
+],
+"ce3fd2f9f99982f9": [
+"تقويم مكتبي من مطبعة مدارك. تقويم مكتبي لسنة ⟨0⟩ بقاعدة كرتونية، يحمل شعارك على مكتب عميلك طوال السنة. اطلب عرض سعر، ونرسل لك نموذج التصميم قبل التنفيذ.",
+"Desk calendar by Madarek Matbaa. A ⟨0⟩ desk calendar on a card stand that keeps your logo on your client’s desk all year. Request a quote and we send a design proof before production."
 ],
 "ce6153f8171c8877": [
 "قلم حبر جاف معدني بحلقات فضية.",
@@ -20243,6 +21467,10 @@
 "محطة طقس مكتبية",
 "Desk Weather Station"
 ],
+"d17fd3d47f447e62": [
+"⟦1⟧⟦/1⟧⟦2⟧أخضر⟦/2⟧",
+"⟦1⟧⟦/1⟧⟦2⟧Green⟦/2⟧"
+],
 "d184656d629f9df5": [
 "تصل الشحنة البحرية إلى ميناء مصراتة أولاً، ثم نرتّب نقلها إلى طرابلس. أما الطلبيات العاجلة فنرسلها جواً.",
 "The sea shipment reaches Misrata port first, then we arrange its transfer to Tripoli. Urgent orders are sent by air."
@@ -20271,6 +21499,10 @@
 "طقم مكتب خشبي بالكرة وإطار الساعة من مطبعة مدارك مع شعار شركتك. يبدأ السعر من ⟨0⟩. اطلب عرض سعر عبر واتساب والشحن إلى سوريا وليبيا والعراق والخليج.",
 "Wooden desk set with globe and clock frame, with your logo, by Madarek Matbaa. From ⟨0⟩. Shipping to the Gulf."
 ],
+"d19ed378e1ee2d34": [
+"حقيبة ظهر للعمل والدراسة والسفر.",
+"A backpack for work, study and travel."
+],
 "d19ef01ad502785f": [
 "الهدايا الدعائية⟦1⟧⟨0⟩⟦/1⟧",
 "Promotional Gifts⟦1⟧⟨0⟩⟦/1⟧"
@@ -20282,6 +21514,14 @@
 "d1af58933e09a8b1": [
 "تقدّم ⟦1⟧مطبعة مدارك⟦/1⟧ تشكيلة واسعة من أقلام دعائية بهوية علامتك التجارية. تُعد الأقلام من أكثر الهدايا الدعائية استخداماً في المؤتمرات والمعارض والبنوك وشركات التأمين. كذلك يحتفظ بها العميل لفترة طويلة، لذلك يبقى شعارك أمامه كل يوم.",
 "⟦1⟧Madarek Matbaa⟦/1⟧ offers promotional pens in your brand identity for conferences, exhibitions, banks and insurers. Clients keep them."
+],
+"d1b1d8d4ae0166e2": [
+"منظم للأوراق والبطاقات فيه باوربانك لشحن الهاتف أثناء الاجتماعات.",
+"An organiser for papers and cards with a power bank to charge the phone during meetings."
+],
+"d1cc8c385d3a8b8a": [
+"لوحات محلات وواجهات من مطبعة مدارك. لوحات للمحلات والمكاتب والشركات، من التصميم إلى التنفيذ. اطلب عرض سعر، ونرسل لك نموذج التصميم قبل التنفيذ.",
+"Shop and facade signs from Madarek Matbaa. Signs for shops, offices and companies, from design to production. Request a quote and we send the design proof before production."
 ],
 "d1d7369e26918d9b": [
 "الموديل",
@@ -20342,6 +21582,10 @@
 "d2378e7b9f5980cf": [
 "طقم مكتب كريستال رخامي ذهبي | مطبعة مدارك",
 "Marble Gold Crystal Desk Set | Madarek Matbaa"
+],
+"d23a21b9babe1374": [
+"⟦1⟧⟦/1⟧⟦2⟧أزرق⟦/2⟧",
+"⟦1⟧⟦/1⟧⟦2⟧Blue⟦/2⟧"
 ],
 "d23c09203ff70d95": [
 "كيف تطلب طقم مكتب كريستال بقلمين ذهبيين؟",
@@ -20455,6 +21699,10 @@
 "طباعة المنتجات الدعائية بشعارك",
 "Printing Promotional Products with Your Logo"
 ],
+"d3e4507a687cd115": [
+"منظم أعمال مع باوربانك MagSafe · ⟨0⟩ مللي أمبير/ساعة",
+"Business Organiser with MagSafe Power Bank · ⟨0⟩ mAh"
+],
 "d3e581f8a184527c": [
 "ورق الكوشيه اللامع أو المطفي للصور والألوان القوية.",
 "Gloss or matte coated paper for photos and bold colours."
@@ -20494,6 +21742,10 @@
 "d4685af840c2e1c1": [
 "سماعات أذن خيزران · بلوتوث ⟨0⟩ من مطبعة مدارك بشعار شركتك. يبدأ السعر من ⟨1⟩. اطلب عرض سعر عبر واتساب، ونشحن لسوريا وليبيا والعراق والخليج.",
 "Bamboo earphones · Bluetooth ⟨0⟩ with your logo, by Madarek Matbaa. From ⟨1⟩. Shipping to the Gulf."
+],
+"d46bcedc40ad356a": [
+"دفتر ملاحظات معاد التدوير",
+"Recycled Notebook"
 ],
 "d4710b2688ad0843": [
 "كيف تطلب حبل حاجز تنظيم؟",
@@ -20555,6 +21807,10 @@
 "ظرف نقود بدون نافذة",
 "Cash Envelope Without Window"
 ],
+"d5165d46a06f9167": [
+"قلم بلاستيك ⟨0⟩ من مطبعة مدارك. قلم بلاستيك بشعار مؤسستك، من مخزن دمشق مباشرة. اطلب عرض سعر، ونرسل لك نموذج التصميم قبل التنفيذ.",
+"Plastic pen ⟨0⟩ from Madarek Matbaa. Plastic pen with your company logo, straight from our Damascus warehouse. Request a quote and we send the design proof before production."
+],
 "d525f3c2b24dd62c": [
 "كود المنتج: ⟨0⟩المواصفات: خيزران · ⟨1⟩ ملقابل للتخصيص بشعار مؤسستك وألوانها، ونقترح عليك طريقة الطباعة الأنسب للخامة.اطلب عرض سعر عبر واتسابمبيعات سورياالأسعار بالدولار للمنتج دون طباعة الشعار، ولا تشمل الضريبة والشحن. للكميات الكبيرة اطلب عرض سعر خاص.",
 "Product code: ⟨0⟩ Specifications: Bamboo · ⟨1⟩ ml Customisable with your organisation's logo and colours. We suggest the best printing method for the material. Request a quote on WhatsApp. Syria Sales. Prices are in USD for the product without logo printing and exclude tax and shipping. For large quantities, request a special quote."
@@ -20587,6 +21843,10 @@
 "كيف تطلب طقم مكتب كريستال فاخر بزخرفة ذهبية؟",
 "How do I order a Luxury Crystal Desk Set with Gold Ornament?"
 ],
+"d579d6704ddedcc9": [
+"برشام",
+"Rivet"
+],
 "d57fbd06ba53f678": [
 "لإصدار الفواتير وحفظ السجلات المحاسبية: لأن القانون يلزمنا بذلك.",
 "To issue invoices and keep accounting records: because the law requires it."
@@ -20618,6 +21878,10 @@
 "d59fe9cde0c98a0c": [
 "مكتب مطبعة مدارك في دمشق",
 "Madarek Matbaa Office in Damascus"
+],
+"d5c4b31226740e4d": [
+"من ورشة في إسطنبول إلى شبكة تنفيذ في أربع دول ومنصة رقمية.",
+"From a workshop in Istanbul to a production network in four countries and a digital platform."
 ],
 "d5df416ffc0eb2f1": [
 "⟦1⟧ظروف ورقية⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ يُطبع حسب تصميمك ومقاساتك. المطبوعات الورقية التجارية أساس هوية أي شركة في معاملاتها اليومية. يبدأ سعر ظروف ورقية من ⟨0⟩ حسب الكمية والخيار.",
@@ -20674,6 +21938,10 @@
 "d6842d0a66c3e79d": [
 "المحتويات: ساعة، قلم ذهبي، حامل كروت",
 "Contents: clock, gold pen, card holder"
+],
+"d687581d01f91b38": [
+"طقم تلوين للأطفال، يناسب المدارس والفعاليات العائلية.",
+"A colouring set for children, suited to schools and family events."
 ],
 "d6972d41b2ad0e1d": [
 "⟦1⟧مقاس الدفتر ⟨0⟩⟦/1⟧⟦2⟧مقاس الدفتر ⟨1⟩⟦/2⟧",
@@ -20803,6 +22071,10 @@
 "التغليف والأكياس",
 "Packaging and Bags"
 ],
+"d802720571d74505": [
+"نطرّز شعارك على القماش أو نطبعه، حسب حجمه وعدد القطع.",
+"We embroider or print your logo on the fabric, depending on its size and the number of pieces."
+],
 "d8061edb2e52e18b": [
 "عدد الأعلام",
 "Number of flags"
@@ -20823,9 +22095,17 @@
 "شروط الاستخدام والبيع",
 "Terms of use and sale"
 ],
+"d836843df08d6b91": [
+"نجهّز العلم المناسب للسارية بشعارك أو بعلم الدولة. نرسل لك نموذج التصميم، ونبدأ التنفيذ بعد موافقتك.",
+"We prepare a flag to fit the pole, with your logo or the national flag. We send you the design proof and start production once you approve."
+],
 "d83904ebac38b579": [
 "هل يمكن طباعة فرشة أرضية ورقية للسيارة بتصميمنا الخاص؟",
 "Can you print a paper car floor mat with our own design?"
+],
+"d8432c00acf1a680": [
+"قلم بلاستيك بشعار مؤسستك",
+"Plastic pen with your company logo"
 ],
 "d853e47651b0a795": [
 "مواصفات فتاحة سدادات",
@@ -20838,6 +22118,10 @@
 "d8705336e2a13d88": [
 "سارية مرنة مع قاعدة",
 "Flexible Flagpole with Base"
+],
+"d8855ed4b31eaf5b": [
+"فلاير إعلاني | مطبعة مدارك",
+"Advertising flyer | Madarek Matbaa"
 ],
 "d88c2203f010b9c2": [
 "مطبوعات المطاعم والخدمات",
@@ -20882,6 +22166,10 @@
 "d8f5375a3e89c45a": [
 "طباعة بطاقة كرتونية ⟨0⟩ (بريستول) | مطبعة مدارك",
 "⟨0⟩ Card Stock Printing (Bristol) | Madarek Matbaa"
+],
+"d90fa43297a69428": [
+"فلكس مطبوع لكل المقاسات | مطبعة مدارك",
+"Printed flex banner in any size | Madarek Matbaa"
 ],
 "d910c03bd3e6979b": [
 "الأعلام والعرض الإعلاني",
@@ -21007,6 +22295,10 @@
 "هدايا ومطبوعات تحمل هوية شركتك.",
 "Gifts and printed materials that carry your company's identity."
 ],
+"da7f446c84480e52": [
+"دفتر ⟨0⟩ | مطبعة مدارك",
+"Notebook ⟨0⟩ | Madarek Matbaa"
+],
 "da811c812d1a85fa": [
 "ساريات جدارية وتلسكوبية وتذكارية من مطبعة مدارك بمقاسات وخيارات متعددة. يبدأ السعر من ⟨0⟩، مع الطباعة بشعارك والشحن إلى سوريا وليبيا والعراق والخليج.",
 "Wall-mounted, telescopic and commemorative flagpoles in several sizes, with your logo, by Madarek Matbaa. From ⟨0⟩. Shipping to the Gulf."
@@ -21054,6 +22346,10 @@
 "db09ac316299b3cc": [
 "⟦1⟧ميدالية مفاتيح معدن ⟨0⟩⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ جاهز للتخصيص بشعار مؤسستك. الميداليات هدية خفيفة وعملية تناسب المعارض وفعاليات الشركات ووكالات السيارات والعقارات. يبدأ سعر ميدالية مفاتيح معدن ⟨1⟩ من ⟨2⟩ للقطعة.",
 "⟦1⟧Metal Keychain ⟨0⟩⟦/1⟧ with your logo, by ⟦2⟧Madarek Matbaa⟦/2⟧. From ⟨2⟩ per piece."
+],
+"db100dcda4da799b": [
+"قلم مثبّت بسلك حلزوني، لكاونتر الاستقبال والبنوك والعيادات.",
+"A pen fixed on a coiled cord, for reception desks, banks and clinics."
 ],
 "db12c4bec038fa56": [
 "الأجندات والتقاويم",
@@ -21223,6 +22519,10 @@
 "التسليم والمستندات والجمارك",
 "Delivery, documents and customs"
 ],
+"dc7c4fe283ab5914": [
+"قلم جل بلاستيك",
+"Plastic Gel Pen"
+],
 "dc8a4f2790ad070a": [
 "هدايا المعارض",
 "Exhibition Gifts"
@@ -21306,6 +22606,10 @@
 "dd427e7f0d60d69c": [
 "ابحث في أكواب وفناجين",
 "Search in Mugs and Cups"
+],
+"dd449ec57fb80396": [
+"فيست عاكس لفرق العمل والسلامة، مطبوع بشعار مؤسستك.",
+"Reflective vests for work and safety teams, printed with your company logo."
 ],
 "dd490b28f212c124": [
 "دمشق — المنطقة الحرة، كفرسوسة⟦1/⟧ريف دمشق — دوما",
@@ -21559,6 +22863,10 @@
 "⟦1⟧قاعدة مطاطية ⟨0⟩ كغ⟦/1⟧⟦2⟧قاعدة حديدية ⟨1⟩ كغ⟦/2⟧⟦3⟧قاعدة مقاومة للسحق ⟨2⟩ كغ⟦/3⟧⟦4⟧قاعدة قابلة للتعبئة بالماء ⟨3⟩ لتر⟦/4⟧⟦5⟧قاعدة قابلة للتعبئة بالماء ⟨4⟩ لتر⟦/5⟧⟦6⟧وتد تثبيت في الرمل⟦/6⟧⟦7⟧قطعة تثبيت على الخرسانة⟦/7⟧",
 "⟦1⟧Rubber base ⟨0⟩ kg⟦/1⟧⟦2⟧Iron base ⟨1⟩ kg⟦/2⟧⟦3⟧Crush-resistant base ⟨2⟩ kg⟦/3⟧⟦4⟧Water-fill base ⟨3⟩ L⟦/4⟧⟦5⟧Water-fill base ⟨4⟩ L⟦/5⟧⟦6⟧Sand stake⟦/6⟧⟦7⟧Concrete fixing⟦/7⟧"
 ],
+"df61be6d35862ef2": [
+"ميدالية مفاتيح معدن · مع علبة",
+"Metal Keychain · With Box"
+],
 "df62024ba4856c7d": [
 "كيف تطلب طقم أقلام خشب؟",
 "How do I order a Wooden Pen Set?"
@@ -21591,6 +22899,10 @@
 "حافظات بطاقات مطبوعة من مطبعة مدارك بطباعة شعارك وهويتك. أسعار واضحة لكل منتج، وعروض أسعار سريعة عبر واتساب، وشحن إلى سوريا وليبيا والعراق والخليج.",
 "Card holders with your logo, by Madarek Matbaa. Clear prices, WhatsApp quotes, shipping to the Gulf."
 ],
+"dfb7216309f21244": [
+"فلاير إعلاني",
+"Advertising flyer"
+],
 "dfbdc9b84248e149": [
 "⟦1⟧المواصفات:⟦/1⟧ مؤشر حرارة · جلد",
 "⟦1⟧Specifications:⟦/1⟧ Temperature Indicator · Leather"
@@ -21603,6 +22915,10 @@
 "لأنه غالباً أوفر من الشحن الجزئي عند هذا الحجم",
 "Because at this volume it is usually cheaper than partial-load shipping"
 ],
+"dfd542a7ebc011f1": [
+"قلم بلاستيك أبيض بقبضة ملوّنة",
+"White plastic pen with a coloured grip"
+],
 "dfd918f4977b60a9": [
 "قلم رولر معدن ⟨0⟩ من مطبعة مدارك، قابل للطباعة بشعار شركتك. يبدأ السعر من ⟨1⟩. اطلب عرض سعر عبر واتساب، ونشحن لسوريا وليبيا والعراق والخليج.",
 "Metal Rollerball Pen ⟨0⟩ with your logo, by Madarek Matbaa. From ⟨1⟩. Quote on WhatsApp; shipping to the Gulf."
@@ -21610,6 +22926,10 @@
 "dfdab44021458a40": [
 "علبة هدايا جلد حراري · ⟨0⟩ سم ⟨1⟩ بشعارك من مدارك. يبدأ السعر من ⟨2⟩. اطلب عرض سعر عبر واتساب، ونشحن لسوريا وليبيا والعراق والخليج.",
 "Thermo leather gift box · ⟨0⟩ cm ⟨1⟩ with your logo, by Madarek. From ⟨2⟩. Shipping to the Gulf."
+],
+"dfe0a360ce3a41a8": [
+"طباعة حريرية أو ⟨0⟩",
+"Screen printing or ⟨0⟩"
 ],
 "dfe23dd1cb07a984": [
 "أسئلة شائعة عن مطبعة مدارك في دمشق",
@@ -21683,6 +23003,10 @@
 "ساعات حائط مطبوعة بشعارك | مطبعة مدارك",
 "Custom Printed Wall Clocks with Logo | Madarek Matbaa"
 ],
+"e0b9d9b448ebf920": [
+"منظم أعمال مع باوربانك ⟨0⟩ مللي أمبير/ساعة · ⟨1⟩",
+"Business Organiser with Power Bank ⟨0⟩ mAh · ⟨1⟩"
+],
 "e0c5a1d7ec15bb9a": [
 "يتوفر هذا المنتج بالمواصفات التالية: غلاف لين · ⟨0⟩ سم · ⟨1⟩ سم. علاوة على ذلك، نوضح في الجدول التالي الأكواد والكميات والأسعار لكل خيار.",
 "This product is available in the following specifications: Soft Cover · ⟨0⟩ cm · ⟨1⟩ cm. The table below also shows the codes, quantities and prices for each option."
@@ -21738,6 +23062,10 @@
 "e120cad0e6a944ee": [
 "يتوفر هذا المنتج بالمواصفات التالية: ملمس مطاطي · مع جراب. علاوة على ذلك، نوضح في الجدول التالي الأكواد والكميات والأسعار لكل خيار.",
 "This product is available in the following specifications: Rubber Touch · With Pouch. The table below also shows the codes, quantities and prices for each option."
+],
+"e132510428fce9c8": [
+"الدفع ⟨0⟩% للبدء و⟨1⟩% عند التجهيز.",
+"⟨0⟩% to start and ⟨1⟩% when the order is ready."
 ],
 "e135b3ec72aede6a": [
 "مواصفات قلم رولر معدني «رِقاع»",
@@ -21910,6 +23238,10 @@
 "e2fddfba1c84fabf": [
 "نجهّز هدايا المعارض والمؤتمرات، ومطبوعات الشركات والوكالات. كذلك نطبع الأعلام والدروع للمناسبات والفعاليات الرسمية.",
 "We prepare gifts for exhibitions and conferences, printed materials for companies and agencies, and flags and award shields for official occasions."
+],
+"e31872d650bd7466": [
+"قلم بلاستيك ملوّن بمشبك أبيض — سماوي",
+"Coloured plastic pen with a white clip — Sky blue"
 ],
 "e3214e571bb3f706": [
 "أكياس ورقية مطبوعة بشعار متجرك أو شركتك، بمقاسات وأنواع ورق متعددة للمحلات والمطاعم والمعارض. نطبع حسب تصميمك وبيانات شركتك، ونشحن إلى سوريا وليبيا والعراق والسعودية ودول الخليج. اطلب عرض سعر سريع عبر واتساب.",
@@ -22163,6 +23495,10 @@
 "نوصل الطلبية إلى حلب، وتدفع الباقي عند التجهيز.",
 "We deliver the order to Aleppo, and you pay the balance when the order is ready."
 ],
+"e5b52675dcdce3d7": [
+"مصباح يدوي معدن",
+"Metal Flashlight"
+],
 "e5b67cd780edbe4f": [
 "كل خيار إلو رقم ثابت، اذكره لما تطلب عرض السعر. الأرقام بالجدول هي سعر الكمية كاملة بالدولار حسب عدد القطع (فوق كل عمود)، وتشمل الطباعة والقص، ولا تشمل الشحن.",
 "Each option has a fixed code; quote it when you request a quote. Prices in the table are for the whole quantity in USD, by number of pieces (top of each column), including printing and cutting, excluding shipping."
@@ -22247,6 +23583,10 @@
 "حوامل أقلام⟦1⟧⟨0⟩⟦/1⟧",
 "Pen Holders⟦1⟧⟨0⟩⟦/1⟧"
 ],
+"e66d2b55e456e645": [
+"⟦1⟧الخليج⟦/1⟧⟦2⟧نحو ⟨0⟩ يوماً⟦/2⟧⟦3⟧شحن بعد التنفيذ، والعاجل جواً⟦/3⟧",
+"⟦1⟧The Gulf⟦/1⟧⟦2⟧About ⟨0⟩ days⟦/2⟧⟦3⟧Shipping after production; urgent orders by air⟦/3⟧"
+],
 "e67f8485de537afd": [
 "طقم أقلام خشب · مزدوج ⟨0⟩ من مطبعة مدارك بشعار شركتك. يبدأ السعر من ⟨1⟩. اطلب عرض سعر عبر واتساب، ونشحن لسوريا وليبيا والعراق والخليج.",
 "Wood pen set · double ⟨0⟩ with your logo, by Madarek Matbaa. From ⟨1⟩. Quote on WhatsApp; shipping to the Gulf."
@@ -22254,6 +23594,18 @@
 "e687d463db766c38": [
 "ألمنيوم · ⟨0⟩ غيغابايت",
 "Aluminium · ⟨0⟩ GB"
+],
+"e68c6aa2ad82c6b0": [
+"⟦1⟧⟦/1⟧⟦2⟧أسود⟦/2⟧",
+"⟦1⟧⟦/1⟧⟦2⟧Black⟦/2⟧"
+],
+"e695ffc29ac855eb": [
+"اللون: ⟦1⟧أخضر⟦/1⟧",
+"Colour: ⟦1⟧Green⟦/1⟧"
+],
+"e6b408d18f236cd2": [
+"⟨0⟩ غيغابايت، ⟨1⟩ غيغابايت، ⟨2⟩ غيغابايت، ⟨3⟩ غيغابايت، ⟨4⟩ غيغابايت",
+"⟨0⟩ GB, ⟨1⟩ GB, ⟨2⟩ GB, ⟨3⟩ GB, ⟨4⟩ GB"
 ],
 "e6b5f58aa0cda25a": [
 "⟦1⟧⟦2/⟧⟦/1⟧⟦3⟧⟦4⟧دروع وتكريم⟦/4⟧⟦5⟧تصفّح القسم ⟦6/⟧⟦/5⟧⟦/3⟧",
@@ -22355,6 +23707,10 @@
 "يتوفر هذا المنتج بالمواصفات التالية: ⟨0⟩ مم · ⟨1⟩ سم. علاوة على ذلك، نوضح في الجدول التالي الأكواد والكميات والأسعار لكل خيار.",
 "This product is available in the following specifications: ⟨0⟩ mm · ⟨1⟩ cm. The table below also shows the codes, quantities and prices for each option."
 ],
+"e7d46b791ae900ac": [
+"قاعدة ماوس شحن لاسلكي",
+"Wireless Charging Mouse Pad"
+],
 "e7dd39508f911ce7": [
 "⟦1⟧⟦2/⟧⟦/1⟧⟦3⟧دفاتر وملاحظات مطبوعة⟦4⟧⟨0⟩⟦/4⟧⟦/3⟧",
 "⟦1⟧⟦2/⟧⟦/1⟧⟦3⟧Printed Notebooks and Notepads⟦4⟧⟨0⟩⟦/4⟧⟦/3⟧"
@@ -22374,6 +23730,10 @@
 "e8038b5cd5a2ee3d": [
 "إذا وصل تالفاً بسبب الإنتاج أو الشحن.",
 "If it arrives damaged because of production or shipping."
+],
+"e80c1b2277b765c2": [
+"قلم بلاستيك ملوّن بمشبك أبيض ⟨0⟩",
+"Coloured plastic pen with a white clip ⟨0⟩"
 ],
 "e820ea37d63bd6eb": [
 "أسواق مدارك ومواسم الطلب.",
@@ -22483,6 +23843,10 @@
 "يتوفر هذا المنتج بالمواصفات التالية: خشب · مفرد. علاوة على ذلك، نوضح في الجدول التالي الأكواد والكميات والأسعار لكل خيار.",
 "This product is available in the following specifications: Wood · Single. The table below also shows the codes, quantities and prices for each option."
 ],
+"e930e73b99b2c0d3": [
+"⟦1⟧جاهز في مخزن دمشق⟦/1⟧⟦2⟧الطباعة والتجهيز من أسبوع إلى ⟨0⟩ أيام بعد اعتماد التصميم.⟦/2⟧",
+"⟦1⟧In stock in Damascus⟦/1⟧⟦2⟧Printing and packing take one week to ⟨0⟩ days after you approve the design.⟦/2⟧"
+],
 "e95a939fb4c5bf8f": [
 "ماذا تطبع مطبعة مدارك لشركات الرياض؟",
 "What does Madarek Matbaa print for companies in Riyadh?"
@@ -22510,6 +23874,10 @@
 "e99eb4366e5e12f5": [
 "قرطاسية مطبوعة بشعارك للمدارس والشركات | مدارك",
 "Logo-Printed Stationery for Schools and Companies | Madarek Matbaa"
+],
+"e99fa3f9a7929b68": [
+"طباعة بلون واحد أو بألوان كاملة",
+"One-colour or full-colour printing"
 ],
 "e9a22ec794784634": [
 "مع تزويدنا برقم الطلب وصورة توضح المشكلة.",
@@ -22623,6 +23991,10 @@
 "قاعدة ماوس جلد صناعي ⟨0⟩",
 "PU Leather Mouse Pad ⟨0⟩"
 ],
+"eaa256fc6630740d": [
+"سارية",
+"Flagpole"
+],
 "eaa79676e4458771": [
 "كود المنتج: ⟨0⟩ قماش بوليستر مطبوع للساريات الخارجية مع حلقات أو جيب حسب السارية المقاس: ⟨1⟩ سم، ⟨2⟩ سم، ⟨3⟩ سم، ⟨4⟩ سم، ⟨5⟩ سم، ⟨6⟩ سم، ⟨7⟩ سم، ⟨8⟩ سم، ⟨9⟩ سم الخيار الكمية السعر ⟨10⟩ سم ⟨11⟩ قطعة ⟨12⟩ ⟨13⟩ سم ⟨14⟩ قطعة ⟨15⟩ ⟨16⟩ سم ⟨17⟩ قطعة ⟨18⟩ ⟨19⟩ سم ⟨20⟩ قطعة ⟨21⟩ ⟨22⟩ سم ⟨23⟩ قطعة ⟨24⟩ ⟨25⟩ سم ⟨26⟩ قطعة ⟨27⟩ ⟨28⟩ سم ⟨29⟩ قطعة ⟨30⟩ ⟨31⟩ سم ⟨32⟩ قطعة ⟨33⟩ ⟨34⟩ سم ⟨35⟩ قطعة ⟨36⟩ اختر الخيار من القائمة لمعرفة سعره. نطبع العلم بشعارك أو بعلم الدولة، ويراجع فريق التصميم الملفات قبل التنفيذ. اطلب عرض سعر عبر واتسابمبيعات سوريا الأسعار بالدولار للقطعة، وتشمل الطباعة حسب المواصفات، ولا تشمل التصميم والضريبة والشحن.",
 "Product code: ⟨0⟩ Printed polyester fabric for outdoor flagpoles, with rings or a pocket depending on the pole. Size: ⟨1⟩ cm, ⟨2⟩ cm, ⟨3⟩ cm, ⟨4⟩ cm, ⟨5⟩ cm, ⟨6⟩ cm, ⟨7⟩ cm, ⟨8⟩ cm, ⟨9⟩ cm Option Quantity Price ⟨10⟩ cm ⟨11⟩ piece ⟨12⟩ ⟨13⟩ cm ⟨14⟩ piece ⟨15⟩ ⟨16⟩ cm ⟨17⟩ piece ⟨18⟩ ⟨19⟩ cm ⟨20⟩ piece ⟨21⟩ ⟨22⟩ cm ⟨23⟩ piece ⟨24⟩ ⟨25⟩ cm ⟨26⟩ piece ⟨27⟩ ⟨28⟩ cm ⟨29⟩ piece ⟨30⟩ ⟨31⟩ cm ⟨32⟩ piece ⟨33⟩ ⟨34⟩ cm ⟨35⟩ piece ⟨36⟩ Select an option from the list to see its price. We print the flag with your logo or a national flag, and our design team reviews the files before production. Request a quote on WhatsApp. Syria Sales. Prices are in USD per piece and include printing as specified. Design, tax and shipping are not included."
@@ -22691,6 +24063,10 @@
 "متى تختار الشحن الجزئي والكلي؟",
 "When should you choose partial-load or full-load shipping?"
 ],
+"eb49d38577f0b1b5": [
+"علبة هدايا فنية ⟨0⟩ | مطبعة مدارك",
+"Art gift box ⟨0⟩ | Madarek Matbaa"
+],
 "eb58f8293a5096f8": [
 "كود المنتج: ⟨0⟩المواصفات: مستطيلقابل للتخصيص بشعار مؤسستك وألوانها، ونقترح عليك طريقة الطباعة الأنسب للخامة.اطلب عرض سعر عبر واتسابمبيعات سورياالأسعار بالدولار للمنتج دون طباعة الشعار، ولا تشمل الضريبة والشحن. للكميات الكبيرة اطلب عرض سعر خاص.",
 "Product code: ⟨0⟩ Specifications: Rectangular Customisable with your organisation's logo and colours. We suggest the best printing method for the material. Request a quote on WhatsApp. Syria Sales. Prices are in USD for the product without logo printing and exclude tax and shipping. For large quantities, request a special quote."
@@ -22743,6 +24119,10 @@
 "علاقة حقيبة معدنية معدن من مطبعة مدارك، قابل للطباعة بشعار شركتك. يبدأ السعر من ⟨0⟩. اطلب عرض سعر عبر واتساب والشحن إلى سوريا وليبيا والعراق والخليج.",
 "Metal bag hanger with your logo, by Madarek Matbaa. From ⟨0⟩. Quote on WhatsApp; shipping to the Gulf."
 ],
+"ebe276d64a444088": [
+"نطبع بالأوفست أو الديجيتال حسب الكمية، ونراجع الملف معك قبل الطباعة. كذلك نوفر الترقيم والنسخ الكربونية والتغليف. بالإضافة إلى ذلك، يراجع فريق التصميم ملفاتك ويرسل لك نموذجاً نهائياً قبل التنفيذ.",
+"We print offset or digital depending on the quantity and check the file with you first. Numbering, carbonless copies and packing are available. Our design team also checks your files and sends a final proof before production."
+],
 "ec03fceb514d7638": [
 "كيف أطلب من سوريا؟",
 "How do I order from Syria?"
@@ -22754,6 +24134,10 @@
 "ec1021b803d02baf": [
 "استخدامات المظلات",
 "Uses of Umbrellas"
+],
+"ec18a28f889d63e4": [
+"شريط قياس للمهندسين وفرق العمل ومعارض البناء.",
+"A tape measure for engineers, work teams and building fairs."
 ],
 "ec2d4cdf97840dcf": [
 "تقدّم ⟦1⟧مطبعة مدارك⟦/1⟧ تشكيلة واسعة من هدايا عناية شخصية بهوية علامتك التجارية. منتجات العناية الشخصية هدية لطيفة للموظفات والعميلات وضيوف الفنادق. بالإضافة إلى ذلك، حجمها صغير وسهل التوزيع.",
@@ -22815,6 +24199,10 @@
 "نطبع الشعار بالطباعة ⟨0⟩ أو نحفره بالليزر حسب المادة، مع إمكانية إضافة إضاءة للشعار في بعض الموديلات. بالإضافة إلى ذلك، يراجع فريق التصميم ملفاتك ويرسل لك نموذجاً نهائياً قبل التنفيذ.",
 "We print the logo with ⟨0⟩ printing or laser-engrave it, depending on material; some models have an illuminated logo. Proof before production."
 ],
+"ecb78fc78a9f0c24": [
+"دفتر بشعار مؤسستك، من مخزن دمشق مباشرة.",
+"Notebook with your company logo, straight from our Damascus warehouse."
+],
 "ecbb0cbfb41e313a": [
 "هل يمكن طباعة شعارنا على سماعات أذن؟",
 "Can our logo be printed on earphones?"
@@ -22827,6 +24215,10 @@
 "مواصفات مظلة خشب",
 "Wooden Umbrella Specifications"
 ],
+"ecd4af16a6b79e0e": [
+"دفتر",
+"Notebook"
+],
 "ece7bef428582e9e": [
 "دروع خشب وكريستال وبورسلان بشعار الجهة.",
 "Wood, crystal and porcelain shields with your organisation's logo."
@@ -22834,6 +24226,10 @@
 "eceaec50e764ad57": [
 "⟦1⟧+⟨0⟩⟦/1⟧⟦2⟧منتج بشعارك⟦/2⟧",
 "⟦1⟧+⟨0⟩⟦/1⟧⟦2⟧Products with your logo⟦/2⟧"
+],
+"ed0e9ecb8c619b45": [
+"بوستر بألوان كاملة للإعلان عن منتج أو فعالية داخل المحل والمكتب والمعرض.",
+"A full-colour poster to announce a product or event in your shop, office or stand."
 ],
 "ed105ebfafd1b149": [
 "المكتب ومركز الإنتاج، والتنفيذ العاجل.",
@@ -22962,6 +24358,10 @@
 "ee2b9e0e3e9b5a63": [
 "طقم أقلام — خشب · مزدوج — الكود ⟨0⟩",
 "Pen Set — Wood · Double — Code ⟨0⟩"
+],
+"ee51d9b7d6ca9062": [
+"حامل أقلام يرتب المكتب ويبقى اسم مؤسستك أمام صاحبه كل يوم.",
+"A pen holder that keeps the desk tidy and your company name in view every day."
 ],
 "ee561bdcfe891351": [
 "بالإضافة إلى ذلك، نعرض لكل منتج سعراً بالدولار وكوداً في المتجر، ثم نرسل لك نموذج التصميم قبل التنفيذ.",
@@ -23259,6 +24659,10 @@
 "مطبوعات المطاعم والخدمات | مطبعة مدارك - Madarek Matbaa",
 "Restaurant and Service Printing | Madarek Matbaa"
 ],
+"f1deec56c610532a": [
+"قلم بلاستيك أبيض بمشبك ملوّن ⟨0⟩",
+"White plastic pen with a coloured clip ⟨0⟩"
+],
 "f1f0a1763ca46e51": [
 "علم شراعي (Feather) من مطبعة مدارك بمقاسات وخيارات متعددة. يبدأ السعر من ⟨0⟩، مع الطباعة بشعارك والشحن إلى سوريا وليبيا والعراق والخليج.",
 "Feather flag in several sizes, with your logo, by Madarek Matbaa. From ⟨0⟩. Shipping to the Gulf."
@@ -23447,6 +24851,10 @@
 "دمشق",
 "Damascus"
 ],
+"f3d19b25e86d862f": [
+"ميدالية ⟨0⟩",
+"Keyring ⟨0⟩"
+],
 "f3d1d1b69818a3d8": [
 "كيف تطلب ملف بجيب؟",
 "How do I order a Pocket Folder?"
@@ -23527,9 +24935,17 @@
 "هل يمكن طباعة شعارنا على ساعة مكتبية؟",
 "Can our logo be printed on a desk clock?"
 ],
+"f43a833e3b7b2ce7": [
+"قلم من مواد معاد تدويرها، للمؤسسات التي تهتم بالبيئة.",
+"A pen made from recycled materials, for organisations that care about the environment."
+],
 "f43ea3d22a942f1f": [
 "بيع بالتجزئة ⟨0⟩ سم · أصل + نسخة · لون واحد",
 "Retail ⟨0⟩ cm · Original + 1 copy · One Colour"
+],
+"f440ac7f94d533ac": [
+"حسب التصميم",
+"As designed"
 ],
 "f44148e1c0e9e69d": [
 "سماعة أذن ومكبر صوت — خيزران · بلوتوث — الكود ⟨0⟩",
@@ -23554,6 +24970,10 @@
 "f48091f4f89f2a40": [
 "ترمس مؤشر حرارة · جلد ⟨0⟩",
 "Temperature Indicator Vacuum Flask · Leather ⟨0⟩"
+],
+"f48ffda07ab8707b": [
+"قلم معدن",
+"Metal pen"
 ],
 "f491afa441070ed3": [
 "كل ما نقدمه للشركات في ليبيا.",
@@ -23662,6 +25082,10 @@
 "f5b3a5fe7ecdd638": [
 "طقم مكتب خشبي بقاعدة جلد، هدية مكتبية أنيقة للشركات والمؤسسات مع شعاركم بطباعة ⟨0⟩.",
 "Wooden desk set with leather base, an elegant office gift for companies and institutions, with your logo in ⟨0⟩ printing."
+],
+"f5b814aa6aa881a7": [
+"افتح السلة",
+"Open the basket"
 ],
 "f5be43c97847c9df": [
 "طقم مكتب كريستال أسود فاخر",
@@ -23775,6 +25199,10 @@
 "طقم مفكات — مع مصباح",
 "Screwdriver Set — with Flashlight"
 ],
+"f6a7e4c948da63b1": [
+"قلم بلاستيك أبيض بمشبك ملوّن — أسود",
+"White plastic pen with a coloured clip — Black"
+],
 "f6c105e223d296d3": [
 "هل يمكن طباعة شعارنا على دفتر ملاحظات؟",
 "Can our logo be printed on a notebook?"
@@ -23806,6 +25234,10 @@
 "f74cacbb2fd9b295": [
 "ساعات مكتبية مطبوعة من مطبعة مدارك بطباعة شعارك وهويتك. أسعار واضحة لكل منتج، وعروض أسعار سريعة عبر واتساب، وشحن إلى سوريا وليبيا والعراق والخليج.",
 "Desk clocks with your logo, by Madarek Matbaa. Clear prices, WhatsApp quotes, shipping to the Gulf."
+],
+"f7541c805762b443": [
+"دفتر ملاحظات غلاف لين · ⟨0⟩ سم",
+"Soft-Cover Notebook · ⟨0⟩ cm"
 ],
 "f759d83e16998230": [
 "حامل هاتف للسيارة ⟨0⟩ | مطبعة مدارك",
@@ -23887,6 +25319,10 @@
 "شاحن لاسلكي قابل للطي ⟨0⟩ من مطبعة مدارك، قابل للطباعة بشعار شركتك. يبدأ السعر من ⟨1⟩. اطلب عرض سعر عبر واتساب والشحن إلى سوريا وليبيا والعراق والخليج.",
 "Foldable wireless charger ⟨0⟩ with your logo, by Madarek Matbaa. From ⟨1⟩. Quote on WhatsApp; shipping to the Gulf."
 ],
+"f81ebc4f307f3784": [
+"أضف إلى السلة",
+"Add to basket"
+],
 "f83c93edf7148333": [
 "مطبعة في جدة",
 "Printing Company in Jeddah"
@@ -23962,6 +25398,10 @@
 "f8cc18a173629348": [
 "زجاجات مياه",
 "Water Bottles"
+],
+"f8debebf7fe7876e": [
+"⟦1⟧من دمشق: من أسبوع إلى ⟨0⟩ أيام. من إسطنبول: من أسبوعين إلى ⟨1⟩ أسابيع⟦/1⟧⟦2⟧تُحسب المدة من يوم اعتماد التصميم.⟦/2⟧",
+"⟦1⟧From Damascus: one week to ⟨0⟩ days. From Istanbul: two to ⟨1⟩ weeks⟦/1⟧⟦2⟧Counted from the day you approve the design.⟦/2⟧"
 ],
 "f8e2b36660bf31c6": [
 "علبة أقلام — مفرد",
@@ -24066,6 +25506,10 @@
 "f9b366ec7a3720df": [
 "علبة هدايا «الرفعة» القماشية من مطبعة مدارك بشعاركم: علبة كرتوناج صلبة مكسوّة بقماش كتّاني أخضر. اطلب عرض سعر عبر واتساب.",
 "Al-Rifaa Linen Gift Box from Madarek Matbaa with your logo: a rigid cartonnage box covered in green linen. Request a quote on WhatsApp."
+],
+"f9d5a1e308783252": [
+"⟨0⟩ سم، ⟨1⟩ سم",
+"⟨0⟩ cm, ⟨1⟩ cm"
 ],
 "f9e6a4ab0714fbbc": [
 "⟦1⟧ليبيا والعراق والخليج⟦2⟧الآنسة هبة⟦/2⟧⟦/1⟧⟦3⟧+⟨0⟩ ⟨1⟩ ⟨2⟩ ⟨3⟩ ⟨4⟩⟦/3⟧",
@@ -24199,6 +25643,10 @@
 "كيف تطلب علم مستطيل شكل L؟",
 "How do I order an L-Shaped Rectangular Flag?"
 ],
+"fb58b3dcd4c95ebf": [
+"⟦1⟧ليبيا⟦/1⟧⟦2⟧من أسبوعين إلى ⟨0⟩ أسابيع⟦/2⟧⟦3⟧شحن من إسطنبول، والجوي عند الطلب⟦/3⟧",
+"⟦1⟧Libya⟦/1⟧⟦2⟧Two to ⟨0⟩ weeks⟦/2⟧⟦3⟧Shipping from Istanbul; air on request⟦/3⟧"
+],
 "fb68dead6274d811": [
 "حامل هاتف — بلاستيك — الكود ⟨0⟩",
 "Phone Holder — Plastic — Code ⟨0⟩"
@@ -24227,6 +25675,10 @@
 "قطع بديلة أو إضافية لساريات المقام والتشريفات",
 "Replacement or additional parts for executive and ceremonial flagpoles"
 ],
+"fbb59088f114dd5c": [
+"تقويم مكتبي",
+"Desk calendar"
+],
 "fbc7c41152c09c0b": [
 "مولانا",
 "Mawlana"
@@ -24254,6 +25706,10 @@
 "fc0581cddd9daa34": [
 "الأدوات العملية مثل المصابيح وأدوات الجيب تناسب شركات النفط والمقاولات والسيارات. فضلاً عن ذلك، يستخدمها العميل في العمل والسفر. تصفّح المزيد من ⟦1⟧الأدوات والإكسسوارات⟦/1⟧ أو كل منتجات ⟦2⟧الهدايا الدعائية⟦/2⟧.",
 "Practical tools such as flashlights and pocket tools suit oil, contracting and automotive companies. The client also uses them at work and when travelling. Browse more ⟦1⟧tools and accessories⟦/1⟧ or all ⟦2⟧promotional gifts⟦/2⟧."
+],
+"fc09ce47cbdc620a": [
+"مكبر صوت بلوتوث للمكتب والرحلات.",
+"A Bluetooth speaker for the office and trips."
 ],
 "fc163c7049266f0c": [
 "مصراتة — بنايات الجامع العالي. خدمة أقرب وأسرع في ليبيا.",
@@ -24582,6 +26038,10 @@
 "ff33663dc8e04799": [
 "غطاء خصوصية للكاميرا | مطبعة مدارك",
 "Camera Privacy Cover | Madarek Matbaa"
+],
+"ff3a47bd512f2aaa": [
+"ستاندات عرض وبانرات | مطبعة مدارك",
+"Display stands and banners | Madarek Matbaa"
 ],
 "ff7eeea791fbb511": [
 "قلم رولر مع علبة ⟨0⟩ من مطبعة مدارك، قابل للطباعة بشعار شركتك. يبدأ السعر من ⟨1⟩. اطلب عرض سعر عبر واتساب، ونشحن لسوريا وليبيا والعراق والخليج.",

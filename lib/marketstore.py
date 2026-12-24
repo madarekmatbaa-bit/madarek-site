@@ -65,6 +65,12 @@ def _olds(model, codes):
 LIBYA_STOCK_SOON = True
 
 
+# نفس الصورة ونفس الاسم والمقاس تماماً: بيطلع واحد منهن بالمتجر، وصفحات الباقي بتضل شغالة (خطة عمار 24 ك1 2026)
+TWINS = {'5310', '5311', '5312', '5313', '5314', '3028', '8079'}
+# صورتهن اسم مكتوب، ناطرين صور حقيقية من عمار
+NO_PHOTO = {'7129', '7130', '6198', '6201', '4079', '4081', '5210'}
+
+
 def store_rows(products, thumb_of):
     codes = json.load(open(os.path.join(ROOT, 'data/codes_2027.json')))
     extra = json.load(open(os.path.join(ROOT, 'data/market_extra.json')))
@@ -77,9 +83,11 @@ def store_rows(products, thumb_of):
         if o['n'] in seen:
             continue
         seen.add(o['n'])
+        if p.get('colours'):
+            n = len(p['colours'])
         img = p['images'][0]['src'] if p['images'] else ''
         rows.append(dict(k=o['n'], y=o.get('sy'), c=','.join(o['c']), s=o['s'], u='desk' if p['sku'].startswith('MD-DS') else o['u'] or '', n=p['name'], t=thumb_of(img) if img else '',
-                         h=p['path'], o=p['sku'], v=n, st=o.get('st', 0), cl=_cols(p['sku'], codes)))
+                         h=p['path'], o=_olds(p['sku'], codes), v=n, st=o.get('st', 0), cl=_cols(p['sku'], codes)))
     for x in extra:
         o = codes[x['key']]
         if LIBYA_STOCK_SOON and o['c'] == ['LY']:
@@ -89,13 +97,17 @@ def store_rows(products, thumb_of):
         seen.add(o['n'])
         rows.append(dict(k=o['n'], y=o.get('sy'), c=','.join(o['c']), s=o['s'], u=o['u'] or '', n=o['name'], t=x['img'], h='',
                          o=_olds(x['old'], codes), v=x['colours'], st=o.get('st', 0), cl=_cols(x['old'], codes)))
+    pages = {p['name']: p['path'] for p in products if p.get('service') or p.get('ist')}
     for s, name, c in SERVICES:
-        rows.append(dict(k='', y=None, c=c, s=s, u='', n=name, t='', h='', o='', v=0, st=0, sv=1))
+        rows.append(dict(k='', y=None, c=c, s=s, u='', n=name, t='', h=pages.get(name, ''), o='', v=0, st=0, sv=1))
     for n, name, img in PAPER_IST:
         f = f'/media/2027/01/paper-{img}.jpg'
-        rows.append(dict(k=n, y=None, c='TR', s='paper', u='', n=name, t=thumb_of(f) if os.path.exists(ROOT + f) else '', h='', o='', v=0, st=0))
+        rows.append(dict(k=n, y=None, c='TR', s='paper', u='', n=name, t=thumb_of(f) if os.path.exists(ROOT + f) else '', h=pages.get(name, ''), o='', v=0, st=0))
     for r in rows:
-        r['n'] = re.sub(r'\s*\b(MD|MDV|MDST|SY-|TR-|LY-|CN-)-?[A-Z0-9-]+\s*$', '', r['n']).strip()
+        r['n'] = bare(r['n'])
+    rows = [r for r in rows if r['k'] not in TWINS]
+    # يلي صورته كتابة بس بيطلع بآخر قسمه لحد ما تجي صورته
+    rows.sort(key=lambda r: r['k'] in NO_PHOTO)
     return rows
 
 
@@ -123,6 +135,14 @@ def section_html():
             '</section>')
 
 
+CODE_END = re.compile(r'\s*\b(?:(?:MD|MDV|MDST)-?[A-Z0-9-]+|(?:SY|TR|LY|CN)-\d{4})\s*$')
+
+
+def bare(name):
+    """اسم المنتج بلا كوده: الكود إلو مكان واحد بالصفحة."""
+    return re.sub(r'\s*—$', '', CODE_END.sub('', name).strip()) or name
+
+
 _CODES = None
 
 
@@ -133,7 +153,8 @@ def product_codes(sku):
         _CODES = json.load(open(os.path.join(ROOT, 'data/codes_2027.json')))
     k, _ = _key(sku or '', _CODES)
     if not k:
-        return None
+        n = (sku or '')[3:]   # مطبوعات إسطنبول ما إلها كود قديم
+        return dict(codes=[sku], cols=[], centres=['TR'], sec='paper', stock=0) if (sku or '')[:3] == 'TR-' and any(x[0] == n for x in PAPER_IST) else None
     o = _CODES[k]
     codes = [f'{c}-{o["sy"] if c == "SY" and o.get("sy") else o["n"]}' for c in o['c']]
-    return dict(codes=codes, cols=_cols(sku, _CODES), centres=o['c'])
+    return dict(codes=codes, cols=_cols(sku, _CODES), centres=o['c'], sec=o['s'], stock=1 if o.get('st') else 0)

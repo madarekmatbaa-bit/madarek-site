@@ -16,6 +16,7 @@ import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GROUP = {'penm': 1, 'penp': 1, 'penset': 1, 'note': 2, 'elec': 3, 'vip': 4, 'mug': 5, 'key': 5, 'bag': 5, 'watch': 5, 'office': 5, 'misc': 5}
+SUB_OFFICE = ('MD-TR-1-0086-V01', 'MD-TR-1-0091-V01', 'MD-TR-1-0768-V01', 'MD-TR-1-0770-V01', 'MD-TR-1-0775-V01', 'MD-TR-1-0781-V01')
 SEC_GROUP = {'flags': 6, 'awards': 7, 'paper': 8, 'signs': 8, 'textile': 9, 'food': 9, 'offers': 9}
 # أكواد كتالوج VIP بالموقع = قطعتها بمخزن الشام (vip-catalog.md)
 MDV = {'MDV-N01': 'MDST108', 'MDV-N02': 'MDST106', 'MDV-N03': 'MDST110', 'MDV-G02': 'MDST111', 'MDV-G03': 'MDST112',
@@ -138,6 +139,14 @@ def main(codes_path, items_path, stop_path):
     for k, st in MDV.items():
         if st in out:
             out[k] = dict(out[st], same=st)
+    # منتجات إلها صفحة وعم تنعمل: بالمطبوعات، مو مع «مطاعم ومقاهي قريباً» (خطة عمار 24 ك1 2026)
+    for k in ('KCN', 'MD-PR-0003', 'MD-PR-0010', 'MD-PR-0011', 'MD-PR-0015'):
+        if k in out:
+            out[k]['s'] = 'paper'
+    # حمّالات الأقلام وقاعدة الماوس مع مستلزمات المكتب، مو مع الأقلام والأكواب
+    for k in SUB_OFFICE:
+        if k in out:
+            out[k]['u'] = 'office'
     json.dump(out, open(os.path.join(ROOT, 'data/codes_2027.json'), 'w'), ensure_ascii=False, separators=(',', ':'), sort_keys=True)
     print(len(out), 'codes')
 

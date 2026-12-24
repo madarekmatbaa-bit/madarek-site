@@ -1,21 +1,23 @@
 {% extends "base.html" %}
 {% from "partials/card.html" import card %}
 {% block main %}
-<div class="m-wrap m-pdp" data-id="{{ p.id }}">
-  <nav class="m-crumbs" aria-label="مسار التنقل"><ol>{% for c in p.crumbs %}<li><a href="{{ c[1] }}">{{ c[0] }}</a></li>{% endfor %}<li aria-current="page">{{ p.name }}</li></ol></nav>
+<div class="m-wrap m-pdp" data-id="{{ p.id }}" data-c="{{ p.centres|join(',') }}" data-s="{{ p.sec }}" data-st="{{ p.stock }}">
+  <nav class="m-crumbs" aria-label="مسار التنقل"><ol>{% for c in p.crumbs %}<li><a href="{{ c[1] }}">{{ c[0] }}</a></li>{% endfor %}<li aria-current="page">{{ p.title }}</li></ol></nav>
   <div class="m-pdp-grid">
     <div class="m-gallery" aria-label="صور المنتج">
       <div class="m-g-main">
-        <div class="m-g-track">{% for g in p.gallery %}<figure><a href="{{ g.full }}" data-lb><img src="{{ g.main }}" width="{{ g.w }}" height="{{ g.h }}" alt="{{ g.alt }}"{% if not loop.first %} loading="lazy"{% else %} fetchpriority="high"{% endif %} decoding="async"></a></figure>{% endfor %}</div>
+        {% if not p.gallery %}<div class="m-noph"><b>{{ p.title }}</b><small>تُضاف صورة العمل قريباً</small></div>{% endif %}<div class="m-g-track"{% if not p.gallery %} hidden{% endif %}>{% for g in p.gallery %}<figure><a href="{{ g.full }}" data-lb><img src="{{ g.main }}" width="{{ g.w }}" height="{{ g.h }}" alt="{{ g.alt }}"{% if not loop.first %} loading="lazy"{% else %} fetchpriority="high"{% endif %} decoding="async"></a></figure>{% endfor %}</div>
         {% if p.gallery|length > 1 %}<button class="m-g-nav m-g-prev" type="button" aria-label="الصورة السابقة">{{ ico('arrow-left') }}</button><button class="m-g-nav m-g-next" type="button" aria-label="الصورة التالية">{{ ico('arrow-left') }}</button><span class="m-g-count"><bdi>1 / {{ p.gallery|length }}</bdi></span>{% endif %}
       </div>
       {% if p.gallery|length > 1 %}<div class="m-g-thumbs">{% for g in p.gallery %}<button type="button" data-i="{{ loop.index0 }}"{% if loop.first %} aria-current="true"{% endif %} aria-label="الصورة {{ loop.index }}"><img src="{{ g.thumb }}" width="{{ g.tw }}" height="{{ g.th }}" alt="" loading="lazy" decoding="async"></button>{% endfor %}</div>{% endif %}
     </div>
     <div class="m-buy">
       {% if p.catlinks %}<a class="m-buy-cat" href="{{ p.catlinks[0].path }}">{{ p.catlinks[0].name }}</a>{% endif %}
-      <h1>{{ p.name }}</h1>
+      <h1>{{ p.title }}</h1>
+      {% if p.code27 %}<p class="m-code"><bdi id="pcode">{{ p.code27.codes[-1] if p.code27.codes|length > 1 else p.code27.codes[0] }}</bdi></p>{% endif %}
       {% if p.price_big %}<p class="m-buy-price">{{ p.price_big|safe }}</p>{% endif %}
       {% if p.short %}<div class="m-buy-short">{{ p.short|safe }}</div>{% endif %}
+      {% if p.colours %}<div class="m-opt-row m-cols"><p>اللون: <b id="pcol">{{ p.colours[0].n }}</b></p><div class="m-sws" role="radiogroup" aria-label="اللون">{% for c in p.colours %}<button type="button" role="radio" aria-checked="{{ 'true' if loop.first else 'false' }}" data-i="{{ c.i }}" data-l="{{ c.l }}" data-n="{{ c.n }}"><i style="background:{{ c.x }}"></i><span>{{ c.n }}</span></button>{% endfor %}</div></div>{% endif %}
       {% if p.form %}
       <form class="m-opts-form" action="{{ p.path }}" method="get" onsubmit="return false">
         {% for r in p.form %}<div class="m-opt-row"><p id="lb{{ loop.index }}">{{ r.label }}</p><div class="mdk-opts" role="radiogroup" aria-labelledby="lb{{ loop.index }}" data-row="{{ loop.index0 }}">{% for o in r.options %}<button type="button" class="mdk-opt{% if o[0] == r.default %} is-on{% endif %}" role="radio" aria-checked="{{ 'true' if o[0] == r.default else 'false' }}" data-v="{{ o[0] }}">{{ o[1] }}</button>{% endfor %}</div></div>
@@ -25,15 +27,16 @@
       </form>
       <script type="application/json" id="pv">{{ p.pv_json|safe }}</script>
       {% endif %}
-      {% if p.show_quote %}<div class="m-quote"><p class="m-quote-note">{{ '' if p.quote_ready else ('اختر المواصفات والكمية لتشاهد السعر، ثم أرسل الطلب.' if show_prices else 'اختر المواصفات والكمية، ثم أرسل الطلب ليصلك عرض السعر.') }}</p><a class="m-btn m-btn-primary" id="quote" href="{{ p.quote_href }}" target="_blank" rel="noopener">{{ ico('whatsapp-logo') }}<span>{{ p.quote_label }}</span></a>{% if p.code27 %}<button type="button" class="m-btn m-btn-line m-cart-add" data-only="ar" data-cart-add data-codes="{{ p.code27.codes|join(',') }}" data-n="{{ p.name }}" data-t="{{ p.cart_img|default('') }}">أضف لطلب عرض السعر</button>{% endif %}</div>{% endif %}
-      <ul class="m-assure">
-        {% if p.code27 %}<li data-only="ar">{{ ico('stamp') }}<span>كود المنتج: <b><bdi>{{ p.code27.codes|join(' · ') }}</bdi></b>{% if p.code27.cols %}، والألوان <bdi>{% for l in p.code27.cols %}/{{ l }}{% if not loop.last %} {% endif %}{% endfor %}</bdi>{% endif %}. أرسله مع الكمية ليصلك عرض السعر.</span></li>
-        <li data-only="intl" hidden>{{ ico('stamp') }}<span>كود المنتج: <b><bdi>{{ p.code27.codes[-1] }}</bdi></b>. أرسله مع الكمية ليصلك عرض السعر.</span></li>
-        {% endif %}        <li>{{ ico('seal-check') }}<span>نرسل بروفة التصميم للاعتماد قبل الطباعة.</span></li>
-        <li data-mk-not="ly">{{ ico('clock') }}<span>التنفيذ من 7 إلى 10 أيام بعد اعتماد التصميم، والدفع 50% للبدء و50% عند التجهيز.</span></li>
-        {% if p.code27 and 'TR' in p.code27.centres %}<li data-only="ar" data-mk="ly" hidden>{{ ico('clock') }}<span>من إسطنبول إلى ليبيا: من أسبوعين إلى 3 أسابيع، والدفع 50% للبدء و50% عند التجهيز.</span></li>
-        <li data-only="ar" data-mk="ly" hidden>{{ ico('truck') }}<span>يتوفر شحن جوي عند الطلب.</span></li>
-        {% endif %}<li>{{ ico('truck') }}<span>الشحن إلى سوريا وليبيا والعراق والخليج، والتوصيل مجاني داخل سوريا.</span></li>
+      {% if not p.has_qty and not p.service %}<div class="m-opt-row m-qty"><p id="lbq">الكمية</p><div class="m-qtys" role="group" aria-labelledby="lbq">{% for q in (50, 100, 250, 500) %}<button type="button" class="mdk-opt{% if q == 100 %} is-on{% endif %}" data-q="{{ q }}">{{ q }}</button>{% endfor %}<input type="number" id="pq" min="1" step="1" inputmode="numeric" value="100" aria-label="كمية أخرى"></div></div>{% endif %}
+      {% set tr = 'TR' in p.centres %}{% set sy = 'SY' in p.centres %}
+      <div class="m-avail" id="pavail">{{ ico('clock') }}<div><b>{% if sy and p.stock %}جاهز في مخزن دمشق{% elif sy and not tr %}التنفيذ في دمشق: من أسبوع إلى 10 أيام{% elif tr and not sy %}من إسطنبول: من أسبوعين إلى 3 أسابيع{% elif sy and tr %}من دمشق: من أسبوع إلى 10 أيام. من إسطنبول: من أسبوعين إلى 3 أسابيع{% else %}نؤكد لك المدة مع عرض السعر{% endif %}</b><small>{% if sy and p.stock %}الطباعة والتجهيز من أسبوع إلى 10 أيام بعد اعتماد التصميم.{% else %}تُحسب المدة من يوم اعتماد التصميم.{% endif %}</small></div></div>
+      <div class="m-quote"><p class="m-quote-note">{{ '' if p.quote_ready else ('اختر المواصفات والكمية لتشاهد السعر، ثم أرسل الطلب.' if show_prices else 'اختر المواصفات والكمية، ثم أرسل الطلب ليصلك عرض السعر.') }}</p>
+        <div class="m-act"><button type="button" class="m-btn m-btn-primary m-cart-add" data-cart-add data-codes="{{ p.code27.codes|join(',') if p.code27 else '' }}" data-n="{{ p.title }}" data-t="{{ p.cart_img|default('') }}">أضف إلى السلة</button><a class="m-btn m-btn-primary m-askq" id="quote" href="{{ p.quote_href }}" target="_blank" rel="noopener">{{ ico('whatsapp-logo') }}<span>اسأل عنه</span></a><button type="button" class="m-bag" data-cart-open aria-label="افتح السلة"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18l-1.6 9.2a2 2 0 0 1-2 1.8H6.6a2 2 0 0 1-2-1.8L3 9Z M8 9l2.5-5M16 9l-2.5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+      {% if p.specs or p.centres %}<dl class="m-facts">{% for a, b in p.specs %}<div><dt>{{ a }}</dt><dd>{{ b }}</dd></div>{% endfor %}{% if p.centres %}<div><dt>مركز التنفيذ</dt><dd id="pcentre">{% for c in p.centres %}{{ {'SY': 'دمشق', 'TR': 'إسطنبول', 'LY': 'ليبيا', 'CN': 'الصين'}[c] }}{% if not loop.last %}، {% endif %}{% endfor %}</dd></div>{% endif %}</dl>{% endif %}
+      <ul class="m-assure{% if p.specs or p.centres %} is-after{% endif %}">
+        <li>{{ ico('seal-check') }}<span>نرسل بروفة التصميم للاعتماد قبل الطباعة.</span></li>
+        <li>{{ ico('stamp') }}<span>الدفع 50% للبدء و50% عند التجهيز.</span></li>
+        <li>{{ ico('truck') }}<span>نشحن إلى سوريا وليبيا والعراق والخليج، ونحسب الشحن في عرض السعر.</span></li>
       </ul>
     </div>
   </div>

@@ -34,9 +34,18 @@ WA_SALES, PHONE_SALES = '905074886377', '+90 507 488 63 77'
 OLD_NUMBERS = [('905510059096', '+90 551 005 90 96'), ('963980243748', '+963 980 243 748'), ('905071146377', '+90 507 114 63 77'), ('905516498048', '+90 551 649 80 48')]
 
 
+# رقم واحد لكل معلومة بكل الموقع (خطة عمار 24 ك1 2026: «اعتمد الخطة كلها»): أكثر من 400 منتج، وأربعة مراكز تنفيذ (تركيا وسوريا وليبيا والصين)
+FACTS = [('>+600<', '>+400<'), ('أكثر من 600', 'أكثر من 400'), ('أكثر من 200 منتج', 'أكثر من 400 منتج'), ('شبكة تنفيذ في ثلاث دول', 'شبكة تنفيذ في أربع دول'),
+         ('شبكة تنفيذ وفروع في ثلاث دول', 'شبكة تنفيذ في أربع دول'), ('<small>مكتب مبيعات</small><h3>ليبيا</h3>', '<small>مركز وفرع</small><h3>ليبيا</h3>'),
+         ('<b>3</b><span>مراكز تنفيذ', '<b>4</b><span>مراكز تنفيذ'), ('المكتب ومركز الإنتاج', 'مركز الإنتاج في دوما'),
+         ('عميل مؤسسي', 'جهة تعاملت معنا')]
+
+
 def one_number(raw):
     for _wa, _ph in OLD_NUMBERS:
         raw = raw.replace('wa.me/' + _wa, 'wa.me/' + WA_SALES).replace('phone=' + _wa, 'phone=' + WA_SALES).replace(_ph, PHONE_SALES).replace('+' + _wa, '+' + WA_SALES)
+    for _old, _new in FACTS:
+        raw = raw.replace(_old, _new)
     return raw
 NO_MEDIA = '--no-media' in sys.argv
 
@@ -46,12 +55,15 @@ import i18n  # noqa: E402
 import ranking  # noqa: E402
 import localpages  # noqa: E402
 import marketstore  # noqa: E402
+import stock  # noqa: E402
 import homepage  # noqa: E402
 import globalpage  # noqa: E402
+import answers  # noqa: E402
 import background  # noqa: E402
 import desksets  # noqa: E402
 import hidden  # noqa: E402
 import newcodes  # noqa: E402
+import pdpcopy  # noqa: E402
 
 images.setup(MEDIA, CACHE)
 background.setup(ROOT)
@@ -61,7 +73,12 @@ def J(path):
     return json.load(open(os.path.join(ROOT, path), encoding='utf-8'))
 
 
-catalog = json.loads(background.apply(one_number(open(os.path.join(ROOT, 'content/catalog.json'), encoding='utf-8').read())))
+def names_fixed(t):
+    """أغلاط بأسماء المنتجات: كلمة مكررة، وقياس دفتر مكتوب سم وهو مم."""
+    return t.replace('شاحن لاسلكي شحن لاسلكي', 'شاحن لاسلكي').replace('144×212 سم', '144×212 مم').replace('142×210 سم', '142×210 مم')
+
+
+catalog = json.loads(names_fixed(background.apply(one_number(open(os.path.join(ROOT, 'content/catalog.json'), encoding='utf-8').read()))))
 # Ilpen models taken off (Ammar, 23 Dec 2026: he marked the photo list, «هدول بس يلي بدي ياهن من ايلبان», then «وقهم من الموقع»).
 # The products stay in content/catalog.json: a code removed from data/products_off.json is back on the site.
 OFF_CODES = set(J('data/products_off.json')['codes'])
@@ -303,6 +320,8 @@ def minify_css(css):
 
 # ---------------------------------------------------------------- catalog model
 desksets.apply(catalog)
+# صفحة لكل صنف مخزن وخدمة (lib/stock.py)
+catalog['products'] += stock.products(ROOT, catalog['categories'])
 cats = {c['id']: c for c in catalog['categories']}
 kids = {}
 for c in catalog['categories']:
@@ -323,6 +342,7 @@ products = ranking.order(sorted(catalog['products'], key=lambda p: order.get(p['
 newcodes.setup(catalog['products'] + off_products)
 for _p in catalog['products']:
     _p.update(newcodes.product(_p))
+    pdpcopy.apply(_p, marketstore.bare)
 for _c in catalog['categories']:
     _c.update(newcodes.category(_c))
 pages_raw = newcodes.swap(pages_raw)
@@ -576,6 +596,27 @@ def org_policy(raw):
     return json.dumps(d, ensure_ascii=False)
 
 
+def one_trail(lds):
+    """مسار واحد للصفحة بالبيانات (كان مرتين)، وبلغتها: «الرئيسية» بدل Home (خطة عمار 24 ك1 2026)."""
+    docs = [json.loads(x) for x in lds]
+    trails = [(g, n) for d in docs for g in [d.get('@graph') or [d]] for n in g if n.get('@type') == 'BreadcrumbList']
+    if len(trails) > 1:   # التاني فيه القسم، والأول عليه رابط الصفحة: الأول بيضل بسطور التاني
+        trails[0][1]['itemListElement'] = [{'@type': 'ListItem', 'position': i, 'name': x['item']['name'], 'item': x['item']['@id']} if isinstance(x.get('item'), dict) else x
+                                           for i, x in enumerate(trails[1][1]['itemListElement'], 1)]
+        extra = [n for _, n in trails[1:]]
+        docs = [d for d in docs if not any(d is n for n in extra)]
+        for d in docs:
+            if d.get('@graph'):
+                d['@graph'] = [n for n in d['@graph'] if not any(n is x for x in extra)]
+        docs = [d for d in docs if d.get('@graph') != []]
+    inside = [n for _, n in trails[:1]]
+    for t in inside:
+        first = (t.get('itemListElement') or [{}])[0]
+        if first.get('name') == 'Home':
+            first['name'] = 'الرئيسية'
+    return [json.dumps(d, ensure_ascii=False) for d in docs]
+
+
 def render(tpl, out_path, **ctx):
     if ctx.get('seo') and ctx['seo'].get('ld'):
         lds = []
@@ -583,9 +624,12 @@ def render(tpl, out_path, **ctx):
             for a, b in LD_FIX:
                 x = x.replace(a, b)
             lds.append(org_policy(x))
-        ctx['seo'] = dict(ctx['seo'], ld=lds)
+        ctx['seo'] = dict(ctx['seo'], ld=one_trail(lds))
     if ctx.get('seo') and ctx['seo'].get('tags'):
         ctx['seo'] = dict(ctx['seo'], tags=[t.replace(*SHARE_FIX) for t in ctx['seo']['tags']])
+        # /terms/ كانت بلا canonical
+        if ctx.get('path') and indexable(ctx['seo']) and not any('rel="canonical"' in t for t in ctx['seo']['tags']):
+            ctx['seo']['tags'].append(f'<link href="{SITE}{ctx["path"]}" rel="canonical"/>')
     base = dict(nav=nav, icons=icons, social=SOCIAL, asset=lambda n: ASSETS[n], tracking=True, body_class='',
                 full=False, search_redirect=False, home=False, path='', active_menu='', mega=MEGA, nav_pages=NAV_PAGES,
                 contacts=CONTACTS, total_products=len(products), services=services())
@@ -681,9 +725,10 @@ WORKS = [  # بلا شغل الجهات الحكومية (عمار 7 ت2: «اش
     ('work-uv-pens', 'أقلام معدنية', 'طباعة UV بشعار العميل'),
     ('work-wood-plaque', 'روضة سنودي', 'درع تكريم خشبي محفور بالليزر'),
 ]
-HOME_STATS = [('2020', '', 'نعمل منذ'), ('900', '+', 'جهة تعاملت معنا'), ('3', '', 'مراكز تنفيذ'), ('4', '', 'أسواق نسلّم إليها')]
-DELIVERY = [('سوريا', 'من 8 إلى 13 يوماً', 'تنفيذ محلي والتوصيل مجاني'), ('العراق', 'نحو 10 أيام شحن', 'بعد التنفيذ في تركيا'),
-            ('ليبيا', 'من 14 إلى 21 يوماً شحن', 'بعد التنفيذ في تركيا'), ('الخليج', 'نحو 25 يوماً شحن', 'بعد التنفيذ في تركيا')]
+HOME_STATS = [('2020', '', 'نعمل منذ'), ('900', '+', 'جهة تعاملت معنا'), ('4', '', 'مراكز تنفيذ'), ('4', '', 'أسواق نسلّم إليها')]
+# نفس المدد يلي بصفحة المنتج (assets/js/store.js)
+DELIVERY = [('سوريا', 'من أسبوع إلى 10 أيام', 'للمنتجات التي ننفّذها في دمشق'), ('العراق', 'نحو أسبوعين', 'من إسطنبول، ومن دمشق حتى 3 أسابيع'),
+            ('ليبيا', 'من أسبوعين إلى 3 أسابيع', 'شحن من إسطنبول، والجوي عند الطلب'), ('الخليج', 'نحو 25 يوماً', 'شحن بعد التنفيذ، والعاجل جواً')]
 
 
 def home_works_html():
@@ -752,7 +797,8 @@ def home_cats(html):
 #   - products come right after it, then the agenda, the ready products, the catalogues, our work, how we work,
 #     where we deliver, the team and the contacts;
 #   - the look is in assets/css/home.css. Words, headings and links are the same as before.
-HOME_ORDER = ['story', 'cats', 'ptabs', 'works', 'why', 'process', 'markets', 'team', 'cta', 'seo']
+# «أكثر من مطبعة» (why) انشال من الرئيسية (خطة عمار 24 ك1 2026: الرئيسية أقصر وبلا تكرار): نقاطه الأربعة نفسها بـ«المراحل» و«ننتج حيث الأفضل»
+HOME_ORDER = ['story', 'cats', 'ptabs', 'works', 'process', 'markets', 'team', 'cta', 'seo']
 HOME_KEYS = [('story', 'class="mdk-story"'), ('cats', 'class="mdk-cats"'),
              ('ptabs', 'class="mdk mdk-ptabs"'), ('why', 'mdk-why2'), ('process', 'mdk-process'), ('markets', 'class="mdk mdk-sec mdk-markets"'),
              ('team', 'mdk-team'), ('seo', 'class="mdk-seo'), ('cta', 'class="mdk-cta-band"')]
@@ -901,7 +947,9 @@ def home_redesign(parts):
     found['cta'] = found['cta'].replace('<section class="mdk" style="padding:0 0 96px;background:#fff">', '<section class="mdk mdk-cta">', 1)
     found['seo'] = found['seo'].replace(' style="padding-top:0;background:#fff"', '', 1)
     # less writing on screen, every word still in the page (lib/homepage.py)
-    found['why'], found['process'], found['seo'] = homepage.fold_why(found['why']), homepage.fold_steps(found['process']), homepage.fold_seo(found['seo'])
+    found['process'], found['seo'] = homepage.fold_steps(found['process']), homepage.fold_seo(found['seo'])
+    # الزر تحت المنتجات بيكفي عن رابط تاني لنفس الصفحة فوقها
+    found['ptabs'] = found['ptabs'].replace('<a class="mdk-link" href="/shop/">كل المنتجات</a>', '', 1)
     for k, mark in (('cats', 'class="sc'), ('cta', 'class="mdk mdk-cta"')):
         if mark not in found[k]:
             raise SystemExit(f'home: the {k} section changed its opening tag')
@@ -939,6 +987,7 @@ def load_articles():
         y, mth, d = a['updated'].split('-')
         others = ''.join(f'<li><a href="{ARTICLES_BASE}{o["slug"]}/">{H.escape(o["title"])}</a></li>' for o in arts if o['slug'] != a['slug'])
         body = (f'<p class="art-meta"><a href="{ARTICLES_BASE}">نصائح الطباعة</a><span>آخر تحديث: {int(d)} {AR_MONTHS[int(mth) - 1]} {y}</span></p>'
+                + (f'<p class="art-pic"><img src="{a["image"]}" alt="{H.escape(a["title"], quote=True)}" decoding="async"/></p>' if a.get('image') else '')
                 + re.sub(r'href="sku:([^"]+)"', sku_link, a['body']) + localpages.article_cities(a['slug'])
                 + '<div class="art-cta"><p>عندك طلبية؟ أرسل لنا المنتج والكمية وبلد التسليم، ونرسل لك عرض السعر ونموذج التصميم.</p>'
                   '<a class="m-btn" href="https://wa.me/' + WA_SALES + '" target="_blank" rel="noopener">اطلب عرض سعر على واتساب</a></div>'
@@ -958,7 +1007,7 @@ def load_articles():
         ld = {'@context': 'https://schema.org', '@graph': [
             {'@type': 'Article', '@id': url + '#article', 'headline': a['title'], 'description': a['description'], 'inLanguage': 'ar',
              'datePublished': a['published'] + 'T08:00:00+00:00', 'dateModified': a['updated'] + 'T08:00:00+00:00', 'mainEntityOfPage': url,
-             'image': SHARE_IMG, 'author': org, 'publisher': org},
+             'image': SITE + a['image'] if a.get('image') else SHARE_IMG, 'author': org, 'publisher': org},
             {'@type': 'BreadcrumbList', '@id': url + '#breadcrumb', 'itemListElement': [
                 {'@type': 'ListItem', 'position': 1, 'name': 'الرئيسية', 'item': SITE + '/'},
                 {'@type': 'ListItem', 'position': 2, 'name': 'نصائح الطباعة', 'item': SITE + ARTICLES_BASE},
@@ -1130,7 +1179,7 @@ def build_listing(base_path, h1, seo, crumbs, plist, current=None, about=''):
     for page in range(1, pages + 1):
         items = [cards[p['id']] for p in plist[(page - 1) * PER_PAGE: page * PER_PAGE]]
         url = base_path + (f'page/{page}/' if page > 1 else '')
-        render('shop.html', file_for(url), seo=seo_paged(seo, base_path, page, pages) if pages > 1 else seo,
+        render('shop.html', file_for(url), seo=seo_paged(seo, base_path, page, pages),
                path=url, active_menu='/shop/', h1=h1, crumbs=crumbs, items=items, total=total, page=page, pages=pages,
                per_page=PER_PAGE, page_url=lambda n: base_path + (f'page/{n}/' if n > 1 else ''),
                count_text=count_text(total, page), topcats=top_cats(current), subrows=sub_rows(current),
@@ -1151,7 +1200,7 @@ def build_shop():
     about = ''
     for x in shop['parts']:
         if x[0] == 'widget' and x[1] == 'about':
-            about = homepage.fold_about(relink(widget_to_html(x[1], x[2])))
+            about = homepage.fold_about(optimize_imgs(relink(widget_to_html(x[1], x[2]))))
     made += build_listing('/shop/', 'كل المنتجات', shop['seo'], [('الرئيسية', '/'), ('كل المنتجات', '/shop/')],
                           products, None, about)
     for c in catalog['categories']:
@@ -1239,7 +1288,9 @@ def product_model(p, idx):
         # open on the cheapest complete option, so the first price a buyer sees matches «from $x»
         full = [v for v in vs if v['p'] is not None and all(v['a'])]
         if full:
-            cheapest = min(full, key=lambda v: v['p'])
+            # بلا أسعار: أول خيار بترتيب الصفحة (الطقم الكامل قبل قطعه)
+            rank = lambda v: [next((i for i, o in enumerate(r['options']) if o[0] == x), 99) for r, x in zip(rows, v['a'])]
+            cheapest = min(full, key=(lambda v: v['p']) if SHOW_PRICES else rank)
             valid = all(any(o[0] == x for o in r['options']) for r, x in zip(rows, cheapest['a']))
             if valid:
                 defaults = list(cheapest['a'])
@@ -1260,14 +1311,43 @@ def product_model(p, idx):
         sel_rows = [f'{r["label"]}: {next(o[1] for o in r["options"] if o[0] == d)}' for r, d in zip(rows, defaults)] if sel else []
         lines = quote_lines(p['name'], sel_rows, {'price': sel['p'], 'o': sel['o']} if sel else None, codes)
         m['quote_ready'] = bool(sel)
-        m['quote_label'] = 'اطلب عرض سعر لهذا الخيار عبر واتساب' if sel else 'اطلب عرض سعر عبر واتساب'
     else:
         lines = quote_lines(p['name'], [], None, codes)
         m['quote_ready'] = True
-        m['quote_label'] = 'اطلب عرض سعر عبر واتساب'
     m['quote_href'] = wa(lines + [url])
-    m['show_quote'] = bool(variable) or 'md-quote' not in (p['short'] or '')
+    m.update(buy_box(p, m))
     return m
+
+
+# سطور بصندوق الشراء صار إلها مكانها بالقالب (الكود، زر الطلب)، أو عن الأسعار يلي انشالت من الموقع
+_SHORT_OFF = ('.md-code', '.md-quote', '.md-hint', '.md-ptable')
+
+
+def buy_box(p, m):
+    """صندوق الشراء بصفحة المنتج (خطة عمار 24 ك1): الاسم بلا كود، المواصفات بجدول، والمدة حسب مركز التنفيذ."""
+    s = BeautifulSoup(m['short'] or '', 'html.parser')
+    for sel in _SHORT_OFF:
+        for el in s.select(sel):
+            el.decompose()
+    specs = []
+    for li in s.select('.md-specs li'):
+        b = li.find('strong')
+        if b:
+            lab = b.get_text(' ', strip=True).rstrip(':')
+            b.extract()
+            specs.append((lab, li.get_text(' ', strip=True)))
+            li.decompose()
+    opts = {r['label'].rstrip(':') for r in (m['form'] or [])}   # إلها أزرار اختيار فوق
+    specs = [x for x in specs if x[0] not in opts]
+    for ul in s.select('.md-specs'):
+        if not ul.find('li'):
+            ul.decompose()
+    cd = m['code27'] or {}
+    centres = [p['service']] if p.get('service') else cd.get('centres') or []
+    qty = any('كمية' in r['label'] or 'العدد' in r['label'] for r in (m['form'] or []))
+    return {'title': marketstore.bare(m['name']), 'short': str(s).strip(), 'specs': specs, 'centres': centres, 'colours': p.get('colours') or [],
+            'sec': p.get('sec') or cd.get('sec') or '', 'stock': cd.get('stock', 0), 'has_qty': qty, 'service': bool(p.get('service')),
+            'crumbs': [(marketstore.bare(c[0]), c[1]) for c in m['crumbs']]}
 
 
 def clean_specs(html):
@@ -1341,7 +1421,8 @@ TRANSIT_DAYS = {'SY': (1, 3), 'LY': (14, 21), 'IQ': (10, 10), **{c: (25, 25) for
 # /return-policy/: products with the customer's name or logo are not returnable (a print fault is reprinted).
 # Shipping costs are quoted per order, so no shippingRate, except Syria: free delivery (Ammar 1 Nov: «توصيل مجاني داخل سوريا خليها»),
 # also said on every product page.
-FREE_SHIPPING = {'SY'}
+# عمار 23 ك1 2026: كل شي غير شامل الشحن، وبيتحسب بعرض السعر
+FREE_SHIPPING = set()
 RETURN_POLICY = {'@type': 'MerchantReturnPolicy', 'applicableCountry': SHIP_TO,
                  'returnPolicyCategory': 'https://schema.org/MerchantReturnNotPermitted',
                  'merchantReturnLink': SITE + '/return-policy/'}
@@ -1584,6 +1665,8 @@ def build_portal_feed():
     out = []
     every = dict(by_path, **{p['path']: p for p in off_products})
     for p in products + off_products:
+        if p.get('site_only'):
+            continue
         simple = p['type'] != 'variable'
         model = p['sku'] or ''
         cat = primary_cat(p)
@@ -1842,6 +1925,9 @@ def main():
     # the US company's own English page (Ammar, 17 Dec 2026): written last so nothing above rewrites it
     globalpage.build(OUT, SITE)
     build_moved()
+    # أجوبة جاهزة لـ Google ولأدوات الذكاء (عمار 19 ك1 2026، SEO وAEO وGEO): بعد الترجمة، فالجواب نفس يلي على الصفحة
+    nfaq = answers.add_faq_dist(OUT)
+    nllms = answers.build_llms(OUT, SITE)
     build_robots()
     nred = build_redirects()
     build_headers()
@@ -1854,7 +1940,7 @@ def main():
     if marketstore.LIBYA_STOCK_SOON:
         print('Libya centre photos left out:', hidden.drop_libya_stock(OUT))
     print(f'pages {len(made_pages)} · listing pages {len(made_shop)} · products {len(made_products)} · '
-          f'sitemaps {sm} · redirects {nred} · images {nimg} · languages {langs}')
+          f'sitemaps {sm} · redirects {nred} · images {nimg} · languages {langs} · faq (pages, questions) {nfaq} · llms.txt links {nllms}')
 
 
 ASSETS = {}

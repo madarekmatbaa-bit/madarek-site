@@ -16,7 +16,6 @@
       'نتائج البحث عن «{q}» | مطبعة مدارك': 'Search results for “{q}” | Madarek Matbaa', 'جارٍ البحث…': 'Searching…',
       '{c} لـ «{q}»': '{c} for “{q}”', 'مرحباً مدارك، أريد عرض سعر:': 'Hello Madarek, I would like a quote:',
       'رقم الخيار': 'Option no.', 'كود المنتج': 'Product code', 'السعر المعروض': 'Listed price',
-      'اطلب عرض سعر لهذا الخيار عبر واتساب': 'Request a quote for this option on WhatsApp',
       'اطلب عرض سعر عبر واتساب': 'Request a quote on WhatsApp',
       'اختر المواصفات والكمية، ثم أرسل الطلب ليصلك عرض السعر.': 'Choose the specifications and quantity, then send the request to receive a quote.',
       'إخفاء': 'Show less', 'اقرأ الوصف كاملاً': 'Read the full description', 'اقرأ المزيد': 'Read more',
@@ -30,7 +29,6 @@
       'نتائج البحث عن «{q}» | مطبعة مدارك': '“{q}” arama sonuçları | Madarek Matbaa', 'جارٍ البحث…': 'Aranıyor…',
       '{c} لـ «{q}»': '“{q}” için {c}', 'مرحباً مدارك، أريد عرض سعر:': 'Merhaba Madarek, fiyat teklifi almak istiyorum:',
       'رقم الخيار': 'Seçenek no', 'كود المنتج': 'Ürün kodu', 'السعر المعروض': 'Listelenen fiyat',
-      'اطلب عرض سعر لهذا الخيار عبر واتساب': 'Bu seçenek için WhatsApp üzerinden teklif isteyin',
       'اطلب عرض سعر عبر واتساب': 'WhatsApp üzerinden teklif isteyin',
       'اختر المواصفات والكمية، ثم أرسل الطلب ليصلك عرض السعر.': 'Özellikleri ve adedi seçin, ardından fiyat teklifi almak için talebinizi gönderin.',
       'إخفاء': 'Daha az göster', 'اقرأ الوصف كاملاً': 'Açıklamanın tamamını okuyun', 'اقرأ المزيد': 'Devamını okuyun',
@@ -53,7 +51,7 @@
     return catalogP;
   }
   function card(p) {
-    return '<article class="m-card" data-id="' + p.i + '"><a class="m-card-media" href="' + esc(p.u) + '" tabindex="-1" aria-hidden="true"><img src="' + esc(p.t) + '" width="430" height="430" alt="' + esc(p.a) + '" loading="lazy" decoding="async">' +
+    return '<article class="m-card" data-id="' + p.i + '"><a class="m-card-media" href="' + esc(p.u) + '" tabindex="-1" aria-hidden="true">' + (p.t ? '<img src="' + esc(p.t) + '" width="430" height="430" alt="' + esc(p.a) + '" loading="lazy" decoding="async">' : '<span class="m-noph"><b>' + esc(p.n) + '</b></span>') +
       (p.t2 ? '<img class="m-card-alt" src="' + esc(p.t2) + '" width="430" height="430" alt="" loading="lazy" decoding="async">' : '') +
       '</a><div class="m-card-body"><p class="m-card-cat">' + esc(p.cn) + '</p><h3 class="m-card-title"><a href="' + esc(p.u) + '">' + esc(p.n) + '</a></h3><p class="m-card-price">' + (p.h || '') +
       (p.b ? '<span class="m-card-off">-' + p.b + '%</span>' : '') + '</p></div></article>';
@@ -127,7 +125,7 @@
   function resultsHTML(r, q) {
     if (!r.length) return '<p class="m-res-empty">' + T('لا توجد نتائج لـ «{q}». جرّب كلمة أقصر أو كود المنتج.', { q: esc(q) }) + '</p>';
     return r.slice(0, 8).map(function (p) {
-      return '<a class="m-res" href="' + esc(p.u) + '"><img src="' + esc(p.t) + '" alt="" loading="lazy"><span class="m-res-t"><b>' + esc(p.n) + '</b><small>' + esc(p.cn) + '</small></span><span class="m-res-p">' + (p.h || '') + '</span></a>';
+      return '<a class="m-res" href="' + esc(p.u) + '">' + (p.t ? '<img src="' + esc(p.t) + '" alt="" loading="lazy">' : '<i class="m-res-no"></i>') + '<span class="m-res-t"><b>' + esc(p.n) + '</b><small>' + esc(p.cn) + '</small></span><span class="m-res-p">' + (p.h || '') + '</span></a>';
     }).join('') + (r.length > 8 ? '<a class="m-res-all" href="' + SEARCH + '?s=' + encodeURIComponent(q) + '">' + T('كل النتائج ({n})', { n: r.length }) + '</a>' : '');
   }
   function liveSearch(input, box, onShow) {
@@ -297,7 +295,7 @@
   (function () {
     var box = $('#sr'); if (!box) return;
     var qs = new URLSearchParams(location.search), q = (qs.get('s') || '').trim(), cat = qs.get('cat') || qs.get('product_cat') || '';
-    var input = $('#sq'), count = $('#sc'), more = $('#sm'), per = 24, shown = 0, rows = [];
+    var input = $('#sq'), count = $('#sc') || d.createElement('p'), more = $('#sm'), per = 24, shown = 0, rows = [];
     if (input) input.value = q;
     if (!q) { count.textContent = T('اكتب اسم المنتج أو الكود.'); if (input) input.focus(); return; }
     d.title = T('نتائج البحث عن «{q}» | مطبعة مدارك', { q: q });
@@ -437,7 +435,7 @@
     var form = $('.m-opts-form'), data = $('#pv'), quote = $('#quote'), note = $('.m-quote-note');
     if (!form || !data || !quote) return;
     var pv = JSON.parse(data.textContent), rows = $$('.mdk-opts', form);
-    var box = $('.m-sel', form), dsc = $('.m-sel-d', form), prc = $('.m-sel-p', form), reset = $('.m-reset', form), label = $('span', quote);
+    var box = $('.m-sel', form), dsc = $('.m-sel-d', form), prc = $('.m-sel-p', form), reset = $('.m-reset', form);
     var mainImg = $('.m-g-track figure img'), mainSrc = mainImg ? mainImg.getAttribute('src') : '';
     function selected() { return rows.map(function (r) { var b = $('.mdk-opt.is-on', r); return b ? b.getAttribute('data-v') : ''; }); }
     function fits(v, sel, skip) { for (var j = 0; j < sel.length; j++) { if (j === skip || !sel[j]) continue; if (v.a[j] && v.a[j] !== sel[j]) return false; } return true; }
@@ -471,8 +469,7 @@
       lines.push(pv.url);
       var text = encodeURIComponent(lines.join('\n'));
       quote.href = 'https://wa.me/' + pv.phone + '?text=' + text;
-      label.textContent = v ? T('اطلب عرض سعر لهذا الخيار عبر واتساب') : T('اطلب عرض سعر عبر واتساب');
-      note.textContent = v ? '' : T('اختر المواصفات والكمية، ثم أرسل الطلب ليصلك عرض السعر.');
+      if (note) note.textContent = v ? '' : T('اختر المواصفات والكمية، ثم أرسل الطلب ليصلك عرض السعر.');
     }
     rows.forEach(function (r, j) {
       on(r, 'click', function (e) {

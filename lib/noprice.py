@@ -139,6 +139,12 @@ def strip_html(html):
 # so the translation keys stay as they are. Order matters: the longer phrase first. An empty replacement drops the sentence.
 PHRASES = {
     'ar': [
+        # جمل بتحكي عن سعر معروض وهو انشال (جولة 24 ك1)
+        (r'السعر للقطعة دون طباعة الشعار\.\s?(?=نسعّر)', ''),
+        (r'سعر الطقم الواحد للكمية 100 طقم وأكثر، دون طباعة الشعار والشحن', 'للكمية 100 طقم وأكثر'),
+        (r'بهوية وحدة وبسعر واحد', 'بهوية واحدة'),
+        (r'السعر للباقة كاملة[،]? شامل', 'الباقة تشمل'),
+        (r'جدول الكميات والأسعار', 'الكميات المتاحة'),
         (r'الأسعار بالدولار للمنتج دون طباعة الشعار، ولا تشمل الضريبة والشحن\.\s?', ''),
         (r'الأسعار بالدولار(?: للقطعة،)? وتشمل الطباعة حسب المواصفات، ولا تشمل التصميم والضريبة والشحن\.\s?', ''),
         (r'اختر الخيار من القائمة لمعرفة سعره\.\s?', ''),
@@ -171,6 +177,12 @@ PHRASES = {
         (r'الأسعار في المتجر (?:بالدولار )?(?:و)?لا تشمل الشحن[،.] لذلك نحسب(?:ه ونوضحه| الشحن إلى مصراتة ونوضحه| تكلفة الشحن إلى مدينتك ونوضحها)', 'نحسب الشحن إلى مدينتك ونوضحه'),
     ],
     'en': [
+        # جمل بتحكي عن سعر معروض وهو انشال (جولة 24 ك1)
+        (r'Price per piece without logo printing\.\s?(?=We price)', ''),
+        (r'Price per set for ([^.<]*? sets or more), excluding logo printing and shipping', 'For \\1'),
+        (r'in one identity at one price', 'in one identity'),
+        (r'Price for the full bundle, including', 'The bundle includes'),
+        (r'the quantity and price table', 'the available quantities'),
         (r'(?:Prices are in USD|USD prices) per product without logo printing, excluding tax and shipping\.\s?', ''),
         (r'USD prices include printing as specified, excluding design, tax and shipping\.\s?', ''),
         (r'Prices are in USD per piece[^.<]*\.\s?', ''),
@@ -202,6 +214,13 @@ PHRASES = {
         (r'Shop prices (?:are in USD and )?exclude shipping(?:\. We|, so we) calculate', 'We calculate'),
     ],
     'tr': [
+        # جمل بتحكي عن سعر معروض وهو انشال (جولة 24 ك1)
+        (r'Adet fiyatı logo baskısız geçerlidir\.\s?(?=Baskı)', ''),
+        (r'set ve üzeri için set başına fiyat; logo baskısı ve kargo hariç', 'set ve üzeri için geçerlidir'),
+        (r'tek kimlikte ve tek fiyatla', 'tek kimlikte'),
+        (r'Paketin tamamı için fiyat; tasarım dahil', 'Pakete tasarım dahildir'),
+        (r'Paketin tamamı için fiyat; tasarım ve Libya'+chr(39)+r'ya kara yolu sevkiyatı dahil', "Pakete tasarım ve Libya'ya kara yolu sevkiyatı dahildir"),
+        (r'Adet ve fiyat tablosu', 'Mevcut adetler'),
         (r'Fiyatlar logo baskısız, ürün başına (?:dolar cinsindendir|dolardır); vergi ve kargo hariç\.\s?', ''),
         (r'Fiyatlar dolar cinsindendir, özelliklere göre baskıyı kapsar; tasarım, vergi ve kargo hariç\.\s?', ''),
         (r'Fiyatlar adet başına dolar cinsindendir;[^.<]*\.\s?', ''),
