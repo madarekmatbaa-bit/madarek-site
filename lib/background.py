@@ -17,6 +17,16 @@ SAME_AS = {
     'old-paper-bags': 'kcn-mockup', 'old-pocket-folder': 'dosya-mockup', 'old-spiral-notebook': 'dfb-mockup',
     'old-stickers': 'etk-mockup',
 }
+# رسمات قديمة عليها مستطيل «LOGO» (أو بطاقة اسم): مكانها تصميم واقعي بشعارنا (عمار 24 ك1: «غيروا ليهم على تصميم جديد يكون واضح ومرتب وواقعي»)
+DRAWN = {
+    'md-tr-3-0045-b': 'ceremony-flag', 'md-tr-3-0004-b': 'feather-flags', 'md-tr-3-0008-b': 'teardrop-flags',
+    'md-tr-3-0012-b': 'l-shape-flags', 'md-tr-3-0041-b': 'flag-bases', 'md-tr-3-0024-b': 'pole-flags',
+    'md-tr-3-0035-b': 'wall-flagpole', 'md-tr-4-0065-b': 'car-flagpole', 'md-tr-3-0023-b': 'hanging-banners',
+    'md-tr-3-0046-b': 'hand-flags', 'md-tr-3-0047-b': 'pennants', 'md-tr-3-0028': 'bunting-flags',
+    'md-tr-4-0052-b': 'flag-base-27', 'md-tr-3-0029-b': 'barrier-posts', 'md-tr-3-0032': 'barrier-ropes',
+    'md-tr-5-0050-b': 'table-numbers', 'md-tr-3-0026-b': 'roll-up-stand', 'md-tr-1-0210': 'metal-plates',
+    'md-fl-01': 'desk-flags',
+}
 _have = set()
 
 
@@ -27,7 +37,7 @@ def setup(root):
 
 
 def _new(m):
-    name = SAME_AS.get(m[2], m[2])
+    name = DRAWN.get(m[2]) or SAME_AS.get(m[2], m[2])
     return f'/{UP}/{name}{m[3]}'.replace('/', m[1]) if name in _have else m[0]
 
 
