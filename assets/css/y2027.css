@@ -41,10 +41,10 @@ html:not(.over-hero) .m-hdr{border-bottom:1px solid var(--line)}
 }
 
 /* ---------- headings: a short gold rule, drawn as the heading comes in ---------- */
-.home .mdk-head .mdk-h2::after,.home .mdk-markets .mdk-h2::after,.home .mdk-why2-hd .mdk-h2::after{content:"";display:block;width:64px;height:2px;margin:20px auto 0;border-radius:3px;background:var(--gold)}
-.home .mdk-works .mdk-h2::after,.home .mdk-seo .mdk-h2::after,.home .mdk-why2-hd .mdk-h2::after{margin-inline:0}
+.home .mdk-head .mdk-h2::after,.home .mdk-markets .mdk-h2::after{content:"";display:block;width:64px;height:2px;margin:20px auto 0;border-radius:3px;background:var(--gold)}
+.home .mdk-works .mdk-h2::after,.home .mdk-seo .mdk-h2::after{margin-inline:0}
 .m-cat-title h1::after,.page-doc h1::after{content:"";display:block;width:56px;height:2px;margin-top:14px;border-radius:3px;background:var(--gold)}
-@media (max-width:860px){.home .mdk-why2-hd .mdk-h2::after{margin-inline:auto}}
+@media (max-width:860px){}
 @media (prefers-reduced-motion:no-preference){
   .mdk-h2::after{transition:scale .9s var(--ease-out) .25s}
   .rv-on .rv .mdk-h2::after,.rv-on .mdk-h2.rv::after{scale:0 1}

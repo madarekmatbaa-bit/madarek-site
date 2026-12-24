@@ -148,32 +148,14 @@ html[dir=ltr] .home .mdk-story .ms-ch p{font-size:clamp(15px,1.2vw,18px)}
 .home .mdk-head{flex-direction:column;align-items:center;text-align:center;gap:22px;max-width:880px;margin:0 auto clamp(40px,5vw,72px)}
 .home .mdk-head .mdk-lead{margin-inline:auto}
 .home .mdk-link{font-size:16px}
-html[dir=ltr] .home .mdk-h2,html[dir=ltr] .home .mdk-agb h2,html[dir=ltr] .home .mdk-cta-band h2{line-height:1.14}
+html[dir=ltr] .home .mdk-h2,html[dir=ltr] .home .mdk-cta-band h2{line-height:1.14}
 
 /* ---------- الأقسام: بطاقات منتج، الاسم فوق والقطعة تحت ---------- */
 
 /* صور استوديو من قطع الهوية الثلاثية الأبعاد (tools/studio)، وظلّها جوّا الصورة. أول بطاقتين فيهم القطعة بألوانها الثلاثة */
 
 /* ---------- أجندة 2027: بطاقة كحلية كبيرة ---------- */
-.home .mdk-agb{padding:0 0 var(--hx-pad)}
-.home .mdk-agb .agb{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,64px);padding:clamp(40px,5vw,76px);border-radius:var(--hx-r);min-height:520px}
-.home .mdk-agb .agb:hover{transform:none;box-shadow:none}
-.home .mdk-agb .agb-tag{background:none;border:1px solid #D1B22B;color:#D1B22B;font-weight:600;padding:4px 14px;margin-bottom:22px}
-.home .mdk-agb h2{font-size:clamp(28px,3.4vw,48px);line-height:1.25;margin:0 0 16px}
-.home .mdk-agb p{font-size:17px;line-height:1.8;max-width:44ch;margin-bottom:28px}
-.home .mdk-agb .agb-price{font-size:16px;margin-bottom:32px}
-.home .mdk-agb .agb-price b{font-size:clamp(36px,3.4vw,48px);margin:0 6px}
-.home .mdk-agb .agb-cta{height:52px;padding:0 28px;border-radius:999px;background:#fff;color:#0D244C;font-size:16px;font-weight:600}
-.home .mdk-agb .agb:hover .agb-cta{background:#E6ECFB}
-.home .mdk-agb .agb-img{height:clamp(300px,33vw,430px)}
-.home .mdk-agb .agb-img img{border-radius:18px}
-.home .mdk-agb .agb-img .i1{width:66%}
-.home .mdk-agb .agb-img .i2{width:50%;right:2%}
 @media (max-width:860px){
-  .home .mdk-agb .agb{grid-template-columns:1fr;padding:28px 22px 34px;min-height:0;border-radius:22px}
-  .home .mdk-agb .agb-img{height:250px}
-  .home .mdk-agb p{font-size:15.5px}
-  .home .mdk-agb .agb-cta{height:48px;padding:0 20px;font-size:15px}
 }
 
 /* ---------- المنتجات الجاهزة: تبويبات حبّة ---------- */
@@ -192,22 +174,7 @@ html[dir=ltr] .home .mdk-h2,html[dir=ltr] .home .mdk-agb h2,html[dir=ltr] .home 
 @media (max-width:1024px){.home .ptabs-bar{display:flex;margin-bottom:28px}}
 
 /* ---------- الكتالوجات: قائمة هادئة بخطوط رفيعة ---------- */
-.home .mdk-dl{padding:0 0 var(--hx-pad);background:none}
-.home .mdk-dl-in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,72px);align-items:start;background:none;border-radius:0;border-top:1px solid var(--line);padding:clamp(36px,4.4vw,60px) 0 0;overflow:visible}
-.home .mdk-dl-txt h3{font-size:clamp(22px,2.3vw,32px);line-height:1.35;margin:0 0 10px}
-.home .mdk-dl-txt p{font-size:16px;line-height:1.8;color:var(--text-2)}
-.home .mdk-dl-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
-.home .mdk-dl-btn{flex-direction:row-reverse;justify-content:space-between;gap:16px;padding:20px 0;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--heading)!important;transition:color .15s ease}
-.home .mdk-dl-btn:first-child,.home .mdk-dl-btn:nth-child(2){border-top:1px solid var(--line)}
-.home .mdk-dl-btn:hover{box-shadow:none;transform:none;color:var(--t-blue)!important}
-.home .mdk-dl-btn b{font-size:16.5px;font-weight:600}
-.home .mdk-dl-btn small{font-size:13.5px;opacity:1;color:var(--text-3);margin-top:3px}
-.home .mdk-dl-btn svg{color:var(--t-blue)}
-.home .mdk-dl-primary{background:none}
 @media (max-width:860px){
-  .home .mdk-dl-in{grid-template-columns:1fr;gap:22px}
-  .home .mdk-dl-btns{grid-template-columns:1fr}
-  .home .mdk-dl-btn:nth-child(2){border-top:0}
 }
 
 /* ---------- من شغلنا: على سطح فاتح، والأرقام كبيرة ---------- */

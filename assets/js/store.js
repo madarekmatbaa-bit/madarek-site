@@ -283,11 +283,11 @@
   d.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-market-open]'); if (b) { e.preventDefault(); choose(); } });
 
   /* المتجر */
-  var box = $('mstore'), data = null, st = { sec: 'gifts', sub: 'all', org: 'all', q: '', shown: 48 };
+  var box = $('mstore'), data = null, st = { sec: 'all', sub: 'all', org: 'all', q: '', shown: 48 };
   function centres(x) { return x.c.split(','); }
   // الأقسام حسب السوق (عمار 23 ك1): اللوحات والكانفاس بسوريا بس (ما في تنفيذ برّا)، الورقيات بسوريا من دمشق وبباقي الأسواق
   // من إسطنبول، الأعلام من إسطنبول (وبسوريا كمان يلي بمخزن دمشق)، والمنسوجات والمطاعم «قريباً» بكل الأسواق.
-  var SOON = ['food'];
+  var SOON = ['food', 'awards'];   // الدروع كمان (عمار 24 ك1: «ما فيها منتجات كثير وما لها صور أصلا»)
   function allowed(x) {
     var m = cur || 'intl', s = MK[m].show, cs = centres(x);
     if (SOON.indexOf(x.s) >= 0) return [];
@@ -340,7 +340,7 @@
   // باقي الأقسام: أول كلمة بتطابق اسم المنتج بتحدد مكانه
   var TOPW = {
     flags: [/طقم علم مقام/, /مقام|تشريفات|^سارية$/, /مكتبي/],
-    paper: [/أكياس/, /كرت شخصي/, /بروشور/, /ظرف|أظرف|ظروف/, /فولدر|ملفات/, /دفتر|دفاتر/, /استيكر/],
+    paper: [/^أكياس كرتون/, /أكياس/, /كرت شخصي/, /بروشور/, /ظرف|أظرف|ظروف/, /فولدر|ملفات/, /دفتر|دفاتر/, /استيكر/],
     signs: [/كانفاس/, /^فلكس/, /رول أب/, /فينيل/]
   };
   function top() { return TOP[cur] || TOP.sy; }
@@ -348,11 +348,25 @@
   function best(a) {
     var w = top(), n = {};
     a.forEach(function (x, i) {
-      var g = (local(x) ? 0 : 1e4), u = x.u === 'vip' && /^جراب/.test(x.n) ? 'misc' : x.u, k = (g ? 'b' : 'a') + u;   // جراب القلم مو علبة هدايا
+      // بضاعة الصين الجديدة أول شي (عمار 24 ك1: «خليها فوق مشان تنباع أسرع»)
+      var g = (local(x) ? 0 : 1e4) - (/^MDV/.test(x.o) ? 1e3 : 0), u = x.u === 'vip' && /^جراب/.test(x.n) ? 'misc' : x.u, k = g + u;   // جراب القلم مو علبة هدايا
       n[k] = (n[k] || 0) + 1;
       x._o = g + (x.s === 'gifts' ? n[k] / (w[u] || 0.2) : word(x)); x._i = i;
     });
     return a.sort(function (x, y) { return x._o - y._o || x._i - y._i; });
+  }
+  /* «الكل» أول ما يفتح المتجر (عمار 24 ك1): بسوريا بضاعة الصين والأعلام بينها، وبليبيا الأكياس والورقيات أول شي */
+  var LEAD = { ly: ['paper'] };
+  var MIX = { sy: ['gifts', 'gifts', 'gifts', 'flags'], tr: ['gifts', 'gifts', 'paper', 'flags'] };
+  function mix(a) {
+    var by = {}, out = [], pat = MIX[cur] || MIX.sy, i = 0;
+    a.forEach(function (x) { (by[x.s] = by[x.s] || []).push(x); });
+    Object.keys(by).forEach(function (s) { by[s] = best(by[s]); });
+    (LEAD[cur] || []).forEach(function (s) { out = out.concat(by[s] || []); delete by[s]; });
+    var left = function () { return pat.some(function (s) { return by[s] && by[s].length; }); };
+    while (left()) { var s = pat[i++ % pat.length]; if (by[s] && by[s].length) out.push(by[s].shift()); }
+    data.s.forEach(function (s) { out = out.concat(by[s[0]] || []); });
+    return out;
   }
   function norm(s) { return String(s || '').toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ').trim(); }
   function list() {
@@ -360,13 +374,13 @@
     var a = data.p.filter(seen);
     if (q) a = a.filter(function (x) { return x._n.indexOf(q) >= 0 || (x.k && (x.k.indexOf(q) === 0 || (x.y && x.y.indexOf(q) === 0))) || (x.o && x.o.toLowerCase().indexOf(q) >= 0); });
     else {
-      a = a.filter(function (x) { return x.s === st.sec; });
+      if (st.sec !== 'all') a = a.filter(function (x) { return x.s === st.sec; });
       if (st.sec === 'gifts' && st.sub !== 'all') a = a.filter(function (x) { return x.u === st.sub; });
     }
     if (st.org === 'a') a = a.filter(local);
     if (st.org === 'b') a = a.filter(function (x) { return !local(x); });
     a.sort(function (x, y) { return (local(y) - local(x)) || (st.sec === 'offers' ? (y.st || 0) - (x.st || 0) : 0) || ((y.t ? 1 : 0) - (x.t ? 1 : 0)) || ((x.r || x.k) > (y.r || y.k) ? 1 : -1); });
-    return q || st.sec === 'offers' ? a : best(a);
+    return q || st.sec === 'offers' ? a : st.sec === 'all' ? mix(a) : best(a);
   }
   function wa(x) {
     var c = code(x, main(x));
@@ -374,9 +388,9 @@
     return 'https://wa.me/' + MK[cur || 'intl'].wa + '?text=' + encodeURIComponent(msg);
   }
   var COL = { K: 'أسود', W: 'أبيض', R: 'أحمر', B: 'أزرق', N: 'كحلي', G: 'أخضر', Y: 'أصفر', O: 'برتقالي', P: 'زهري', V: 'بنفسجي', A: 'رمادي', C: 'بني', S: 'فضي', D: 'ذهبي', T: 'شفاف', M: 'ملوّن', L: 'سماوي', Q: 'تركوازي', E: 'بيج' };
-  function card(x) {
+  function card(x, i) {
     var w = where(x), c = main(x), k = code(x, c);
-    var media = x.t ? '<span class="ms-ph"><img src="' + esc(x.t) + '" alt="" width="430" height="430" loading="lazy" decoding="async"></span>'
+    var media = x.t ? '<span class="ms-ph"><img src="' + esc(x.t) + '" alt="" width="430" height="430"' + (i < 4 ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async"></span>'
       : '<span class="ms-ph ms-svc"><b>' + (x.sv ? 'خدمة في دمشق' : 'مدارك') + '</b><small>تُضاف صورة العمل قريباً</small></span>';
     return '<div class="ms-cell"><a class="ms-card" href="' + esc(x.h || wa(x)) + '">' + media + '<span class="ms-body">'
       + (k ? '<bdi class="ms-code">' + esc(k) + '</bdi>' : '') + '<b class="ms-name">' + esc(x.n) + '</b>'
@@ -398,9 +412,12 @@
     if (reset) { st.org = 'all'; st.shown = 48; }
     var m = MK[cur || 'intl'], q = qOf(), inMk = data.p.filter(seen);
     var secs = data.s.filter(function (s) { return SOON.indexOf(s[0]) >= 0 || inMk.some(function (x) { return x.s === s[0]; }); });
-    if (!secs.some(function (s) { return s[0] === st.sec; })) st.sec = secs.length ? secs[0][0] : 'gifts';
+    var lead = LEAD[cur] || [];
+    if (lead.length) secs.sort(function (x, y) { return (lead.indexOf(y[0]) >= 0) - (lead.indexOf(x[0]) >= 0); });
+    secs.unshift(['all', 'الكل']);
+    if (!secs.some(function (s) { return s[0] === st.sec; })) st.sec = 'all';
     $('ms-secs').innerHTML = '<ul class="m-hs-list">' + secs.map(function (s) {
-      var n = inMk.filter(function (x) { return x.s === s[0]; }).length;
+      var n = s[0] === 'all' ? inMk.length : inMk.filter(function (x) { return x.s === s[0]; }).length;
       return '<li><a href="#" data-s="' + s[0] + '"' + (!q && st.sec === s[0] ? ' class="is-on" aria-current="true"' : '') + '>' + esc(s[1]) + '<small>' + (SOON.indexOf(s[0]) >= 0 ? 'قريباً' : n) + '</small></a></li>';
     }).join('') + '</ul>';
     var subs = $('ms-subs');
@@ -438,7 +455,7 @@
   /* الرجوع من صفحة المنتج بيرجّع لنفس القسم والبحث والمكان (خطة عمار 24 ك1): الحالة بالرابط، والمكان بذاكرة التبويب */
   function remember() {
     var p = new URLSearchParams();
-    if (st.sec !== 'gifts' || st.sub !== 'all') p.set('sec', st.sec);
+    if (st.sec !== 'all') p.set('sec', st.sec);
     if (st.sub !== 'all') p.set('sub', st.sub);
     if (st.org !== 'all') p.set('from', st.org);
     if (st.q) p.set('q', st.q);
@@ -484,7 +501,7 @@
         render();
         if (back.y) { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; requestAnimationFrame(function () { window.scrollTo(0, back.y); }); }
         else if (back.sec) box.scrollIntoView({ block: 'start' });
-      }).catch(function () {});
+      }).catch(function () { d.documentElement.classList.add('no-store'); });
     }
     if (cur) return;
     fetch('/cc', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (j) {

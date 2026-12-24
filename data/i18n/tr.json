@@ -1015,6 +1015,10 @@
 "⟦1⟧شركات⟦/1⟧⟦2⟧وكالات⟦/2⟧⟦3⟧المنطقة الشرقية⟦/3⟧⟦4⟧هدايا رمضان⟦/4⟧⟦5⟧نهاية السنة⟦/5⟧⟦6⟧تكريم الموظفين⟦/6⟧",
 "⟦1⟧Şirketler⟦/1⟧⟦2⟧Ajanslar⟦/2⟧⟦3⟧Doğu Bölgesi⟦/3⟧⟦4⟧Ramazan Hediyeleri⟦/4⟧⟦5⟧Yıl Sonu⟦/5⟧⟦6⟧Çalışan Takdiri⟦/6⟧"
 ],
+"08576dc9ddf562b1": [
+"فتحة مع شريطة ساتان",
+"Saten bağlı pencere"
+],
 "085f116cae25e9c3": [
 "شاحن لاسلكي — مغناطيسي · للسيارة — الكود ⟨0⟩",
 "Kablosuz Şarj Cihazı — Manyetik · Araç İçin — Kod ⟨0⟩"
@@ -1154,6 +1158,10 @@
 "096d470da86093b3": [
 "⟦1⟧المواصفات:⟦/1⟧ قابل للطي",
 "⟦1⟧Özellikler:⟦/1⟧ Katlanabilir"
+],
+"0977e04f35b326a6": [
+"⟦1⟧عرض الهوية البصرية: ⟨0⟩ قطعة⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧: كل مطبوعات شركتك بهوية واحدة وبسعر واحد. السعر للباقة كاملة شامل التصميم.",
+"⟦2⟧Madarek Matbaa⟦/2⟧'dan ⟦1⟧kurumsal kimlik teklifi: ⟨0⟩ adet⟦/1⟧: şirketinizin tüm basılı malzemeleri tek kimlikle ve tek fiyata. Fiyat, tasarım dahil paketin tamamı içindir."
 ],
 "097c33dab55e9630": [
 "استخدامات إكسسوارات السيارات",
@@ -1455,6 +1463,10 @@
 "كود المنتج: ⟨0⟩ المواصفات: معدن الخيارات المتاحة: ⟨1⟩ غيغابايت، ⟨2⟩ غيغابايت، ⟨3⟩ غيغابايت، ⟨4⟩ غيغابايت، ⟨5⟩ غيغابايت الخيار الكمية السعر معدن · ⟨6⟩ غيغابايت ⟨7⟩ قطعة ⟨8⟩ معدن · ⟨9⟩ غيغابايت ⟨10⟩ قطعة ⟨11⟩ معدن · ⟨12⟩ غيغابايت ⟨13⟩ قطعة ⟨14⟩ معدن · ⟨15⟩ غيغابايت ⟨16⟩ قطعة ⟨17⟩ معدن · ⟨18⟩ غيغابايت ⟨19⟩ قطعة ⟨20⟩ قابل للتخصيص بشعار مؤسستك وألوانها، ونقترح عليك طريقة الطباعة الأنسب للخامة. اطلب عرض سعر عبر واتسابمبيعات سوريا الأسعار بالدولار للمنتج دون طباعة الشعار، ولا تشمل الضريبة والشحن. للكميات الكبيرة اطلب عرض سعر خاص.",
 "Ürün kodu: ⟨0⟩. Özellikler: Metal. Mevcut seçenekler: ⟨1⟩ GB, ⟨2⟩ GB, ⟨3⟩ GB, ⟨4⟩ GB, ⟨5⟩ GB. Seçenek Adet Fiyat Metal · ⟨6⟩ GB ⟨7⟩ adet ⟨8⟩ Metal · ⟨9⟩ GB ⟨10⟩ adet ⟨11⟩ Metal · ⟨12⟩ GB ⟨13⟩ adet ⟨14⟩ Metal · ⟨15⟩ GB ⟨16⟩ adet ⟨17⟩ Metal · ⟨18⟩ GB ⟨19⟩ adet ⟨20⟩. Kurumunuzun logosu ve renkleriyle kişiselleştirilebilir; malzemeye en uygun baskı yöntemini size öneririz. WhatsApp üzerinden teklif isteyin. Suriye satışları. Fiyatlar, logo baskısı olmadan ürün başına dolar cinsindendir; vergi ve kargo dahil değildir. Büyük adetler için özel fiyat teklifi isteyin."
 ],
+"0c0766da35b1f95d": [
+"⟦1⟧الوصف⟦/1⟧⟦2⟧الخيارات والأسعار⟦/2⟧",
+"⟦1⟧Açıklama⟦/1⟧⟦2⟧Seçenekler⟦/2⟧"
+],
 "0c0f173592920f1d": [
 "كرة أرضية، ساعة رقمية، قلم · الخشب",
 "Dünya küresi, dijital saat, kalem · Ahşap"
@@ -1578,6 +1590,10 @@
 "0cf4592666e30340": [
 "أمان أعلى للبضاعة",
 "Yükünüz için daha yüksek güvenlik"
+],
+"0cf543dfe852083e": [
+"أي لون حسب التصميم",
+"Tasarıma göre istediğiniz renk"
 ],
 "0cf8bf0e959011f0": [
 "هل يمكن طباعة شعارنا على كاشطة ثلج للسيارة؟",
@@ -3251,6 +3267,10 @@
 "كود المنتج: ⟨0⟩المواصفات: سيراميكقابل للتخصيص بشعار مؤسستك وألوانها، ونقترح عليك طريقة الطباعة الأنسب للخامة.اطلب عرض سعر عبر واتسابمبيعات سورياالأسعار بالدولار للمنتج دون طباعة الشعار، ولا تشمل الضريبة والشحن. للكميات الكبيرة اطلب عرض سعر خاص.",
 "Ürün kodu: ⟨0⟩. Özellikler: Seramik. Kurumunuzun logosu ve renkleriyle kişiselleştirilebilir; malzemeye en uygun baskı yöntemini size öneririz. WhatsApp üzerinden teklif isteyin. Suriye satışları. Fiyatlar, logo baskısı olmadan ürün başına dolar cinsindendir; vergi ve kargo dahil değildir. Büyük adetler için özel fiyat teklifi isteyin."
 ],
+"1b78c8190b5f14dc": [
+"أكياس كرتون لمحلات الأزياء والعطور والهدايا، بشعارك البارز وحبال الساتان، بالمقاس واللون الذي تختاره.",
+"Moda, parfüm ve hediye mağazaları için kabartma logolu, saten kurdele saplı karton çantalar; ölçü ve renk size ait."
+],
 "1b8bd1eb16834cb2": [
 "منظم أعمال مع باوربانك ⟨0⟩ مللي أمبير/ساعة · ⟨1⟩ ⟨2⟩ بشعارك من مدارك. يبدأ السعر من ⟨3⟩. نشحن لسوريا وليبيا والعراق والخليج.",
 "Powerbank'li İş Organizeri ⟨0⟩ mAh · ⟨1⟩ ⟨2⟩, logonuzla. Başlangıç fiyatı ⟨3⟩. WhatsApp üzerinden teklif isteyin."
@@ -3798,6 +3818,10 @@
 "20209c345ce1caa8": [
 "دمشق — البحصة⟦1/⟧ريف دمشق — دوما",
 "Şam — Al-Bahsa⟦1/⟧Şam Kırsalı — Duma"
+],
+"202d9a8551a509cf": [
+"كيسان من الكرتون بحبل عادي بلون الهوية",
+"Kurum renklerinde ip saplı iki karton çanta"
 ],
 "203e255a29ba80d4": [
 "شبكتنا وأسواقنا",
@@ -6467,6 +6491,10 @@
 "مفرش صينية ⟨0⟩ سم مطبوع بالألوان بتصميم المطعم.شوف جدول الخيارات والأسعار تحت، واذكر رقم الخيار لما تطلب عرض السعر. السعر للكمية كاملة، دون الشحن.",
 "Restoranın tasarımıyla renkli baskılı ⟨0⟩ cm tepsi altlığı. Aşağıdaki seçenek ve fiyat tablosuna göz atın; fiyat teklifi isterken seçenek kodunu belirtin. Fiyat, adedin tamamı içindir ve kargo hariçtir."
 ],
+"368784131baf9674": [
+"أكياس كرتون فاخرة | مطبعة مدارك",
+"Lüks Karton Çantalar | Madarek Matbaa"
+],
 "36936b1b74e9f0b7": [
 "⟦1⟧المواصفات:⟦/1⟧ غلاف صلب · سلك · ⟨0⟩ مم · ⟨1⟩ سم",
 "⟦1⟧Özellikler:⟦/1⟧ Sert Kapak · Spiralli · ⟨0⟩ mm · ⟨1⟩ cm"
@@ -8646,6 +8674,10 @@
 "4931c198eac968d0": [
 "علبة أقلام مفرد ⟨0⟩ من مطبعة مدارك، قابل للطباعة بشعار شركتك. يبدأ السعر من ⟨1⟩. اطلب عرض سعر عبر واتساب، ونشحن لسوريا وليبيا والعراق والخليج.",
 "Tekli kalemlik ⟨0⟩, logonuzla. Başlangıç fiyatı ⟨1⟩. WhatsApp üzerinden teklif isteyin."
+],
+"4948fc0f18d580b1": [
+"مع فتحة",
+"Pencereli"
 ],
 "494d08132b10082a": [
 "⟦1⟧دفتر إيصالات بكعب⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ تُطبع حسب تصميمك وبيانات شركتك. يبدأ سعر دفتر إيصالات بكعب من ⟨0⟩ حسب الكمية والخيار، ونشحن إلى سوريا وليبيا والعراق والسعودية ودول الخليج.",
@@ -11319,6 +11351,10 @@
 "⟨0⟩ غ للمراسلات، ⟨1⟩ للملفات، ⟨2⟩ للكروت.",
 "Yazışma için ⟨0⟩ g, dosya için ⟨1⟩, kartvizit için ⟨2⟩."
 ],
+"600dc2739ca147f2": [
+"بروز",
+"Kabartma"
+],
 "601c3f6ee642cee3": [
 "أكياس ورقية مطبوعة | مطبعة مدارك - Madarek Matbaa",
 "Baskılı Kağıt Çantalar | Madarek Matbaa"
@@ -13167,6 +13203,10 @@
 "القرطاسية المطبوعة تناسب المدارس والجامعات والدورات وورش العمل. لذلك تمنح علامتك حضوراً في كل جلسة دراسية أو اجتماع. تصفّح المزيد من ⟦1⟧القرطاسية⟦/1⟧ أو كل ⟦2⟧منتجات مدارك⟦/2⟧.",
 "Baskılı kırtasiye okullar, üniversiteler, kurslar ve atölye çalışmaları için uygundur. Bu nedenle markanıza her ders oturumunda veya toplantıda yer kazandırır. Daha fazla ⟦1⟧kırtasiye ürününe⟦/1⟧ ya da tüm ⟦2⟧Madarek ürünlerine⟦/2⟧ göz atın."
 ],
+"6ffa142943c2ef0b": [
+"مقاس خاص",
+"Özel ölçü"
+],
 "6fff6913146757bd": [
 "أكثر من مطبعة… شريك في نجاح علامتك",
 "Bir matbaadan fazlası… markanızın başarısında ortağınız"
@@ -13714,6 +13754,10 @@
 "746f706cbd6ec526": [
 "كيف تطلب فاصل كتاب صديق للبيئة؟",
 "Çevre dostu kitap ayracı nasıl sipariş edilir?"
+],
+"746faf35e0f68561": [
+"داخلي",
+"İçten"
 ],
 "74726a7727c51cb5": [
 "⟦1⟧تصفّح المنتجات⟦/1⟧⟦2⟧الصفحة الرئيسية⟦/2⟧",
@@ -14574,6 +14618,10 @@
 "7b70e1dbf923d35c": [
 "يستغرق التنفيذ عادة من ⟨0⟩ إلى ⟨1⟩ أيام بعد اعتماد التصميم، ثم يأتي الشحن. لذلك نؤكد لك المدة الكاملة في عرض السعر.",
 "Üretim tasarım onayından sonra genellikle ⟨0⟩ ila ⟨1⟩ gün sürer, ardından sevkiyat gelir; toplam süreyi teklifte teyit ederiz."
+],
+"7b7ac6d13bfd0b38": [
+"كيسان من الكرتون بحبال ساتان وشعار بارز",
+"Saten kurdele saplı, kabartma logolu iki karton çanta"
 ],
 "7b813e2b915b44e6": [
 "مواصفات قلم رولر معدن «نَسخ» الأسود بحلقة ذهبية",
@@ -15731,6 +15779,10 @@
 "أظرف مطبوعة بهوية المؤسسة: ظرف كيس ورق ⟨0⟩ غ بأربعة مقاسات، وظرف دبلوماسي بلاصق سيليكون.شوف جدول الخيارات والأسعار تحت، واذكر رقم الخيار لما تطلب عرض السعر. السعر للكمية كاملة، دون الشحن.",
 "Kurum kimliğinizle baskılı zarflar: dört boyutta ⟨0⟩ gsm kağıt torba zarf ve silikonlu yapışkanlı diplomat zarf. Aşağıdaki seçenek ve fiyat tablosuna bakın, fiyat teklifi isterken seçenek kodunu belirtin. Fiyat tüm adet içindir, kargo hariçtir."
 ],
+"84b7f0f2b278ed9f": [
+"ورنيش بقعي (سبوت ⟨0⟩)",
+"Kısmi lak (spot ⟨0⟩)"
+],
 "84b9f8f9617b7a83": [
 "حامل هاتف مع مرآة",
 "Aynalı Telefon Tutucu"
@@ -16034,6 +16086,10 @@
 "8749ef52ffffa9c3": [
 "عندما يترك الزوار تعليقات على الموقع، نقوم بجمع البيانات الموضحة في نموذج التعليقات، بالإضافة إلى عنوان ⟨0⟩ الخاص بالزائر وسلسلة وكيل المستخدم للمتصفح للمساعدة في كشف الرسائل المزعجة.",
 "Yorum bırakıldığında, yorum formundaki verilere ek olarak spam tespiti için ziyaretçinin ⟨0⟩ adresini ve tarayıcı kullanıcı aracısı (user agent) bilgisini topluyoruz."
+],
+"8766989fe9e0531f": [
+"بدون فتحة",
+"Penceresiz"
 ],
 "87738e2b24b9b9d5": [
 "هل يمكن طباعة شعارنا على كوب؟",
@@ -17971,6 +18027,10 @@
 "⟦1⟧أكياس ورقية⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ يُطبع حسب تصميمك ومقاساتك. التغليف المطبوع يمنح منتجك مظهراً احترافياً ويعزز هوية علامتك عند التسليم. يبدأ سعر أكياس ورقية من ⟨0⟩ حسب الكمية والخيار.",
 "Tasarımınıza ve ölçülerinize göre ⟦1⟧Kağıt Çantalar⟦/1⟧, ⟦2⟧Madarek Matbaa⟦/2⟧'dan. Baskılı ambalaj ürününüze profesyonel bir görünüm kazandırır. Başlangıç fiyatı ⟨0⟩; adede ve seçeneğe göre değişir."
 ],
+"992ea45423948194": [
+"عرض × ارتفاع × عمق",
+"En × boy × derinlik"
+],
 "9936788679f45850": [
 "ميدالية جلد «لازورد» الكحلية بشعار مؤسستك، من مخزن دمشق مباشرة.",
 "Logonuzla “Lazward” lacivert deri anahtarlık, doğrudan Şam depomuzdan."
@@ -18331,6 +18391,10 @@
 "⟦1⟧النوع:⟦/1⟧ سارية ستانلس ⟨0⟩ دوّارة ⟨1⟩ سم، حامل علم سيارة صغير، زيادة حلقة كبيرة للحامل الصغير",
 "⟦1⟧Tür:⟦/1⟧ Döner paslanmaz çelik direk ⟨0⟩ ⟨1⟩ cm, küçük araç bayrağı standı, küçük stand için büyük halka ilavesi"
 ],
+"9ce0be7f768eff92": [
+"دروع وتكريم⟦1⟧قريباً⟦/1⟧",
+"Plaket ve ödül⟦1⟧Yakında⟦/1⟧"
+],
 "9ce21d7d2a003391": [
 "دفتر ملاحظات غلاف صلب · سلك ⟨0⟩ | مطبعة مدارك",
 "Sert Kapaklı Not Defteri · Spiral ⟨0⟩ | Madarek Matbaa"
@@ -18530,6 +18594,10 @@
 "9ea64800392431f8": [
 "حامل علم مكتبي نحاس أصلي — الكود ⟨0⟩",
 "Hakiki Bakır Masa Bayrağı Standı — Kod ⟨0⟩"
+],
+"9ea66d138330685b": [
+"الفتحة الوسطية",
+"Orta pencere"
 ],
 "9ea7a70df40c6aaf": [
 "⟦1⟧دفاتر وأجندات⟦/1⟧⟦2⟧⟨0⟩⟦/2⟧",
@@ -20011,6 +20079,10 @@
 "طقم هدايا فاخر — خيزران · مع علبة — الكود ⟨0⟩",
 "Lüks Hediye Seti — Bambu · Kutulu — Kod ⟨0⟩"
 ],
+"ac53f929117b279d": [
+"يتسع لورق ⟨0⟩",
+"⟨0⟩ kâğıt sığar"
+],
 "ac64d2681b3b169d": [
 "طباعة أعلام مكتبية بشعارك",
 "Logonuzla Masa Bayrağı Baskısı"
@@ -20867,6 +20939,10 @@
 "دفتر جلد صناعي «قلمون» بغلاف مضلّع ⟨0⟩",
 "“Qalamoun” fitilli kapaklı defter ⟨0⟩"
 ],
+"b462565286a5fedb": [
+"أرسل شعارك وألوانك، ويجهّز فريقنا التصميم على مقاس الكيس. البروز يرفع الشعار عن سطح الكرتون، والورنيش البقعي يعطيه لمعة على خلفية مطفية. نطبع أيضاً نسخاً خاصة بالمواسم، مثل رمضان والأعياد.",
+"Logonuzu ve renklerinizi gönderin, ekibimiz tasarımı çantanın ölçüsüne göre hazırlasın. Kabartma, logoyu karton yüzeyinden yükseltir; kısmi lak ise mat zemin üzerinde parlatır. Ramazan ve bayram gibi dönemlere özel baskılar da yapıyoruz."
+],
 "b46757bdd398057b": [
 "نضع شعاركم على المنتج بالحفر بالليزر أو بالطباعة حسب الخامة، ونرسل نموذج التصميم للموافقة قبل التنفيذ. اطلب عرض سعر عبر واتساب.",
 "Logonuzu malzemeye göre lazer kazıma veya baskıyla uyguluyor, üretimden önce tasarım örneğini onayınıza gönderiyoruz. WhatsApp üzerinden teklif isteyin."
@@ -21350,6 +21426,10 @@
 "b83584c3107e3719": [
 "كيف تطلب قلم كاونتر بسلك حلزوني؟",
 "Spiral telli tezgah kalemi nasıl sipariş edilir?"
+],
+"b844050ad83d1a86": [
+"حبل عادي",
+"İp"
 ],
 "b84d2f88516d8487": [
 "⟦1⟧من إسطنبول: من أسبوعين إلى ⟨0⟩ أسابيع⟦/1⟧⟦2⟧تُحسب المدة من يوم اعتماد التصميم.⟦/2⟧",
@@ -21975,6 +22055,10 @@
 "أدخل أبعاد الكرتونة وعددها",
 "Koli ölçülerini ve adedini girin"
 ],
+"bd6c61ac641fea29": [
+"كيس كرافت وكيس أبيض بمسكة مثبتة من الداخل",
+"Sapları içten sabitlenmiş bir kraft ve bir beyaz çanta"
+],
 "bd6eb76c6577a66d": [
 "مطبعة مدارك، منذ ⟨0⟩",
 "Madarek Matbaa, ⟨0⟩ yılından bu yana"
@@ -22379,6 +22463,10 @@
 "كود المنتج: ⟨0⟩المواصفات: ملمس مطاطي · مع جرابقابل للتخصيص بشعار مؤسستك وألوانها، ونقترح عليك طريقة الطباعة الأنسب للخامة.اطلب عرض سعر عبر واتسابمبيعات سورياالأسعار بالدولار للمنتج دون طباعة الشعار، ولا تشمل الضريبة والشحن. للكميات الكبيرة اطلب عرض سعر خاص.",
 "Ürün kodu: ⟨0⟩. Özellikler: Kauçuk dokulu · Kılıflı. Kurumunuzun logosu ve renkleriyle kişiselleştirilebilir; malzemeye en uygun baskı yöntemini size öneririz. WhatsApp üzerinden teklif isteyin. Suriye satışları. Fiyatlar, logo baskısı olmadan ürün başına dolar cinsindendir; vergi ve kargo dahil değildir. Büyük adetler için özel fiyat teklifi isteyin."
 ],
+"c1c370e93b1f481c": [
+"⟦1⟧باقة الهوية الكاملة: ⟨0⟩ قطعة⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧: كل مطبوعات شركتك بهوية واحدة وبسعر واحد. السعر للباقة كاملة شامل التصميم.",
+"⟦2⟧Madarek Matbaa⟦/2⟧'dan ⟦1⟧tam kurumsal kimlik paketi: ⟨0⟩ adet⟦/1⟧: şirketinizin tüm basılı malzemeleri tek kimlikle ve tek fiyata. Fiyat, tasarım dahil paketin tamamı içindir."
+],
 "c1c3db1058e4402d": [
 "نعمل مع الشركات والوكالات الإعلانية والجهات المشاركة في المعارض والمؤتمرات في بغداد. نجهّز هدايا نهاية السنة لكبار العملاء.",
 "Bağdat’taki şirketler, reklam ajansları, fuar ve konferans katılımcılarıyla çalışıyoruz. Önemli müşteriler için yıl sonu hediyeleri hazırlarız."
@@ -22518,6 +22606,10 @@
 "c395381e67cd2c81": [
 "قلم حبر جاف أسود مطفي بمشبك ذهبي وردي.",
 "Rose gold klipsli mat siyah tükenmez kalem."
+],
+"c39adf161e3f590b": [
+"أكياس كرتون فاخرة من مطبعة مدارك. أكياس كرتون لمحلات الأزياء والعطور والهدايا، بشعارك البارز وحبال الساتان، بالمقاس واللون الذي تختاره. اطلب عرض سعر، ونرسل لك نموذج التصميم قبل التنفيذ.",
+"Madarek Matbaa'dan lüks karton çantalar. Moda, parfüm ve hediye mağazaları için kabartma logolu, saten kurdele saplı karton çantalar; ölçü ve renk size ait. Fiyat teklifi isteyin, üretimden önce tasarım örneğini gönderelim."
 ],
 "c39f2b9bba7b1685": [
 "قلم بلاستيك ملوّن بمشبك أبيض أخضر بشعار مؤسستك",
@@ -22974,6 +23066,10 @@
 "c7baac63d105ef08": [
 "كروت وورق رسمي وظروف وملفات وسندات.",
 "Kartvizit, antetli kağıt, zarf, sunum dosyası ve makbuz."
+],
+"c7c183f2559192e4": [
+"كيس كرتون كحلي بحبال ساتان ذهبية، وكيس أصغر بحبل عادي",
+"Altın rengi saten saplı lacivert karton çanta ve ip saplı daha küçük bir çanta"
 ],
 "c7c1e9ffc746899c": [
 "بلد التسليم والمدينة",
@@ -23590,6 +23686,10 @@
 "cd497c9ed2e6133c": [
 "⟦1⟧دفتر ملاحظات جلد سالپا · ⟨0⟩ سم ⟨1⟩⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧ جاهز للتخصيص بشعار مؤسستك. الدفاتر والأجندات المطبوعة من أهم هدايا نهاية العام للموظفين والعملاء. يبدأ سعر دفتر ملاحظات جلد سالپا · ⟨2⟩ سم ⟨3⟩ من ⟨4⟩ للقطعة.",
 "Logonuzla ⟦1⟧Salpa Deri Not Defteri · ⟨0⟩ cm ⟨1⟩⟦/1⟧, ⟦2⟧Madarek Matbaa⟦/2⟧'dan. Başlangıç fiyatı adet başına ⟨4⟩."
+],
+"cd5582efa25816c3": [
+"كرتون ⟨0⟩ غ",
+"⟨0⟩ g karton"
 ],
 "cd5c9e44042a0a98": [
 "⟨0⟩ سم · القماش المطبوع فقط",
@@ -24811,6 +24911,10 @@
 "ساعة ثلاجة — ⟨0⟩ مم",
 "Buzdolabı Saati — ⟨0⟩ mm"
 ],
+"d8b9e63bb1652dbe": [
+"⟨0⟩ كغ",
+"⟨0⟩ kg"
+],
 "d8bd0cf8cf119f2d": [
 "الشحن والتسليم",
 "Sevkiyat ve Teslimat"
@@ -25723,6 +25827,10 @@
 "⟦1⟧أقلام معدنية⟦/1⟧ بشعارك من مطبعة مدارك. الأقلام المعدنية تمنح علامتك حضوراً أنيقاً في الاجتماعات والمؤتمرات.",
 "Madarek Matbaa’dan logolu ⟦1⟧metal kalemler⟦/1⟧. Metal kalemler toplantı ve konferanslarda markanıza şık bir görünüm verir."
 ],
+"e02a04cc0764d1c9": [
+"⟨0⟩ غرام",
+"⟨0⟩ gr"
+],
 "e02c4c6b3b42fd46": [
 "ست سنوات من النمو المتواصل",
 "Altı yıldır kesintisiz büyüme"
@@ -25782,6 +25890,10 @@
 "e09b103311268f32": [
 "حامل هاتف خيزران | مطبعة مدارك",
 "Bambu Telefon Tutucu | Madarek Matbaa"
+],
+"e09e12902f8f1cb9": [
+"المقاس بالسنتيمتر",
+"Ölçü (cm)"
 ],
 "e0a51d2b60c6835e": [
 "نردّ على الطلب خلال يومي عمل.",
@@ -26499,6 +26611,10 @@
 "ترمس — الكود ⟨0⟩",
 "Termos — Kod ⟨0⟩"
 ],
+"e6d226936a356e60": [
+"حبال ساتان",
+"Saten kurdele"
+],
 "e6d2e62b3f480519": [
 "تقدّم ⟦1⟧مطبعة مدارك⟦/1⟧ سارية علم لكل استخدام: ساريات خارجية وجدارية وللسيارات وللمراسم، مع أعلام مطبوعة بشعارك. الأعلام والساريات وحواجز التنظيم تناسب المعارض والفنادق والمباني الرسمية والفعاليات.",
 "⟦1⟧Madarek Matbaa⟦/1⟧ her kullanıma uygun bayrak direği sunar: dış mekân, duvar, araç ve tören direkleri, logolu bayraklarla. Bayrak, direk ve bariyerler fuar, otel, resmi bina ve etkinliklere uygundur."
@@ -27038,6 +27154,10 @@
 "eb96492bf780fd7c": [
 "مطبعة للهدايا الدعائية والمطبوعات والتغليف بهوية مؤسستك، نسلّمها في سوريا وليبيا والعراق والخليج.",
 "Kurumsal kimliğinizle promosyon hediyeleri, baskı ve ambalaj; Suriye, Libya, Irak ve Körfez'e teslim ediyoruz."
+],
+"eba4fa49c5f18c46": [
+"التصميم والطباعة",
+"Tasarım ve baskı"
 ],
 "ebb50943a6127610": [
 "⟦1⟧حامل موبايل قابل للطي «طومار»⟦/1⟧ من ⟦2⟧مطبعة مدارك⟦/2⟧، من المجموعة الخاصة ⟨0⟩، لهدايا الشركات والمعارض والحملات الدعائية.",
@@ -27598,6 +27718,10 @@
 "f0eda942169537cf": [
 "مواصفات قلم حبر جاف معدن «ريحاني»",
 "“Reyhani” metal tükenmez kalem özellikleri"
+],
+"f113e8633b2bb8b4": [
+"المسكة",
+"Sap"
 ],
 "f11bd019ee4c5438": [
 "غطاء خصوصية للكاميرا",
@@ -28427,6 +28551,10 @@
 "شاحن لاسلكي قابل للطي ⟨0⟩ من مطبعة مدارك، قابل للطباعة بشعار شركتك. يبدأ السعر من ⟨1⟩. اطلب عرض سعر عبر واتساب والشحن إلى سوريا وليبيا والعراق والخليج.",
 "Katlanabilir kablosuz şarj cihazı ⟨0⟩, logonuzla. Başlangıç fiyatı ⟨1⟩. WhatsApp üzerinden teklif isteyin."
 ],
+"f80b65903ed8d123": [
+"التلزيق",
+"Yapıştırma"
+],
 "f81ebc4f307f3784": [
 "أضف إلى السلة",
 "Sepete ekle"
@@ -29243,6 +29371,10 @@
 "دفتر «ذروة» بسلك جانبي ⟨0⟩ | مطبعة مدارك",
 "“Dhurwa” spiralli defter ⟨0⟩ | Madarek Matbaa"
 ],
+"ffaa13a99e4f740f": [
+"أكياس كرتون فاخرة",
+"Lüks Karton Çantalar"
+],
 "ffaaf236e8fedac8": [
 "تلسكوبية بلاستيك ⟨0⟩ سم",
 "Teleskopik Plastik ⟨0⟩ cm"
@@ -29290,5 +29422,17 @@
 "fffe65317de212fe": [
 "طباعة فولدرات: ملفات بجيب ⟨0⟩ جرام | مطبعة مدارك",
 "Dosya Baskısı: Cepli Dosya, ⟨0⟩ gr | Madarek Matbaa"
+],
+"b32d49f4d2e6d53c": [
+"⟦1⟧دروع وتكريم⟦/1⟧⟦2⟧قريباً⟦/2⟧",
+"⟦1⟧Plaket ve ödül⟦/1⟧⟦2⟧Yakında⟦/2⟧"
+],
+"da199bb1e4f976e3": [
+"⟦1⟧دروع وتكريم⟦/1⟧⟦2⟧تصفّح القسم ⟦3/⟧⟦/2⟧",
+"⟦1⟧Plaket ve ödül⟦/1⟧⟦2⟧Bölüme göz at ⟦3/⟧⟦/2⟧"
+],
+"f0c234e384ba7e11": [
+"⟦1⟧⟦/1⟧⟦2⟧⟦/2⟧⟦3⟧⟦/3⟧⟦4⟧⟦/4⟧⟦5⟧قريباً⟦/5⟧",
+"⟦1⟧⟦/1⟧⟦2⟧⟦/2⟧⟦3⟧⟦/3⟧⟦4⟧⟦/4⟧⟦5⟧Yakında⟦/5⟧"
 ]
 }

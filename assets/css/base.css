@@ -4,10 +4,10 @@
 @font-face{font-family:"MdkLatin";font-weight:500;font-style:normal;font-display:swap;src:url(/assets/fonts/poppins-medium.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00D7,U+2066-2069;size-adjust:94%}
 @font-face{font-family:"MdkLatin";font-weight:600;font-style:normal;font-display:swap;src:url(/assets/fonts/poppins-semibold.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00D7,U+2066-2069;size-adjust:94%}
 @font-face{font-family:"MdkLatin";font-weight:700;font-style:normal;font-display:swap;src:url(/assets/fonts/poppins-bold.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00D7,U+2066-2069;size-adjust:94%}
-@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-style:normal;font-display:swap;src:url(/assets/fonts/plex-arabic-regular.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Sans Arabic";font-weight:500;font-style:normal;font-display:swap;src:url(/assets/fonts/plex-arabic-medium.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-style:normal;font-display:swap;src:url(/assets/fonts/plex-arabic-semibold.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-style:normal;font-display:swap;src:url(/assets/fonts/plex-arabic-bold.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-style:normal;font-display:swap;src:url(/assets/fonts/plex-arabic-regular-2.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:500;font-style:normal;font-display:swap;src:url(/assets/fonts/plex-arabic-medium-2.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-style:normal;font-display:swap;src:url(/assets/fonts/plex-arabic-semibold-2.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-style:normal;font-display:swap;src:url(/assets/fonts/plex-arabic-bold-2.woff2) format("woff2")}
 
 :root{
   /* brand */

@@ -1,7 +1,7 @@
 """محتوى صفحات المنتجات (المرحلة 3 من خطة عمار 24 ك1 2026: «ننضّف محتوى المنتجات»).
 
 أصناف الهدايا (MD-TR) كان إلها نفس الوصف الطويل: هون بينكتب لكل صنف سطر عن نوعه، وجدول مواصفات من يلي منعرفه عنه
-(الخامة، المقاس، السعة، المزايا، طريقة الطباعة)، وأسئلة شائعة. الجمل ثابتة وقصيرة حتى تنترجم مرة وحدة.
+(الخامة، المقاس، السعة، المزايا، طريقة الطباعة). الجمل ثابتة وقصيرة حتى تنترجم مرة وحدة.
 باقي الأصناف بيضل وصفها، وبتنشال منه الفقرات يلي بتتكرر بكل صفحة (كيف تطلب، الشحن، لماذا مدارك) وصورة المنتج المكررة."""
 import re
 
@@ -84,10 +84,6 @@ METHOD = {   # كلمة الخامة ← (طريقة الطباعة بالجدو
 }
 MATERIALS = {'معدن': 'engrave', 'ألمنيوم': 'engrave', 'كروم': 'engrave', 'بلاستيك': 'plastic', 'جلد حراري': 'leather', 'جلد': 'leather', 'جلد صناعي': 'leather',
              'جلد سالپا': 'leather', 'خيزران': 'wood', 'خشب': 'wood', 'كرتون مغلف': 'paper', 'كرافت': 'paper', 'بورسلان': 'plastic', 'مخمل': 'any', 'معاد التدوير': 'any'}
-PROOF = 'نرسل لك نموذج التصميم للموافقة قبل التنفيذ.'
-FAQ = [('ما أقل كمية للطلب؟', 'حسب طريقة الطباعة، ونوضحها في عرض السعر.'),
-       ('هل تجهّزون التصميم؟', 'نعم، ونرسله لك للموافقة قبل التنفيذ.'),
-       ('هل يمكن تنسيق المنتج مع قطع أخرى؟', 'نعم. أضف القطع إلى السلة، ونقترح عليك طقماً بشعارك.')]
 # فقرات بتتكرر بكل صفحة: مكانها صندوق الشراء وصفحات الشحن ومن نحن
 FILLER = re.compile(r'^(?:كيف تطلب|الشحن والتسليم|لماذا تطلب من مدارك|هل تشحنون إلى بلدي|هل السعر يشمل|كم السعر)')
 
@@ -163,6 +159,46 @@ def _trim(html):
     return str(s)
 
 
+# «ما بدي معلومات متكررة، ما بدي حكي منو طعمة» (عمار 24 ك1): أسئلة وفقرات بنفس الجواب بمئات الصفحات، وجوابها
+# أصلاً بصندوق الشراء (المدة، البروفة، الدفع، الشحن) أو بأزرار الخيارات
+GENERIC_Q = re.compile(r'^(?:ما أقل كمية|ما الحد الأدنى|هل تجهّزون التصميم|هل يمكن تنسيق المنتج|كم يستغرق التنفيذ|هل يمكن إضافة شعارنا'
+                       r'|هل هذا المنتج متوفر|هل الطقم متوفر|هل تطبعون|هل يمكن طباعة|هل يمكن الطباعة)')
+GENERIC_P = re.compile(r'^(?:تجد (?:أكواد|أرقام) الخيارات في تبويب|تتغير الأسعار حسب|نسعّر الطباعة حسب الكمية|اختر المقاس والكمية ونوع الورق من'
+                       r'|نرسل لك نموذج التصميم للموافقة قبل التنفيذ\.$|يتوفر المنتج بعدة خيارات)|هدية مكتبية أنيقة للشركات والمؤسسات')
+
+
+def _drop_sec(h):
+    for el in list(h.find_next_siblings()):
+        if el.name == 'h2' or el.name == h.name:
+            break
+        el.decompose()
+    h.decompose()
+
+
+def lean(html, short=''):
+    """وصف المنتج بلا المكرر: الأسئلة العامة، والفقرات العامة، والسطر يلي انقال بصندوق الشراء فوق."""
+    s = BeautifulSoup(html, 'html.parser')
+    said = {e.get_text(' ', strip=True).rstrip('.') for e in BeautifulSoup(short or '', 'html.parser').find_all(['p', 'li'])}
+    for h in s.find_all('h3'):
+        if GENERIC_Q.match(h.get_text(' ', strip=True)):
+            _drop_sec(h)
+    for h in s.find_all('h2'):
+        if h.get_text(' ', strip=True).startswith('استخدامات') and 'تصفّح المزيد' in ''.join(e.get_text(' ') for e in h.find_next_siblings()[:2]):
+            _drop_sec(h)
+    for e in s.find_all(['p', 'li']):
+        t = e.get_text(' ', strip=True)
+        if t and (GENERIC_P.search(t) or t.rstrip('.') in said):
+            e.decompose()
+    for u in s.find_all(['ul', 'ol']):
+        if not u.find('li'):
+            u.decompose()
+    for h in reversed(s.find_all(['h2', 'h3'])):   # عنوان ما ضل تحته شي
+        n = h.find_next_sibling()
+        if n is None or n.name == 'h2' or n.name == h.name:
+            h.decompose()
+    return str(s).strip()
+
+
 def apply(p, bare):
     """بيرجّع المنتج بمحتواه الجديد (short وtabs)."""
     if p.get('site_only'):
@@ -180,5 +216,5 @@ def apply(p, bare):
         rows.append(('وضع الشعار', how))
     first = lead(name)
     p['short'] = (f'<p>{first}</p>' if first else '') + '<ul class="md-specs">' + ''.join(f'<li><strong>{a}:</strong> {b}</li>' for a, b in rows) + '</ul>'
-    html = f'<h2>الشعار والطباعة</h2>\n<p>{line}</p>\n<p>{PROOF}</p>\n<h2>أسئلة شائعة</h2>\n' + ''.join(f'<h3>{q}</h3>\n<p>{a}</p>\n' for q, a in FAQ)
+    html = f'<h2>الشعار والطباعة</h2>\n<p>{line}</p>'
     p['tabs'] = [dict(t, html=html) if t['id'] == 'about-item' else t for t in p['tabs'] if t['id'] in ('about-item',)] or [{'id': 'about-item', 'title': 'الوصف', 'html': html}]

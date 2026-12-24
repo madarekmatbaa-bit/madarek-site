@@ -47,12 +47,25 @@ PAPER = {
 }
 
 
+# أكياس الكرتون (عمار 24 ك1 2026: «نزلها كخيارات، مقاساتها، مواصفاتها، أوزانها، البروز اللي عليها، إنه في إلها ساتانة… أكثر شي عم تنباع بليبيا»).
+# كل خيار من طلبية حقيقية. المقاس: عرض × ارتفاع × عمق. (الخيار، رقم المختار من الأول، القيم)
+BAG_FORM = [
+    ('المقاس بالسنتيمتر', 1, ['25×16×8', '30×20×9', '24×30×10', '31×25×12', '35×25×8', '37×24×8', '37×24×10', '45×32×12', 'يتسع لورق A4', 'مقاس خاص']),
+    ('الورق', 0, ['كرتون 250 غ', 'كرافت']),
+    ('المسكة', 0, ['حبال ساتان', 'حبل عادي']),
+    ('التشطيب', 0, ['بروز', 'ورنيش بقعي (سبوت UV)', 'بدون']),
+    ('الفتحة الوسطية', 0, ['بدون فتحة', 'مع فتحة', 'فتحة مع شريطة ساتان']),
+    ('الكمية', 1, ['500', '1,000', '2,000', '3,000', '5,000']),
+]
+BAG_DESC = 'أكياس كرتون لمحلات الأزياء والعطور والهدايا، بشعارك البارز وحبال الساتان، بالمقاس واللون الذي تختاره.'
+BAG_SPECS = [('المقاس', 'عرض × ارتفاع × عمق'), ('اللون', 'أي لون حسب التصميم'), ('التلزيق', 'داخلي')]
+BAG_PICS = [('cord', 'كيسان من الكرتون بحبل عادي بلون الهوية'), ('gold', 'كيس كرتون كحلي بحبال ساتان ذهبية، وكيس أصغر بحبل عادي'), ('kraft', 'كيس كرافت وكيس أبيض بمسكة مثبتة من الداخل')]
+BAG_HTML = ('<h2>التصميم والطباعة</h2><p>أرسل شعارك وألوانك، ويجهّز فريقنا التصميم على مقاس الكيس. البروز يرفع الشعار عن سطح الكرتون، والورنيش البقعي يعطيه لمعة على خلفية مطفية. '
+            'نطبع أيضاً نسخاً خاصة بالمواسم، مثل رمضان والأعياد.</p>')
+
+
 def _path(name):
     return '/product/' + up.quote(re.sub(r'[^\w]+', '-', name).strip('-').lower()).lower() + '/'
-
-
-def _faq(rows):
-    return '<h2>أسئلة شائعة</h2>' + ''.join(f'<h3>{q}</h3>\n<p>{a}</p>' for q, a in rows)
 
 
 def _seo(name, path, desc, img, crumbs):
@@ -172,25 +185,28 @@ def products(root, categories, listed):
         imgs = [(i[0]['img'], ' — '.join(x for x in (base, COLOUR.get((i[1].get('col') or ' ')[0], '')) if x)) for i in items]
         desc = f'{base} بشعار مؤسستك، من مخزن دمشق مباشرة.'
         specs = ([('الخامة', MADE[u])] if u in MADE else []) + ([('الألوان', '، '.join(named))] if named else [])
-        html = (f'<h2>الطباعة والتخصيص</h2><p>{PRINT.get(u, "نضيف شعارك بالطريقة الأنسب للخامة.")} نرسل لك نموذج التصميم، ونبدأ التنفيذ بعد موافقتك.</p>'
-                + _faq([('هل هذا المنتج متوفر الآن؟', 'نعم، القطع موجودة في مخزن دمشق. نؤكد لك الكمية مع عرض السعر.'),
-                        ('ما أقل كمية للطلب؟', 'تختلف حسب طريقة الطباعة، ونوضحها لك في عرض السعر.')]))
+        html = (f'<h2>الطباعة والتخصيص</h2><p>{PRINT.get(u, "نضيف شعارك بالطريقة الأنسب للخامة.")} نرسل لك نموذج التصميم، ونبدأ التنفيذ بعد موافقتك.</p>')
         out.append(_product(900000 + int(n), name, x['old'], imgs, CAT.get(u), cats, desc, html, specs,
                             {'colours': [{'l': c, 'n': COLOUR.get(c[:1], c), 'x': HEX.get(c[:1], '#ccc'), 'i': i} for i, (c, _) in enumerate(colours)], 'kind': u}))
     for i, (sec, title, centre) in enumerate(marketstore.SERVICES):
         if sec == 'food':   # «مطاعم ومقاهي» قريباً
             continue
-        html = ('<h2>كيف نبدأ؟</h2><p>أرسل المقاس والكمية ومكان التركيب أو التسليم، وصورة أو تصميماً إن وجد. نجهّز لك التصميم وعرض السعر، ونبدأ بعد موافقتك.</p>'
-                + _faq([('هل تجهّزون التصميم؟', 'نعم، فريق التصميم عندنا يجهّزه ويرسله لك للموافقة قبل التنفيذ.')]))
+        html = ('<h2>كيف نبدأ؟</h2><p>أرسل المقاس والكمية ومكان التركيب أو التسليم، وصورة أو تصميماً إن وجد. نجهّز لك التصميم وعرض السعر، ونبدأ بعد موافقتك.</p>')
         out.append(_product(910000 + i, title, '', [], CAT.get(sec), cats, SERVICE[title], html, [], {'colours': [], 'kind': sec, 'service': centre, 'sec': sec}))
     for n, title, img in marketstore.PAPER_IST:
         cat, desc, specs = PAPER[title]
         html = ('<h2>الطباعة والتخصيص</h2><p>نطبعه في إسطنبول بالأوفست أو الديجيتال حسب الكمية، بتصميمك أو بتصميم يجهّزه فريقنا. نرسل لك نموذجاً، ونبدأ التنفيذ بعد موافقتك.</p>'
-                '<h2>ملف الطباعة</h2><p>ملف PDF أو AI بألوان CMYK ودقة 300 نقطة في البوصة، مع نزف 3 مم من كل جهة.</p>'
-                + _faq([('هل تجهّزون التصميم؟', 'نعم، فريق التصميم عندنا يجهّزه ويرسله لك للموافقة قبل التنفيذ.'),
-                        ('ما أقل كمية للطلب؟', 'تختلف حسب المقاس والورق، ونوضحها لك في عرض السعر.')]))
+                '<h2>ملف الطباعة</h2><p>ملف PDF أو AI بألوان CMYK ودقة 300 نقطة في البوصة، مع نزف 3 مم من كل جهة.</p>')
         out.append(_product(920000 + int(n), title, f'TR-{n}', [(f'/media/2027/01/paper-{img}.jpg', title)], cat, cats, desc, html, specs,
                             {'colours': [], 'kind': 'paper', 'ist': True}))
+    n, title, img = marketstore.BAG
+    bag = _product(920000 + int(n), title, f'TR-{n}', [(img, 'كيسان من الكرتون بحبال ساتان وشعار بارز')] + [(f'/media/2027/01/bag-{x}.jpg', a) for x, a in BAG_PICS], 328, cats, BAG_DESC, BAG_HTML,
+                   BAG_SPECS, {'colours': [], 'kind': 'paper', 'ist': True})
+    form = [dict(label=k, name=k, options=[(o, o) for o in v], default=v[i]) for k, i, v in BAG_FORM]
+    var = lambda x='', **kw: dict(attrs={k: kw.get(k, '') for k, _, _ in BAG_FORM}, price=None, sku='', desc='', image=x)
+    bag.update(type='variable', form=form, related=[p['path'] for p in listed if p['sku'] in ('MD-PR-0015', 'KCN')],
+               variations=[var('/media/2027/01/bag-kraft.jpg', الورق='كرافت'), var('/media/2027/01/bag-cord.jpg', المسكة='حبل عادي'), var()])
+    out.append(bag)
     page = {p['sku']: p['path'] for p in listed}
     taken = {x for o in codes.values() for x in (o['n'], o.get('sy'))}
     for n, title, img, desc, parts in marketstore.OFFERS_SY:
@@ -198,9 +214,7 @@ def products(root, categories, listed):
             raise SystemExit(f'offer code already used in codes_2027.json: {n}')
         rows = ''.join(f'<li><a href="{page[k]}">{t}</a></li>' for k, t in parts)
         html = (f'<h2>محتويات الطقم</h2><ul>{rows}</ul>'
-                '<h2>الطباعة والتخصيص</h2><p>نضيف شعارك على كل قطعة بالطريقة الأنسب لخامتها. نرسل لك نموذج التصميم، ونبدأ التنفيذ بعد موافقتك.</p>'
-                + _faq([('هل الطقم متوفر الآن؟', 'نعم، كل قطعه موجودة في مخزن دمشق. نؤكد لك الكمية مع عرض السعر.'),
-                        ('هل يمكن تبديل قطعة؟', 'نعم، نبدّلها بقطعة أخرى من مخزن دمشق حسب المتوفر.')]))
+                '<h2>الطباعة والتخصيص</h2><p>نضيف شعارك على كل قطعة بالطريقة الأنسب لخامتها. نرسل لك نموذج التصميم، ونبدأ التنفيذ بعد موافقتك.</p>')
         out.append(_product(930000 + int(n), title, f'SY-{n}', [(f'/media/2027/01/offer-{img}.jpg', title)], 380, cats, desc, html, [],
                             {'colours': [], 'kind': 'offers', 'offer_sy': True}))
     same = {}
@@ -209,5 +223,5 @@ def products(root, categories, listed):
     for p in out:
         row = same[p['kind']]
         i = row.index(p['path'])
-        p['related'] = (row[i + 1:] + row[:i])[:8]
+        p['related'] = (p['related'] + row[i + 1:] + row[:i])[:8]   # الأكياس بتبلّش بأخواتها
     return out

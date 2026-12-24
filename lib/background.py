@@ -17,6 +17,15 @@ SAME_AS = {
     'old-paper-bags': 'kcn-mockup', 'old-pocket-folder': 'dosya-mockup', 'old-spiral-notebook': 'dfb-mockup',
     'old-stickers': 'etk-mockup',
 }
+# صور الورقيات والأكياس (عمار 24 ك1 2026: «تأكد إنه صورهن واقعية وظابطة»، وعن المكعب: «ما هيك شكله»): تصاميم ثلاثية الأبعاد من عندنا
+PAPER = {
+    'kart-n-mockup': 'real-cards', 'bro-mockup': 'real-brochure', 'etk-mockup': 'real-stickers', 'md-tr-2-0047-m': 'real-envelopes-a4',
+    'zarf-mockup': 'real-envelopes', 'md-tr-2-0051-m': 'real-envelopes', 'md-tr-2-0018-m': 'real-letterhead', 'ant-mockup': 'real-letterhead-2',
+    'md-tr-2-0024-m': 'real-folder', 'dosya-mockup': 'real-folder', 'dfb-mockup': 'real-spiral', 'dfb-t-mockup': 'real-pads',
+    'md-tr-2-0001-m': 'real-contract', 'md-tr-2-0009-m': 'real-official', 'md-tr-2-0053-m': 'real-receipt', 'md-tr-2-0041-m': 'real-notebooks',
+    'md-tr-2-0011-m': 'real-invoice', 'md-tr-2-0005-m': 'real-invoice', 'md-tr-2-0033-m': 'real-note-cube', 'md-tr-2-0031-m': 'real-note-cube',
+    'bp-01-mockup': 'real-cube-box', 'kcn-mockup': 'real-bags-navy', 'md-tr-2-0049-b': 'real-bags',
+}
 # رسمات قديمة عليها مستطيل «LOGO» (أو بطاقة اسم): مكانها تصميم واقعي بشعارنا (عمار 24 ك1: «غيروا ليهم على تصميم جديد يكون واضح ومرتب وواقعي»)
 DRAWN = {
     'md-tr-3-0045-b': 'ceremony-flag', 'md-tr-3-0004-b': 'feather-flags', 'md-tr-3-0008-b': 'teardrop-flags',
@@ -38,6 +47,7 @@ def setup(root):
 
 def _new(m):
     name = DRAWN.get(m[2]) or SAME_AS.get(m[2], m[2])
+    name = PAPER.get(name, name)
     return f'/{UP}/{name}{m[3]}'.replace('/', m[1]) if name in _have else m[0]
 
 
