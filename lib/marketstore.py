@@ -37,6 +37,16 @@ SERVICES = [('signs', 'فلكس مطبوع لكل المقاسات', 'SY'), ('si
 PAPER_IST = [('8027', 'فلاير إعلاني', 'flyer'), ('8031', 'بطاقات دعوة', 'invitation'), ('8033', 'بوستر', 'poster'), ('8063', 'مغناطيس دعائي', 'magnet'),
              ('8034', 'تقويم حائط', 'wall-calendar'), ('8035', 'تقويم مكتبي', 'desk-calendar')]
 
+# عروض من مخزن الشام (عمار 24 ك1 2026: «إذا بدك عروض من سوريا»، واعتمد التلاتة): كل قطع الطقم موجودة بالمخزن، بلا أسعار. بتطلع بسوريا والدولي.
+# (الرقم، الاسم، الصورة، الوصف، [(كود صفحة القطعة، شو هي)]). الأرقام بعد آخر رقم من التسعينات بـ codes_2027.json، وstock.products بيفحصها.
+OFFERS_SY = [
+    ('9038', 'طقم ترحيب: دفتر أخضر وقلم معدن', 'welcome', 'هدية أول يوم عمل، ولضيوف الدورات والمؤتمرات.',
+     [('MDV-N03', 'دفتر أخضر بقفل معدني'), ('MDV-P04', 'قلم معدن أخضر')]),
+    ('9039', 'طقم إدارة: دفتر وقلم رولر وشاحن لاسلكي', 'office', 'ثلاث قطع سوداء لمكتب المدير وللشركاء.',
+     [('MDV-N02', 'دفتر أسود بحزام'), ('MDV-P05', 'قلم رولر أسود، ويتوفر بالأخضر'), ('MDV-E01', 'شاحن لاسلكي مضيء')]),
+    ('9040', 'طقم عمل: دفتر وقلم وفلاشة 32 غيغا', 'work', 'لفريق المبيعات والاجتماعات وتسليم الملفات.',
+     [('MDV-N01', 'دفتر أسود A5 بقفل فضي'), ('MDV-P02', 'قلم أسود بمشبك ذهبي'), ('MDV-E02', 'فلاشة Type-C بسعة 32 غيغا')])]
+
 
 def _key(sku, codes):
     if sku in codes:
@@ -97,7 +107,9 @@ def store_rows(products, thumb_of):
         seen.add(o['n'])
         rows.append(dict(k=o['n'], y=o.get('sy'), c=','.join(o['c']), s=o['s'], u=o['u'] or '', n=o['name'], t=x['img'], h='',
                          o=_olds(x['old'], codes), v=x['colours'], st=o.get('st', 0), cl=_cols(x['old'], codes)))
-    pages = {p['name']: p['path'] for p in products if p.get('service') or p.get('ist')}
+    pages = {p['name']: p['path'] for p in products if p.get('service') or p.get('ist') or p.get('offer_sy')}
+    rows[:0] = [dict(k=n, y=None, c='SY', s='offers', u='', n=name, t=thumb_of(f'/media/2027/01/offer-{img}.jpg'), h=pages[name], o='', v=0, st=1, cl=[])
+                for n, name, img, _, _ in OFFERS_SY]
     for s, name, c in SERVICES:
         rows.append(dict(k='', y=None, c=c, s=s, u='', n=name, t='', h=pages.get(name, ''), o='', v=0, st=0, sv=1))
     for n, name, img in PAPER_IST:
@@ -153,7 +165,9 @@ def product_codes(sku):
         _CODES = json.load(open(os.path.join(ROOT, 'data/codes_2027.json')))
     k, _ = _key(sku or '', _CODES)
     if not k:
-        n = (sku or '')[3:]   # مطبوعات إسطنبول ما إلها كود قديم
+        n = (sku or '')[3:]   # مطبوعات إسطنبول وعروض مخزن الشام ما إلها كود قديم
+        if any(sku == f'SY-{x[0]}' for x in OFFERS_SY):
+            return dict(codes=[sku], cols=[], centres=['SY'], sec='offers', stock=1)
         return dict(codes=[sku], cols=[], centres=['TR'], sec='paper', stock=0) if (sku or '')[:3] == 'TR-' and any(x[0] == n for x in PAPER_IST) else None
     o = _CODES[k]
     codes = [f'{c}-{o["sy"] if c == "SY" and o.get("sy") else o["n"]}' for c in o['c']]
