@@ -103,7 +103,7 @@ def moved(products):
     return {_path(a): by[n] for a, n in MERGED.items()}
 
 
-def products(root, categories):
+def products(root, categories, listed):
     codes = json.load(open(os.path.join(root, 'data/codes_2027.json'), encoding='utf-8'))
     extra = json.load(open(os.path.join(root, 'data/market_extra.json'), encoding='utf-8'))
     cats = {c['id']: c for c in categories}
@@ -144,6 +144,18 @@ def products(root, categories):
                         ('ما أقل كمية للطلب؟', 'تختلف حسب المقاس والورق، ونوضحها لك في عرض السعر.')]))
         out.append(_product(920000 + int(n), title, f'TR-{n}', [(f'/media/2027/01/paper-{img}.jpg', title)], cat, cats, desc, html, specs,
                             {'colours': [], 'kind': 'paper', 'ist': True}))
+    page = {p['sku']: p['path'] for p in listed}
+    taken = {x for o in codes.values() for x in (o['n'], o.get('sy'))}
+    for n, title, img, desc, parts in marketstore.OFFERS_SY:
+        if n in taken:
+            raise SystemExit(f'offer code already used in codes_2027.json: {n}')
+        rows = ''.join(f'<li><a href="{page[k]}">{t}</a></li>' for k, t in parts)
+        html = (f'<h2>محتويات الطقم</h2><ul>{rows}</ul>'
+                '<h2>الطباعة والتخصيص</h2><p>نضيف شعارك على كل قطعة بالطريقة الأنسب لخامتها. نرسل لك نموذج التصميم، ونبدأ التنفيذ بعد موافقتك.</p>'
+                + _faq([('هل الطقم متوفر الآن؟', 'نعم، كل قطعه موجودة في مخزن دمشق. نؤكد لك الكمية مع عرض السعر.'),
+                        ('هل يمكن تبديل قطعة؟', 'نعم، نبدّلها بقطعة أخرى من مخزن دمشق حسب المتوفر.')]))
+        out.append(_product(930000 + int(n), title, f'SY-{n}', [(f'/media/2027/01/offer-{img}.jpg', title)], 380, cats, desc, html, [],
+                            {'colours': [], 'kind': 'offers', 'offer_sy': True}))
     same = {}
     for p in out:
         same.setdefault(p['kind'], []).append(p['path'])

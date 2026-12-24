@@ -296,6 +296,35 @@ html[dir=ltr] .home .mdk-h2,html[dir=ltr] .home .mdk-agb h2,html[dir=ltr] .home 
   [dir=ltr] .home .mdk-team .mdk-person .who b,.home[dir=ltr] .mdk-team .mdk-person .who b{font-size:14.5px;white-space:nowrap}
 }
 
+/* ---------- إعلان هدايا رمضان 2027: كحلي بموج مدارك، وورقة التقويم بتعدّ لأول رمضان ---------- */
+.rmd{padding:0 0 var(--hx-pad)}
+.rmd-in{position:relative;overflow:hidden;width:min(1200px,calc(100% - 48px));margin-inline:auto;border-radius:var(--hx-r);background:#0D2348 url(/assets/brand/ramadan-waves.svg) center/100% 100% no-repeat;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center}
+.rmd-t{position:relative;z-index:2;padding:clamp(32px,4.6vw,60px);padding-inline-end:0}
+.home .rmd .rmd-k{color:#D1B22B;font-size:17px;font-weight:600;margin:0 0 14px}
+.home .rmd h2{color:#fff;font-size:clamp(28px,3.3vw,44px);line-height:1.35;font-weight:700;margin:0 0 16px;text-wrap:balance}
+html[dir=ltr] .home .rmd h2{line-height:1.18}
+.home .rmd .rmd-d{color:#CBD5EB;font-size:17px;line-height:1.8;margin:0 0 28px;max-width:26em}
+.home .rmd .rmd-b{display:inline-flex;align-items:center;min-height:50px;padding:0 28px;border-radius:999px;background:#fff;color:#0D2348;font-size:16px;font-weight:600;text-decoration:none;transition:background-color .2s ease,transform .16s var(--ease-out)}
+.home .rmd .rmd-b:hover{background:#E6ECFB}
+.home .rmd .rmd-b:active{transform:scale(.97)}
+.home .rmd .rmd-b:focus-visible{outline:2px solid #9DBBFF;outline-offset:3px}
+.rmd-p{position:relative}
+.rmd-p img{display:block;width:100%;height:auto}
+.rmd-l{position:absolute;z-index:2;right:5%;top:8%;width:136px;padding:0 0 12px;border-radius:3px;background:#F6F2E8;color:#0D2348;text-align:center;transform:rotate(-4deg);box-shadow:0 2px 3px rgba(3,8,22,.5),0 14px 28px rgba(3,8,22,.4)}
+html[dir=ltr] .rmd-l{width:148px}
+.rmd-l i{display:block;border-radius:3px 3px 0 0;background:#D1B22B;font-size:15px;line-height:30px;font-weight:600;font-style:normal}
+.rmd-l b{display:block;padding-top:10px;font-size:60px;line-height:1.05;font-weight:700}
+.rmd-l small{display:block;font-size:14px;line-height:1.5;font-weight:600}
+@media (max-width:860px){
+  .rmd-in{grid-template-columns:1fr;width:calc(100% - 32px);border-radius:22px;background-size:auto 60%;background-position:center bottom}
+  .rmd-t{padding:32px 24px 0}
+  .rmd-l{width:106px;padding-bottom:9px}
+  html[dir=ltr] .rmd-l{width:122px}
+  .rmd-l b{font-size:46px;padding-top:7px}
+  .rmd-l i{font-size:13px;line-height:26px}
+  .rmd-l small{font-size:12.5px}
+}
+
 /* ---------- الختام: دعوة للتواصل بلون الزر، والأرقام قائمة بلا بطاقات ---------- */
 .home .mdk-cta{padding:0 0 var(--hx-pad);background:none}
 .home .mdk-cta-band{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);padding:clamp(40px,6vw,92px);border-radius:var(--hx-r);background:#3263DB}

@@ -266,6 +266,8 @@
     if (m === 'intl' && cs.indexOf('TR') >= 0 && (x.s === 'paper' || x.s === 'textile' || x.s === 'offers')) return ['TR'];
     if (m !== 'intl') {
       if (x.s === 'signs' && m !== 'sy') return [];
+      // عروض مخزن دمشق لسوق سوريا بس (عمار 24 ك1)
+      if (x.s === 'offers' && m !== 'sy' && cs.join() === 'SY') return [];
       // الملابس (عمار 23 ك1): بسوريا مركز دمشق بس، وبالأسواق يلي بتخدمها إسطنبول إسطنبول بس
       // وباقات المطبوعات بالعروض متلها (كودها بالمركزين)، وباقات الهدايا من إسطنبول لأنو قطعها هونيك (عمار 24 ك1)
       if (x.s === 'paper' || x.s === 'textile' || (x.s === 'offers' && cs.length > 1)) s = m === 'sy' ? ['SY'] : ['TR'];
@@ -310,7 +312,7 @@
     }
     if (st.org === 'a') a = a.filter(local);
     if (st.org === 'b') a = a.filter(function (x) { return !local(x); });
-    return a.sort(function (x, y) { return (local(y) - local(x)) || ((y.t ? 1 : 0) - (x.t ? 1 : 0)) || (x.k > y.k ? 1 : -1); });
+    return a.sort(function (x, y) { return (local(y) - local(x)) || (st.sec === 'offers' ? (y.st || 0) - (x.st || 0) : 0) || ((y.t ? 1 : 0) - (x.t ? 1 : 0)) || (x.k > y.k ? 1 : -1); });
   }
   function wa(x) {
     var c = code(x, main(x));

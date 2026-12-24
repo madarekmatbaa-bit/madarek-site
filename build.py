@@ -325,7 +325,7 @@ def minify_css(css):
 # ---------------------------------------------------------------- catalog model
 desksets.apply(catalog)
 # صفحة لكل صنف مخزن وخدمة (lib/stock.py)
-catalog['products'] += stock.products(ROOT, catalog['categories'])
+catalog['products'] += stock.products(ROOT, catalog['categories'], catalog['products'])
 cats = {c['id']: c for c in catalog['categories']}
 kids = {}
 for c in catalog['categories']:
@@ -535,13 +535,13 @@ env.globals['ico'] = ico
 env.globals['show_prices'] = SHOW_PRICES
 env.globals['desk_catalogue'] = desksets.CATALOGUE
 
-# صورة كل قسم. صور من روح كل قسم (نماذج) بتجي بعد ما يشوفها عمار، و«مطاعم» بطاقة «قريباً» بلا صورة
-SEC_PIC = {'offers': '10/md-of-0004', 'gifts': '12/section-gifts', 'flags': '12/section-flags', 'signs': '10/md-tr-3-0026-b', 'paper': '12/section-paper',
-           'textile': '12/section-textiles', 'awards': '12/section-awards'}
+# صورة كل قسم: صور منتجاتنا الحقيقية مرتّبة على ورق مدارك (نماذجها اعتمدها عمار 24 ك1 2026). اللوحات من تصميمنا لحد ما تجي صور شغل حقيقي،
+# و«مطاعم» بطاقة «قريباً» بلا صورة
+SEC_PIC = {s: f'/media/2027/01/sec-{s}.jpg' for s in ('offers', 'gifts', 'flags', 'signs', 'paper', 'textile', 'awards')}
 
 
 def sec_pic(sec):
-    return background.apply(f'/media/2026/{SEC_PIC[sec]}.jpg') if SEC_PIC.get(sec) else ''
+    return SEC_PIC.get(sec, '')
 
 
 CONTACTS = [{'market': 'المبيعات وخدمة العملاء', 'person': 'المبيعات وخدمة العملاء', 'phone': PHONE_SALES, 'wa': WA_SALES}]
@@ -803,6 +803,15 @@ def sections_html(head=''):
     return env.get_template('partials/sections.html').render(rows=rows, head=head)
 
 
+# إعلان هدايا رمضان. أول رمضان 1448 بالحساب 8 شباط 2027 (الرؤية ممكن تفرق يوم)، والإعلان بيختفي لحاله بعد العيد
+RAMADAN = ('2027-02-08', '2027-03-10')
+
+
+def home_ramadan():
+    gifts = next(it['path'] for it in nav['cat_nav'] if it['sec'] == 'gifts')
+    return env.get_template('partials/ramadan.html').render(start=RAMADAN[0], until=RAMADAN[1], gifts=gifts)
+
+
 def home_cats(html):
     """The heading of the old category cards stays; the cards give their place to the photo tiles."""
     s = BeautifulSoup(html, 'html.parser')
@@ -817,7 +826,7 @@ def home_cats(html):
 #     where we deliver, the team and the contacts;
 #   - the look is in assets/css/home.css. Words, headings and links are the same as before.
 # «أكثر من مطبعة» (why) انشال من الرئيسية (خطة عمار 24 ك1 2026: الرئيسية أقصر وبلا تكرار): نقاطه الأربعة نفسها بـ«المراحل» و«ننتج حيث الأفضل»
-HOME_ORDER = ['story', 'cats', 'ptabs', 'works', 'process', 'markets', 'team', 'cta', 'seo']
+HOME_ORDER = ['story', 'cats', 'ramadan', 'ptabs', 'works', 'process', 'markets', 'team', 'cta', 'seo']
 HOME_KEYS = [('story', 'class="mdk-story"'), ('cats', 'class="mdk-cats"'),
              ('ptabs', 'class="mdk mdk-ptabs"'), ('why', 'mdk-why2'), ('process', 'mdk-process'), ('markets', 'class="mdk mdk-sec mdk-markets"'),
              ('team', 'mdk-team'), ('seo', 'class="mdk-seo'), ('cta', 'class="mdk-cta-band"')]
@@ -954,6 +963,7 @@ def home_redesign(parts):
             raise SystemExit('home: a part of the page has no place in the new order: ' + p[:120].replace('\n', ' '))
         found[key] = p
     found['works'] = home_works_html()
+    found['ramadan'] = home_ramadan()
     missing = [k for k in HOME_ORDER if k not in found]
     if missing:
         raise SystemExit(f'home: parts missing from the page: {missing}')
