@@ -449,7 +449,6 @@ body .mdk-markets .mdk-eyebrow,body .mdk-cta-band .mdk-eyebrow{color:var(--md-go
 .mdk-btn{border-radius:999px}
 .mdk-btn:hover{transform:none;box-shadow:none}
 .mdk-btn-primary:hover{background:var(--action)}
-.mdk-dl-btn:hover{transform:none}
 
 /* room for the night-mode button beside the search on mid-size screens */
 @media (max-width:1400px){
@@ -551,10 +550,6 @@ body .mdk-markets .mdk-eyebrow,body .mdk-cta-band .mdk-eyebrow{color:var(--md-go
 @media (prefers-reduced-motion:no-preference){
 .rv-on .rv{opacity:0;transform:translate3d(0,22px,0)}
 .rv-on .rv.rv-in{opacity:1;transform:none;transition:opacity .6s var(--ease-out) var(--rv-d,0ms),transform .8s var(--ease-out) var(--rv-d,0ms)}
-.rv-on .agb.rv .agb-img img{opacity:0;transform:translate3d(-28px,18px,0) rotate(-5deg)}
-.rv-on .agb.rv .agb-img .i2{transform:translate3d(24px,-14px,0) rotate(6deg)}
-.rv-on .agb.rv-in .agb-img img{opacity:1;transform:none;transition:opacity .7s var(--ease-out) .2s,transform 1s var(--ease-out) .2s}
-.rv-on .agb.rv-in .agb-img .i2{transition-delay:.32s}
 .rv-on .mdk-waves.rv-draw path{stroke-dasharray:1;stroke-dashoffset:1}
 .rv-on .mdk-waves.rv-draw.rv-in path{stroke-dashoffset:0;transition:stroke-dashoffset 2.4s cubic-bezier(.77,0,.175,1) var(--rv-d,0ms)}
 .mdk-markets .mdk-waves{animation:mdk-drift 22s ease-in-out infinite alternate}

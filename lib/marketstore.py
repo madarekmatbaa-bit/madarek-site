@@ -26,6 +26,10 @@ SUBS = [('vip', 'علب وأطقم VIP'), ('desk', 'أطقم مكاتب'), ('pen
         ('bag', 'حقائب'), ('office', 'مستلزمات مكتب'), ('misc', 'منوّعات')]
 # قسم إلو أسواق معيّنة بس (store.js allowed): بالقائمة الجانبية ما بيطلع بغيرها
 SEC_MARKETS = {'signs': 'sy intl'}
+# أقسام «قريباً» (متل SOON بـ store.js): المطاعم، والدروع لحد ما تجي منتجاتها وصورها (عمار 24 ك1 2026)
+SOON_SECS = ('food', 'awards')
+# أكياس الكرتون يلي بتنباع لليبيا (عمار 24 ك1 2026): المقاسات والمواصفات من طلبيات ت1 لـ ك1، وصفحتها بـ stock.BAG
+BAG = ('9041', 'أكياس كرتون فاخرة', '/media/2027/01/bag-satin.jpg')
 # خدمات بتنعمل بدمشق وما إلها منتج بالموقع لسا (صورها لسا ما وصلت). الأكواب والمحارم من تركيا (عمار 23 ك1).
 SERVICES = [('signs', 'فلكس مطبوع لكل المقاسات', 'SY'), ('signs', 'فينيل لاصق للواجهات والسيارات', 'SY'), ('signs', 'فلكس عاكس', 'SY'),
             ('signs', 'كانفاس مشدود على إطار', 'SY'), ('signs', 'طباعة UV على الخشب والأكريليك والمعدن', 'SY'),
@@ -34,7 +38,7 @@ SERVICES = [('signs', 'فلكس مطبوع لكل المقاسات', 'SY'), ('si
             ('food', 'محارم ناشفة بشعاركم', 'TR'), ('food', 'محارم مبللة بشعاركم', 'TR'),
             ('textile', 'فيست عاكس بشعاركم', 'SY'), ('textile', 'بترية مطرّزة', 'SY')]
 # مطبوعات منعملها بإسطنبول (أكوادها بالبوابة) وما إلها صفحة منتج بالموقع: بتطلع بكل الأسواق يلي ورقياتها من إسطنبول (عمار 24 ك1).
-PAPER_IST = [('8027', 'فلاير إعلاني', 'flyer'), ('8031', 'بطاقات دعوة', 'invitation'), ('8033', 'بوستر', 'poster'), ('8063', 'مغناطيس دعائي', 'magnet'),
+PAPER_IST = [('8027', 'فلاير إعلاني', 'flyer-2'), ('8031', 'بطاقات دعوة', 'invitation-2'), ('8033', 'بوستر', 'poster'), ('8063', 'مغناطيس دعائي', 'magnet'),
              ('8034', 'تقويم حائط', 'wall-calendar'), ('8035', 'تقويم مكتبي', 'desk-calendar')]
 
 # عروض من مخزن الشام (عمار 24 ك1 2026: «إذا بدك عروض من سوريا»، واعتمد التلاتة): كل قطع الطقم موجودة بالمخزن، بلا أسعار. بتطلع بسوريا والدولي.
@@ -113,6 +117,8 @@ def store_rows(products, thumb_of):
     pages = {p['name']: p['path'] for p in products if p.get('service') or p.get('ist') or p.get('offer_sy')}
     rows[:0] = [dict(k=n, y=None, c='SY', s='offers', u='', n=name, t=thumb_of(f'/media/2027/01/offer-{img}.jpg'), h=pages[name], o='', v=0, st=1, cl=[])
                 for n, name, img, _, _ in OFFERS_SY]
+    n, name, img = BAG
+    rows.append(dict(k=n, y=None, c='SY,TR', s='paper', u='', n=name, t=thumb_of(img), h=pages[name], o='', v=0, st=0, cl=[]))
     for s, name, c in SERVICES:
         rows.append(dict(k='', y=None, c=c, s=s, u='', n=name, t='', h=pages.get(name, ''), o='', v=0, st=0, sv=1))
     for n, name, img in PAPER_IST:
@@ -173,6 +179,8 @@ def product_codes(sku):
         n = (sku or '')[3:]   # مطبوعات إسطنبول وعروض مخزن الشام ما إلها كود قديم
         if any(sku == f'SY-{x[0]}' for x in OFFERS_SY):
             return dict(codes=[sku], cols=[], centres=['SY'], sec='offers', stock=1)
+        if n == BAG[0]:
+            return dict(codes=[f'SY-{n}', f'TR-{n}'], cols=[], centres=['SY', 'TR'], sec='paper', stock=0)
         return dict(codes=[sku], cols=[], centres=['TR'], sec='paper', stock=0) if (sku or '')[:3] == 'TR-' and any(x[0] == n for x in PAPER_IST) else None
     o = _CODES[k]
     codes = [f'{c}-{o["sy"] if c == "SY" and o.get("sy") else o["n"]}' for c in o['c']]

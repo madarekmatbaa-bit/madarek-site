@@ -32,7 +32,7 @@ html[dir=ltr]{--font:"MdkLatinX","MdkLatin","IBM Plex Sans Arabic",system-ui,-ap
 html[dir=ltr] body{direction:ltr}
 html[dir=ltr] .m-logo img{height:34px;width:auto}
 html[dir=ltr] .mnav-top img{height:28px;width:auto}
-html[dir=ltr] .mdk-subnav,html[dir=ltr] .mdk-lbar,html[dir=ltr] .mdk-dl-btn small{direction:ltr}
+html[dir=ltr] .mdk-lbar{direction:ltr}
 
 html[dir=ltr] .md-table th,html[dir=ltr] .md-ptable th,html[dir=ltr] .mdk-step .n{text-align:left}
 html[dir=ltr] .mdk-tl b{text-align:left}

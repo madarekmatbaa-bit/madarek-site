@@ -43,6 +43,9 @@ export async function onRequest(context) {
       const url = new URL(context.request.url);
       let path = decodeURIComponent(url.pathname);
       if (!path.endsWith('/')) path += '/';
+      // صفحة من قائمة قصرت (page/30): بترجع لأول القائمة
+      const paged = path.match(/^(\/.+\/)(?:page|sayfa)\/\d+\/$/);
+      if (paged) return Response.redirect(new URL(paged[1], url.origin).toString(), 301);
       const list = await context.env.ASSETS.fetch(new URL('/data/moved.json', url.origin));
       const to = list.ok ? (await list.json())[path] : null;
       if (to) return Response.redirect(new URL(to, url.origin).toString(), 301);

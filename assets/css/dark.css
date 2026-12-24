@@ -43,7 +43,6 @@ html[data-theme=dark] [style*="color:#0D244C"]{color:var(--heading)!important}
 /* the longer English/Turkish logo leaves no room on small phones: there the button lives in the menu only */
 @media (max-width:400px){html[dir=ltr] .m-tools .m-theme-btn{display:none}}
 /* light labels that sit on gold or on a selected pill */
-html[data-theme=dark] .agb-tag{color:#0D244C}
 html[data-theme=dark] .m-sub-txt small{color:#fff}
 
 /* the one-time question for devices set to night */

@@ -124,10 +124,6 @@ bdi{unicode-bidi:isolate}
 .mdk-box p{margin:0;line-height:1.85}
 .mdk-box a{color:var(--heading);font-weight:600}
 /* footer */
-.mdk-social{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.mdk-social a{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center}
-.mdk-social a:hover{background:var(--md-blue);border-color:var(--md-blue)}
-.mdk-social svg{width:17px;height:17px;fill:currentColor}
 
 @media (max-width:1024px){
 
@@ -155,18 +151,7 @@ bdi{unicode-bidi:isolate}
 .mdk-step .n{text-align:right}
 
 /* downloads band */
-.mdk-dl{background:var(--bg);padding:40px 0 0}
-.mdk-dl-in{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:var(--surface-2);border-radius:22px;padding:28px 32px;position:relative;overflow:hidden}
-.mdk-dl-txt h3{font-size:22px;font-weight:700;color:var(--heading);margin:8px 0 6px}
-.mdk-dl-txt p{margin:0;font-size:15px}
-.mdk-dl-btns{display:flex;gap:12px;flex-wrap:wrap}
-.mdk-dl-btn{display:flex;align-items:center;gap:12px;background:var(--bg);border:1.5px solid var(--l-navy);color:var(--heading)!important;border-radius:16px;padding:12px 20px;transition:transform .15s,box-shadow .15s}
-.mdk-dl-btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(13,36,76,.14)}
-.mdk-dl-btn svg{width:22px;height:22px;flex:none}
-.mdk-dl-btn b{display:block;font-size:15px;line-height:1.3}
-.mdk-dl-btn small{display:block;font-size:12.5px;opacity:.7;direction:rtl}
-.mdk-dl-primary{background:var(--btn-navy);color:#fff!important}
-@media (max-width:640px){.mdk-dl-in{padding:22px 18px}.mdk-dl-btn{width:100%}}
+@media (max-width:640px){}
 
 /* product prices */
 .md-ptable{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--lx-dcd8d1);border-radius:12px;overflow:hidden;margin:6px 0 14px;font-size:14px}
@@ -199,7 +184,7 @@ body .mdk-split>div>p,body .mdk-wrap>p:not([class]){font-size:15px;line-height:1
 body .term-description p,body .term-description li{font-size:15px;line-height:1.9}
 
 /* عناوين متوازنة بلا كلمة يتيمة */
-body .mdk-h2,body .mdk-page-hero h1,body .ms-ch h1,body .ms-ch h2,body .mdk-cta-band h2,body .mdk-agb h2{text-wrap:balance}
+body .mdk-h2,body .mdk-page-hero h1,body .ms-ch h1,body .ms-ch h2,body .mdk-cta-band h2{text-wrap:balance}
 body .mdk-lead,body .mdk-page-hero p,body .ms-ch p{text-wrap:pretty}
 
 /* ---------- الحاوية والأقسام ---------- */
@@ -226,21 +211,8 @@ body .ms-cats a{font-size:13px;padding:6px 13px}
 body .ms-stats b{font-size:24px}
 
 /* أجندة 2027 */
-body .mdk-agb{padding:40px 0 8px}
-body .mdk-agb .agb{padding:44px 52px;gap:40px}
-body .mdk-agb h2{font-size:clamp(22px,2.2vw,28px)}
-body .mdk-agb p{font-size:14.5px}
-body .mdk-agb .agb-price b{font-size:24px}
-body .mdk-agb .agb-cta{font-size:14px;padding:11px 20px}
-body .mdk-agb .agb-img{height:250px}
 
 /* شريط التحميلات */
-body .mdk-dl{padding-top:56px}
-body .mdk-dl-in{padding:32px 40px}
-body .mdk-dl-txt h3{font-size:18px}
-body .mdk-dl-txt p{font-size:14px}
-body .mdk-dl-btn b{font-size:14px}
-body .mdk-dl-btn small{font-size:12px}
 
 /* الأقسام (بطاقات) */
 body .mdk-cats{gap:24px}
@@ -361,8 +333,6 @@ body .mdk-g .g-tags span{background:var(--bg);border:1px solid var(--gl,var(--lx
   
 }
 @media (max-width:860px){
-  body .mdk-agb .agb{padding:28px 22px;gap:20px}
-  body .mdk-agb .agb-img{height:210px}
 }
 @media (max-width:640px){
   body .mdk-wrap{padding:0 22px}
@@ -391,8 +361,6 @@ body .mdk-g .g-tags span{background:var(--bg);border:1px solid var(--gl,var(--lx
   body .mdk-g .g-card{padding:24px 22px}
   body .mdk-g .g-mk h3{font-size:18px}
   body .mdk-g .g-grid{gap:16px}
-  body .mdk-dl-in{padding:24px 20px}
-  body .mdk-dl-txt h3{font-size:16.5px}
   
   body .mdk-seo-col{padding:24px}
   body .mdk-team .mdk-people{gap:12px}
@@ -403,8 +371,7 @@ body .mdk-g .g-tags span{background:var(--bg);border:1px solid var(--gl,var(--lx
 
 /* ---- mdk-mnav-css ---- */
 @media (max-width:1024px){@keyframes mdkTap{0%{transform:scale(1)}40%{transform:scale(.82)}100%{transform:scale(1)}}}
-/* ---- mdk-subnav-css ---- */
-.mdk-subnav{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:14px;width:100%;max-width:100%;flex:0 0 100%;direction:rtl}@media (max-width:767px){.mdk-subnav{align-items:stretch;gap:8px;margin-top:10px}}
+/* ---- mdk-subnav-css ---- */@media (max-width:767px){}
 /* 26-10-2026 (أدرك، بموافقة عمار): طي النصوص الطويلة بدل حذفها، النص بيضل بالصفحة لجوجل */
 .mdk-fold{position:relative;overflow:hidden;transition:max-height .5s cubic-bezier(.2,.8,.2,1)}
 .mdk-fold.is-folded:after{content:"";position:absolute;inset:auto 0 0 0;height:140px;background:linear-gradient(transparent,var(--mdk-fold-bg,var(--bg)) 85%);pointer-events:none}
@@ -416,7 +383,6 @@ body .mdk-g .g-tags span{background:var(--bg);border:1px solid var(--gl,var(--lx
 .mdk-qa{border-top:1px solid var(--la-12)}
 .mdk-qa:last-of-type{border-bottom:1px solid var(--la-12)}
 .mdk-qa>h3{margin:0!important}
-body .mdk-qa>h3:not(.mdk-x){font-size:16.5px;line-height:1.55}
 body .mdk-qa-a p{font-size:15px;line-height:1.9}
 .mdk-qa-q{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;background:none;border:0;color:var(--heading);font:inherit;font-weight:700;text-align:start;cursor:pointer;min-height:44px}
 .mdk-qa-q:after{content:"";flex:none;width:9px;height:9px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-3px) rotate(45deg);transition:transform .3s cubic-bezier(.2,.8,.2,1);opacity:.6}

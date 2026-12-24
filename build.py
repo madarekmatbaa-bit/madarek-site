@@ -357,6 +357,10 @@ for c in catalog['categories']:
     ds = descendants(c['id'])
     # pinned products (data/sales_rank.json) open each category page together, in their order
     cat_products[c['id']] = ranking.pin_block([p for p in products if set(p['cats']) & ds])
+# قسم الورقيات بيبلّش بالأكياس وبعدها المطبوعات، والصناديق بآخره (عمار 24 ك1 2026: «خلي المطبوعات الورقية والأكياس ظاهرة بالأول»)
+_paper = lambda p: 2 if re.match('صندوق|علبة|حقيبة', p['name']) else 0 if re.match('أكياس|الأكياس', p['name']) else 1
+for _cid in (75, 328):
+    cat_products[_cid].sort(key=_paper)
 cat_count = {cid: len(v) for cid, v in cat_products.items()}
 
 
@@ -447,7 +451,9 @@ def name_nav(items):
 
 name_nav(nav['cat_nav'])
 for _it in nav['cat_nav']:
-    _it.update(mkts=marketstore.SEC_MARKETS.get(_it.get('sec')), soon=_it.get('sec') == 'food')
+    _it.update(mkts=marketstore.SEC_MARKETS.get(_it.get('sec')), soon=_it.get('sec') in marketstore.SOON_SECS)
+    if _it['soon']:   # بلا صفحات قسم بالقوائم: بتفتح بطاقة «قريباً» بالمتجر، وصفحات منتجاتها القديمة بتضل
+        _it.update(path=f"/shop/?sec={_it['sec']}", children=[])
     for _c in _it.get('children', []):   # مطبوعات المطاعم صارت بقسمها «قريباً»، فما بتطلع تحت الورقيات بالقائمة الجانبية
         _c['off_menu'] = _c['path'].endswith('/paper-restaurant/')
 if [i.get('sec') for i in nav['cat_nav']] != [k for k, _, _ in marketstore.SECS]:
@@ -536,10 +542,8 @@ env.globals['show_prices'] = SHOW_PRICES
 env.globals['desk_catalogue'] = desksets.CATALOGUE
 
 # صورة كل قسم: صور منتجاتنا الحقيقية مرتّبة على ورق مدارك (نماذجها اعتمدها عمار 24 ك1 2026). اللوحات من تصميمنا لحد ما تجي صور شغل حقيقي،
-# و«مطاعم» بطاقة «قريباً» بلا صورة
+# و«مطاعم» و«دروع» بطاقة «قريباً» بلا صورة
 SEC_PIC = {s: f'/media/2027/01/sec-{s}.jpg' for s in ('offers', 'gifts', 'flags', 'signs', 'paper', 'textile')}
-# الدروع (عمار 24 ك1: «الدروع ما واضحين»): درع خشب وكريستال وميدالية كاملين بشعارنا، بدل صورة درع مقصوصة. اسم جديد لأن الصور بتنحفظ شهر بالمتصفح
-SEC_PIC['awards'] = '/media/2027/01/sec-awards-2.jpg'
 
 
 def sec_pic(sec):
@@ -559,7 +563,7 @@ def mega_model():
                     for k in items if cat_count.get(cat_by_path[k['path']]['id'], 0)]
         sec = it['sec']
         img = sec_pic(sec)
-        soon = sec == 'food'
+        soon = sec in marketstore.SOON_SECS
         children = kids(it.get('children', []))
         if not c:
             children = [{'name': n, 'path': it['path'], 'sec': sec, 'sub': None, 'children': []} for s, n, _ in marketstore.SERVICES if s == sec]
@@ -794,8 +798,8 @@ def sections_html(head=''):
     rows = []
     for it in nav['cat_nav']:
         sec, c = it['sec'], cat_by_path.get(it['path'])
-        row = {'name': it['name'], 'path': it['path'], 'sec': sec, 'ar_only': not c, 'soon': sec == 'food', 'pic': None,
-               'count': ar_count(len(nav_products(it))) if c else ('قريباً' if sec == 'food' else 'خدمات طباعة في دمشق')}
+        row = {'name': it['name'], 'path': it['path'], 'sec': sec, 'ar_only': not c, 'soon': sec in marketstore.SOON_SECS, 'pic': None,
+               'count': ar_count(len(nav_products(it))) if c else ('قريباً' if sec in marketstore.SOON_SECS else 'خدمات طباعة في دمشق')}
         if SEC_PIC.get(sec):
             src = sec_pic(sec)
             if not os.path.exists(images._file(src)):
@@ -1163,7 +1167,7 @@ def top_cats(current):
     out = []
     for it in nav['cat_nav']:
         c = cat_by_path.get(it['path'])
-        out.append({'name': it['name'], 'path': it['path'], 'sec': it['sec'], 'ar_only': not c, 'count': len(nav_products(it)) if c else ('قريباً' if it['sec'] == 'food' else ''),
+        out.append({'name': it['name'], 'path': it['path'], 'sec': it['sec'], 'ar_only': not c, 'count': len(nav_products(it)) if c else ('قريباً' if it['sec'] in marketstore.SOON_SECS else ''),
                     'current': bool(current and it['path'] == current['path']),
                     'ancestor': bool(current and it['path'] in chain and it['path'] != current['path'])})
     return out
@@ -1294,10 +1298,11 @@ def product_model(p, idx):
         'prev': {'name': prev['name'], 'path': prev['path']} if prev else None,
         'next': {'name': nxt['name'], 'path': nxt['path']} if nxt else None,
         'back': cats[pc]['path'] if pc else '/shop/',
-        'tabs': [dict(t, html=clean_specs(t['html']) if t['id'] == 'specs' else homepage.fold_product(relink(t['html'])),
+        'tabs': [dict(t, html=clean_specs(t['html'], {r['label'].rstrip(':') for r in p.get('form') or []}) if t['id'] == 'specs' else homepage.fold_product(pdpcopy.lean(relink(t['html']), p['short'])),
                       title={'معلومات إضافية': 'المواصفات'}.get(t['title'], t['title'])) for t in p['tabs']],
         'form': None, 'sel': None,
     }
+    m['tabs'] = [t for t in m['tabs'] if t['html']]
     url = SITE + p['path']
     codes = (m['code27'] or {}).get('codes') or ([p['sku']] if p.get('sku') else [])
     if variable:
@@ -1354,6 +1359,10 @@ def product_model(p, idx):
 _SHORT_OFF = ('.md-code', '.md-quote', '.md-hint', '.md-ptable')
 
 
+# الأوزان المؤكدة بس، بالغرام حسب رقم 2027 (عمار 24 ك1: «رفع أوزان كمان ومعلومات»). التقديرات ما بتطلع للزبون
+WEIGHTS = J('data/weights.json')
+
+
 def buy_box(p, m):
     """صندوق الشراء بصفحة المنتج (خطة عمار 24 ك1): الاسم بلا كود، المواصفات بجدول، والمدة حسب مركز التنفيذ."""
     s = BeautifulSoup(m['short'] or '', 'html.parser')
@@ -1375,14 +1384,17 @@ def buy_box(p, m):
             ul.decompose()
     cd = m['code27'] or {}
     centres = [p['service']] if p.get('service') else cd.get('centres') or []
+    g = WEIGHTS.get(((cd.get('codes') or [''])[0].split('-') + [''])[1])
+    if g and not any('وزن' in x[0] for x in specs):
+        specs.append(('الوزن', f'{g / 1000:.1f} كغ' if g >= 1000 else f'{g} غرام'))
     qty = any('كمية' in r['label'] or 'العدد' in r['label'] for r in (m['form'] or []))
     return {'title': marketstore.bare(m['name']), 'short': str(s).strip(), 'specs': specs, 'centres': centres, 'colours': p.get('colours') or [],
             'sec': p.get('sec') or cd.get('sec') or '', 'stock': cd.get('stock', 0), 'has_qty': qty, 'service': bool(p.get('service')),
             'crumbs': [(marketstore.bare(c[0]), c[1]) for c in m['crumbs']]}
 
 
-def clean_specs(html):
-    """Attribute table -> label + value chips."""
+def clean_specs(html, asked=()):
+    """Attribute table -> label + value chips. A row the buyer already picks from the option buttons (asked) is left out."""
     s = BeautifulSoup(html, 'html.parser')
     rows = []
     for tr in s.select('tr'):
@@ -1393,6 +1405,9 @@ def clean_specs(html):
         rows.append((th.get_text(' ', strip=True), vals))
     if not rows:
         return html
+    rows = [r for r in rows if r[0].rstrip(':') not in asked]
+    if not rows:
+        return ''
     out = ['<dl class="m-specs">']
     for lab, vals in rows:
         out.append(f'<div><dt>{H.escape(lab)}</dt><dd>' + ''.join(f'<span>{H.escape(v)}</span>' for v in vals) + '</dd></div>')
@@ -1772,7 +1787,7 @@ def build_feeds():
     def item(p, gid, google):
         imgs = [SITE + images.local_url(i['src']) for i in p['images']]
         pc = primary_cat(p)
-        desc = BeautifulSoup(p['short'] or p['description'] or '', 'html.parser').get_text(' ', strip=True) or p['name']
+        desc = BeautifulSoup(p['short'] or p.get('description') or '', 'html.parser').get_text(' ', strip=True) or p['name']
         price = low_price(p)
         if price is None:
             return ''

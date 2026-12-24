@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "partials/card.html" import card %}
+{% block head %}{% if store %}<link rel="preload" as="fetch" href="/data/store.json" crossorigin="anonymous" data-only="ar">{% endif %}{% endblock %}
 {% block main %}
 <div class="m-wrap m-cat">
   <nav class="m-crumbs" aria-label="مسار التنقل"><ol>{% for c in crumbs %}{% if not loop.last %}<li><a href="{{ c[1] }}">{{ c[0] }}</a></li>{% else %}<li aria-current="page">{{ c[0] }}</li>{% endif %}{% endfor %}</ol></nav>
@@ -31,7 +32,7 @@
   </div>
   {% if items %}
   <div class="m-grid" id="grid" data-cat="{{ cat_id or '' }}" data-total="{{ total }}" data-page="{{ page }}" data-per="{{ per_page }}">
-  {% for p in items %}{{ card(p, eager=loop.index <= 4) }}
+  {% for p in items %}{{ card(p, eager=loop.index <= 4 and not store) }}
   {% endfor %}</div>
   {% if pages > 1 %}<div class="m-more">{% if page < pages %}<a class="m-btn m-btn-line" id="more" href="{{ page_url(page+1) }}" rel="nofollow">تصفح المزيد من المنتجات</a>{% endif %}</div>
   <nav class="m-pager js-hide" aria-label="صفحات المنتجات"><ul>{% for n in range(1, pages+1) %}<li>{% if n == page %}<span aria-current="page">{{ n }}</span>{% else %}<a href="{{ page_url(n) }}">{{ n }}</a>{% endif %}</li>{% endfor %}</ul></nav>{% endif %}

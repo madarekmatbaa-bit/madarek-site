@@ -14,11 +14,11 @@
 .mk-list button[aria-pressed=true]{border-color:var(--heading);box-shadow:inset 0 0 0 1px var(--heading)}
 .mk-list .mk-flag{width:30px;height:30px}
 .has-store .is-shop .m-rail:not(.ms-secs),.has-store .is-shop .m-toolbar,.has-store .is-shop #grid,.has-store .is-shop .m-more,.has-store .is-shop .m-pager,.has-store .is-shop .sc{display:none}
+/* القائمة العادية (بلا JS) مخفية من أول لحظة: كانت بتنزّل صورها وبعدها بتختفي. وإذا بيانات المتجر ما وصلت بترجع (no-store) */
+.js:not(.no-store) #mstore~:is(.sc,.m-rail,.m-toolbar,#grid,.m-more,.m-pager){display:none}
+.js:not(.no-store) #mstore[hidden]{display:block;min-height:300vh}
 .ms[hidden]{display:none}
 .ms{margin:8px 0 40px}
-.ms-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px}
-.ms-where b{display:block;font-size:22px;color:var(--heading)}
-.ms-where span{color:var(--text-2);font-size:15px}
 .ms-secs{position:relative;margin-bottom:10px}
 .ms-subs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px}
 .ms-subs[hidden],.ms-fl[hidden]{display:none}
@@ -53,8 +53,6 @@
 .ms-v{font-size:12px;color:var(--text-3)}
 .ms-org{font-size:13px}
 .ms-body .ms-org{display:flex;align-items:center;gap:7px;margin-top:auto;padding-top:6px;color:var(--text-2)}
-.ms-dot{width:9px;height:9px;border-radius:50%;background:var(--t-blue);flex:none}
-.ms-dot.is-ly{background:#1f9d55}
 .ms-flag{display:inline-flex;width:18px;height:12px;flex:none;border-radius:2px;overflow:hidden}
 .m-card-org{display:flex;align-items:center;gap:7px;margin:auto 0 0;padding-top:6px;font-size:13px;line-height:1.5;color:var(--text-2);min-height:26px}
 .m-card-price+.m-card-org{margin-top:0}
@@ -126,6 +124,11 @@ html.has-store .m-cat-head .m-lead,html.has-store .m-cat-head .m-cat-cta,html.ha
 html.has-store .m-cat-head{margin:0;padding:0;min-height:0;border:0}
 html.has-store .m-cat-head h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 html.has-store .m-cat-head::after,html.has-store .m-cat-head h1::after{display:none}
+/* من أول لحظة، حتى ما ينزاح المتجر لفوق لما توصل بياناته */
+html.js:not(.no-store) .m-cat:has(> #mstore) .m-cat-head .m-lead,html.js:not(.no-store) .m-cat:has(> #mstore) .m-cat-head .m-cat-cta,html.js:not(.no-store) .m-cat:has(> #mstore) > .m-crumbs{display:none}
+html.js:not(.no-store) .m-cat:has(> #mstore) .m-cat-head{margin:0;padding:0;min-height:0;border:0}
+html.js:not(.no-store) .m-cat:has(> #mstore) .m-cat-head h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html.js:not(.no-store) .m-cat:has(> #mstore) .m-cat-head::after,html.js:not(.no-store) .m-cat:has(> #mstore) .m-cat-head h1::after{display:none}
 
 /* مربع «مطاعم ومقاهي» بالأقسام: نفس ورقة «قريباً» بلا حركة */
 .sc-t.is-soon .sc-pic{position:relative;display:grid;place-items:center;background:var(--surface)}
