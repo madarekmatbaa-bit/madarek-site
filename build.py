@@ -452,8 +452,8 @@ def name_nav(items):
 name_nav(nav['cat_nav'])
 for _it in nav['cat_nav']:
     _it.update(mkts=marketstore.SEC_MARKETS.get(_it.get('sec')), soon=_it.get('sec') in marketstore.SOON_SECS)
-    if _it['soon']:   # بلا صفحات قسم بالقوائم: بتفتح بطاقة «قريباً» بالمتجر، وصفحات منتجاتها القديمة بتضل
-        _it.update(path=f"/shop/?sec={_it['sec']}", children=[])
+    if _it['soon']:   # بلا أقسام فرعية بالقائمة. الرابط بيضل على صفحة القسم (الدروع أولى بجوجل)، وstore.js بتفتح بطاقة «قريباً»
+        _it['children'] = []
     for _c in _it.get('children', []):   # مطبوعات المطاعم صارت بقسمها «قريباً»، فما بتطلع تحت الورقيات بالقائمة الجانبية
         _c['off_menu'] = _c['path'].endswith('/paper-restaurant/')
 if [i.get('sec') for i in nav['cat_nav']] != [k for k, _, _ in marketstore.SECS]:
