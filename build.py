@@ -357,10 +357,6 @@ for c in catalog['categories']:
     ds = descendants(c['id'])
     # pinned products (data/sales_rank.json) open each category page together, in their order
     cat_products[c['id']] = ranking.pin_block([p for p in products if set(p['cats']) & ds])
-# قسم الورقيات بيبلّش بالأكياس وبعدها المطبوعات، والصناديق بآخره (عمار 24 ك1 2026: «خلي المطبوعات الورقية والأكياس ظاهرة بالأول»)
-_paper = lambda p: 2 if re.match('صندوق|علبة|حقيبة', p['name']) else 0 if re.match('أكياس|الأكياس', p['name']) else 1
-for _cid in (75, 328):
-    cat_products[_cid].sort(key=_paper)
 cat_count = {cid: len(v) for cid, v in cat_products.items()}
 
 
@@ -440,6 +436,10 @@ for _it in nav['cat_nav']:
     if _c and len(_ids) > cat_count.get(_c['id'], 0):
         cat_products[_c['id']] = ranking.pin_block([p for p in products if p['id'] in _ids])
         cat_count[_c['id']] = len(_ids)
+# قسم الورقيات بيبلّش بالأكياس وبعدها المطبوعات، والصناديق بآخره (عمار 24 ك1 2026: «خلي المطبوعات الورقية والأكياس ظاهرة بالأول»)
+_paper = lambda p: 2 if re.match('صندوق|علبة|حقيبة', p['name']) else 0 if re.match('أكياس|الأكياس', p['name']) else 1
+for _cid in (75, 328):
+    cat_products[_cid].sort(key=_paper)
 
 
 def name_nav(items):
