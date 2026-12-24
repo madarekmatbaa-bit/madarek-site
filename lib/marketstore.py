@@ -59,7 +59,7 @@ def _cols(model, codes):
     """حروف ألوان الموديل (lib/colours.py): SY-1023/R."""
     g = (codes.get(model) or {}).get('grp')
     if g:
-        return [o['col'] for k, o in sorted(codes.items()) if o.get('grp') == g and o.get('col')]
+        return [o['col'] for k, o in sorted(codes.items()) if o.get('grp') == g and o.get('col') and not o.get('same')]
     return [codes[k]['col'] for k in sorted(codes) if k.startswith(model + '-V') and codes[k].get('col')]
 
 
