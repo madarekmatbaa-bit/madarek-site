@@ -298,6 +298,8 @@ def build_assets():
     css = '\n'.join(open(os.path.join(ROOT, 'assets/css', f), encoding='utf-8').read() for f in css_order)
     css = minify_css(css)
     js = '\n'.join(open(os.path.join(ROOT, 'assets/js', f), encoding='utf-8').read() for f in ('site.js', 'store.js'))
+    assert '/*CART_Q*/{}' in js
+    js = js.replace('/*CART_Q*/{}', json.dumps(cart_qty(), separators=(',', ':')))
     if marketstore.LIBYA_STOCK_SOON:
         assert '/*LY_SOON*/false' in js
         js = js.replace('/*LY_SOON*/false', 'true')
@@ -1283,6 +1285,8 @@ def gallery_of(p):
 
 
 def product_model(p, idx):
+    if p.get('sku') in OFFSET_1000:   # ما إلها طباعة بكمية قليلة، فما منوعد بالديجيتال
+        p = dict(p, tabs=[dict(t, html=t['html'].replace('نطبع بالأوفست أو الديجيتال حسب الكمية، ', 'نطبع بالأوفست، ')) for t in p['tabs']])
     variable = p['type'] == 'variable' and p['form']
     pc = primary_cat(p)
     siblings = cat_products.get(pc, products) if pc else products
@@ -1363,6 +1367,35 @@ _SHORT_OFF = ('.md-code', '.md-quote', '.md-hint', '.md-ptable')
 WEIGHTS = J('data/weights.json')
 
 
+# الأوفست أقل شي ألف (عمار 24 ك1 2026: «الاوفسيت محطوط خيارات لكميات قليلة والتنفيذ اقل شي الف»، و«إذا في إلهم أصلا… خليهم»).
+# هدول ما إلهم كمية أقل عند أي مورد. باقي الورقيات كمياتها من خيارات المنتج نفسه، وهي كميات المورد.
+OFFSET_1000 = {'KART-N', 'BRO', 'ETK', 'ANT', 'DOSYA', 'TR-8027', 'TR-8031', 'TR-8033', 'TR-8063', 'TR-8034', 'TR-8035'}
+BUNDLES = {'MD-OF-0005', 'MD-OF-0006'}   # باقات المطبوعات: العدد عدد الباقات
+
+
+def qty_row(p):
+    """أزرار الكمية: (الأزرار، المختار أول، أقل كمية). المنتج يلي إلو كميات بخياراته ما بتطلعله هالأزرار."""
+    if p.get('sku') in OFFSET_1000:
+        return [1000, 2000, 3000, 5000], 1000, 1000
+    if p.get('sku') in BUNDLES:
+        return [1, 2, 3, 5], 1, 1
+    return [50, 100, 250, 500], 100, 1
+
+
+def cart_qty():
+    """رقم المنتج ← الكمية يلي بتنزل بالسلة من بطاقة المتجر، وأقل كمية بالسلة (غير الـ 100 العادية)."""
+    out = {}
+    for p in products:
+        q = qty_row(p)[1]
+        for r in p.get('form') or []:
+            if 'كمية' in r['label'] or 'العدد' in r['label']:
+                q = min(int(re.sub(r'\D', '', o[1])) for o in r['options'])
+        if q > 100 or p.get('sku') in BUNDLES:
+            for c in (marketstore.product_codes(p.get('sku')) or {}).get('codes') or []:
+                out[c.split('-')[1]] = q
+    return out
+
+
 def buy_box(p, m):
     """صندوق الشراء بصفحة المنتج (خطة عمار 24 ك1): الاسم بلا كود، المواصفات بجدول، والمدة حسب مركز التنفيذ."""
     s = BeautifulSoup(m['short'] or '', 'html.parser')
@@ -1389,7 +1422,7 @@ def buy_box(p, m):
         specs.append(('الوزن', f'{g / 1000:.1f} كغ' if g >= 1000 else f'{g} غرام'))
     qty = any('كمية' in r['label'] or 'العدد' in r['label'] for r in (m['form'] or []))
     return {'title': marketstore.bare(m['name']), 'short': str(s).strip(), 'specs': specs, 'centres': centres, 'colours': p.get('colours') or [],
-            'sec': p.get('sec') or cd.get('sec') or '', 'stock': cd.get('stock', 0), 'has_qty': qty, 'service': bool(p.get('service')),
+            'sec': p.get('sec') or cd.get('sec') or '', 'stock': cd.get('stock', 0), 'has_qty': qty, 'qty': qty_row(p), 'service': bool(p.get('service')),
             'crumbs': [(marketstore.bare(c[0]), c[1]) for c in m['crumbs']]}
 
 
