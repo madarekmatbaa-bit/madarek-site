@@ -3,6 +3,8 @@
 //   1) بيشيل وسوم ووكومرس (ترتيب، عملة، سلة…) وبيحوّل 301 للعنوان النظيف.
 //   2) بيرجّع 410 «انشالت نهائياً» لصفحات ووردبريس يلي ما إلها مقابل.
 // وسوم الإعلانات (utm_ وfbclid وgclid…) ما بتنلمس. وأي خطأ هون بيخلّي الصفحة تنخدم عادي.
+import { media, withPortal } from '../edge/portal.js';
+
 const JUNK = new Set(['orderby', 'per_page', 'per_row', 'shop_view', 'wmc-currency', 'add-to-cart', 'min_price', 'max_price', 'product_cat', 'product-page',
   'redirect_to', 'reauth', 'jetpack-sso-show-default-form', 'action', 'removed_item', 'add_to_wishlist', 'quantity', 'variation_id', 'rating_filter', 'paged']);
 const JUNK_PREFIX = ['attribute_', 'filter_', 'query_type_'];
@@ -15,6 +17,7 @@ export async function onRequest(context) {
     if (GONE.some((re) => re.test(url.pathname))) {
       return new Response('Gone', { status: 410, headers: { 'content-type': 'text/plain; charset=utf-8', 'x-robots-tag': 'noindex', 'cache-control': 'public, max-age=86400' } });
     }
+    if (url.pathname.startsWith('/media/portal/')) return await media(url.pathname);
     if (url.search) {
       // بحث ووردبريس القديم /?s=… بيروح لصفحة البحث
       if (SEARCH[url.pathname] && url.searchParams.has('s')) {
@@ -36,7 +39,7 @@ export async function onRequest(context) {
   } catch (e) {
     // ما منوقّف الموقع كرمال تنضيف عناوين
   }
-  const res = await context.next();
+  const res = await withPortal(context);
   // منتج انشال من الموقع (إيلبن، عمار 23 ك1 2026): رابطه القديم بيروح لقسمه. القائمة بتنقرا بس لما الصفحة مو موجودة.
   if (res.status === 404) {
     try {
