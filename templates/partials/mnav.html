@@ -6,7 +6,7 @@
   <div class="mnav-top"><img src="/assets/brand/madarek-wordmark-navy.svg" alt="مطبعة مدارك" width="76" height="50"><span class="mnav-acts"><button class="m-icon-btn m-theme-btn" type="button" aria-label="الوضع الليلي" aria-pressed="false" data-theme-toggle>{{ ico('moon', 'i-moon') }}{{ ico('sun', 'i-sun') }}</button><button class="m-icon-btn" type="button" aria-label="إغلاق القائمة" data-close>{{ ico('x') }}</button></span></div>
   <div class="mnav-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="cats">المنتجات</button><button type="button" role="tab" aria-selected="false" data-tab="pages">الصفحات</button></div>
   <ul class="mnav-list" data-list="cats"><li><a href="/shop/">كل المنتجات</a></li>{{ mlist(nav.cat_nav) }}</ul>
-  <ul class="mnav-list" data-list="pages" hidden><li{% if path == '/' %} class="on"{% endif %}><a href="/">الرئيسية</a></li>{{ mlist(nav_pages) }}</ul>
+  <ul class="mnav-list" data-list="pages" hidden><li{% if path == '/' %} class="on"{% endif %}><a href="/">الرئيسية</a></li>{{ mlist(nav_pages) }}<li><a href="{{ cat27.INTL }}" data-mcat target="_blank" rel="noopener">كتالوج المنتجات 2027</a></li></ul>
   <div class="mnav-foot">
     <p class="mnav-lbl">اطلب عرض سعر عبر واتساب</p>
     {% for c in contacts %}<a class="mnav-line" data-only="ar" href="https://wa.me/{{ c.wa }}?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D8%AF%D8%A7%D8%B1%D9%83%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1" target="_blank" rel="noopener"><span><b>{{ c.market }}</b><small>واتساب</small></span><bdi>{{ c.phone }}</bdi></a>
