@@ -193,7 +193,7 @@ def products(root, categories, listed):
         if sec == 'food':   # «مطاعم ومقاهي» قريباً
             continue
         html = ('<h2>كيف نبدأ؟</h2><p>أرسل المقاس والكمية ومكان التركيب أو التسليم، وصورة أو تصميماً إن وجد. نجهّز لك التصميم وعرض السعر، ونبدأ بعد موافقتك.</p>')
-        out.append(_product(910000 + i, title, '', [], CAT.get(sec), cats, SERVICE[title], html, [], {'colours': [], 'kind': sec, 'service': centre, 'sec': sec}))
+        out.append(_product(910000 + i, title, '', marketstore.service_pics(title), CAT.get(sec), cats, SERVICE[title], html, [], {'colours': [], 'kind': sec, 'service': centre, 'sec': sec}))
     for n, title, img in marketstore.PAPER_IST:
         cat, desc, specs = PAPER[title]
         html = ('<h2>الطباعة والتخصيص</h2><p>نطبعه في إسطنبول بالأوفست، بتصميمك أو بتصميم يجهّزه فريقنا. نرسل لك نموذجاً، ونبدأ التنفيذ بعد موافقتك.</p>'
