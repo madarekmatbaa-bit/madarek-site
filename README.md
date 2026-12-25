@@ -36,5 +36,7 @@ python3 build.py          # writes dist/
 
 ## Next
 
-Site → portal: `data/portal-feed.json` (names, images, categories, new products, site-owned prices).
-Portal → site: the portal's list prices for `price_owner = portal` items (`claude/portal-request-site-catalog-feed-2026-10-28.md`, not built yet).
+Portal → site (live edits): `edge/portal.js`, called from `functions/_middleware.js`. The portal's public feed holds only what changed
+since the link was switched on (names, images, colours, stopped products, cards added by hand). It is applied on the built pages at the edge,
+cached for a minute, and the last good copy is kept: if the portal is down the pages are served as built. No prices, costs or suppliers in it.
+Test: `node --test edge/portal.test.mjs`. `data/portal-feed.json` (the old site → portal file) is no longer read by the portal.

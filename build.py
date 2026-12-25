@@ -496,6 +496,7 @@ def org_of(p):
 
 def card_model(p):
     imgs = p['images']
+    code27 = marketstore.product_codes(p.get('sku'))
     return {
         'id': p['id'], 'name': p['name'], 'path': p['path'],
         'thumb': thumb_of(imgs[0]['src']) if imgs else '',
@@ -504,6 +505,8 @@ def card_model(p):
         'catlinks': catlinks(p), 'price_html': price_html(p['price'], p['type'] == 'variable'),
         'price_short': price_short(p), 'badge': discount(p),
         'catname': cats[primary_cat(p)]['name'] if primary_cat(p) else '', 'org': org_of(p),
+        # أكواد المنتج وحرف أول لون: functions/_middleware.js بيعرف فيهن وين يحط تعديل البوابة (edge/portal.js)
+        'k': ' '.join(code27['codes']) if code27 else '', 'l': (code27['cols'] or [''])[0] if code27 else '',
     }
 
 
@@ -519,7 +522,7 @@ def search_index():
             'i': p['id'], 'n': p['name'], 'u': p['path'], 't': cm['thumb'], 't2': cm['thumb2'], 'a': cm['alt'],
             'c': p['cats'], 'p': low_price(p) if SHOW_PRICES else None, 'd': p.get('date') or '', 's': p.get('sku') or '',
             'h': cm['price_short'], 'b': cm['badge'], 'cn': cm['catname'], 'w': cm['org']['w'] if cm['org'] else '',
-            'k': ' '.join(marketstore.product_codes(p.get('sku')) and marketstore.product_codes(p.get('sku'))['codes'] or []),
+            'k': cm['k'], 'l': cm['l'],
         })
     cl = {c['id']: [c['name'], c['path']] for c in catalog['categories']}
     tree = {c['id']: sorted(descendants(c['id'])) for c in catalog['categories']}
