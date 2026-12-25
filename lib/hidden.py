@@ -6,6 +6,8 @@ the PDF and the model photos. The source (content/pages-raw.json, media/) is unt
 """
 import glob, os, re, shutil
 
+import catalogs
+
 LY_BLOCK = re.compile(r'<!--LY-CATALOG-->.*?<!--/LY-CATALOG-->', re.S)
 LY_CSS = re.compile(r'/\*ly\*/.*?/\*/ly\*/', re.S)
 LY_BTN = re.compile(r'<a\b[^>]*href="[^"]*Madarek-Libya-Catalog-2027\.pdf"[^>]*>.*?</a>', re.S)
@@ -49,12 +51,11 @@ def drop_libya_files(out):
     return n
 
 
-OLD_PDFS = ['media/2026/10/Madarek-Catalog-2026.pdf', 'media/2026/10/Madarek-Company-Profile-2026.pdf',
-            'media/2026/10/Madarek-Agenda-2027-Brochure.pdf', 'media/2026/12/Madarek-Libya-Catalog-2027.pdf']
+OLD_PDFS = list(catalogs.OLD)
 
 
 def drop_old_pdfs(out):
-    """الكتالوجات القديمة بتضل بالمستودع وما بتطلع مع الموقع (عمار 23 ك1 2026). روابطها بتتحوّل للمنتجات (build_redirects)."""
+    """الكتالوجات القديمة بتضل بالمستودع وما بتطلع مع الموقع (عمار 23 ك1 2026). روابطها بتتحوّل لكتالوجات 2027 (catalogs.OLD)."""
     n = 0
     for rel in OLD_PDFS:
         p = os.path.join(out, rel)
