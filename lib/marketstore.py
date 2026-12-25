@@ -32,13 +32,29 @@ SEC_MARKETS = {'signs': 'sy intl'}
 SOON_SECS = ('food', 'awards')
 # أكياس الكرتون يلي بتنباع لليبيا (عمار 24 ك1 2026): المقاسات والمواصفات من طلبيات ت1 لـ ك1، وصفحتها بـ stock.BAG
 BAG = ('9041', 'أكياس كرتون فاخرة', '/media/2027/01/bag-satin.jpg')
-# خدمات بتنعمل بدمشق وما إلها منتج بالموقع لسا (صورها لسا ما وصلت). الأكواب والمحارم من تركيا (عمار 23 ك1).
+# خدمات بتنعمل بدمشق وما إلها منتج بالموقع لسا (صور قسم اللوحات بـ SERVICE_PICS، والباقي لسا ما وصلت). الأكواب والمحارم من تركيا (عمار 23 ك1).
 SERVICES = [('signs', 'فلكس مطبوع لكل المقاسات', 'SY'), ('signs', 'فينيل لاصق للواجهات والسيارات', 'SY'), ('signs', 'فلكس عاكس', 'SY'),
             ('signs', 'كانفاس مشدود على إطار', 'SY'), ('signs', 'طباعة UV على الخشب والأكريليك والمعدن', 'SY'),
             ('signs', 'لوحات محلات وواجهات', 'SY'), ('signs', 'ستاندات عرض وبانرات', 'SY'),
             ('food', 'منيو مطاعم ومقاهي', 'SY'), ('food', 'قواعد أكواب ورقية مطبوعة', 'SY'), ('food', 'أكواب ورقية مطبوعة', 'TR'),
             ('food', 'محارم ناشفة بشعاركم', 'TR'), ('food', 'محارم مبللة بشعاركم', 'TR'),
             ('textile', 'فيست عاكس بشعاركم', 'SY'), ('textile', 'بترية مطرّزة', 'SY')]
+# صور قسم اللوحات (عمار 25 ك1 2026: «قسم الفليكس كله اعمل له صور احترافيه وانشرها»): نماذج تصميم بشعارنا، مو تصوير شغل منفّذ. الأولى صورة البطاقة.
+SERVICE_PICS = {
+    'فلكس مطبوع لكل المقاسات': [('signs-flex-banner', 'لافتة فلكس مطبوعة ومشدودة على إطار'), ('signs-flex-lightbox', 'فلكس مضيء على لوحة محل ليلاً')],
+    'فينيل لاصق للواجهات والسيارات': [('signs-vinyl-van', 'فينيل مطبوع على سيارة توصيل'), ('signs-vinyl-glass', 'فينيل مقصوص على زجاج واجهة')],
+    'فلكس عاكس': [('signs-flex-reflective', 'لوحة طريق من الفلكس العاكس')],
+    'كانفاس مشدود على إطار': [('signs-canvas-frame', 'لوحة كانفاس مشدودة على إطار خشب')],
+    'طباعة UV على الخشب والأكريليك والمعدن': [('signs-uv-plates', 'لوحات أبواب بطباعة UV على الخشب والأكريليك والمعدن')],
+    'لوحات محلات وواجهات': [('signs-shop-sign', 'لوحة محل مطبوعة فوق الواجهة'), ('signs-flex-lightbox', 'لوحة محل مضيئة ليلاً')],
+    'ستاندات عرض وبانرات': [('signs-display-stands', 'جدار عرض وستاند وطاولة ترويجية بشعار الشركة')],
+}
+
+
+def service_pics(name):
+    return [(f'/media/2027/01/{f}.jpg', alt) for f, alt in SERVICE_PICS.get(name, [])]
+
+
 # مطبوعات منعملها بإسطنبول (أكوادها بالبوابة) وما إلها صفحة منتج بالموقع: بتطلع بكل الأسواق يلي ورقياتها من إسطنبول (عمار 24 ك1).
 PAPER_IST = [('8027', 'فلاير إعلاني', 'flyer-2'), ('8031', 'بطاقات دعوة', 'invitation-2'), ('8033', 'بوستر', 'poster'), ('8063', 'مغناطيس دعائي', 'magnet'),
              ('8034', 'تقويم حائط', 'wall-calendar'), ('8035', 'تقويم مكتبي', 'desk-calendar')]
@@ -122,7 +138,8 @@ def store_rows(products, thumb_of):
     n, name, img = BAG
     rows.append(dict(k=n, y=None, c='SY,TR', s='paper', u='', n=name, t=thumb_of(img), h=pages[name], o='', v=0, st=0, cl=[]))
     for s, name, c in SERVICES:
-        rows.append(dict(k='', y=None, c=c, s=s, u='', n=name, t='', h=pages.get(name, ''), o='', v=0, st=0, sv=1))
+        pics = service_pics(name)
+        rows.append(dict(k='', y=None, c=c, s=s, u='', n=name, t=thumb_of(pics[0][0]) if pics else '', h=pages.get(name, ''), o='', v=0, st=0, sv=1))
     for n, name, img in PAPER_IST:
         f = f'/media/2027/01/paper-{img}.jpg'
         rows.append(dict(k=n, y=None, c='TR', s='paper', u='', n=name, t=thumb_of(f) if os.path.exists(ROOT + f) else '', h=pages.get(name, ''), o='', v=0, st=0))
