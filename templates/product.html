@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from "partials/card.html" import card %}
 {% block main %}
-<div class="m-wrap m-pdp" data-id="{{ p.id }}" data-c="{{ p.centres|join(',') }}" data-s="{{ p.sec }}" data-st="{{ p.stock }}">
+<div class="m-wrap m-pdp" data-id="{{ p.id }}" data-k="{{ p.code27.codes|join(' ') if p.code27 else '' }}" data-c="{{ p.centres|join(',') }}" data-s="{{ p.sec }}" data-st="{{ p.stock }}">
   <nav class="m-crumbs" aria-label="مسار التنقل"><ol>{% for c in p.crumbs %}<li><a href="{{ c[1] }}">{{ c[0] }}</a></li>{% endfor %}<li aria-current="page">{{ p.title }}</li></ol></nav>
   <div class="m-pdp-grid">
     <div class="m-gallery" aria-label="صور المنتج">
