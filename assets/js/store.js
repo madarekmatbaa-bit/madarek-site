@@ -236,7 +236,24 @@
   function label() {
     var m = cur || 'intl';
     [].forEach.call(d.querySelectorAll('[data-market-label]'), function (el) { el.innerHTML = '<i class="mk-flag">' + FLAG[m].replace('<svg ', '<svg preserveAspectRatio="xMidYMid slice" ') + '</i><span class="mk-sr">' + T('السوق') + ': ' + T(MK[m].name) + '</span>'; el.parentNode.title = T('السوق') + ': ' + T(MK[m].name); });
-    perMarket(); tiles(); ramadan(); orgs();
+    awards(); perMarket(); tiles(); ramadan(); orgs();
+  }
+  // «دروع وتكريم»: كلمة «قريباً» المكتوبة وقت البناء (القوائم ومربع القسم) بتنشال بسوق سوريا وبترجع بغيره
+  function awards() {
+    var open = !soonSec('awards');
+    [].forEach.call(d.querySelectorAll('a[data-sec="awards"]'), function (a) {
+      var small = a.querySelector('small'), pic = a.querySelector('.sc-pic'), was = a._soon;
+      if (small) small.hidden = open;
+      if (!pic || LANG !== 'ar' || open === !!was) return;
+      if (open) {
+        a._soon = { pic: pic.innerHTML, n: a.querySelector('.sc-c').textContent };
+        pic.innerHTML = '<img src="/media/2027/01/store/mdst113.jpg" width="1000" height="1000" alt="" loading="lazy" decoding="async">';
+      } else {
+        pic.innerHTML = was.pic; a.querySelector('.sc-c').textContent = was.n; a._soon = null;
+      }
+      a.classList.toggle('is-soon', !open);
+      a.parentNode.hidden = false;
+    });
   }
   // إعلان رمضان: صناديق الصورة الأصلية وكيسها شغل دمشق وما بينباعوا بتركيا ولا بليبيا، فبهالسوقين بتطلع صورة طقم من إسطنبول (24 ك1)
   var RMD_TR = ['tr', 'ly'];
@@ -297,10 +314,12 @@
   function centres(x) { return x.c.split(','); }
   // الأقسام حسب السوق (عمار 23 ك1): اللوحات والكانفاس بسوريا بس (ما في تنفيذ برّا)، الورقيات بسوريا من دمشق وبباقي الأسواق
   // من إسطنبول، الأعلام من إسطنبول (وبسوريا كمان يلي بمخزن دمشق)، والمنسوجات والمطاعم «قريباً» بكل الأسواق.
-  var SOON = ['food', 'awards'];   // الدروع كمان (عمار 24 ك1: «ما فيها منتجات كثير وما لها صور أصلا»)
+  // «قريباً» كمان الدروع (عمار 24 ك1: «ما فيها منتجات كثير وما لها صور أصلا»)، إلا بسوريا: درع «إكليل» من مخزن دمشق بصورته (عمار 25 ك1)
+  function soonSec(s) { return s === 'food' || s === 'awards' && cur !== 'sy'; }
   function allowed(x) {
     var m = cur || 'intl', s = MK[m].show, cs = centres(x);
-    if (SOON.indexOf(x.s) >= 0) return [];
+    if (soonSec(x.s)) return [];
+    if (x.s === 'awards') s = ['SY'];
     // الورقيات والملابس وباقات المطبوعات لغير سوريا من إسطنبول، والدولي معهن (عمار 24 ك1)
     if (m === 'intl' && cs.indexOf('TR') >= 0 && (x.s === 'paper' || x.s === 'textile' || x.s === 'offers')) return ['TR'];
     if (m !== 'intl') {
@@ -421,18 +440,18 @@
     if (!box || !data) return;
     if (reset) { st.org = 'all'; st.shown = 48; }
     var m = MK[cur || 'intl'], q = qOf(), inMk = data.p.filter(seen);
-    var secs = data.s.filter(function (s) { return SOON.indexOf(s[0]) >= 0 || inMk.some(function (x) { return x.s === s[0]; }); });
+    var secs = data.s.filter(function (s) { return soonSec(s[0]) || inMk.some(function (x) { return x.s === s[0]; }); });
     var lead = LEAD[cur] || [];
     if (lead.length) secs.sort(function (x, y) { return (lead.indexOf(y[0]) >= 0) - (lead.indexOf(x[0]) >= 0); });
     secs.unshift(['all', 'الكل']);
     if (!secs.some(function (s) { return s[0] === st.sec; })) st.sec = 'all';
     $('ms-secs').innerHTML = '<ul class="m-hs-list">' + secs.map(function (s) {
       var n = s[0] === 'all' ? inMk.length : inMk.filter(function (x) { return x.s === s[0]; }).length;
-      return '<li><a href="#" data-s="' + s[0] + '"' + (!q && st.sec === s[0] ? ' class="is-on" aria-current="true"' : '') + '>' + esc(s[1]) + '<small>' + (SOON.indexOf(s[0]) >= 0 ? 'قريباً' : n) + '</small></a></li>';
+      return '<li><a href="#" data-s="' + s[0] + '"' + (!q && st.sec === s[0] ? ' class="is-on" aria-current="true"' : '') + '>' + esc(s[1]) + '<small>' + (soonSec(s[0]) ? 'قريباً' : n) + '</small></a></li>';
     }).join('') + '</ul>';
     var subs = $('ms-subs');
     subs.hidden = !!q || st.sec !== 'gifts';
-    $('ms-org').hidden = !q && SOON.indexOf(st.sec) >= 0;
+    $('ms-org').hidden = !q && soonSec(st.sec);
     subs.innerHTML = [['all', 'الكل']].concat(data.u.slice().sort(function (x, y) { return top()[y[0]] - top()[x[0]]; })).filter(function (u) { return u[0] === 'all' || inMk.some(function (x) { return x.s === 'gifts' && x.u === u[0]; }); })
       .map(function (u) { return '<button type="button" data-u="' + u[0] + '" aria-pressed="' + (st.sub === u[0]) + '">' + esc(u[1]) + '</button>'; }).join('');
     var opts = m.show.length > 1 && (cur || 'intl') !== 'intl' ? [['all', 'الكل'], ['a', m.show[0] === 'LY' ? 'من مركز ليبيا' + (LY_SOON ? ' (قريباً)' : '') : 'من دمشق'], ['b', 'من إسطنبول']] : [];
@@ -449,10 +468,10 @@
       note.innerHTML = DOT.ly + '<span>بضاعة مركز ليبيا: <b>قريباً</b></span>';
       $('ms-count').parentNode.insertBefore(note, $('ms-count'));
     }
-    var soon = !q && SOON.indexOf(st.sec) >= 0 || lySoon && st.org === 'a' && m.show[0] === 'LY';
+    var soon = !q && soonSec(st.sec) || lySoon && st.org === 'a' && m.show[0] === 'LY';
     if (soon) $('ms-count').textContent = '';
     if (note) note.hidden = !lySoon || soon;
-    $('ms-grid').innerHTML = soon ? soonHTML(SOON.indexOf(st.sec) >= 0 && !(lySoon && st.org === 'a') ? sec[1] : 'بضاعة مركز ليبيا', SOON.indexOf(st.sec) >= 0 ? sec[2] : 'كل المنتجات من إسطنبول متاحة الآن') : a.length ? a.slice(0, st.shown).map(card).join('') : '<p class="ms-empty">لا توجد نتائج. جرّب رقماً أو كلمة أخرى.</p>';
+    $('ms-grid').innerHTML = soon ? soonHTML(soonSec(st.sec) && !(lySoon && st.org === 'a') ? sec[1] : 'بضاعة مركز ليبيا', soonSec(st.sec) ? sec[2] : 'كل المنتجات من إسطنبول متاحة الآن') : a.length ? a.slice(0, st.shown).map(card).join('') : '<p class="ms-empty">لا توجد نتائج. جرّب رقماً أو كلمة أخرى.</p>';
     $('ms-cat').hidden = !!q || st.sec !== 'gifts' || st.sub !== 'desk';
     remember();
     var more = $('ms-more');
