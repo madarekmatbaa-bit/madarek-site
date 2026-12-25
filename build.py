@@ -60,6 +60,7 @@ import homepage  # noqa: E402
 import globalpage  # noqa: E402
 import answers  # noqa: E402
 import background  # noqa: E402
+import catalogs  # noqa: E402
 import desksets  # noqa: E402
 import hidden  # noqa: E402
 import newcodes  # noqa: E402
@@ -299,6 +300,8 @@ def build_assets():
     css = minify_css(css)
     js = '\n'.join(open(os.path.join(ROOT, 'assets/js', f), encoding='utf-8').read() for f in ('site.js', 'store.js'))
     assert '/*CART_Q*/{}' in js
+    assert '/*CAT27*/{}' in js
+    js = js.replace('/*CAT27*/{}', json.dumps(catalogs.BY_MARKET, separators=(',', ':')))
     js = js.replace('/*CART_Q*/{}', json.dumps(cart_qty(), separators=(',', ':')))
     if marketstore.LIBYA_STOCK_SOON:
         assert '/*LY_SOON*/false' in js
@@ -352,6 +355,11 @@ for _p in catalog['products']:
 for _c in catalog['categories']:
     _c.update(newcodes.category(_c))
 pages_raw = newcodes.swap(pages_raw)
+# الملف التعريفي 2027 بصفحة «من نحن»، تحت كلمة المدير التنفيذي
+_about = json.dumps(pages_raw, ensure_ascii=False)
+_sig = 'عمار بويضاني — المدير التنفيذي</p>'
+assert _about.count(_sig) == 1
+pages_raw = json.loads(_about.replace(_sig, _sig + json.dumps(f'<p style="margin-top:18px"><a class="m-btn m-btn-line" href="{catalogs.PROFILE}" target="_blank" rel="noopener">الملف التعريفي 2027 (PDF)</a></p>', ensure_ascii=False)[1:-1]))
 by_path = {p['path']: p for p in products}
 cat_by_path = {c['path']: c for c in catalog['categories']}
 cat_products = {}
@@ -544,7 +552,8 @@ def ico(name, cls=''):
 
 env.globals['ico'] = ico
 env.globals['show_prices'] = SHOW_PRICES
-env.globals['desk_catalogue'] = desksets.CATALOGUE
+catalogs.check(ROOT)
+env.globals['cat27'] = catalogs
 
 # صورة كل قسم: صور منتجاتنا الحقيقية مرتّبة على ورق مدارك (نماذجها اعتمدها عمار 24 ك1 2026). اللوحات من تصميمنا لحد ما تجي صور شغل حقيقي،
 # و«مطاعم» و«دروع» بطاقة «قريباً» بلا صورة
@@ -1227,6 +1236,7 @@ def build_listing(base_path, h1, seo, crumbs, plist, current=None, about=''):
                about=about if page == 1 else '', body_class='page-list' + (' is-shop' if not current else ''),
                sections=sections_html() if not current and page == 1 else '',
                catalogue=desksets.CATALOGUE if current and current['id'] == desksets.CID else '',
+               market_catalogue=not current,
                store=marketstore.section_html() if not current and page == 1 else '')
         made.append(url)
     return made
@@ -1658,8 +1668,8 @@ def build_redirects():
             seen.add(s)
             lines.append(f'{s} {dst} 301')
     # addresses of the site before Oct 2026 that no longer exist: search engines and old links still ask for them
-    # الكتالوجات القديمة انشالت (عمار 23 ك1 2026: «كتالوجات حاليا احذفهم كلهم»)، والرابط القديم بيفتح المنتجات. كتالوج أطقم المكاتب بيضل
-    for src, dst in [(f'/{x}', '/shop/') for x in hidden.OLD_PDFS] + [('/cart/', '/shop/'), ('/checkout/', '/shop/'), ('/my-account/', '/'), ('/my-account/*', '/'),
+    # الكتالوجات القديمة انشالت (عمار 23 ك1 2026)، والرابط القديم بيفتح كتالوج 2027 مكانه
+    for src, dst in [(f'/{x}', to) for x, to in catalogs.OLD.items()] + [('/cart/', '/shop/'), ('/checkout/', '/shop/'), ('/my-account/', '/'), ('/my-account/*', '/'),
                      ('/wishlist/', '/shop/'), ('/woodmart_slider/*', '/'), ('/wp-admin/*', '/'), ('/wp-login.php', '/'),
                      ('/feed/', '/'), ('/comments/feed/', '/'), 
                      ('/sitemap_index.xml', '/sitemap.xml'), ('/page-sitemap.xml', '/sitemap-pages.xml'), ('/product-sitemap.xml', '/sitemap-products.xml'),

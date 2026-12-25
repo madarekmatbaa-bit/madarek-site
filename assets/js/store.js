@@ -236,7 +236,7 @@
   function label() {
     var m = cur || 'intl';
     [].forEach.call(d.querySelectorAll('[data-market-label]'), function (el) { el.innerHTML = '<i class="mk-flag">' + FLAG[m].replace('<svg ', '<svg preserveAspectRatio="xMidYMid slice" ') + '</i><span class="mk-sr">' + T('السوق') + ': ' + T(MK[m].name) + '</span>'; el.parentNode.title = T('السوق') + ': ' + T(MK[m].name); });
-    awards(); perMarket(); tiles(); ramadan(); orgs();
+    awards(); perMarket(); tiles(); ramadan(); orgs(); catalogue();
   }
   // «دروع وتكريم»: كلمة «قريباً» المكتوبة وقت البناء (القوائم ومربع القسم) بتنشال بسوق سوريا وبترجع بغيره
   function awards() {
@@ -254,6 +254,12 @@
       a.classList.toggle('is-soon', !open);
       a.parentNode.hidden = false;
     });
+  }
+  // رابط الكتالوج بيفتح كتالوج سوق الزبون (القائمة من lib/catalogs.py وقت البناء)
+  var CAT27 = /*CAT27*/{};
+  function catalogue() {
+    var u = CAT27[cur || 'intl'];
+    if (u) [].forEach.call(d.querySelectorAll('[data-mcat]'), function (a) { a.setAttribute('href', u); });
   }
   // إعلان رمضان: صناديق الصورة الأصلية وكيسها شغل دمشق وما بينباعوا بتركيا ولا بليبيا، فبهالسوقين بتطلع صورة طقم من إسطنبول (24 ك1)
   var RMD_TR = ['tr', 'ly'];

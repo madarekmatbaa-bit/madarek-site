@@ -9,6 +9,7 @@
 """
 import json, os, re
 
+import catalogs
 import desksets
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -156,6 +157,7 @@ def section_html():
             f'<a class="ms-cat" id="ms-cat" href="{desksets.CATALOGUE}" target="_blank" rel="noopener" hidden>كتالوج أطقم المكاتب (PDF)</a>'
             '<div class="ms-grid" id="ms-grid"></div>'
             '<div class="ms-more"><button type="button" class="m-btn m-btn-line" id="ms-more" hidden></button></div>'
+            f'<p class="ms-more"><a class="ms-cat" href="{catalogs.INTL}" data-mcat target="_blank" rel="noopener">كتالوج المنتجات 2027 (PDF)</a></p>'
             '</section>')
 
 
