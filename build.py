@@ -557,7 +557,7 @@ env.globals['cat27'] = catalogs
 
 # صورة كل قسم: صور منتجاتنا الحقيقية مرتّبة على ورق مدارك (نماذجها اعتمدها عمار 24 ك1 2026). اللوحات من تصميمنا لحد ما تجي صور شغل حقيقي،
 # و«مطاعم» و«دروع» بطاقة «قريباً» بلا صورة
-SEC_PIC = {s: f'/media/2027/01/sec-{s}.jpg' for s in ('offers', 'gifts', 'flags', 'signs', 'paper', 'textile')}
+SEC_PIC = {s: f'/media/2027/02/sec-{s}.jpg' for s in ('offers', 'gifts', 'flags', 'signs', 'paper', 'textile')}
 
 
 def sec_pic(sec):
@@ -592,9 +592,10 @@ MEGA = mega_model()
 
 # The logo with «printing house» under it (Ammar 3 Nov: «نستخدم الشعار اللي محطوط تحته اوبريتنج هاوس، لانه نحن عم نعمل هلا علامه
 # تجاريه ثانيه الحلول الرقميه»). The share picture got a new name so WhatsApp and Facebook fetch it again.
-SHARE_FIX = ('madarek-share-2026.jpg', 'madarek-share-2026-11.jpg')
+# من 30 ك1: «اختر ما يمثّلك» مكان جملة الخدمات (عمار: «عمم على… الموقع»)، والشعار الكامل بسطره الذهبي
+SHARE_FIX = ('media/2026/10/madarek-share-2026.jpg', 'media/2027/02/madarek-share-2027.jpg')
 
-LD_FIX = [('Madarek Mtabaa', 'Madarek Matbaa'), SHARE_FIX,
+LD_FIX = [('Madarek Mtabaa', 'Madarek Matbaa'), SHARE_FIX, tuple(x.replace('/', '\\/') for x in SHARE_FIX),
           ('"https://www.madarekmatbaa.com/?s={search_term_string}"', '"https://www.madarekmatbaa.com/search/?s={search_term_string}"')]
 
 
@@ -1014,7 +1015,7 @@ def home_redesign(parts):
 ARTICLES_BASE = '/print-tips/'
 AR_MONTHS = ['كانون الثاني (يناير)', 'شباط (فبراير)', 'آذار (مارس)', 'نيسان (أبريل)', 'أيار (مايو)', 'حزيران (يونيو)', 'تموز (يوليو)', 'آب (أغسطس)',
              'أيلول (سبتمبر)', 'تشرين الأول (أكتوبر)', 'تشرين الثاني (نوفمبر)', 'كانون الأول (ديسمبر)']
-SHARE_IMG = 'https://www.madarekmatbaa.com/media/2026/10/madarek-share-2026.jpg'
+SHARE_IMG = 'https://www.madarekmatbaa.com/media/2027/02/madarek-share-2027.jpg'
 
 
 def load_articles():
@@ -1675,6 +1676,8 @@ def build_redirects():
                      ('/sitemap_index.xml', '/sitemap.xml'), ('/page-sitemap.xml', '/sitemap-pages.xml'), ('/product-sitemap.xml', '/sitemap-products.xml'),
                      ('/product_cat-sitemap.xml', '/sitemap-categories.xml'), ('/en-sitemap.xml', '/sitemap-en.xml'), ('/tr-sitemap.xml', '/sitemap-tr.xml'),
                      ('/wp-content/uploads/*', '/media/:splat'),
+                     # صور كانون التاني 2027 انتقلت لمجلد جديد مع جملة «اختر ما يمثّلك» (30 ك1): الروابط المنشورة قبل بتضل شغّالة
+                     ('/media/2027/01/*', '/media/2027/02/:splat'),
                      ('/wp-sitemap.xml', '/sitemap.xml'), ('/product_tag/*', '/shop/'), ('/category/*', '/'),
                      ('/mailpoet_page-sitemap.xml', '/sitemap.xml'), ('/woodmart_slider-sitemap.xml', '/sitemap.xml'),
                      ('/shop/page/1/', '/shop/'),

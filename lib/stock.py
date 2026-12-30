@@ -198,15 +198,15 @@ def products(root, categories, listed):
         cat, desc, specs = PAPER[title]
         html = ('<h2>الطباعة والتخصيص</h2><p>نطبعه في إسطنبول بالأوفست، بتصميمك أو بتصميم يجهّزه فريقنا. نرسل لك نموذجاً، ونبدأ التنفيذ بعد موافقتك.</p>'
                 '<h2>ملف الطباعة</h2><p>ملف PDF أو AI بألوان CMYK ودقة 300 نقطة في البوصة، مع نزف 3 مم من كل جهة.</p>')
-        out.append(_product(920000 + int(n), title, f'TR-{n}', [(f'/media/2027/01/paper-{img}.jpg', title)], cat, cats, desc, html, specs,
+        out.append(_product(920000 + int(n), title, f'TR-{n}', [(f'/media/2027/02/paper-{img}.jpg', title)], cat, cats, desc, html, specs,
                             {'colours': [], 'kind': 'paper', 'ist': True}))
     n, title, img = marketstore.BAG
-    bag = _product(920000 + int(n), title, f'TR-{n}', [(img, 'كيسان من الكرتون بحبال ساتان وشعار بارز')] + [(f'/media/2027/01/bag-{x}.jpg', a) for x, a in BAG_PICS], 328, cats, BAG_DESC, BAG_HTML,
+    bag = _product(920000 + int(n), title, f'TR-{n}', [(img, 'كيسان من الكرتون بحبال ساتان وشعار بارز')] + [(f'/media/2027/02/bag-{x}.jpg', a) for x, a in BAG_PICS], 328, cats, BAG_DESC, BAG_HTML,
                    BAG_SPECS, {'colours': [], 'kind': 'paper', 'ist': True})
     form = [dict(label=k, name=k, options=[(o, o) for o in v], default=v[i]) for k, i, v in BAG_FORM]
     var = lambda x='', **kw: dict(attrs={k: kw.get(k, '') for k, _, _ in BAG_FORM}, price=None, sku='', desc='', image=x)
     bag.update(type='variable', form=form, related=[p['path'] for p in listed if p['sku'] in ('MD-PR-0015', 'KCN')],
-               variations=[var('/media/2027/01/bag-kraft.jpg', الورق='كرافت'), var('/media/2027/01/bag-cord.jpg', المسكة='حبل عادي'), var()])
+               variations=[var('/media/2027/02/bag-kraft.jpg', الورق='كرافت'), var('/media/2027/02/bag-cord.jpg', المسكة='حبل عادي'), var()])
     out.append(bag)
     page = {p['sku']: p['path'] for p in listed}
     taken = {x for o in codes.values() for x in (o['n'], o.get('sy'))}
@@ -216,7 +216,7 @@ def products(root, categories, listed):
         rows = ''.join(f'<li><a href="{page[k]}">{t}</a></li>' for k, t in parts)
         html = (f'<h2>محتويات الطقم</h2><ul>{rows}</ul>'
                 '<h2>الطباعة والتخصيص</h2><p>نضيف شعارك على كل قطعة بالطريقة الأنسب لخامتها. نرسل لك نموذج التصميم، ونبدأ التنفيذ بعد موافقتك.</p>')
-        out.append(_product(930000 + int(n), title, f'SY-{n}', [(f'/media/2027/01/offer-{img}.jpg', title)], 380, cats, desc, html, [],
+        out.append(_product(930000 + int(n), title, f'SY-{n}', [(f'/media/2027/02/offer-{img}.jpg', title)], 380, cats, desc, html, [],
                             {'colours': [], 'kind': 'offers', 'offer_sy': True}))
     same = {}
     for p in out:

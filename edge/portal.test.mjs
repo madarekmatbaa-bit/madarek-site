@@ -4,6 +4,8 @@ import { beforeEach, test } from 'node:test';
 import { catalog, forget, kindOf, media, page, store, withPortal } from './portal.js';
 
 const f = (n) => `/media/portal/${n}.webp`;
+// بالصفحة الصورة بتطلع برقم نسختها
+const v = (n) => f(n) + '?v=2';
 const feedOf = (edits, added = []) => ({ v: 1, on: true, edits, added });
 const card = (k, l, n) => `<article class="m-card" data-id="1" data-k="${k}" data-l="${l}"><a class="m-card-media" href="/product/${k}/"><img src="/old.webp" width="430" height="430" alt="${n}"><img class="m-card-alt" src="/old2.webp" alt=""></a><div class="m-card-body"><h3 class="m-card-title"><a href="/product/${k}/">${n} ${k}</a></h3></div></article>`;
 const sw = (i, l, n) => `<button type="button" role="radio" aria-checked="${!i}" data-i="${i}" data-l="${l}" data-n="${n}"><i style="background:#000"></i><span>${n}</span></button>`;
@@ -20,7 +22,7 @@ test('المتجر: الاسم والصورة والألوان، والموقو�
   const raw = JSON.stringify({ p: [row('1001', null, 'SY', ['W', 'K']), row('8029', '8505', 'SY,TR', []), row('1003', null, 'TR', []), { k: '', c: 'SY', n: 'خدمة' }], s: [], u: [] });
   const add = (k, c) => ({ k, c, s: 'gifts', u: 'misc', n: 'مضاف', t: f('n'), v: 1, st: 0, cl: ['K'] });
   const out = JSON.parse(store(raw, feedOf({ 'SY-1001': { n: 'جديد', t: f('k'), im: { K: f('k') }, rm: ['W'], ad: ['B'] }, 'SY-8505': { off: 1 }, 'TR-1003': { off: 1 } }, [add('5555', 'TR'), add('1001', 'SY'), add('7000', 'LY')])));
-  assert.deepEqual(out.p.map((r) => [r.k, r.c, r.n, r.t]), [['1001', 'SY', 'جديد', f('k')], ['8029', 'TR', 'قديم', '/old.webp'], ['', 'SY', 'خدمة', undefined], ['5555', 'TR', 'مضاف', f('n')]]);
+  assert.deepEqual(out.p.map((r) => [r.k, r.c, r.n, r.t]), [['1001', 'SY', 'جديد', v('k')], ['8029', 'TR', 'قديم', '/old.webp'], ['', 'SY', 'خدمة', undefined], ['5555', 'TR', 'مضاف', v('n')]]);
   assert.deepEqual(out.p[0].cl, ['K', 'B']);
 });
 
@@ -33,7 +35,7 @@ test('البحث: الاسم بالعربي بس', () => {
   const raw = JSON.stringify({ p: [{ i: 1, k: 'SY-1 TR-1', l: '', n: 'old', a: 'old', t: '/o', t2: '/o2' }], c: {}, d: {} });
   const feed = feedOf({ 'TR-1': { n: 'جديد', t: f('a') } });
   assert.equal(JSON.parse(catalog(raw, feed, 'en')).p[0].n, 'old');
-  assert.deepEqual(JSON.parse(catalog(raw, feed, 'ar')).p[0], { i: 1, k: 'SY-1 TR-1', l: '', n: 'جديد', a: 'جديد', t: f('a'), t2: '' });
+  assert.deepEqual(JSON.parse(catalog(raw, feed, 'ar')).p[0], { i: 1, k: 'SY-1 TR-1', l: '', n: 'جديد', a: 'جديد', t: v('a'), t2: '' });
 });
 
 test('صفحة المنتج: الاسم بكل مكان، والمنتجات يلي جنبه ما بينلمس اسمها', () => {
@@ -49,18 +51,18 @@ test('صفحة المنتج: الاسم بكل مكان، والمنتجات ي�
 test('صفحة المنتج: صورة لون، ولون انشال، ولون انضاف', () => {
   const { text } = page(pdp(), feedOf({ 'SY-1001': { im: { K: f('k2'), G: f('g') }, rm: ['W'], ad: ['G'] } }), 'ar');
   assert.deepEqual([...text.matchAll(/data-i="(\d)" data-l="(\w)"/g)].map((m) => m[1] + m[2]), ['0K', '1R', '2G']);
-  assert.deepEqual([...text.matchAll(/<figure><a href="([^"]*)"/g)].map((m) => m[1]), [f('k2'), '/R.jpg', f('g')]);
+  assert.deepEqual([...text.matchAll(/<figure><a href="([^"]*)"/g)].map((m) => m[1]), [v('k2'), '/R.jpg', v('g')]);
   assert.deepEqual([...text.matchAll(/aria-label="الصورة (\d)"/g)].map((m) => m[1]), ['1', '2', '3']);
   assert.match(text, /<b id="pcol">أسود/);
   assert.match(text, /aria-checked="true" data-i="0" data-l="K"/);
   assert.match(text, /1 \/ 3</);
   assert.match(text, /<dd>أسود، أحمر، أخضر</);
-  assert.match(text, new RegExp(`data-t="${f('k2')}"`));
+  assert.match(text, new RegExp(`data-t="${v('k2').replace('?', '\\?')}"`));
 });
 
 test('صفحة بلا ألوان بتاخد صورة البطاقة', () => {
   const { text } = page(pdp('TR-1001', []), feedOf({ 'TR-1001': { t: f('x'), im: { K: f('x') } } }), 'ar');
-  assert.match(text, new RegExp(`<figure><a href="${f('x')}" data-lb><img src="${f('x')}"`));
+  assert.match(text, new RegExp(`<figure><a href="${v('x').replace('?', '\\?')}" data-lb><img src="${v('x').replace('?', '\\?')}"`));
 });
 
 test('الموقوف: صفحته بتروح على قسمه وبطاقته بتنشال، ومركز واحد من تنين بيوقف لحاله', () => {
@@ -76,7 +78,7 @@ test('بطاقة: الاسم والصورة، وبالإنكليزي الصور�
   const ar = page(card('SY-1002', '', 'قلم'), feed, 'ar').text, en = page(card('SY-1002', '', 'Pen'), feed, 'en').text;
   assert.match(ar, /m-card-title"><a[^>]*>جديد<\/a>/);
   assert.match(en, />Pen SY-1002</);
-  for (const h of [ar, en]) { assert.match(h, new RegExp(`<img src="${f('c')}"`)); assert.ok(!h.includes('m-card-alt')); }
+  for (const h of [ar, en]) { assert.match(h, new RegExp(`<img src="${v('c').replace('?', '\\?')}"`)); assert.ok(!h.includes('m-card-alt')); }
 });
 
 /* ── الطلب ── */
@@ -128,7 +130,7 @@ test('`raw=1` للبوابة: القائمة متل ما انبنت، والمو
 });
 
 test('صور البوابة: اسم صورة بس، ولازم يكون الجواب صورة', async () => {
-  globalThis.fetch = async (u) => { calls++; return new Response('x', { headers: { 'content-type': u.endsWith('.webp') ? 'image/webp' : 'text/html' } }); };
+  globalThis.fetch = async (u) => { calls++; return new Response('x', { headers: { 'content-type': u.endsWith('.webp?v=2') ? 'image/webp' : 'text/html' } }); };
   assert.equal((await media('/media/portal/a-1.webp')).status, 200);
   assert.equal((await media('/media/portal/../../api/x.webp')).status, 404);
   assert.equal((await media('/media/portal/a.svg')).status, 404);

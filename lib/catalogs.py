@@ -5,7 +5,7 @@
 """
 import os
 
-DIR = '/media/2027/01/catalogs/'
+DIR = '/media/2027/02/catalogs/'
 MARKETS = {'sy': 'Syria', 'iq': 'Iraq', 'ly': 'Libya', 'tr': 'Turkey', 'intl': 'International'}
 BY_MARKET = {m: f'{DIR}Madarek-Catalog-2027-{n}.pdf' for m, n in MARKETS.items()}
 INTL = BY_MARKET['intl']

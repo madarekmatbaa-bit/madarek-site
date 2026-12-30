@@ -20,7 +20,7 @@ import cityuse
 import syria
 
 SITE = 'https://www.madarekmatbaa.com'
-SHARE_IMG = SITE + '/media/2026/10/madarek-share-2026.jpg'
+SHARE_IMG = SITE + '/media/2027/02/madarek-share-2027.jpg'
 TIPS = '/print-tips/'
 
 # ---------------------------------------------------------------- markets and cities

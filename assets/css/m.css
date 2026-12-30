@@ -693,5 +693,5 @@ html[dir=ltr] .mdk-link:after{content:" →"}
 html:not(.over-hero) .m-hdr{border-bottom:2px solid #D1B22B}
 .m-ftr-bottom{border-top-color:#D1B22B}
 .m-ftr-tags{color:#D1B22B;font-weight:700;font-size:15px;unicode-bidi:isolate}
-.m-ftr-tags::after{content:"#أدرك_الفرق · #مدارك_2027"}
+.m-ftr-tags::after{content:"#اختر_ما_يمثلك · #مدارك_2027"}
 .m-ftr-h{color:#D1B22B}

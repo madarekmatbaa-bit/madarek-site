@@ -247,7 +247,7 @@
       if (!pic || LANG !== 'ar' || open === !!was) return;
       if (open) {
         a._soon = { pic: pic.innerHTML, n: a.querySelector('.sc-c').textContent };
-        pic.innerHTML = '<img src="/media/2027/01/store/mdst113.jpg" width="1000" height="1000" alt="" loading="lazy" decoding="async">';
+        pic.innerHTML = '<img src="/media/2027/02/store/mdst113.jpg" width="1000" height="1000" alt="" loading="lazy" decoding="async">';
       } else {
         pic.innerHTML = was.pic; a.querySelector('.sc-c').textContent = was.n; a._soon = null;
       }
