@@ -13,7 +13,7 @@ LY_CSS = re.compile(r'/\*ly\*/.*?/\*/ly\*/', re.S)
 LY_BTN = re.compile(r'<a\b[^>]*href="[^"]*Madarek-Libya-Catalog-2027\.pdf"[^>]*>.*?</a>', re.S)
 LY_FILES = ['media/2026/12/Madarek-Libya-Catalog-2027.pdf', 'media/2026/12/ly',
             'media/2026/12/ly-posts']
-LY_STOCK = ['media/2026/12/store/md-ly-*.jpg', 'media/2027/01/store/md-ly-*.jpg']
+LY_STOCK = ['media/2026/12/store/md-ly-*.jpg', 'media/2027/02/store/md-ly-*.jpg']
 LY_MARKS = ('Madarek-Libya-Catalog-2027', 'uploads/2026/12/ly/', 'uploads/2026/12/ly-posts/', 'ly-catalog')
 
 

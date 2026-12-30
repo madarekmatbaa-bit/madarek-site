@@ -7,6 +7,9 @@ const PORTAL = 'https://portal.madarekmatbaa.net';
 const LAST = 'https://www.madarekmatbaa.com/__portal-store';
 const FRESH = 60e3, STALE = 5 * 60e3, RETRY = 20e3;
 const FILE = /^\/media\/portal\/([\w.-]+\.(?:webp|jpe?g|png))$/i;
+// صور البوابة صار عليها «اختر ما يمثّلك» بنفس أسماء ملفاتها (30 ك1 2026)، والمتصفح بيحفظ الصورة شهر: الرقم بيخليه يجيب الجديدة
+const V = '?v=2';
+const pic = (u) => (FILE.test(u || '') ? u + V : '');
 const COLOURS = {
   K: ['أسود', 'Black', 'Siyah', '#1b1b1b'], W: ['أبيض', 'White', 'Beyaz', '#ffffff'], R: ['أحمر', 'Red', 'Kırmızı', '#d2232a'], B: ['أزرق', 'Blue', 'Mavi', '#1f5fc4'],
   N: ['كحلي', 'Navy', 'Lacivert', '#15264f'], G: ['أخضر', 'Green', 'Yeşil', '#0b7a3b'], Y: ['أصفر', 'Yellow', 'Sarı', '#f2c81e'], O: ['برتقالي', 'Orange', 'Turuncu', '#f07f1d'],
@@ -29,10 +32,9 @@ export function hitOf(codes, edits) {
   const live = left.map((c) => edits[c] || {});
   const first = (k) => (live.find((e) => e[k]) || {})[k];
   const im = Object.assign({}, ...live.map((e) => e.im || {}).reverse());
-  for (const k of Object.keys(im)) if (!FILE.test(im[k])) delete im[k];
-  const t = first('t');
-  return {
-    off: !left.length, left, n: first('n'), im, t: t && FILE.test(t) ? t : '',
+  for (const k of Object.keys(im)) if (!(im[k] = pic(im[k]))) delete im[k];
+    return {
+    off: !left.length, left, n: first('n'), im, t: pic(first('t')),
     rm: (live[0] && live[0].rm || []).filter((l) => l && live.every((e) => (e.rm || []).includes(l))),
     ad: [...new Set(live.flatMap((e) => e.ad || []))].filter((l) => COLOURS[l.charAt(0)]),
   };
@@ -62,7 +64,7 @@ export function store(text, feed) {
   });
   for (const a of feed.added) {
     if (have.has(a.c + '-' + a.k) || a.c === 'LY' || !FILE.test(a.t)) continue;
-    j.p.push({ k: a.k, y: null, c: a.c, s: a.s, u: a.u, n: a.n, t: a.t, h: '', o: '', v: a.v, st: a.st, cl: a.cl });
+    j.p.push({ k: a.k, y: null, c: a.c, s: a.s, u: a.u, n: a.n, t: pic(a.t), h: '', o: '', v: a.v, st: a.st, cl: a.cl });
   }
   return JSON.stringify(j);
 }
@@ -230,7 +232,7 @@ export async function withPortal(context) {
 /** صورة من البوابة على عنوان الموقع. الاسم ما بيتكرر على صورتين، فبتنحفظ شهر. */
 export async function media(path) {
   const m = FILE.exec(path);
-  const r = m && (await fetch(PORTAL + '/media/products/' + m[1], { cf: { cacheEverything: true }, signal: AbortSignal.timeout(10e3) }).catch(() => null));
+  const r = m && (await fetch(PORTAL + '/media/products/' + m[1] + V, { cf: { cacheEverything: true }, signal: AbortSignal.timeout(10e3) }).catch(() => null));
   if (!r || !r.ok || !/^image\//.test(r.headers.get('content-type') || '')) return new Response('Not found', { status: 404, headers: { 'cache-control': 'no-store' } });
   return new Response(r.body, { headers: { 'content-type': r.headers.get('content-type'), 'cache-control': 'public, max-age=2592000', 'x-content-type-options': 'nosniff' } });
 }

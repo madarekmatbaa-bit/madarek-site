@@ -460,7 +460,7 @@ def page(d, h1, body, graph):
             f'<meta content="{de}" name="description"/>', '<meta content="ar_AR" property="og:locale"/>', '<meta content="website" property="og:type"/>',
             f'<meta content="{t}" property="og:title"/>', f'<meta content="{de}" property="og:description"/>', f'<meta content="{url}" property="og:url"/>',
             '<meta content="مطبعة مدارك - Madarek Matbaa" property="og:site_name"/>',
-            f'<meta content="{SITE}/media/2026/10/madarek-share-2026.jpg" property="og:image"/>',
+            f'<meta content="{SITE}/media/2027/02/madarek-share-2027.jpg" property="og:image"/>',
             '<meta content="1200" property="og:image:width"/>', '<meta content="630" property="og:image:height"/>',
             '<meta content="summary_large_image" name="twitter:card"/>', '<meta content="@MadarekMatbaa" name="twitter:site"/>',
             f'<link href="{url}" rel="canonical"/>']

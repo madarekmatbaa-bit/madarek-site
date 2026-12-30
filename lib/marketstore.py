@@ -31,7 +31,7 @@ SEC_MARKETS = {'signs': 'sy intl'}
 # الدروع مفتوحة لسوق سوريا بس (soon بـ store.js): درع «إكليل» من مخزن دمشق (عمار 25 ك1 2026). الكلمة يلي بتنكتب وقت البناء لباقي الأسواق
 SOON_SECS = ('food', 'awards')
 # أكياس الكرتون يلي بتنباع لليبيا (عمار 24 ك1 2026): المقاسات والمواصفات من طلبيات ت1 لـ ك1، وصفحتها بـ stock.BAG
-BAG = ('9041', 'أكياس كرتون فاخرة', '/media/2027/01/bag-satin.jpg')
+BAG = ('9041', 'أكياس كرتون فاخرة', '/media/2027/02/bag-satin.jpg')
 # خدمات بتنعمل بدمشق وما إلها منتج بالموقع لسا (صور قسم اللوحات بـ SERVICE_PICS، والباقي لسا ما وصلت). الأكواب والمحارم من تركيا (عمار 23 ك1).
 SERVICES = [('signs', 'فلكس مطبوع لكل المقاسات', 'SY'), ('signs', 'فينيل لاصق للواجهات والسيارات', 'SY'), ('signs', 'فلكس عاكس', 'SY'),
             ('signs', 'كانفاس مشدود على إطار', 'SY'), ('signs', 'طباعة UV على الخشب والأكريليك والمعدن', 'SY'),
@@ -52,7 +52,7 @@ SERVICE_PICS = {
 
 
 def service_pics(name):
-    return [(f'/media/2027/01/{f}.jpg', alt) for f, alt in SERVICE_PICS.get(name, [])]
+    return [(f'/media/2027/02/{f}.jpg', alt) for f, alt in SERVICE_PICS.get(name, [])]
 
 
 # مطبوعات منعملها بإسطنبول (أكوادها بالبوابة) وما إلها صفحة منتج بالموقع: بتطلع بكل الأسواق يلي ورقياتها من إسطنبول (عمار 24 ك1).
@@ -133,7 +133,7 @@ def store_rows(products, thumb_of):
         rows.append(dict(k=o['n'], y=o.get('sy'), c=','.join(o['c']), s=o['s'], u=o['u'] or '', n=o['name'], t=x['img'], h='',
                          o=_olds(x['old'], codes), v=x['colours'], st=o.get('st', 0), cl=_cols(x['old'], codes)))
     pages = {p['name']: p['path'] for p in products if p.get('service') or p.get('ist') or p.get('offer_sy')}
-    rows[:0] = [dict(k=n, y=None, c='SY', s='offers', u='', n=name, t=thumb_of(f'/media/2027/01/offer-{img}.jpg'), h=pages[name], o='', v=0, st=1, cl=[])
+    rows[:0] = [dict(k=n, y=None, c='SY', s='offers', u='', n=name, t=thumb_of(f'/media/2027/02/offer-{img}.jpg'), h=pages[name], o='', v=0, st=1, cl=[])
                 for n, name, img, _, _ in OFFERS_SY]
     n, name, img = BAG
     rows.append(dict(k=n, y=None, c='SY,TR', s='paper', u='', n=name, t=thumb_of(img), h=pages[name], o='', v=0, st=0, cl=[]))
@@ -141,7 +141,7 @@ def store_rows(products, thumb_of):
         pics = service_pics(name)
         rows.append(dict(k='', y=None, c=c, s=s, u='', n=name, t=thumb_of(pics[0][0]) if pics else '', h=pages.get(name, ''), o='', v=0, st=0, sv=1))
     for n, name, img in PAPER_IST:
-        f = f'/media/2027/01/paper-{img}.jpg'
+        f = f'/media/2027/02/paper-{img}.jpg'
         rows.append(dict(k=n, y=None, c='TR', s='paper', u='', n=name, t=thumb_of(f) if os.path.exists(ROOT + f) else '', h=pages.get(name, ''), o='', v=0, st=0))
     for r in rows:
         r['n'] = bare(r['n'])
